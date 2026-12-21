@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css" />
+<link rel="stylesheet" href="../assets/vendor/codemirror/codemirror.min.css" />
+<link rel="stylesheet" href="../assets/vendor/codemirror/addon/hint/show-hint.min.css" />
 <style>
 :root {
   /* Snowflake brand palette */
@@ -2944,21 +2944,21 @@ background-clip: content-box;
 
 <!-- Scripts -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="../assets/vendor/codemirror/codemirror.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<script src="../assets/vendor/codemirror/mode/sql/sql.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/edit/matchbrackets.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/edit/closebrackets.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/hint/show-hint.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/sql-hint.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/hint/sql-hint.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/comment/comment.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/comment/comment.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.min.js"></script>
+<script src="../assets/vendor/sqljs/sql-wasm.js"></script>
 
 <script>
 /* ============================================================
@@ -4435,8 +4435,10 @@ function nbDuplicateCell(cellId) {
 // Good enough for notebook prose; not a full CommonMark implementation.
 function renderInlineMarkdown(md) {
   if (md == null) return '';
-  // Escape HTML first
-  let s = String(md).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Escape HTML first. Quotes too: link URLs below land inside href="...", and
+  // cells can arrive from a #share= link written by someone else.
+  let s = String(md).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   // Fenced code blocks (```...```), preserve content as-is
   s = s.replace(/```([\s\S]*?)```/g, (_, body) => `<pre>${body.trim()}</pre>`);
   // Headings
@@ -6545,7 +6547,7 @@ function copyCsv() {
 let _sqlFormatterPromise = null;
 function loadSqlFormatter() {
   if (!_sqlFormatterPromise) {
-    _sqlFormatterPromise = import('https://cdn.jsdelivr.net/npm/sql-formatter@15/+esm');
+    _sqlFormatterPromise = import('../assets/vendor/sql-formatter-15.10.1.min.mjs');
   }
   return _sqlFormatterPromise;
 }
@@ -6623,7 +6625,7 @@ function createSqljsEngine() {
     get ready() { return db !== null; },
     async init() {
       const SQL = await initSqlJs({
-        locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}`
+        locateFile: f => `../assets/vendor/sqljs/${f}`
       });
       db = new SQL.Database();
     },
@@ -6652,18 +6654,28 @@ function createDuckDBEngine() {
     get db() { return dbInstance; },
     get duckdb() { return duckdbModule; },
     async init() {
-      const duckdb = await import(`https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/+esm`);
+      // The scripts are self-hosted. The ~35 MB engine binaries are too big for
+      // the repo, so they come from the CDN and must match the hash recorded here.
+      const VENDOR = '../assets/vendor/duckdb/';
+      const CDN = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/dist/`;
+      const WASM_INTEGRITY = {
+        [`${CDN}duckdb-eh.wasm`]: 'sha384-ekT25swCnwgfFwq7uAzOb2b6N/al/zIGZvHRY559inETROKvAynBTZNLLIOA9lMQ',
+        [`${CDN}duckdb-mvp.wasm`]: 'sha384-SRMI3LFyELhfS8s/8ue8Y4bZBM0Vc1W9DaYQBrP2JE9jm2rQt9bUCZcp4mbazBdh'
+      };
+      const duckdb = await import(`../assets/vendor/duckdb/duckdb-browser-1.29.0.mjs`);
       duckdbModule = duckdb;
-      const bundles = duckdb.getJsDelivrBundles();
-      const bundle = await duckdb.selectBundle(bundles);
-      const workerUrl = URL.createObjectURL(
-        new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' })
-      );
-      const worker = new Worker(workerUrl);
+      const bundle = await duckdb.selectBundle({
+        mvp: { mainModule: `${CDN}duckdb-mvp.wasm`, mainWorker: `${VENDOR}duckdb-browser-mvp.worker.js` },
+        eh: { mainModule: `${CDN}duckdb-eh.wasm`, mainWorker: `${VENDOR}duckdb-browser-eh.worker.js` }
+      });
+      const wasm = await fetch(bundle.mainModule, { integrity: WASM_INTEGRITY[bundle.mainModule] });
+      if (!wasm.ok) throw new Error(`DuckDB engine download failed (${wasm.status})`);
+      const wasmUrl = URL.createObjectURL(new Blob([await wasm.arrayBuffer()], { type: 'application/wasm' }));
+      const worker = new Worker(bundle.mainWorker);
       const logger = new duckdb.ConsoleLogger();
       const db = new duckdb.AsyncDuckDB(logger, worker);
-      await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
-      URL.revokeObjectURL(workerUrl);
+      await db.instantiate(wasmUrl);
+      URL.revokeObjectURL(wasmUrl);
       dbInstance = db;
       conn = await db.connect();
     },

@@ -19,15 +19,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/sql-hint.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
+<link rel="stylesheet" href="../assets/vendor/codemirror/codemirror.min.css">
+<script src="../assets/vendor/codemirror/codemirror.min.js"></script>
+<script src="../assets/vendor/codemirror/mode/sql/sql.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/edit/matchbrackets.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/hint/show-hint.min.js"></script>
+<script src="../assets/vendor/codemirror/addon/hint/sql-hint.min.js"></script>
+<link rel="stylesheet" href="../assets/vendor/codemirror/addon/hint/show-hint.min.css">
 
-<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script src="../assets/vendor/sqljs/sql-wasm.js"></script>
 <script src="../assets/vendor/chart-4.4.1.umd.js"></script>
 
 <style id="demo-back-styles">
@@ -2230,7 +2230,7 @@ function showLoaderError(msg, detail) {
 async function boot() {
   if (typeof initSqlJs === 'undefined') {
     showLoaderError('sql.js failed to load',
-      'The CDN script <code>cdn.jsdelivr.net/npm/sql.js</code> didn\'t load. Check your network or browser console.');
+      'The sql.js script didn\'t load. Check your network or browser console.');
     return;
   }
 
@@ -2238,7 +2238,7 @@ async function boot() {
   let SQL;
   try {
     SQL = await initSqlJs({
-      locateFile: f => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${f}`
+      locateFile: f => `../assets/vendor/sqljs/${f}`
     });
   } catch (e) {
     showLoaderError('WASM init failed', escapeHTML(e.message));
