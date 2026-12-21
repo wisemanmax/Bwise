@@ -13,7 +13,7 @@
   var PAGES = [
     'index.html#work|Selected work|Portfolio|projects gallery screenshots',
     'index.html#experience|Experience|Portfolio|sallie mae lendkey history career',
-    'index.html#skills|Skills|Portfolio|stack tools',
+    'index.html#skills|Skills|Portfolio|stack tools databricks sigma snowflake power bi',
     'index.html#contact|Contact|Portfolio|email hire linkedin',
     'assets/byheir-wise-resume.pdf|Resume (PDF)|Portfolio|cv download',
     'pages/for-hiring-managers.html|For hiring managers|Portfolio|resume evidence proof impact numbers',
