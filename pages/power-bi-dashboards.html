@@ -3,12 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <title>Power BI Workspace · Byheir Wise</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.byheir.com/pages/power-bi-dashboards.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Byheir Wise">
+    <meta property="og:title" content="Power BI Workspace · Byheir Wise">
+    <meta property="og:description" content="Industry-grade Power BI workspace prototype — collections, credit, fraud, servicing and compliance reporting with live slicers, KPI strips and drill-through.">
+    <meta property="og:url" content="https://www.byheir.com/pages/power-bi-dashboards.html">
+    <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/site.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Industry-grade Power BI workspace prototype — collections, credit, fraud, servicing and compliance reporting with live slicers, KPI strips and drill-through.">
   <meta name="theme-color" content="#0b1220">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/vendor/chart-4.4.1.umd.js" defer></script>
   <style>
     /* ============================================================
        Design tokens
@@ -1376,6 +1386,10 @@
       .topbar__search kbd { display: none; }
     }
   </style>
+<style>
+    .reports.reports--list { grid-template-columns: minmax(0, 1fr); }
+    .reports--list .report__thumb { display: none; }
+</style>
 </head>
 <body>
 
@@ -1410,7 +1424,7 @@
   <div class="topbar__actions">
     <label class="topbar__search" aria-label="Search reports">
       <i class="fas fa-search" aria-hidden="true"></i>
-      <input id="globalSearch" type="search" placeholder="Search reports, datasets, measures…" autocomplete="off">
+      <input id="globalSearch" type="search" aria-label="Search reports, datasets and measures" placeholder="Search reports, datasets, measures…" autocomplete="off">
       <kbd>/</kbd>
     </label>
     <button class="icon-btn" aria-label="Refresh"><i class="fas fa-sync-alt"></i></button>
@@ -1427,29 +1441,28 @@
     <div class="sidebar__group">
       <div class="sidebar__label">Browse</div>
       <ul class="nav" role="list">
-        <li><a class="nav__item" href="#"><i class="fas fa-home"></i> Home</a></li>
-        <li><a class="nav__item" href="#"><i class="far fa-clock"></i> Recent <span class="count">12</span></a></li>
-        <li><a class="nav__item" href="#"><i class="far fa-star"></i> Favorites <span class="count">5</span></a></li>
-        <li><a class="nav__item" href="#"><i class="fas fa-share-nodes"></i> Shared with me</a></li>
+        <li><a class="nav__item" href="#reports" data-view="all"><i class="fas fa-home"></i> All reports</a></li>
+        <li><a class="nav__item" href="#reports" data-view="recent"><i class="far fa-clock"></i> Recently updated</a></li>
+        <li><a class="nav__item" href="#reports" data-view="fav"><i class="far fa-star"></i> Favorites <span class="count" id="favCount">0</span></a></li>
       </ul>
     </div>
 
     <div class="sidebar__group">
       <div class="sidebar__label">Workspace</div>
       <ul class="nav" role="list">
-        <li><a class="nav__item is-active" href="#"><i class="fas fa-chart-pie"></i> Operations Pulse <span class="count">24</span></a></li>
+        <li><a class="nav__item is-active" href="#reports" data-view="all" aria-current="true"><i class="fas fa-chart-pie"></i> Operations Pulse</a></li>
         <li>
           <ul class="nav__sub" role="list">
-            <li><a class="nav__item is-active" href="#cat-collections">Collections</a></li>
-            <li><a class="nav__item" href="#cat-credit">Credit &amp; Underwriting</a></li>
-            <li><a class="nav__item" href="#cat-fraud">Fraud &amp; Risk</a></li>
-            <li><a class="nav__item" href="#cat-servicing">Servicing</a></li>
-            <li><a class="nav__item" href="#cat-compliance">Compliance</a></li>
+            <li><a class="nav__item" href="#reports" data-view="cat:collections">Collections</a></li>
+            <li><a class="nav__item" href="#reports" data-view="cat:credit">Credit &amp; Underwriting</a></li>
+            <li><a class="nav__item" href="#reports" data-view="cat:fraud">Fraud &amp; Risk</a></li>
+            <li><a class="nav__item" href="#reports" data-view="cat:servicing">Servicing</a></li>
+            <li><a class="nav__item" href="#reports" data-view="cat:compliance">Compliance</a></li>
           </ul>
         </li>
-        <li><a class="nav__item" href="#"><i class="fas fa-database"></i> Datasets <span class="count">18</span></a></li>
-        <li><a class="nav__item" href="#"><i class="fas fa-diagram-project"></i> Dataflows <span class="count">7</span></a></li>
-        <li><a class="nav__item" href="#"><i class="fas fa-shield-halved"></i> Row-level security</a></li>
+        <li><a class="nav__item" href="#workspace" data-open="model"><i class="fas fa-database"></i> Datasets <span class="count">18</span></a></li>
+        <li><a class="nav__item" href="#workspace" data-open="governance"><i class="fas fa-diagram-project"></i> Dataflows <span class="count">7</span></a></li>
+        <li><a class="nav__item" href="#workspace" data-open="governance"><i class="fas fa-shield-halved"></i> Row-level security</a></li>
       </ul>
     </div>
 
@@ -1463,12 +1476,6 @@
       <div class="pinned-card__row"><span>Failures (24h)</span><strong style="color:#6ee7b7">0</strong></div>
     </div>
 
-    <div class="sidebar__divider"></div>
-
-    <ul class="nav" role="list">
-      <li><a class="nav__item" href="#"><i class="fas fa-gear"></i> Workspace settings</a></li>
-      <li><a class="nav__item" href="#"><i class="fas fa-circle-question"></i> Documentation</a></li>
-    </ul>
   </aside>
 
   <!-- Canvas -->
@@ -1583,14 +1590,14 @@
     </section>
 
     <!-- Reports grid -->
-    <div class="section-head" id="cat-collections">
+    <div class="section-head" id="reports">
       <h2>Reports <span class="badge" id="reportsCount">6 of 6</span></h2>
       <div class="section-head__actions">
-        <div class="seg" role="tablist" aria-label="Layout">
-          <button class="is-active" type="button" aria-pressed="true"><i class="fas fa-grip"></i> Grid</button>
-          <button type="button" aria-pressed="false"><i class="fas fa-list"></i> List</button>
+        <div class="seg" id="layoutSeg" role="group" aria-label="Layout">
+          <button class="is-active" type="button" data-layout="grid" aria-pressed="true"><i class="fas fa-grip"></i> Grid</button>
+          <button type="button" data-layout="list" aria-pressed="false"><i class="fas fa-list"></i> List</button>
         </div>
-        <button class="btn btn--ghost btn--sm"><i class="fas fa-arrow-down-wide-short"></i> Sort: Last viewed</button>
+        <button class="btn btn--ghost btn--sm" id="sortReports" type="button"><i class="fas fa-arrow-down-wide-short"></i> <span>Sort: Default</span></button>
       </div>
     </div>
 
@@ -1605,7 +1612,7 @@
     </div>
 
     <!-- Active report viewer -->
-    <section class="viewer" aria-label="Executive Summary report">
+    <section class="viewer" id="workspace" aria-label="Executive Summary report">
       <header class="viewer__head">
         <div class="viewer__title">
           <h3>Executive Summary</h3>
@@ -1661,7 +1668,7 @@
               <div class="viz__title"><i class="fas fa-wave-square"></i> <span id="primaryMeasureTitle">Revenue vs Target — last 12 months</span></div>
               <div style="display:flex;align-items:center;gap:8px">
                 <label class="viz__sub" for="fieldParam" style="font-weight:600">Measure</label>
-                <select id="fieldParam" class="slicer" style="height:28px;padding:0 10px;font-size:12px">
+                <select id="fieldParam" aria-label="Measure" class="slicer" style="height:28px;padding:0 10px;font-size:12px">
                   <option value="revenue" selected>Revenue ($M)</option>
                   <option value="collections">Gross Collections ($M)</option>
                   <option value="recovery">Recovery $ ($M)</option>
@@ -1840,7 +1847,7 @@
           <article class="viz viz--12">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-calculator"></i> Measure catalog</div>
-              <input type="search" id="measureSearch" placeholder="Search measures…" style="height:30px;padding:0 12px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;color:var(--text-1);min-width:220px">
+              <input type="search" id="measureSearch" aria-label="Search measures" placeholder="Search measures…" style="height:30px;padding:0 12px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;color:var(--text-1);min-width:220px">
             </div>
             <div id="measureList" class="measures"></div>
           </article>
@@ -2293,7 +2300,16 @@
     return s === 'Live' ? '<span class="report__live">Live</span>' :
                           `<span class="report__live report__live--scheduled">${s}</span>`;
   }
+  // Sidebar view, sort order and layout for the report grid
+  const view = { kind: 'all', cat: '', sort: 0 };
+  const SORTS = [
+    ['Default', null],
+    ['Recently updated', (a, b) => a.updatedMin - b.updatedMin],
+    ['Name', (a, b) => a.title.localeCompare(b.title)]
+  ];
   function matches(report) {
+    if (view.cat && report.cat !== view.cat) return false;
+    if (view.kind === 'fav' && !filters.fav.has(report.id)) return false;
     if (filters.bu.size && !filters.bu.has(report.bu)) return false;
     const reg = Array.isArray(report.region) ? report.region : [report.region];
     if (filters.region.size && !reg.some(r => filters.region.has(r))) return false;
@@ -2312,7 +2328,10 @@
     const empty = document.getElementById('reportsEmpty');
     grid.innerHTML = '';
     let count = 0;
-    REPORTS.forEach(r => {
+    const order = SORTS[view.sort][1];
+    document.querySelector('#sortReports span').textContent = 'Sort: ' + SORTS[view.sort][0];
+    document.getElementById('favCount').textContent = REPORTS.filter(r => filters.fav.has(r.id)).length;
+    (order ? REPORTS.slice().sort(order) : REPORTS).forEach(r => {
       if (!matches(r)) return;
       count++;
       const card = document.createElement('article');
@@ -3690,6 +3709,35 @@ CALCULATE (
     closeBtn.addEventListener('click', closeDrawer);
     mask.addEventListener('click', closeDrawer);
 
+    // Sidebar, sort and layout
+    function setView(link) {
+      const [kind, cat] = link.dataset.view.split(':');
+      view.kind = kind;
+      view.cat = cat || '';
+      if (kind === 'recent') view.sort = 1;
+      document.querySelectorAll('.sidebar [data-view]').forEach(a => {
+        const on = a.dataset.view === link.dataset.view;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      renderReports();
+    }
+    document.querySelectorAll('.sidebar [data-view]').forEach(a => a.addEventListener('click', () => setView(a)));
+    document.querySelectorAll('.sidebar [data-open]').forEach(a => a.addEventListener('click', () => {
+      document.querySelector(`.tab[data-pane="${a.dataset.open}"]`).click();
+    }));
+    document.getElementById('sortReports').addEventListener('click', () => {
+      view.sort = (view.sort + 1) % SORTS.length;
+      renderReports();
+    });
+    document.querySelectorAll('#layoutSeg button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#layoutSeg button').forEach(b => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      document.getElementById('reportGrid').classList.toggle('reports--list', btn.dataset.layout === 'list');
+    }));
+
     // Favorites (delegated, persisted)
     document.getElementById('reportGrid').addEventListener('click', e => {
       const btn = e.target.closest('.fav-btn'); if (!btn) return;
@@ -3703,6 +3751,8 @@ CALCULATE (
       const i = btn.querySelector('i');
       i.className = on ? 'fas fa-star' : 'far fa-star';
       localStorage.setItem('pbi.favs', JSON.stringify(Array.from(filters.fav)));
+      document.getElementById('favCount').textContent = REPORTS.filter(r => filters.fav.has(r.id)).length;
+      if (view.kind === 'fav') renderReports();
       flashToast(on ? 'Added to favorites' : 'Removed from favorites');
     });
 
@@ -3825,5 +3875,6 @@ CALCULATE (
   });
 </script>
 
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

@@ -1234,3 +1234,479 @@ html[data-suite="servicing"] .header {
 html[data-suite] .table-tools--foot {
     margin-top: 14px;
 }
+
+/* Search + export above a long table, sortable headings, filter status */
+html[data-suite] .table-tools--head {
+    margin: 0 0 14px;
+}
+
+html[data-suite] .table-tools[hidden],
+html[data-suite] .card[hidden],
+html[data-suite] .tool-card[hidden],
+html[data-suite] .tool-item[hidden],
+html[data-suite] [class$="-card"][hidden] {
+    display: none;
+}
+
+html[data-suite] .table-search {
+    flex: 1 1 220px;
+    max-width: 340px;
+    padding: 9px 14px;
+    border: 1px solid var(--s-line-strong);
+    border-radius: 999px;
+    background: var(--s-surface);
+    color: var(--s-ink);
+    font: 400 14px/1.3 var(--s-body);
+}
+
+html[data-suite] .th-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: -6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+}
+
+html[data-suite] .th-sort::after {
+    content: "↕";
+    opacity: 0.35;
+}
+
+html[data-suite] .th-sort:hover,
+html[data-suite] [aria-sort] .th-sort {
+    color: var(--s-ink);
+}
+
+html[data-suite] [aria-sort="ascending"] .th-sort::after {
+    content: "↑";
+    opacity: 1;
+}
+
+html[data-suite] [aria-sort="descending"] .th-sort::after {
+    content: "↓";
+    opacity: 1;
+}
+
+html[data-suite] .table-empty td {
+    padding: 28px 16px;
+    color: var(--s-ink-3);
+    text-align: center;
+}
+
+html[data-suite] .toolbar-status {
+    margin: 14px 0 22px;
+    color: var(--s-ink-2);
+    font-size: 14px;
+}
+
+html[data-suite] .toolbar-status:empty {
+    margin: 0;
+}
+
+html[data-suite] .toolbar-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--s-accent);
+    cursor: pointer;
+    font: 500 14px/1.4 var(--s-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+html[data-suite] .btn[aria-pressed="true"] {
+    border-color: var(--s-ink);
+    background: var(--s-ink);
+    color: #fff;
+}
+
+.suite-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000000;
+    max-width: min(360px, calc(100vw - 40px));
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #15151a;
+    color: #fff;
+    font: 500 14px/1.45 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 0 18px 40px -14px rgba(21, 21, 26, 0.5);
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.suite-toast.is-on {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+/* Compact view on the hubs */
+html[data-suite].is-compact .tool-card__description,
+html[data-suite].is-compact .tool-card__stats,
+html[data-suite].is-compact .tool-item__description {
+    display: none;
+}
+
+html[data-suite].is-compact .tool-card,
+html[data-suite].is-compact .tool-item {
+    padding: 14px 16px;
+}
+
+@media print {
+    html[data-suite] .table-tools,
+    html[data-suite] .toolbar,
+    .suite-toast {
+        display: none;
+    }
+}
+
+/* ============================================================================
+   Operations — Data & Analytics, SAS Jobs, Compliance Matrix, Creative House.
+   Four stand-alone pages that each had a palette of their own.
+   ============================================================================ */
+
+html[data-suite="operations"] {
+    --s-accent: #c4380f;
+    --s-accent-dark: #982a0a;
+    --s-accent-light: #e0683f;
+    --java: var(--s-accent);
+    --amethyst: #7a3fd0;
+    --fiord: var(--s-ink-2);
+    --mine-shaft: var(--s-ink);
+    --abbey: var(--s-ink-3);
+    --athens-gray: #ebe8df;
+    --mischka: #d9d6cc;
+    --jungle-green: #177a48;
+    --zest: #b45309;
+    --cinnabar: #b42318;
+}
+
+html[data-suite="operations"] *,
+html[data-suite="operations"] *::before,
+html[data-suite="operations"] *::after {
+    box-sizing: border-box;
+}
+
+html[data-suite="operations"] body {
+    line-height: 1.6;
+}
+
+html[data-suite="operations"] .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+}
+
+html[data-suite="operations"] .grid > .header {
+    min-height: 56px;
+}
+
+html[data-suite="operations"] .grid > main,
+html[data-suite="operations"] .container {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 28px clamp(16px, 3vw, 40px) 56px;
+    overflow: visible;
+}
+
+html[data-suite="operations"] body > .ops-strip {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    padding-inline: clamp(16px, 3vw, 40px);
+}
+
+html[data-suite="operations"] main > .ops-strip,
+html[data-suite="operations"] .page-header,
+html[data-suite="operations"] .metrics,
+html[data-suite="operations"] .stats-grid {
+    margin-bottom: 24px;
+}
+
+html[data-suite="operations"] .page-header {
+    border-top: 3px solid var(--s-accent);
+}
+
+html[data-suite="operations"] .page-header::before {
+    display: none;
+}
+
+html[data-suite="operations"] .page-header__subtitle {
+    margin: 0;
+}
+
+html[data-suite="operations"] .stats-grid,
+html[data-suite="operations"] .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+html[data-suite="operations"] .metrics__updated {
+    color: var(--s-ink-3);
+}
+
+html[data-suite="operations"] .metrics__updated--page {
+    margin: -8px 0 24px;
+    font: 400 11.5px/1.5 var(--s-mono);
+}
+
+@media (min-width: 1100px) {
+    html[data-suite="operations"] .stats-grid:has(> :nth-child(6)) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+html[data-suite="operations"] .stat-card {
+    cursor: default;
+}
+
+html[data-suite="operations"] .meta-row {
+    padding-top: 18px;
+    border-top: 1px solid var(--s-line);
+    color: var(--s-ink-3);
+    font-family: var(--s-mono);
+    font-size: 11.5px;
+}
+
+html[data-suite="operations"] .card__title {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--s-line);
+}
+
+html[data-suite="operations"] .tool-item__title {
+    color: var(--s-ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+html[data-suite="operations"] .tool-item__description {
+    color: var(--s-ink-2);
+}
+
+html[data-suite="operations"] .toolbar {
+    padding: 14px 16px;
+    border: 1px solid var(--s-line);
+    border-radius: 12px;
+    background: var(--s-surface);
+    box-shadow: none;
+}
+
+html[data-suite="operations"] .filter-label {
+    color: var(--s-ink-3);
+    font: 500 10.5px/1.4 var(--s-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+html[data-suite="operations"] .filter-group select {
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+html[data-suite="operations"] .chart-title {
+    font-size: 14px;
+}
+
+html[data-suite="operations"] .progress-track,
+html[data-suite="operations"] .bar-track {
+    background: rgba(21, 21, 26, 0.08);
+    box-shadow: none;
+}
+
+html[data-suite="operations"] .progress-fill,
+html[data-suite="operations"] .bar-fill {
+    background: var(--s-accent);
+}
+
+html[data-suite="operations"] .table,
+html[data-suite="operations"] .data-table {
+    border-radius: 0;
+}
+
+html[data-suite="operations"] .footer {
+    padding: 24px;
+    border-top: 1px solid var(--s-line);
+    background: transparent;
+    color: var(--s-ink-3);
+}
+
+/* Status colors: text on a tint of itself, same as the other suites */
+html[data-suite="operations"] .pill.green,
+html[data-suite="operations"] .stat-card__icon.green,
+html[data-suite="operations"] .status-pill.success,
+html[data-suite="operations"] .job-card__status.running {
+    background: rgba(23, 122, 72, 0.1);
+    color: #177a48;
+}
+
+html[data-suite="operations"] .pill.orange,
+html[data-suite="operations"] .stat-card__icon.orange,
+html[data-suite="operations"] .status-pill.warning {
+    background: rgba(180, 83, 9, 0.1);
+    color: #a34a07;
+}
+
+html[data-suite="operations"] .pill.red,
+html[data-suite="operations"] .stat-card__icon.red {
+    background: rgba(180, 35, 24, 0.09);
+    color: #b42318;
+}
+
+html[data-suite="operations"] .pill.blue,
+html[data-suite="operations"] .stat-card__icon.blue,
+html[data-suite="operations"] .status-pill.info,
+html[data-suite="operations"] .badge.info {
+    background: rgba(29, 95, 138, 0.1);
+    color: #1d5f8a;
+}
+
+/* SAS Jobs */
+html[data-suite="operations"] .status-banner {
+    margin-bottom: 14px;
+    border: 1px solid var(--s-line);
+    border-left: 3px solid #177a48;
+    border-radius: 12px;
+    background: var(--s-surface);
+}
+
+html[data-suite="operations"] .status-banner:has(+ .stats-grid) {
+    margin-bottom: 24px;
+}
+
+html[data-suite="operations"] .status-banner.warning {
+    border-left-color: #b45309;
+}
+
+html[data-suite="operations"] .status-banner h4 {
+    color: var(--s-ink);
+}
+
+html[data-suite="operations"] .status-banner__icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    animation: none;
+}
+
+html[data-suite="operations"] .job-card,
+html[data-suite="operations"] .timeline-item,
+html[data-suite="operations"] .impact-card {
+    border: 1px solid var(--s-line);
+    border-radius: 12px;
+    background: var(--s-surface);
+    cursor: default;
+}
+
+html[data-suite="operations"] .job-card:hover {
+    border-color: var(--s-line-strong);
+    box-shadow: none;
+    transform: none;
+}
+
+html[data-suite="operations"] .job-card__title {
+    color: var(--s-ink);
+    font-weight: 600;
+}
+
+html[data-suite="operations"] .job-card__status {
+    font: 500 11px/1.5 var(--s-mono);
+    text-transform: none;
+    animation: none;
+}
+
+html[data-suite="operations"] .job-card__meta {
+    border-top-color: var(--s-line);
+}
+
+html[data-suite="operations"] .timeline::before {
+    width: 1px;
+    background: var(--s-line-strong);
+}
+
+html[data-suite="operations"] .timeline-item::before {
+    left: -31px;
+    background: var(--s-accent);
+    box-shadow: none;
+}
+
+html[data-suite="operations"] .impact-card.critical {
+    border-left: 3px solid #b42318;
+}
+
+html[data-suite="operations"] .impact-card.high {
+    border-left: 3px solid #b45309;
+}
+
+/* Dialog (SAS job logs, new job) */
+.suite-dialog {
+    width: min(560px, calc(100vw - 32px));
+    margin: auto;
+    padding: 28px;
+    border: 1px solid var(--s-line);
+    border-radius: 16px;
+    background: var(--s-surface);
+    color: var(--s-ink-2);
+    box-shadow: 0 40px 80px -24px rgba(21, 21, 26, 0.45);
+}
+
+.suite-dialog::backdrop {
+    background: rgba(21, 21, 26, 0.45);
+}
+
+.suite-dialog h2 {
+    margin: 0 0 16px;
+    color: var(--s-ink);
+    font: 400 1.75rem/1.1 var(--s-display);
+}
+
+.suite-dialog pre {
+    max-height: 300px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    border-radius: 10px;
+    background: #15151a;
+    color: #eceae3;
+    font: 400 12.5px/1.7 var(--s-mono);
+    white-space: pre-wrap;
+}
+
+.suite-dialog label {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.suite-dialog input,
+.suite-dialog select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--s-line-strong);
+    border-radius: 8px;
+    background: var(--s-surface);
+    color: var(--s-ink);
+    font: 400 15px/1.3 var(--s-body);
+}
+
+.suite-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}

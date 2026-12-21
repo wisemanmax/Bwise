@@ -1452,7 +1452,7 @@ class SiteTour {
           details: [
             "AI: Claude API, OpenAI API, Claude Code, multi-agent orchestration",
             "Languages: Python, TypeScript, C#/.NET, SQL",
-            "Data and infrastructure: Snowflake, Databricks, AWS, Kubernetes, Terraform"
+            "Data and infrastructure: Snowflake, Databricks, Sigma, AWS, Kubernetes, Terraform"
           ] },
         { page: '/', id: 'code-samples',
           title: "See how I write code",
@@ -1512,7 +1512,7 @@ class SiteTour {
           details: [
             "Claude API, OpenAI API, multi-agent orchestration",
             "Python, TypeScript, C#/.NET, SQL",
-            "Snowflake, Databricks, AWS, Kubernetes"
+            "Snowflake, Databricks, Sigma, AWS, Kubernetes"
           ] },
         { page: '/', id: 'contact',
           title: "Open to AI engineering and automation roles",

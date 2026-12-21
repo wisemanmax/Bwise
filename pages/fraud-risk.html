@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <title>Fraud & Risk Management | Byheir Wise</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.byheir.com/pages/fraud-risk.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Byheir Wise">
+    <meta property="og:title" content="Fraud & Risk Management | Byheir Wise">
+    <meta property="og:description" content="Fraud &amp; Risk Management — real-time monitoring, alert triage, link analysis, identity verification, and investigation workflows for lending fraud.">
+    <meta property="og:url" content="https://www.byheir.com/pages/fraud-risk.html">
+    <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/site.css">
   <meta name="description" content="Fraud &amp; Risk Management — real-time monitoring, alert triage, link analysis, identity verification, and investigation workflows for lending fraud.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/vendor/chart-4.4.1.umd.js"></script>
   <style>
     :root {
       --primary: #e74c3c; --primary-dark: #c0392b; --primary-light: #ec7063;
@@ -433,7 +443,7 @@
     </div>
   </section>
 
-  <div class="container">
+  <div class="container" id="main" role="main">
     <div class="page-header">
       <h1 class="page-header__title">Fraud & <strong>Risk</strong></h1>
       <p class="page-header__subtitle">
@@ -626,8 +636,8 @@
       <div class="section-header">
         <h2 class="section-title">Fraud Prevention <strong>Tools</strong></h2>
         <div class="header__actions">
-          <button class="btn btn-secondary"><i class="fas fa-filter"></i> Filter</button>
-          <button class="btn btn-primary"><i class="fas fa-cog"></i> Settings</button>
+          <button class="btn btn-secondary" type="button" data-action="filter-tools"><i class="fas fa-filter"></i> Filter</button>
+          <button class="btn btn-secondary" type="button" data-action="density"><i class="fas fa-compress"></i> Compact view</button>
         </div>
       </div>
 
@@ -799,7 +809,7 @@
                 <td>$2,340</td>
                 <td>2 mins ago</td>
                 <td><span class="badge warning">Investigating</span></td>
-                <td><button class="btn btn-sm btn-primary">Review</button></td>
+                <td><a class="btn btn-sm btn-primary" href="fraud-investigation-portal.html">Review</a></td>
               </tr>
               <tr>
                 <td><strong>#FA-8421</strong></td>
@@ -809,7 +819,7 @@
                 <td>$5,800</td>
                 <td>8 mins ago</td>
                 <td><span class="badge danger">Pending</span></td>
-                <td><button class="btn btn-sm btn-primary">Review</button></td>
+                <td><a class="btn btn-sm btn-primary" href="fraud-investigation-portal.html">Review</a></td>
               </tr>
               <tr>
                 <td><strong>#FA-8418</strong></td>
@@ -819,7 +829,7 @@
                 <td>$450</td>
                 <td>15 mins ago</td>
                 <td><span class="badge warning">Investigating</span></td>
-                <td><button class="btn btn-sm btn-primary">Review</button></td>
+                <td><a class="btn btn-sm btn-primary" href="fraud-investigation-portal.html">Review</a></td>
               </tr>
               <tr>
                 <td><strong>#FA-8415</strong></td>
@@ -829,7 +839,7 @@
                 <td>$1,200</td>
                 <td>23 mins ago</td>
                 <td><span class="badge info">Under Review</span></td>
-                <td><button class="btn btn-sm btn-primary">Review</button></td>
+                <td><a class="btn btn-sm btn-primary" href="fraud-investigation-portal.html">Review</a></td>
               </tr>
               <tr>
                 <td><strong>#FA-8412</strong></td>
@@ -839,7 +849,7 @@
                 <td>$890</td>
                 <td>34 mins ago</td>
                 <td><span class="badge success">Resolved</span></td>
-                <td><button class="btn btn-sm btn-secondary">View</button></td>
+                <td><a class="btn btn-sm btn-secondary" href="fraud-investigation-portal.html">View</a></td>
               </tr>
             </tbody>
           </table>
@@ -930,5 +940,7 @@
       }
     });
   </script>
+<script src="../assets/suite.js" defer></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
