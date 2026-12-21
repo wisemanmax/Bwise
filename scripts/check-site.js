@@ -2,7 +2,7 @@
 /* Static checks for the site. No dependencies.
    Every page: title, description, icon, canonical, viewport and social tags;
    local links, scripts, styles, images and #anchors resolve; no markdown
-   fences in the markup; and it is in the search index and the sitemap. */
+   fences in the markup; no scripts from other sites; and it is in the search index and the sitemap. */
 
 'use strict';
 const fs = require('fs');
@@ -49,6 +49,10 @@ for (const file of all) {
   if (file !== '404.html') {
     for (const [name, pattern] of Object.entries(REQUIRED)) if (!pattern.test(html)) fail(`missing ${name}`);
   }
+  // Saved API keys are readable by any script on the site, so scripts are self-hosted
+  for (const [, url] of html.matchAll(/(?:<script\b[^>]*\ssrc=|\bimport\(|importScripts\()\s*["'`]((?:https?:)?\/\/[^"'`]+)/g)) {
+    fail(`loads a script from another site: ${url}`);
+  }
   if (/^```/m.test(html)) fail('contains a markdown code fence');
 
   for (const [, raw] of strip(html).matchAll(/\s(?:href|src)=["']([^"']*)["']/g)) {
@@ -66,6 +70,22 @@ for (const file of all) {
     if (!siteJs.includes(`'${file}|`)) fail('not in PAGES in assets/site.js');
     if (!sitemap.includes(`/${file}</loc>`)) fail('not in sitemap.xml');
   }
+}
+
+// Text that can arrive in a link must never become markup
+function source(file, name) {
+  const found = read(file).match(new RegExp(`^( *)function ${name}\\([\\s\\S]*?^\\1\\}`, 'm'));
+  if (!found) errors.push(`${file}: function ${name} not found, so its escaping was not checked`);
+  return found ? found[0] : '';
+}
+const markdown = source('pages/Snowsight.html', 'renderInlineMarkdown');
+if (markdown) {
+  const html = new Function(`${markdown}; return renderInlineMarkdown;`)()('[x](https://a.test" onfocus="alert`1`)<img src=x>');
+  if (/" onfocus|<img/.test(html)) errors.push('pages/Snowsight.html: a shared notebook can inject HTML');
+}
+for (const name of ['renderChips', 'renderBookmarksMenu']) {
+  const raw = source('pages/power-bi-dashboards.html', name).match(/\$\{(v|filters\.search|b\.name|b\.params)\}/);
+  if (raw) errors.push(`pages/power-bi-dashboards.html: ${name} writes ${raw[0]} as HTML without esc()`);
 }
 
 for (const [, file] of siteJs.matchAll(/^\s+'([^'|]+)\|/gm)) {

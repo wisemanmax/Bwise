@@ -227,7 +227,7 @@ Where to look when you want proof of a specific claim.
 
 ## Tech
 
-Static HTML, CSS, and vanilla JavaScript. No framework, no build step, no runtime dependencies on the homepage beyond three web fonts (Instrument Serif, Inter, JetBrains Mono) with a system-stack fallback. Individual demos pull what they need from a CDN — React, Recharts, Chart.js, sql.js, CodeMirror. Hosted on GitHub Pages.
+Static HTML, CSS, and vanilla JavaScript. No framework, no build step, no runtime dependencies on the homepage beyond three web fonts (Instrument Serif, Inter, JetBrains Mono) with a system-stack fallback. The libraries individual demos use (React, Recharts, Chart.js, sql.js, CodeMirror, Font Awesome) are self-hosted in `assets/vendor`; only the optional DuckDB engine binary comes from a CDN, checked against a hash. Hosted on GitHub Pages.
 
 External projects linked from the work section use React 18 + Vite + Supabase / Cloudflare Workers (separate repos).
 

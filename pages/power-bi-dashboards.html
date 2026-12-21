@@ -2445,6 +2445,10 @@
   /* ============================================================
      Active filter chips
      ============================================================ */
+  // Filters and saved views can come from the URL, so they are never trusted as HTML
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
   function renderChips() {
     const host = document.getElementById('activeFilters');
     host.innerHTML = '';
@@ -2453,8 +2457,8 @@
       Array.from(filters[d]).forEach(v => {
         const chip = document.createElement('span');
         chip.className = 'filter-chip';
-        chip.innerHTML = `<span class="label">${DIM_META[d].label}:</span> ${v}
-          <button type="button" aria-label="Remove ${v}"><i class="fas fa-xmark"></i></button>`;
+        chip.innerHTML = `<span class="label">${DIM_META[d].label}:</span> ${esc(v)}
+          <button type="button" aria-label="Remove ${esc(v)}"><i class="fas fa-xmark"></i></button>`;
         chip.querySelector('button').addEventListener('click', () => {
           filters[d].delete(v); onFiltersChanged();
         });
@@ -2464,7 +2468,7 @@
     if (filters.search) {
       const chip = document.createElement('span');
       chip.className = 'filter-chip';
-      chip.innerHTML = `<span class="label">Search:</span> "${filters.search}"
+      chip.innerHTML = `<span class="label">Search:</span> "${esc(filters.search)}"
         <button type="button" aria-label="Clear search"><i class="fas fa-xmark"></i></button>`;
       chip.querySelector('button').addEventListener('click', () => {
         filters.search = ''; document.getElementById('globalSearch').value = ''; onFiltersChanged();
@@ -3503,22 +3507,22 @@ CALCULATE (
     const p = new URLSearchParams(location.search);
     if (p.has('r')) {
       const r = +p.get('r');
-      filters.range = r;
       const btn = document.querySelector(`#rangeSeg button[data-range="${r}"]`);
       if (btn) {
+        filters.range = r;
         document.querySelectorAll('#rangeSeg button').forEach(x => x.classList.remove('is-active'));
         btn.classList.add('is-active');
       }
     }
     ['bu','region','segment','status'].forEach(d => {
-      if (p.has(d)) filters[d] = new Set(p.get(d).split('|').filter(Boolean));
+      if (p.has(d)) filters[d] = new Set(p.get(d).split('|').filter(v => DIM_META[d].opts.includes(v)));
     });
     if (p.has('q')) {
       filters.search = p.get('q');
       const s = document.getElementById('globalSearch'); if (s) s.value = filters.search;
     }
     if (p.has('t')) {
-      const tab = document.querySelector(`.tab[data-pane="${p.get('t')}"]`);
+      const tab = document.querySelector(`.tab[data-pane="${CSS.escape(p.get('t'))}"]`);
       if (tab) tab.click();
     }
   }
@@ -3542,8 +3546,8 @@ CALCULATE (
         ${list.length ? list.map((b,i) => `
           <div class="bm-row" data-i="${i}">
             <i class="fas fa-bookmark" style="color:var(--accent);font-size:11px"></i>
-            <span>${b.name}</span>
-            <span class="meta">${b.params}</span>
+            <span>${esc(b.name)}</span>
+            <span class="meta">${esc(b.params)}</span>
             <button class="del" data-del="${i}" aria-label="Delete"><i class="fas fa-trash"></i></button>
           </div>`).join('') : '<div class="bm-row empty">No saved views yet</div>'}
       </div>
@@ -3566,7 +3570,7 @@ CALCULATE (
           if (k === 'r') filters.range = +v;
           else if (k === 'q') { filters.search = v; document.getElementById('globalSearch').value = v; }
           else if (filters[k]) filters[k] = new Set(v.split('|'));
-          else if (k === 't') { const tab = document.querySelector(`.tab[data-pane="${v}"]`); if (tab) tab.click(); }
+          else if (k === 't') { const tab = document.querySelector(`.tab[data-pane="${CSS.escape(v)}"]`); if (tab) tab.click(); }
         }
         onFiltersChanged();
         flashToast('Loaded: ' + b.name);
