@@ -1,0 +1,240 @@
+/* ============================================================================
+   Site search — ⌘K / Ctrl K (or "/") from any page.
+   Loaded on the homepage and every sub-page except the ones that own that
+   shortcut themselves (Snowsight, SQL Playground) or are full-screen apps.
+
+   PAGES is the index. `npm run check` fails if a page is missing from it.
+   Fields: file | title | group | extra search words
+   ============================================================================ */
+
+(function () {
+  'use strict';
+
+  var PAGES = [
+    'index.html#work|Selected work|Portfolio|projects gallery screenshots',
+    'index.html#experience|Experience|Portfolio|sallie mae lendkey history career',
+    'index.html#skills|Skills|Portfolio|stack tools',
+    'index.html#contact|Contact|Portfolio|email hire linkedin',
+    'assets/byheir-wise-resume.pdf|Resume (PDF)|Portfolio|cv download',
+    'pages/for-hiring-managers.html|For hiring managers|Portfolio|resume evidence proof impact numbers',
+    'pages/lendkey-90-day-plan.html|LendKey 90-day plan|Portfolio|sigma databricks migration roadmap',
+
+    'pages/case-study.html|Operations Command Center|Case studies|kpi alerts workflow',
+    'pages/cowork.html|Cowork|Case studies|autonomous agents pipeline orchestration',
+    'pages/the-builder.html|The Builder|Case studies|chat deploy app builder audit',
+    'pages/ironlog.html|IronLog|Case studies|fitness pwa supabase react',
+    'pages/sql-playground-case-study.html|SQL Playground: the case study|Case studies|sqlite wasm lending',
+
+    'pages/loanops-control-plane.html|LoanOps Agent Control Plane|Live demos|ai copilot guardrails audit trail human approval',
+    'pages/dashboard.html|Operations Dashboard|Live demos|sla alerts workload command center',
+    'pages/power-bi-dashboards.html|Power BI Dashboards|Live demos|executive reporting reconciliation',
+    'pages/sql-playground.html|SQL Playground|Live demos|query snowflake challenges',
+    'pages/Snowsight.html|Snowsight SQL workbench|Live demos|snowflake duckdb worksheet',
+    'pages/refi-intelligence.html|Refi Intelligence|Live demos|cohort heatmap funnel savings',
+    'pages/banking.html|Meridian Banking PWA|Live demos|mobile passkey transfers cards',
+    'pages/ai-search.html|AI Search|Live demos|cognitive canvas',
+    'pages/login.html|Sign-in flow|Live demos|login sso okta',
+
+    'pages/collections-toolkit.html|Collections Toolkit|Collections|hub',
+    'pages/collections-account-segmentation.html|Account Segmentation|Collections|dpd risk propensity',
+    'pages/collections-agency-management.html|Agency Management|Collections|third party vendor placements',
+    'pages/collections-call-scripts-dialer.html|Call Scripts & Dialer|Collections|campaign agents',
+    'pages/collections-communication-hub.html|Collections Communication Hub|Collections|sms email campaigns',
+    'pages/collections-compliance-center.html|Compliance Center|Collections|fdcpa reg f tcpa cfpb',
+    'pages/collections-payment-processing.html|Payment Processing|Collections|ach ledger settlement',
+    'pages/collections-performance-reports.html|Performance Reports|Collections|kpi',
+    'pages/collections-qa-dashboard.html|QA Dashboard|Collections|quality coaching review',
+    'pages/collections-skip-trace.html|Skip Trace Tools|Collections|locate contact',
+    'pages/collections-toolkit-new-case.html|New collections case|Collections|intake form',
+
+    'pages/credit-underwriting.html|Credit Underwriting|Credit|hub',
+    'pages/credit-adverse-action.html|Adverse Action Letters|Credit|fcra ecoa decline',
+    'pages/credit-decision-engine.html|Decision Engine|Credit|rules automation',
+    'pages/credit-document-processing.html|Document Processing|Credit|ocr',
+    'pages/credit-income-verification.html|Income Verification|Credit|employment paystub',
+    'pages/credit-manual-review.html|Manual Review Queue|Credit|underwriter',
+    'pages/credit-performance-analytics.html|Credit Performance Analytics|Credit|vintage loss',
+    'pages/credit-policy-management.html|Policy Management|Credit|governance',
+    'pages/credit-pre-qualification.html|Pre-Qualification Engine|Credit|offers soft pull',
+    'pages/credit-scoring.html|Credit Scoring|Credit|bureau fico model',
+    'pages/credit-underwriting-new-application.html|New credit application|Credit|intake form',
+
+    'pages/fraud-risk.html|Fraud & Risk|Fraud|hub',
+    'pages/fraud-alert-management.html|Alert Management|Fraud|triage',
+    'pages/fraud-block-lists.html|Block Lists|Fraud|devices ip accounts',
+    'pages/fraud-identity-verification.html|Identity Verification|Fraud|kyc aml biometric',
+    'pages/fraud-investigation-portal.html|Investigation Portal|Fraud|cases evidence',
+    'pages/fraud-link-analysis.html|Link Analysis|Fraud|network ring graph',
+    'pages/fraud-real-time-monitoring.html|Real-Time Monitoring|Fraud|transactions velocity',
+    'pages/fraud-risk-mock-review.html|Mock Review|Fraud|training form',
+    'pages/fraud-risk-new-case.html|New fraud case|Fraud|intake form',
+
+    'pages/servicing-cexp.html|Servicing & Customer Experience|Servicing|hub cexp',
+    'pages/servicing-account-management.html|Account Management|Servicing|customer 360',
+    'pages/servicing-account-updates.html|Account Updates|Servicing|address profile',
+    'pages/servicing-communication-hub.html|Servicing Communication Hub|Servicing|messages',
+    'pages/servicing-feedback-surveys.html|Feedback & Surveys|Servicing|csat nps',
+    'pages/servicing-loss-mitigation.html|Loss Mitigation|Servicing|hardship deferral workout',
+    'pages/servicing-support-portal.html|Support Portal|Servicing|tickets chat',
+    'pages/servicing-cexp-new-case.html|New servicing case|Servicing|intake form',
+
+    'pages/education-overview.html|Education Command Center|Education|hub overview',
+    'pages/education-dashboard.html|Education Dashboard|Education|learning assignments',
+    'pages/education-analytics.html|Engagement Analytics|Education|learning outcomes',
+    'pages/education-cohorts.html|Cohorts|Education|classes',
+    'pages/education-content-studio.html|Content Studio|Education|authoring',
+    'pages/education-library.html|Learning Library|Education|catalog courses',
+    'pages/education-modules.html|Modules|Education|courses',
+    'pages/education-quizzes.html|Quizzes|Education|assessment',
+    'pages/education-settings.html|Learning Settings|Education|governance',
+    'pages/education-tests.html|Tests & Exams|Education|certification',
+
+    'pages/data-analytics.html|Data & Analytics|Operations|warehouse pipelines governance',
+    'pages/sas-jobs.html|SAS Jobs|Operations|batch etl schedule logs',
+    'pages/compliance-matrix.html|Compliance Matrix|Operations|regulatory controls departments',
+    'pages/creative-house.html|Creative House|Operations|content video studio',
+
+    'pages/html.html|HTML examples|Engineering|semantic accessible markup',
+    'pages/css.html|CSS examples|Engineering|design tokens animation layout',
+    'pages/javascript.html|JavaScript examples|Engineering|playground patterns event loop',
+    'pages/backend.html|Backend systems|Engineering|.net api data platform',
+    'pages/mock-api.html|Mock API blueprint|Engineering|endpoints auth jobs',
+    'pages/platform-lab.html|Platform Delivery Lab|Engineering|devops security',
+    'pages/cicd.html|CI/CD blueprint|Engineering|pipeline quality gates release'
+  ].map(function (line) {
+    var p = line.split('|');
+    return { url: p[0], title: p[1], group: p[2], hay: (p[1] + ' ' + p[2] + ' ' + p[3]).toLowerCase() };
+  });
+
+  // Site root, from this script's own URL — works on Pages, localhost and file://
+  var root = new URL('..', document.currentScript.src).href;
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  var MAX = 9;
+
+  var dialog, input, list, results = [], cursor = 0;
+
+  // Every word must match. Title starts beat word starts, which beat the rest.
+  function search(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      return PAGES.filter(function (p) {
+        return /^(Case studies|Live demos)$/.test(p.group) || p.url === 'pages/for-hiring-managers.html';
+      }).slice(0, MAX);
+    }
+    return PAGES.map(function (p, i) {
+      var title = p.title.toLowerCase(), score = 0;
+      var all = words.every(function (w) {
+        if (p.hay.indexOf(w) === -1) return false;
+        score += title.indexOf(w) === 0 ? 8 : (' ' + title).indexOf(' ' + w) !== -1 ? 5 : title.indexOf(w) !== -1 ? 3 : (' ' + p.hay).indexOf(' ' + w) !== -1 ? 2 : 1;
+        return true;
+      });
+      return { p: p, s: all ? score : 0, i: i };
+    }).filter(function (r) { return r.s; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
+      .slice(0, MAX).map(function (r) { return r.p; });
+  }
+
+  function render() {
+    results = search(input.value);
+    cursor = 0;
+    list.textContent = '';
+    results.forEach(function (p, i) {
+      var a = document.createElement('a');
+      a.id = 'site-search-' + i;
+      a.className = 'site-search__item';
+      a.href = root + p.url;
+      a.tabIndex = -1;
+      a.setAttribute('role', 'option');
+      var t = document.createElement('span');
+      t.textContent = p.title;
+      var g = document.createElement('small');
+      g.textContent = p.group;
+      a.appendChild(t);
+      a.appendChild(g);
+      a.addEventListener('pointermove', function () { if (cursor !== i) mark(i); });
+      a.addEventListener('click', close);
+      list.appendChild(a);
+    });
+    if (!results.length) {
+      var none = document.createElement('p');
+      none.className = 'site-search__none';
+      none.textContent = 'No pages match “' + input.value.trim() + '”.';
+      list.appendChild(none);
+    }
+    mark(0);
+  }
+
+  function mark(i) {
+    cursor = i;
+    Array.prototype.forEach.call(list.querySelectorAll('[role="option"]'), function (el, n) {
+      el.setAttribute('aria-selected', String(n === i));
+      if (n === i) el.scrollIntoView({ block: 'nearest' });
+    });
+    if (results.length) input.setAttribute('aria-activedescendant', 'site-search-' + i);
+    else input.removeAttribute('aria-activedescendant');
+  }
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'site-search';
+    dialog.setAttribute('aria-label', 'Search the site');
+    dialog.innerHTML =
+      '<input class="site-search__input" type="text" role="combobox" aria-expanded="true" aria-controls="site-search-list" ' +
+        'aria-autocomplete="list" aria-label="Search pages" placeholder="Search pages, demos and tools" autocomplete="off" spellcheck="false">' +
+      '<div class="site-search__list" id="site-search-list" role="listbox" aria-label="Pages"></div>' +
+      '<p class="site-search__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p>';
+    document.body.appendChild(dialog);
+    input = dialog.querySelector('input');
+    list = dialog.querySelector('.site-search__list');
+
+    input.addEventListener('input', render);
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return close(); }
+      if (!results.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark((cursor + 1) % results.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark((cursor - 1 + results.length) % results.length); }
+      else if (e.key === 'Enter') { e.preventDefault(); list.querySelectorAll('[role="option"]')[cursor].click(); }
+    });
+  }
+
+  function open() {
+    if (!dialog) build();
+    if (dialog.open) return;
+    input.value = '';
+    render();
+    dialog.showModal();
+    input.focus();
+  }
+
+  function close() { if (dialog.open) dialog.close(); }
+
+  if (!window.HTMLDialogElement) return;
+
+  document.addEventListener('keydown', function (e) {
+    var typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+    var combo = (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k';
+    var slash = e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey;
+    if (!combo && !slash) return;
+    e.preventDefault();
+    open();
+  });
+
+  // Triggers: any [data-site-search] in the markup, or one added to the back bar
+  var bar = document.querySelector('.demo-back');
+  if (bar && !document.querySelector('[data-site-search]')) {
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'site-search-trigger';
+    trigger.setAttribute('data-site-search', '');
+    trigger.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+      '<span>Search</span><kbd aria-hidden="true">' + (isMac ? '⌘K' : 'Ctrl K') + '</kbd>';
+    bar.appendChild(trigger);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-site-search]'), function (btn) {
+    btn.hidden = false;
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.addEventListener('click', open);
+  });
+})();

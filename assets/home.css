@@ -503,6 +503,7 @@ section:focus {
     gap: var(--s-3);
 }
 
+.search-toggle,
 .theme-toggle {
     display: grid;
     place-items: center;
@@ -515,6 +516,11 @@ section:focus {
     transition: border-color var(--fast) var(--ease), transform var(--slow) var(--ease);
 }
 
+.search-toggle[hidden] {
+    display: none;
+}
+
+.search-toggle:hover,
 .theme-toggle:hover {
     border-color: var(--ink);
 }

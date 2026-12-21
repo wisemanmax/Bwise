@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <title>Investigation Portal | Fraud & Risk</title>
+    <meta name="description" content="Coordinate investigations, evidence capture, and collaboration workflows across fraud analysts.">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="canonical" href="https://www.byheir.com/pages/fraud-investigation-portal.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Byheir Wise">
+    <meta property="og:title" content="Investigation Portal | Fraud & Risk">
+    <meta property="og:description" content="Coordinate investigations, evidence capture, and collaboration workflows across fraud analysts.">
+    <meta property="og:url" content="https://www.byheir.com/pages/fraud-investigation-portal.html">
+    <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/site.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/fraud-risk-detail.css">
 
@@ -72,6 +83,7 @@
         <div class="filter-group">
           SLA
           <select>
+            <option>All cases</option>
             <option>Within 4 hours</option>
             <option>Within 12 hours</option>
             <option>Breached</option>
@@ -269,6 +281,8 @@
         <thead>
           <tr>
             <th>Record</th>
+            <th>Queue</th>
+            <th>SLA</th>
             <th>Priority Tier</th>
             <th>Owner</th>
             <th>Playbook</th>
@@ -280,8 +294,10 @@
         <tbody>
           <tr>
             <td>INV-OPS-0001</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v1.0</td>
             <td>02 Sep 2025</td>
             <td>Amber</td>
@@ -289,8 +305,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0002</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v2.1</td>
             <td>03 Sep 2025</td>
             <td>Red</td>
@@ -298,8 +316,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0003</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v3.2</td>
             <td>04 Sep 2025</td>
             <td>Green</td>
@@ -307,8 +327,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0004</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v4.3</td>
             <td>05 Sep 2025</td>
             <td>Amber</td>
@@ -316,8 +338,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0005</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v5.4</td>
             <td>06 Sep 2025</td>
             <td>Red</td>
@@ -325,8 +349,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0006</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v1.5</td>
             <td>07 Sep 2025</td>
             <td>Green</td>
@@ -334,8 +360,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0007</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v2.6</td>
             <td>08 Sep 2025</td>
             <td>Amber</td>
@@ -343,8 +371,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0008</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v3.7</td>
             <td>09 Sep 2025</td>
             <td>Red</td>
@@ -352,8 +382,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0009</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v4.8</td>
             <td>10 Sep 2025</td>
             <td>Green</td>
@@ -361,8 +393,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0010</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v5.9</td>
             <td>11 Sep 2025</td>
             <td>Amber</td>
@@ -370,8 +404,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0011</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v1.0</td>
             <td>12 Sep 2025</td>
             <td>Red</td>
@@ -379,8 +415,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0012</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v2.1</td>
             <td>13 Sep 2025</td>
             <td>Green</td>
@@ -388,8 +426,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0013</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v3.2</td>
             <td>14 Sep 2025</td>
             <td>Amber</td>
@@ -397,8 +437,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0014</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v4.3</td>
             <td>15 Sep 2025</td>
             <td>Red</td>
@@ -406,8 +448,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0015</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v5.4</td>
             <td>16 Sep 2025</td>
             <td>Green</td>
@@ -415,8 +459,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0016</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v1.5</td>
             <td>17 Sep 2025</td>
             <td>Amber</td>
@@ -424,8 +470,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0017</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v2.6</td>
             <td>18 Sep 2025</td>
             <td>Red</td>
@@ -433,8 +481,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0018</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v3.7</td>
             <td>19 Sep 2025</td>
             <td>Green</td>
@@ -442,8 +492,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0019</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v4.8</td>
             <td>20 Sep 2025</td>
             <td>Amber</td>
@@ -451,8 +503,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0020</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v5.9</td>
             <td>21 Sep 2025</td>
             <td>Red</td>
@@ -460,8 +514,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0021</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v1.0</td>
             <td>22 Sep 2025</td>
             <td>Green</td>
@@ -469,8 +525,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0022</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v2.1</td>
             <td>23 Sep 2025</td>
             <td>Amber</td>
@@ -478,8 +536,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0023</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v3.2</td>
             <td>24 Sep 2025</td>
             <td>Red</td>
@@ -487,8 +547,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0024</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v4.3</td>
             <td>25 Sep 2025</td>
             <td>Green</td>
@@ -496,8 +558,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0025</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v5.4</td>
             <td>26 Sep 2025</td>
             <td>Amber</td>
@@ -505,8 +569,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0026</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v1.5</td>
             <td>27 Sep 2025</td>
             <td>Red</td>
@@ -514,8 +580,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0027</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v2.6</td>
             <td>28 Sep 2025</td>
             <td>Green</td>
@@ -523,8 +591,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0028</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v3.7</td>
             <td>01 Sep 2025</td>
             <td>Amber</td>
@@ -532,8 +602,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0029</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v4.8</td>
             <td>02 Sep 2025</td>
             <td>Red</td>
@@ -541,8 +613,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0030</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v5.9</td>
             <td>03 Sep 2025</td>
             <td>Green</td>
@@ -550,8 +624,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0031</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v1.0</td>
             <td>04 Sep 2025</td>
             <td>Amber</td>
@@ -559,8 +635,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0032</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v2.1</td>
             <td>05 Sep 2025</td>
             <td>Red</td>
@@ -568,8 +646,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0033</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v3.2</td>
             <td>06 Sep 2025</td>
             <td>Green</td>
@@ -577,8 +657,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0034</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v4.3</td>
             <td>07 Sep 2025</td>
             <td>Amber</td>
@@ -586,8 +668,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0035</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v5.4</td>
             <td>08 Sep 2025</td>
             <td>Red</td>
@@ -595,8 +679,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0036</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v1.5</td>
             <td>09 Sep 2025</td>
             <td>Green</td>
@@ -604,8 +690,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0037</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v2.6</td>
             <td>10 Sep 2025</td>
             <td>Amber</td>
@@ -613,8 +701,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0038</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v3.7</td>
             <td>11 Sep 2025</td>
             <td>Red</td>
@@ -622,8 +712,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0039</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v4.8</td>
             <td>12 Sep 2025</td>
             <td>Green</td>
@@ -631,8 +723,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0040</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v5.9</td>
             <td>13 Sep 2025</td>
             <td>Amber</td>
@@ -640,8 +734,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0041</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v1.0</td>
             <td>14 Sep 2025</td>
             <td>Red</td>
@@ -649,8 +745,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0042</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v2.1</td>
             <td>15 Sep 2025</td>
             <td>Green</td>
@@ -658,8 +756,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0043</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v3.2</td>
             <td>16 Sep 2025</td>
             <td>Amber</td>
@@ -667,8 +767,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0044</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v4.3</td>
             <td>17 Sep 2025</td>
             <td>Red</td>
@@ -676,8 +778,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0045</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v5.4</td>
             <td>18 Sep 2025</td>
             <td>Green</td>
@@ -685,8 +789,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0046</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v1.5</td>
             <td>19 Sep 2025</td>
             <td>Amber</td>
@@ -694,8 +800,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0047</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v2.6</td>
             <td>20 Sep 2025</td>
             <td>Red</td>
@@ -703,8 +811,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0048</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v3.7</td>
             <td>21 Sep 2025</td>
             <td>Green</td>
@@ -712,8 +822,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0049</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v4.8</td>
             <td>22 Sep 2025</td>
             <td>Amber</td>
@@ -721,8 +833,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0050</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v5.9</td>
             <td>23 Sep 2025</td>
             <td>Red</td>
@@ -730,8 +844,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0051</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v1.0</td>
             <td>24 Sep 2025</td>
             <td>Green</td>
@@ -739,8 +855,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0052</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v2.1</td>
             <td>25 Sep 2025</td>
             <td>Amber</td>
@@ -748,8 +866,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0053</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v3.2</td>
             <td>26 Sep 2025</td>
             <td>Red</td>
@@ -757,8 +877,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0054</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v4.3</td>
             <td>27 Sep 2025</td>
             <td>Green</td>
@@ -766,8 +888,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0055</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v5.4</td>
             <td>28 Sep 2025</td>
             <td>Amber</td>
@@ -775,8 +899,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0056</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v1.5</td>
             <td>01 Sep 2025</td>
             <td>Red</td>
@@ -784,8 +910,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0057</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v2.6</td>
             <td>02 Sep 2025</td>
             <td>Green</td>
@@ -793,8 +921,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0058</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v3.7</td>
             <td>03 Sep 2025</td>
             <td>Amber</td>
@@ -802,8 +932,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0059</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v4.8</td>
             <td>04 Sep 2025</td>
             <td>Red</td>
@@ -811,8 +943,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0060</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v5.9</td>
             <td>05 Sep 2025</td>
             <td>Green</td>
@@ -820,8 +954,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0061</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v1.0</td>
             <td>06 Sep 2025</td>
             <td>Amber</td>
@@ -829,8 +965,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0062</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v2.1</td>
             <td>07 Sep 2025</td>
             <td>Red</td>
@@ -838,8 +976,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0063</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v3.2</td>
             <td>08 Sep 2025</td>
             <td>Green</td>
@@ -847,8 +987,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0064</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v4.3</td>
             <td>09 Sep 2025</td>
             <td>Amber</td>
@@ -856,8 +998,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0065</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v5.4</td>
             <td>10 Sep 2025</td>
             <td>Red</td>
@@ -865,8 +1009,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0066</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v1.5</td>
             <td>11 Sep 2025</td>
             <td>Green</td>
@@ -874,8 +1020,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0067</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v2.6</td>
             <td>12 Sep 2025</td>
             <td>Amber</td>
@@ -883,8 +1031,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0068</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v3.7</td>
             <td>13 Sep 2025</td>
             <td>Red</td>
@@ -892,8 +1042,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0069</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v4.8</td>
             <td>14 Sep 2025</td>
             <td>Green</td>
@@ -901,8 +1053,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0070</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v5.9</td>
             <td>15 Sep 2025</td>
             <td>Amber</td>
@@ -910,8 +1064,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0071</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v1.0</td>
             <td>16 Sep 2025</td>
             <td>Red</td>
@@ -919,8 +1075,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0072</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v2.1</td>
             <td>17 Sep 2025</td>
             <td>Green</td>
@@ -928,8 +1086,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0073</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v3.2</td>
             <td>18 Sep 2025</td>
             <td>Amber</td>
@@ -937,8 +1097,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0074</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v4.3</td>
             <td>19 Sep 2025</td>
             <td>Red</td>
@@ -946,8 +1108,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0075</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v5.4</td>
             <td>20 Sep 2025</td>
             <td>Green</td>
@@ -955,8 +1119,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0076</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v1.5</td>
             <td>21 Sep 2025</td>
             <td>Amber</td>
@@ -964,8 +1130,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0077</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v2.6</td>
             <td>22 Sep 2025</td>
             <td>Red</td>
@@ -973,8 +1141,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0078</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v3.7</td>
             <td>23 Sep 2025</td>
             <td>Green</td>
@@ -982,8 +1152,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0079</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v4.8</td>
             <td>24 Sep 2025</td>
             <td>Amber</td>
@@ -991,8 +1163,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0080</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v5.9</td>
             <td>25 Sep 2025</td>
             <td>Red</td>
@@ -1000,8 +1174,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0081</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v1.0</td>
             <td>26 Sep 2025</td>
             <td>Green</td>
@@ -1009,8 +1185,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0082</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v2.1</td>
             <td>27 Sep 2025</td>
             <td>Amber</td>
@@ -1018,8 +1196,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0083</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v3.2</td>
             <td>28 Sep 2025</td>
             <td>Red</td>
@@ -1027,8 +1207,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0084</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v4.3</td>
             <td>01 Sep 2025</td>
             <td>Green</td>
@@ -1036,8 +1218,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0085</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v5.4</td>
             <td>02 Sep 2025</td>
             <td>Amber</td>
@@ -1045,8 +1229,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0086</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v1.5</td>
             <td>03 Sep 2025</td>
             <td>Red</td>
@@ -1054,8 +1240,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0087</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v2.6</td>
             <td>04 Sep 2025</td>
             <td>Green</td>
@@ -1063,8 +1251,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0088</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v3.7</td>
             <td>05 Sep 2025</td>
             <td>Amber</td>
@@ -1072,8 +1262,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0089</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v4.8</td>
             <td>06 Sep 2025</td>
             <td>Red</td>
@@ -1081,8 +1273,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0090</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v5.9</td>
             <td>07 Sep 2025</td>
             <td>Green</td>
@@ -1090,8 +1284,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0091</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v1.0</td>
             <td>08 Sep 2025</td>
             <td>Amber</td>
@@ -1099,8 +1295,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0092</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v2.1</td>
             <td>09 Sep 2025</td>
             <td>Red</td>
@@ -1108,8 +1306,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0093</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v3.2</td>
             <td>10 Sep 2025</td>
             <td>Green</td>
@@ -1117,8 +1317,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0094</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v4.3</td>
             <td>11 Sep 2025</td>
             <td>Amber</td>
@@ -1126,8 +1328,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0095</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v5.4</td>
             <td>12 Sep 2025</td>
             <td>Red</td>
@@ -1135,8 +1339,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0096</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v1.5</td>
             <td>13 Sep 2025</td>
             <td>Green</td>
@@ -1144,8 +1350,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0097</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v2.6</td>
             <td>14 Sep 2025</td>
             <td>Amber</td>
@@ -1153,8 +1361,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0098</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v3.7</td>
             <td>15 Sep 2025</td>
             <td>Red</td>
@@ -1162,8 +1372,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0099</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v4.8</td>
             <td>16 Sep 2025</td>
             <td>Green</td>
@@ -1171,8 +1383,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0100</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v5.9</td>
             <td>17 Sep 2025</td>
             <td>Amber</td>
@@ -1180,8 +1394,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0101</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v1.0</td>
             <td>18 Sep 2025</td>
             <td>Red</td>
@@ -1189,8 +1405,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0102</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v2.1</td>
             <td>19 Sep 2025</td>
             <td>Green</td>
@@ -1198,8 +1416,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0103</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v3.2</td>
             <td>20 Sep 2025</td>
             <td>Amber</td>
@@ -1207,8 +1427,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0104</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v4.3</td>
             <td>21 Sep 2025</td>
             <td>Red</td>
@@ -1216,8 +1438,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0105</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v5.4</td>
             <td>22 Sep 2025</td>
             <td>Green</td>
@@ -1225,8 +1449,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0106</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v1.5</td>
             <td>23 Sep 2025</td>
             <td>Amber</td>
@@ -1234,8 +1460,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0107</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v2.6</td>
             <td>24 Sep 2025</td>
             <td>Red</td>
@@ -1243,8 +1471,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0108</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v3.7</td>
             <td>25 Sep 2025</td>
             <td>Green</td>
@@ -1252,8 +1482,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0109</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v4.8</td>
             <td>26 Sep 2025</td>
             <td>Amber</td>
@@ -1261,8 +1493,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0110</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v5.9</td>
             <td>27 Sep 2025</td>
             <td>Red</td>
@@ -1270,8 +1504,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0111</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v1.0</td>
             <td>28 Sep 2025</td>
             <td>Green</td>
@@ -1279,8 +1515,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0112</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v2.1</td>
             <td>01 Sep 2025</td>
             <td>Amber</td>
@@ -1288,8 +1526,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0113</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v3.2</td>
             <td>02 Sep 2025</td>
             <td>Red</td>
@@ -1297,8 +1537,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0114</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v4.3</td>
             <td>03 Sep 2025</td>
             <td>Green</td>
@@ -1306,8 +1548,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0115</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v5.4</td>
             <td>04 Sep 2025</td>
             <td>Amber</td>
@@ -1315,8 +1559,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0116</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v1.5</td>
             <td>05 Sep 2025</td>
             <td>Red</td>
@@ -1324,8 +1570,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0117</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v2.6</td>
             <td>06 Sep 2025</td>
             <td>Green</td>
@@ -1333,8 +1581,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0118</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v3.7</td>
             <td>07 Sep 2025</td>
             <td>Amber</td>
@@ -1342,8 +1592,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0119</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v4.8</td>
             <td>08 Sep 2025</td>
             <td>Red</td>
@@ -1351,8 +1603,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0120</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v5.9</td>
             <td>09 Sep 2025</td>
             <td>Green</td>
@@ -1360,8 +1614,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0121</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v1.0</td>
             <td>10 Sep 2025</td>
             <td>Amber</td>
@@ -1369,8 +1625,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0122</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v2.1</td>
             <td>11 Sep 2025</td>
             <td>Red</td>
@@ -1378,8 +1636,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0123</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v3.2</td>
             <td>12 Sep 2025</td>
             <td>Green</td>
@@ -1387,8 +1647,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0124</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v4.3</td>
             <td>13 Sep 2025</td>
             <td>Amber</td>
@@ -1396,8 +1658,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0125</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v5.4</td>
             <td>14 Sep 2025</td>
             <td>Red</td>
@@ -1405,8 +1669,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0126</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v1.5</td>
             <td>15 Sep 2025</td>
             <td>Green</td>
@@ -1414,8 +1680,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0127</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v2.6</td>
             <td>16 Sep 2025</td>
             <td>Amber</td>
@@ -1423,8 +1691,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0128</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v3.7</td>
             <td>17 Sep 2025</td>
             <td>Red</td>
@@ -1432,8 +1702,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0129</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v4.8</td>
             <td>18 Sep 2025</td>
             <td>Green</td>
@@ -1441,8 +1713,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0130</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v5.9</td>
             <td>19 Sep 2025</td>
             <td>Amber</td>
@@ -1450,8 +1724,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0131</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v1.0</td>
             <td>20 Sep 2025</td>
             <td>Red</td>
@@ -1459,8 +1735,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0132</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v2.1</td>
             <td>21 Sep 2025</td>
             <td>Green</td>
@@ -1468,8 +1746,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0133</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v3.2</td>
             <td>22 Sep 2025</td>
             <td>Amber</td>
@@ -1477,8 +1757,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0134</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v4.3</td>
             <td>23 Sep 2025</td>
             <td>Red</td>
@@ -1486,8 +1768,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0135</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v5.4</td>
             <td>24 Sep 2025</td>
             <td>Green</td>
@@ -1495,8 +1779,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0136</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v1.5</td>
             <td>25 Sep 2025</td>
             <td>Amber</td>
@@ -1504,8 +1790,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0137</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v2.6</td>
             <td>26 Sep 2025</td>
             <td>Red</td>
@@ -1513,8 +1801,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0138</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v3.7</td>
             <td>27 Sep 2025</td>
             <td>Green</td>
@@ -1522,8 +1812,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0139</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v4.8</td>
             <td>28 Sep 2025</td>
             <td>Amber</td>
@@ -1531,8 +1823,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0140</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v5.9</td>
             <td>01 Sep 2025</td>
             <td>Red</td>
@@ -1540,8 +1834,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0141</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v1.0</td>
             <td>02 Sep 2025</td>
             <td>Green</td>
@@ -1549,8 +1845,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0142</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v2.1</td>
             <td>03 Sep 2025</td>
             <td>Amber</td>
@@ -1558,8 +1856,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0143</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v3.2</td>
             <td>04 Sep 2025</td>
             <td>Red</td>
@@ -1567,8 +1867,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0144</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v4.3</td>
             <td>05 Sep 2025</td>
             <td>Green</td>
@@ -1576,8 +1878,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0145</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v5.4</td>
             <td>06 Sep 2025</td>
             <td>Amber</td>
@@ -1585,8 +1889,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0146</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v1.5</td>
             <td>07 Sep 2025</td>
             <td>Red</td>
@@ -1594,8 +1900,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0147</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v2.6</td>
             <td>08 Sep 2025</td>
             <td>Green</td>
@@ -1603,8 +1911,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0148</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v3.7</td>
             <td>09 Sep 2025</td>
             <td>Amber</td>
@@ -1612,8 +1922,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0149</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v4.8</td>
             <td>10 Sep 2025</td>
             <td>Red</td>
@@ -1621,8 +1933,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0150</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v5.9</td>
             <td>11 Sep 2025</td>
             <td>Green</td>
@@ -1630,8 +1944,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0151</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v1.0</td>
             <td>12 Sep 2025</td>
             <td>Amber</td>
@@ -1639,8 +1955,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0152</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v2.1</td>
             <td>13 Sep 2025</td>
             <td>Red</td>
@@ -1648,8 +1966,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0153</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v3.2</td>
             <td>14 Sep 2025</td>
             <td>Green</td>
@@ -1657,8 +1977,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0154</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v4.3</td>
             <td>15 Sep 2025</td>
             <td>Amber</td>
@@ -1666,8 +1988,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0155</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v5.4</td>
             <td>16 Sep 2025</td>
             <td>Red</td>
@@ -1675,8 +1999,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0156</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v1.5</td>
             <td>17 Sep 2025</td>
             <td>Green</td>
@@ -1684,8 +2010,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0157</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v2.6</td>
             <td>18 Sep 2025</td>
             <td>Amber</td>
@@ -1693,8 +2021,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0158</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v3.7</td>
             <td>19 Sep 2025</td>
             <td>Red</td>
@@ -1702,8 +2032,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0159</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v4.8</td>
             <td>20 Sep 2025</td>
             <td>Green</td>
@@ -1711,8 +2043,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0160</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v5.9</td>
             <td>21 Sep 2025</td>
             <td>Amber</td>
@@ -1720,8 +2054,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0161</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v1.0</td>
             <td>22 Sep 2025</td>
             <td>Red</td>
@@ -1729,8 +2065,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0162</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v2.1</td>
             <td>23 Sep 2025</td>
             <td>Green</td>
@@ -1738,8 +2076,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0163</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v3.2</td>
             <td>24 Sep 2025</td>
             <td>Amber</td>
@@ -1747,8 +2087,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0164</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v4.3</td>
             <td>25 Sep 2025</td>
             <td>Red</td>
@@ -1756,8 +2098,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0165</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v5.4</td>
             <td>26 Sep 2025</td>
             <td>Green</td>
@@ -1765,8 +2109,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0166</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v1.5</td>
             <td>27 Sep 2025</td>
             <td>Amber</td>
@@ -1774,8 +2120,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0167</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v2.6</td>
             <td>28 Sep 2025</td>
             <td>Red</td>
@@ -1783,8 +2131,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0168</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v3.7</td>
             <td>01 Sep 2025</td>
             <td>Green</td>
@@ -1792,8 +2142,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0169</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v4.8</td>
             <td>02 Sep 2025</td>
             <td>Amber</td>
@@ -1801,8 +2153,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0170</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v5.9</td>
             <td>03 Sep 2025</td>
             <td>Red</td>
@@ -1810,8 +2164,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0171</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v1.0</td>
             <td>04 Sep 2025</td>
             <td>Green</td>
@@ -1819,8 +2175,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0172</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v2.1</td>
             <td>05 Sep 2025</td>
             <td>Amber</td>
@@ -1828,8 +2186,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0173</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v3.2</td>
             <td>06 Sep 2025</td>
             <td>Red</td>
@@ -1837,8 +2197,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0174</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v4.3</td>
             <td>07 Sep 2025</td>
             <td>Green</td>
@@ -1846,8 +2208,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0175</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v5.4</td>
             <td>08 Sep 2025</td>
             <td>Amber</td>
@@ -1855,8 +2219,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0176</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v1.5</td>
             <td>09 Sep 2025</td>
             <td>Red</td>
@@ -1864,8 +2230,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0177</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v2.6</td>
             <td>10 Sep 2025</td>
             <td>Green</td>
@@ -1873,8 +2241,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0178</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v3.7</td>
             <td>11 Sep 2025</td>
             <td>Amber</td>
@@ -1882,8 +2252,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0179</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v4.8</td>
             <td>12 Sep 2025</td>
             <td>Red</td>
@@ -1891,8 +2263,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0180</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v5.9</td>
             <td>13 Sep 2025</td>
             <td>Green</td>
@@ -1900,8 +2274,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0181</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v1.0</td>
             <td>14 Sep 2025</td>
             <td>Amber</td>
@@ -1909,8 +2285,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0182</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v2.1</td>
             <td>15 Sep 2025</td>
             <td>Red</td>
@@ -1918,8 +2296,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0183</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v3.2</td>
             <td>16 Sep 2025</td>
             <td>Green</td>
@@ -1927,8 +2307,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0184</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v4.3</td>
             <td>17 Sep 2025</td>
             <td>Amber</td>
@@ -1936,8 +2318,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0185</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v5.4</td>
             <td>18 Sep 2025</td>
             <td>Red</td>
@@ -1945,8 +2329,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0186</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v1.5</td>
             <td>19 Sep 2025</td>
             <td>Green</td>
@@ -1954,8 +2340,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0187</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v2.6</td>
             <td>20 Sep 2025</td>
             <td>Amber</td>
@@ -1963,8 +2351,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0188</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v3.7</td>
             <td>21 Sep 2025</td>
             <td>Red</td>
@@ -1972,8 +2362,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0189</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v4.8</td>
             <td>22 Sep 2025</td>
             <td>Green</td>
@@ -1981,8 +2373,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0190</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v5.9</td>
             <td>23 Sep 2025</td>
             <td>Amber</td>
@@ -1990,8 +2384,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0191</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v1.0</td>
             <td>24 Sep 2025</td>
             <td>Red</td>
@@ -1999,8 +2395,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0192</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v2.1</td>
             <td>25 Sep 2025</td>
             <td>Green</td>
@@ -2008,8 +2406,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0193</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v3.2</td>
             <td>26 Sep 2025</td>
             <td>Amber</td>
@@ -2017,8 +2417,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0194</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v4.3</td>
             <td>27 Sep 2025</td>
             <td>Red</td>
@@ -2026,8 +2428,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0195</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v5.4</td>
             <td>28 Sep 2025</td>
             <td>Green</td>
@@ -2035,8 +2439,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0196</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v1.5</td>
             <td>01 Sep 2025</td>
             <td>Amber</td>
@@ -2044,8 +2450,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0197</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v2.6</td>
             <td>02 Sep 2025</td>
             <td>Red</td>
@@ -2053,8 +2461,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0198</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v3.7</td>
             <td>03 Sep 2025</td>
             <td>Green</td>
@@ -2062,8 +2472,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0199</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v4.8</td>
             <td>04 Sep 2025</td>
             <td>Amber</td>
@@ -2071,8 +2483,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0200</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v5.9</td>
             <td>05 Sep 2025</td>
             <td>Red</td>
@@ -2080,8 +2494,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0201</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v1.0</td>
             <td>06 Sep 2025</td>
             <td>Green</td>
@@ -2089,8 +2505,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0202</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v2.1</td>
             <td>07 Sep 2025</td>
             <td>Amber</td>
@@ -2098,8 +2516,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0203</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v3.2</td>
             <td>08 Sep 2025</td>
             <td>Red</td>
@@ -2107,8 +2527,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0204</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v4.3</td>
             <td>09 Sep 2025</td>
             <td>Green</td>
@@ -2116,8 +2538,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0205</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v5.4</td>
             <td>10 Sep 2025</td>
             <td>Amber</td>
@@ -2125,8 +2549,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0206</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v1.5</td>
             <td>11 Sep 2025</td>
             <td>Red</td>
@@ -2134,8 +2560,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0207</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v2.6</td>
             <td>12 Sep 2025</td>
             <td>Green</td>
@@ -2143,8 +2571,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0208</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v3.7</td>
             <td>13 Sep 2025</td>
             <td>Amber</td>
@@ -2152,8 +2582,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0209</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v4.8</td>
             <td>14 Sep 2025</td>
             <td>Red</td>
@@ -2161,8 +2593,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0210</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v5.9</td>
             <td>15 Sep 2025</td>
             <td>Green</td>
@@ -2170,8 +2604,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0211</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v1.0</td>
             <td>16 Sep 2025</td>
             <td>Amber</td>
@@ -2179,8 +2615,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0212</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v2.1</td>
             <td>17 Sep 2025</td>
             <td>Red</td>
@@ -2188,8 +2626,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0213</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v3.2</td>
             <td>18 Sep 2025</td>
             <td>Green</td>
@@ -2197,8 +2637,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0214</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v4.3</td>
             <td>19 Sep 2025</td>
             <td>Amber</td>
@@ -2206,8 +2648,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0215</td>
+            <td>Critical</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v5.4</td>
             <td>20 Sep 2025</td>
             <td>Red</td>
@@ -2215,8 +2659,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0216</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v1.5</td>
             <td>21 Sep 2025</td>
             <td>Green</td>
@@ -2224,8 +2670,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0217</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v2.6</td>
             <td>22 Sep 2025</td>
             <td>Amber</td>
@@ -2233,8 +2681,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0218</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v3.7</td>
             <td>23 Sep 2025</td>
             <td>Red</td>
@@ -2242,8 +2692,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0219</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v4.8</td>
             <td>24 Sep 2025</td>
             <td>Green</td>
@@ -2251,8 +2703,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0220</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v5.9</td>
             <td>25 Sep 2025</td>
             <td>Amber</td>
@@ -2260,8 +2714,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0221</td>
+            <td>Chargebacks</td>
+            <td>Breached</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v1.0</td>
             <td>26 Sep 2025</td>
             <td>Red</td>
@@ -2269,8 +2725,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0222</td>
+            <td>Critical</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v2.1</td>
             <td>27 Sep 2025</td>
             <td>Green</td>
@@ -2278,8 +2736,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0223</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v3.2</td>
             <td>28 Sep 2025</td>
             <td>Amber</td>
@@ -2287,8 +2747,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0224</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v4.3</td>
             <td>01 Sep 2025</td>
             <td>Red</td>
@@ -2296,8 +2758,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0225</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v5.4</td>
             <td>02 Sep 2025</td>
             <td>Green</td>
@@ -2305,8 +2769,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0226</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v1.5</td>
             <td>03 Sep 2025</td>
             <td>Amber</td>
@@ -2314,8 +2780,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0227</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v2.6</td>
             <td>04 Sep 2025</td>
             <td>Red</td>
@@ -2323,8 +2791,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0228</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v3.7</td>
             <td>05 Sep 2025</td>
             <td>Green</td>
@@ -2332,8 +2802,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0229</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 1</td>
-            <td>Owner 1</td>
+            <td>Maya Reyes</td>
             <td>Runbook v4.8</td>
             <td>06 Sep 2025</td>
             <td>Amber</td>
@@ -2341,8 +2813,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0230</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 2</td>
+            <td>Jordan Blake</td>
             <td>Runbook v5.9</td>
             <td>07 Sep 2025</td>
             <td>Red</td>
@@ -2350,8 +2824,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0231</td>
+            <td>Escalations</td>
+            <td>Breached</td>
             <td>Tier 3</td>
-            <td>Owner 3</td>
+            <td>Priya Nair</td>
             <td>Runbook v1.0</td>
             <td>08 Sep 2025</td>
             <td>Green</td>
@@ -2359,8 +2835,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0232</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 4</td>
+            <td>Marcus Chen</td>
             <td>Runbook v2.1</td>
             <td>09 Sep 2025</td>
             <td>Amber</td>
@@ -2368,8 +2846,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0233</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 5</td>
+            <td>Diana Torres</td>
             <td>Runbook v3.2</td>
             <td>10 Sep 2025</td>
             <td>Red</td>
@@ -2377,8 +2857,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0234</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 2</td>
-            <td>Owner 6</td>
+            <td>Alex Morgan</td>
             <td>Runbook v4.3</td>
             <td>11 Sep 2025</td>
             <td>Green</td>
@@ -2386,8 +2868,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0235</td>
+            <td>Escalations</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 7</td>
+            <td>Sofia Grant</td>
             <td>Runbook v5.4</td>
             <td>12 Sep 2025</td>
             <td>Amber</td>
@@ -2395,8 +2879,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0236</td>
+            <td>Chargebacks</td>
+            <td>Within 12 hours</td>
             <td>Tier 4</td>
-            <td>Owner 8</td>
+            <td>Theo Walsh</td>
             <td>Runbook v1.5</td>
             <td>13 Sep 2025</td>
             <td>Red</td>
@@ -2404,8 +2890,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0237</td>
+            <td>Critical</td>
+            <td>Within 12 hours</td>
             <td>Tier 1</td>
-            <td>Owner 9</td>
+            <td>Nadia Osei</td>
             <td>Runbook v2.6</td>
             <td>14 Sep 2025</td>
             <td>Green</td>
@@ -2413,8 +2901,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0238</td>
+            <td>Escalations</td>
+            <td>Within 12 hours</td>
             <td>Tier 2</td>
-            <td>Owner 10</td>
+            <td>Luis Ortega</td>
             <td>Runbook v3.7</td>
             <td>15 Sep 2025</td>
             <td>Amber</td>
@@ -2422,8 +2912,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0239</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 3</td>
-            <td>Owner 11</td>
+            <td>Hannah Kim</td>
             <td>Runbook v4.8</td>
             <td>16 Sep 2025</td>
             <td>Red</td>
@@ -2431,8 +2923,10 @@
           </tr>
           <tr>
             <td>INV-OPS-0240</td>
+            <td>Chargebacks</td>
+            <td>Within 4 hours</td>
             <td>Tier 4</td>
-            <td>Owner 12</td>
+            <td>Omar Farouk</td>
             <td>Runbook v5.9</td>
             <td>17 Sep 2025</td>
             <td>Green</td>
@@ -2447,7 +2941,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Jordan Blake</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">11 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
         </ul>
@@ -2457,7 +2951,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Priya Nair</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">12 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
         </ul>
@@ -2467,7 +2961,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Marcus Chen</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">13 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
         </ul>
@@ -2477,7 +2971,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Diana Torres</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">14 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
         </ul>
@@ -2487,7 +2981,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Alex Morgan</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">15 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">06 Sep</span></li>
         </ul>
@@ -2497,7 +2991,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Sofia Grant</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">16 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">07 Sep</span></li>
         </ul>
@@ -2507,7 +3001,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Theo Walsh</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">17 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">08 Sep</span></li>
         </ul>
@@ -2517,7 +3011,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Nadia Osei</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">18 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">09 Sep</span></li>
         </ul>
@@ -2527,7 +3021,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Luis Ortega</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">19 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">10 Sep</span></li>
         </ul>
@@ -2537,7 +3031,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Hannah Kim</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">20 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">11 Sep</span></li>
         </ul>
@@ -2547,7 +3041,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Omar Farouk</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">21 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">12 Sep</span></li>
         </ul>
@@ -2557,7 +3051,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Maya Reyes</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">22 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">13 Sep</span></li>
         </ul>
@@ -2567,7 +3061,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Jordan Blake</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">23 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">14 Sep</span></li>
         </ul>
@@ -2577,7 +3071,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Priya Nair</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">24 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">15 Sep</span></li>
         </ul>
@@ -2587,7 +3081,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Marcus Chen</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">25 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">16 Sep</span></li>
         </ul>
@@ -2597,7 +3091,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Diana Torres</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">26 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">17 Sep</span></li>
         </ul>
@@ -2607,7 +3101,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Alex Morgan</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">27 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">18 Sep</span></li>
         </ul>
@@ -2617,7 +3111,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Sofia Grant</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">28 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">19 Sep</span></li>
         </ul>
@@ -2627,7 +3121,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Theo Walsh</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">29 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">20 Sep</span></li>
         </ul>
@@ -2637,7 +3131,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Nadia Osei</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">30 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">21 Sep</span></li>
         </ul>
@@ -2647,7 +3141,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Luis Ortega</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">31 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">22 Sep</span></li>
         </ul>
@@ -2657,7 +3151,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Hannah Kim</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">32 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">23 Sep</span></li>
         </ul>
@@ -2667,7 +3161,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Omar Farouk</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">33 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">24 Sep</span></li>
         </ul>
@@ -2677,7 +3171,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Maya Reyes</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">34 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">25 Sep</span></li>
         </ul>
@@ -2687,7 +3181,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Jordan Blake</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">35 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">26 Sep</span></li>
         </ul>
@@ -2697,7 +3191,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Priya Nair</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">36 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">27 Sep</span></li>
         </ul>
@@ -2707,7 +3201,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Marcus Chen</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">37 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">28 Sep</span></li>
         </ul>
@@ -2717,7 +3211,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Diana Torres</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">38 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">01 Sep</span></li>
         </ul>
@@ -2727,7 +3221,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Alex Morgan</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">39 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
         </ul>
@@ -2737,7 +3231,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Sofia Grant</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">40 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
         </ul>
@@ -2747,7 +3241,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Theo Walsh</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">41 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
         </ul>
@@ -2757,7 +3251,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Nadia Osei</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">42 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
         </ul>
@@ -2767,7 +3261,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Luis Ortega</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">43 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">06 Sep</span></li>
         </ul>
@@ -2777,7 +3271,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Hannah Kim</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">44 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">07 Sep</span></li>
         </ul>
@@ -2787,7 +3281,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Omar Farouk</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">45 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">08 Sep</span></li>
         </ul>
@@ -2797,7 +3291,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Maya Reyes</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">46 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">09 Sep</span></li>
         </ul>
@@ -2807,7 +3301,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Jordan Blake</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">47 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">10 Sep</span></li>
         </ul>
@@ -2817,7 +3311,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Priya Nair</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">48 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">11 Sep</span></li>
         </ul>
@@ -2827,7 +3321,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Marcus Chen</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">49 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">12 Sep</span></li>
         </ul>
@@ -2837,7 +3331,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Diana Torres</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">50 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">13 Sep</span></li>
         </ul>
@@ -2847,7 +3341,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Alex Morgan</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">51 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">14 Sep</span></li>
         </ul>
@@ -2857,7 +3351,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Sofia Grant</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">52 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">15 Sep</span></li>
         </ul>
@@ -2867,7 +3361,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Theo Walsh</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">53 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">16 Sep</span></li>
         </ul>
@@ -2877,7 +3371,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Nadia Osei</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">54 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">17 Sep</span></li>
         </ul>
@@ -2887,7 +3381,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Luis Ortega</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">55 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">18 Sep</span></li>
         </ul>
@@ -2897,7 +3391,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Hannah Kim</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">56 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">19 Sep</span></li>
         </ul>
@@ -2907,7 +3401,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Omar Farouk</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">57 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">20 Sep</span></li>
         </ul>
@@ -2917,7 +3411,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Maya Reyes</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">58 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">21 Sep</span></li>
         </ul>
@@ -2927,7 +3421,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Jordan Blake</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">59 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">22 Sep</span></li>
         </ul>
@@ -2937,7 +3431,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Priya Nair</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">60 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">23 Sep</span></li>
         </ul>
@@ -2947,7 +3441,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Marcus Chen</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">61 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">24 Sep</span></li>
         </ul>
@@ -2957,7 +3451,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Diana Torres</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">62 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">25 Sep</span></li>
         </ul>
@@ -2967,7 +3461,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Alex Morgan</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">63 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">26 Sep</span></li>
         </ul>
@@ -2977,7 +3471,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Sofia Grant</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">64 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">27 Sep</span></li>
         </ul>
@@ -2987,7 +3481,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Theo Walsh</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">65 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">28 Sep</span></li>
         </ul>
@@ -2997,7 +3491,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Nadia Osei</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">66 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">01 Sep</span></li>
         </ul>
@@ -3007,7 +3501,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Luis Ortega</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">67 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
         </ul>
@@ -3017,7 +3511,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Hannah Kim</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">68 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
         </ul>
@@ -3027,7 +3521,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Omar Farouk</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">69 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
         </ul>
@@ -3037,7 +3531,7 @@
         <p class="card-subtitle">Operational detail set</p>
         <ul class="list">
           <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
+          <li class="list-item"><span>Policy owner</span><span class="pill">Maya Reyes</span></li>
           <li class="list-item"><span>Evidence packets</span><span class="badge info">70 files</span></li>
           <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
         </ul>
@@ -3045,5 +3539,6 @@
     </section>
   </main>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
