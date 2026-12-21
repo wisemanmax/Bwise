@@ -278,7 +278,7 @@
 
     var paren = (option.match(/\(([^)]+)\)/) || [])[1];
     var stem = option.replace(/\([^)]*\)/g, '').toLowerCase()
-      .replace(/\b(risk|only|days?|laws|dpd|cfpb)\b/g, '').replace(/\s+/g, ' ').trim()
+      .split(/\b/).filter(function (w) { return !/^(risk|only|days?|laws|dpd|cfpb)$/.test(w); }).join('').replace(/\s+/g, ' ').trim()
       .replace(/s\b/g, '').replace(/(ion|ed)$/, '');
     var word = new RegExp('(^|[^a-z0-9])' + escapeRe(stem) + (stem.length <= 4 && !/\+$/.test(stem) ? 's?(?![a-z0-9])' : ''), 'i');
     var grades = paren && /^[A-F](\/[A-F])*$/.test(paren) ? paren.split('/') : null;
