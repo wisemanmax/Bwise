@@ -745,7 +745,7 @@ html[data-suite] .tool-card__actions {
 /* Wide data tables scroll inside themselves on small screens instead of
    pushing the whole page sideways. */
 @media (max-width: 768px) {
-    html[data-suite] .data-table {
+    html[data-suite] :is(.data-table, .table) {
         display: block;
         max-width: 100%;
         overflow-x: auto;
@@ -1709,4 +1709,150 @@ html[data-suite="operations"] .impact-card.high {
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
+}
+
+/* ----------------------------------------------------------------------------
+   Layout: one page width, no leftover cards on a last row, denser phones
+   ---------------------------------------------------------------------------- */
+
+html[data-suite] .container {
+    max-width: 1400px;
+}
+
+@media (min-width: 900px) {
+    /* Six figures: two rows of three, or one row where the cards are small */
+    html[data-suite] :is(.stats-grid, .kpi-grid):has(> :nth-child(6):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    html[data-suite] .container .grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html[data-suite] :is(.form-grid, .section-grid):has(> :nth-child(6):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    html[data-suite] .kpi-grid:has(> :nth-child(6):last-child) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    html[data-suite] .container .grid:has(> :nth-child(4):last-child) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Whether a move is good news depends on the number: a falling fraud rate is.
+   The arrow still shows the direction. */
+html[data-suite] .stat-card__trend.is-good {
+    background: rgba(19, 106, 61, 0.1);
+    color: #136a3d;
+}
+
+html[data-suite] .stat-card__trend.is-watch {
+    background: rgba(154, 68, 6, 0.1);
+    color: #9a4406;
+}
+
+@media (max-width: 768px) {
+    html[data-suite] :is(.stats-grid, .kpi-grid, .metrics, .stat-grid, .edu-kpis, .meta-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    html[data-suite] :is(.stat-card, .kpi-card, .summary-card, .meta-card, .metric-card) {
+        min-width: 0;
+        padding: 16px;
+    }
+
+    html[data-suite] :is(.stat-card__value, .kpi-value) {
+        font-size: 1.5rem;
+    }
+
+    html[data-suite] .meta-card {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    html[data-suite] .meta-card__value {
+        font-size: 13px;
+    }
+
+    html[data-suite] .stat-card__value:has(+ *) {
+        overflow-wrap: break-word;
+    }
+
+    /* Status strip: one line each instead of three tall cards */
+    html[data-suite] .ops-strip {
+        gap: 8px;
+    }
+
+    html[data-suite] .ops-strip__card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        gap: 2px 12px;
+        padding: 12px 14px;
+    }
+
+    html[data-suite] .ops-strip__meta {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    html[data-suite] .header__back {
+        font-size: 13px;
+    }
+}
+
+html[data-suite] .alert-banner {
+    animation: none;
+}
+
+html[data-suite] .alert-banner__icon {
+    flex: none;
+}
+
+html[data-suite] :is(.badge, .pill, .status-pill, .job-card__status, .tool-card__badge) {
+    flex: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    html[data-suite] :is(.tools-grid, .section-grid, .insights-grid, .jobs-grid, .form-grid) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[data-suite] .tab {
+        white-space: nowrap;
+    }
+}
+
+html[data-suite] .summary-card__icon {
+    flex: none;
+}
+
+html[data-suite] .container .grid + .grid {
+    margin-top: 24px;
+}
+
+/* Chart.js sizes a canvas from its parent, so the parent needs a height of its
+   own: without one the two kept stretching each other, forever. */
+html[data-suite] .chart-canvas {
+    position: relative;
+    height: 220px;
+}
+
+@media (max-width: 480px) {
+    html[data-suite] .stat-grid .stat-card__value {
+        font-size: 1.25rem;
+    }
+}
+
+html[data-suite] .stat-card .pill {
+    flex: initial;
+    max-width: 100%;
+    white-space: normal;
 }

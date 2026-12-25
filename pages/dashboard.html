@@ -1661,7 +1661,7 @@
             Shipping code, data, and content on one board.
           </div>
           <div class="main-header__meta">
-            <span class="meta-pill"><i class="fas fa-calendar-alt"></i>Reporting window: Week 32</span>
+            <span class="meta-pill"><i class="fas fa-calendar-alt"></i>Reporting window: Week <span data-iso-week>32</span></span>
             <span class="meta-pill"><i class="fas fa-shield-alt"></i>Risk posture: Guarded</span>
             <span class="meta-pill"><i class="fas fa-sync-alt"></i>Data refreshed 9 min ago</span>
             <button type="button" class="meta-pill meta-pill--tour" data-tour-trigger="dashboardDeepDive" hidden><i class="fas fa-route"></i><span data-tour-chip-label>Walk me through it</span></button>
@@ -1684,7 +1684,7 @@
             </div>
           </div>
           <div class="quickview__item">
-            <div class="quickview__item-total">94%</div>
+            <div class="quickview__item-total">99.4%</div>
             <div class="quickview__item-description">
               <i class="fas fa-chart-line"></i>
               <span class="text-light">System uptime</span>
@@ -1701,7 +1701,7 @@
           <div class="text-light">Switch focus instantly across teams and priorities.</div>
         </div>
         <div class="panel-actions">
-          <button class="btn-ghost" type="button">Manage views</button>
+          <button class="btn-ghost" type="button" data-save-view>Save this view</button>
         </div>
       </div>
       <div class="chip-group" role="group" aria-label="Dashboard saved views">
@@ -1788,8 +1788,6 @@
         </div>
       </article>
     </section>
-<br>
-      <br>
       
     <div class="main-overview" data-filter-section id="overview-cards"></div>
 
@@ -2073,7 +2071,7 @@
         </article>
 
         <article class="insight-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch"
-          data-search="case resolution time risk insights"
+          data-search="case resolution time risk insights" data-lower-better
           data-today-value="31 min"
           data-week-value="28 min"
           data-month-value="25 min"
@@ -2252,7 +2250,7 @@
   </main>
 
     <footer class="footer">
-      <div>&copy; 2025 Byheir Wise. Operations, data, and content dashboard for your world.</div>
+      <div>&copy; Byheir Wise. Operations, data, and content dashboard for your world.</div>
       <div>Built with ❤️ by Byheir Wise</div>
     </footer>
   </div>
@@ -2274,9 +2272,6 @@
     const filterTotal = document.getElementById('filter-total');
     const notificationBtn = document.querySelector('.header__notification');
     const notificationPanel = document.getElementById('notification-panel');
-    const notificationFilters = document.querySelectorAll('[data-notification-filter]');
-    const acknowledgeButtons = document.querySelectorAll('.acknowledge-btn');
-    const clearNotifications = document.getElementById('clear-notifications');
     const savedViewButtons = document.querySelectorAll('.chip-pill[data-view]');
     const statusBanner = document.getElementById('status-banner');
     const overviewCardsContainer = document.getElementById('overview-cards');
@@ -2524,17 +2519,14 @@
         const valueEl = card.querySelector('.insight-value');
         const noteEl = card.querySelector('.insight-change span');
         const iconEl = card.querySelector('.insight-change i');
-        const changeWrapper = card.querySelector('.insight-change');
 
         valueEl.textContent = value;
         noteEl.textContent = note;
 
         if (note.trim().startsWith('-')) {
-          changeWrapper.classList.add('is-negative');
           iconEl.classList.remove('fa-arrow-up');
           iconEl.classList.add('fa-arrow-down');
         } else {
-          changeWrapper.classList.remove('is-negative');
           iconEl.classList.remove('fa-arrow-down');
           iconEl.classList.add('fa-arrow-up');
         }
@@ -2581,8 +2573,9 @@
         const matchesStatus = hasMatch(item.dataset.status, filterState.status);
         const isVisible = matchesSearch && matchesView && matchesTeam && matchesPriority && matchesStatus;
 
-        item.style.display = isVisible ? '' : 'none';
-        item.setAttribute('aria-hidden', String(!isVisible));
+        // Overview cards sit inside a link, which holds the grid cell
+        const cell = item.parentElement.matches('a') ? item.parentElement : item;
+        item.style.display = cell.style.display = isVisible ? '' : 'none';
         if (isVisible) {
           visibleCount += 1;
         }
@@ -2629,46 +2622,6 @@
           notificationPanel.classList.remove('is-open');
           notificationBtn.setAttribute('aria-expanded', 'false');
         }
-      });
-    }
-
-    const getNotificationItems = () => Array.from(document.querySelectorAll('[data-notification]'));
-
-    notificationFilters.forEach((filterBtn) => {
-      filterBtn.addEventListener('click', () => {
-        const filter = filterBtn.dataset.notificationFilter;
-        notificationFilters.forEach((btn) => {
-          btn.classList.remove('is-active');
-          btn.setAttribute('aria-pressed', 'false');
-        });
-        filterBtn.classList.add('is-active');
-        filterBtn.setAttribute('aria-pressed', 'true');
-
-        getNotificationItems().forEach((item) => {
-          const level = item.dataset.notification;
-          item.style.display = filter === 'all' || level === filter ? '' : 'none';
-        });
-      });
-    });
-
-    acknowledgeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.notification-item');
-        if (item) {
-          item.classList.add('is-ack');
-          item.classList.add('is-removing');
-          item.addEventListener('transitionend', () => {
-            item.remove();
-          }, { once: true });
-        }
-      });
-    });
-
-    if (clearNotifications) {
-      clearNotifications.addEventListener('click', () => {
-        getNotificationItems().forEach((item) => {
-          item.remove();
-        });
       });
     }
 
@@ -2721,6 +2674,7 @@
     applyFilters();
   </script>
   <script src="../assets/script.js"></script>
+<script src="../assets/dashboard.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

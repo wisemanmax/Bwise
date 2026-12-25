@@ -61,8 +61,16 @@
       var scale = { K: 1e3, M: 1e6, B: 1e9 }[(num[2] || '').toUpperCase()] || 1;
       return parseFloat(num[1].replace(/,/g, '')) * scale * (v.charAt(0) === '-' ? -1 : 1);
     }
-    var date = /^(\d{1,2} )?[A-Z][a-z]{2}( \d{1,2})?(,? \d{4})?$/.test(v) && Date.parse(/\d{4}/.test(v) ? v : v + ' 2025');
+    var date = /^(\d{1,2} )?[A-Z][a-z]{2}( \d{1,2})?(,? \d{4})?$/.test(v) && (/\d{4}/.test(v) ? Date.parse(v) : nearestDate(v));
     return date || v.toLowerCase();
+  }
+
+  // "Jan 3" beside "Dec 30": without a year, the closest one to today is meant
+  function nearestDate(v) {
+    var year = new Date().getFullYear();
+    return [year - 1, year, year + 1].map(function (y) { return Date.parse(v + ' ' + y); }).sort(function (a, b) {
+      return Math.abs(a - Date.now()) - Math.abs(b - Date.now());
+    })[0];
   }
 
   function compare(a, b) {

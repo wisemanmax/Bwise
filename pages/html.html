@@ -84,12 +84,12 @@
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-header">
                                 <div class="preview-logo">Byheir Wise</div>
-                                <div class="preview-nav">
+                                <div class="preview-nav" id="preview-nav">
                                     <span>About</span>
                                     <span>Experience</span>
                                     <span>Dashboard</span>
                                 </div>
-                                <button type="button" class="preview-toggle" aria-label="Toggle navigation">☰</button>
+                                <button type="button" class="preview-toggle" aria-label="Toggle navigation" aria-expanded="true" aria-controls="preview-nav">☰</button>
                             </div>
                             <div class="preview-main">
                                 <div class="preview-section-title">Key delivery metrics</div>
@@ -591,6 +591,15 @@
     <script src="../assets/script.js"></script>
     <script>
     // The previews are the real patterns, so they respond like them
+    (function () {
+        const toggle = document.querySelector('.preview-toggle');
+        toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(open));
+            document.getElementById('preview-nav').style.visibility = open ? '' : 'hidden';
+        });
+    }());
+
     (function () {
         const tabs = Array.from(document.querySelectorAll('.preview-tab'));
         const panel = document.getElementById('preview-tabpanel');
