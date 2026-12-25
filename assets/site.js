@@ -96,7 +96,6 @@
     'pages/data-analytics.html|Data & Analytics|Operations|warehouse pipelines governance',
     'pages/sas-jobs.html|SAS Jobs|Operations|batch etl schedule logs',
     'pages/compliance-matrix.html|Compliance Matrix|Operations|regulatory controls departments',
-    'pages/creative-house.html|Creative House|Operations|content video studio',
 
     'pages/html.html|HTML examples|Engineering|semantic accessible markup',
     'pages/css.html|CSS examples|Engineering|design tokens animation layout',

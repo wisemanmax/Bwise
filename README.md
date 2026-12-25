@@ -126,7 +126,7 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 ```
 .
 ├── index.html              # Homepage — hero, work gallery, projects, approach, experience, skills, contact
-├── pages/                  # 76 sub-pages: case studies, live demos, domain suites
+├── pages/                  # 75 sub-pages: case studies, live demos, domain suites
 ├── assets/
 │   ├── home.css            # Homepage design system (tokens, both themes, components)
 │   ├── home.js             # Homepage interactions (theme, filters, reveals) — progressive enhancement
