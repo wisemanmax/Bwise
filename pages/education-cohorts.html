@@ -191,6 +191,7 @@
 </style>
 <!-- Shared suite skin: loads last so it restyles the page-level CSS above -->
 <link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="../assets/education.css">
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -222,36 +223,41 @@
   <main class="page-container" data-edu-area="cohorts">
     <section class="hero">
       <h1 class="hero-title">Cohort Pulse</h1>
-      <div>Cohort performance, engagement, and support.</div>
+      <div>Groups in training now, by site, with how far along each one is.</div>
       <div class="hero-meta">
-        <span class="tag">Mock C# Pipeline</span>
-        <span class="tag">Server Sync: 2 min</span>
-        <span class="tag">Data Domain: Education</span>
-        <span class="tag">Status: Online</span>
+        <span class="tag">Sample data</span>
       </div>
+      <noscript><div>The records on this page are built by JavaScript, which is turned off.</div></noscript>
     </section>
 
     <dl class="edu-kpis" id="edu-kpis" aria-label="Summary"></dl>
 
+    <section class="panel">
+      <h2 class="panel-title">By site</h2>
+      <p class="edu-hint">Choose one to see only its records in the table below.</p>
+      <ul class="edu-groups" id="edu-groups"></ul>
+    </section>
+
     <section class="panel-grid">
       <article class="panel">
-        <h2 class="panel-title">Due Next</h2>
+        <h2 class="panel-title">Due next</h2>
         <ul class="data-list" id="snapshot-list"></ul>
       </article>
       <article class="panel">
-        <h2 class="panel-title">In Review</h2>
+        <h2 class="panel-title">In review</h2>
         <ul class="data-list" id="queue-list"></ul>
       </article>
       <article class="panel">
-        <h2 class="panel-title">Lowest Scores</h2>
+        <h2 class="panel-title">Furthest behind</h2>
         <ul class="data-list" id="risk-list"></ul>
       </article>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Cohort Ledger</h2>
+      <h2 class="panel-title">All cohorts</h2>
       <div class="table-tools">
         <div class="edu-filters" id="edu-filters" role="group" aria-label="Filter by status"></div>
+        <input class="edu-search" id="edu-search" type="search" placeholder="Search name or owner" aria-label="Search the table by name or owner">
         <span class="table-count" id="table-count" aria-live="polite"></span>
       </div>
       <div class="edu-table-wrap">

@@ -1,0 +1,153 @@
+/* ============================================================================
+   Education suite — the parts only these nine pages have: the breakdown bars,
+   the table's search box and sortable headings. Everything else is suite.css.
+   Drawn by education.js.
+   ============================================================================ */
+
+/* Lists in a row of panels line up at the top, however long each one is */
+html[data-suite] .panel-grid .panel {
+    align-content: start;
+}
+
+.edu-hint {
+    margin: -4px 0 4px;
+    color: var(--s-ink-3);
+    font-size: 14px;
+}
+
+.edu-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 6px 20px;
+    margin: 0 -10px;
+    padding: 0;
+    list-style: none;
+}
+
+.edu-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--s-ink);
+    cursor: pointer;
+    font: 500 14px/1.35 var(--s-body);
+    text-align: left;
+}
+
+.edu-group:hover {
+    background: var(--s-surface-2);
+}
+
+.edu-group[aria-pressed="true"] {
+    border-color: var(--s-accent);
+    background: var(--s-surface-2);
+}
+
+.edu-group strong {
+    font-weight: 600;
+}
+
+.edu-group__track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 0 4px 4px 0;
+    background: color-mix(in srgb, var(--s-accent) 12%, transparent);
+}
+
+.edu-group__track span {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: var(--s-accent);
+}
+
+.edu-group__note {
+    grid-column: 1 / -1;
+    color: var(--s-ink-3);
+    font-size: 12.5px;
+    font-weight: 400;
+}
+
+.edu-note {
+    flex: none;
+    color: var(--s-ink-3);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+strong.edu-note {
+    color: var(--s-ink);
+    font-weight: 600;
+}
+
+.edu-search {
+    flex: 1 1 200px;
+    max-width: 300px;
+    margin-left: auto;
+    padding: 7px 14px;
+    border: 1px solid var(--s-line-strong);
+    border-radius: 999px;
+    background: var(--s-surface);
+    color: var(--s-ink);
+    font: 400 14px/1.4 var(--s-body);
+}
+
+.edu-sort {
+    display: inline-flex;
+    gap: 5px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    white-space: nowrap;
+}
+
+.edu-sort span {
+    min-width: 1ch;
+}
+
+.edu-sort:hover {
+    color: var(--s-ink);
+}
+
+.edu-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-suite] .edu-bar .progress {
+    flex: 1;
+    min-width: 60px;
+}
+
+.edu-none {
+    color: var(--s-ink-3);
+}
+
+#ledger-table td:last-child {
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .edu-search {
+        max-width: none;
+        font-size: 16px; /* smaller makes iOS zoom the page on focus */
+    }
+
+    .edu-note {
+        max-width: 45%;
+        white-space: normal;
+        text-align: right;
+    }
+}

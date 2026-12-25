@@ -1485,7 +1485,7 @@ class SiteTour {
           ] },
         { page: '/pages/dashboard.html', id: 'dashboard-workload',
           title: "Live workload across squads",
-          body: "Status colors, progress bars, meta — every card reflects the active filters above.",
+          body: "Utilization, open work and sentiment — every card reflects the active filters above.",
           details: [
             "Same pattern I use for production ops dashboards",
             "Accessible color choices, not just signal-by-hue",

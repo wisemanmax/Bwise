@@ -1766,6 +1766,14 @@
 <link rel="stylesheet" href="../assets/dashboard.css">
 </head>
 <body>
+<script>
+  // Before anything paints: the theme and accent chosen here last time, or the site's own theme
+  try {
+    if ((localStorage.getItem('byheir-dash-theme') || localStorage.getItem('byheir-theme')) === 'dark') document.body.classList.add('theme-dark');
+    var accent = localStorage.getItem('byheir-dash-accent');
+    if (/^(green|orange|blue)$/.test(accent)) document.body.classList.add('accent-' + accent);
+  } catch (e) {}
+</script>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
   <a href="../index.html#work">
     <span class="demo-back__chev" aria-hidden="true">←</span>
@@ -1785,7 +1793,7 @@
       <div class="header__search">
         <div class="search">
           <i class="fas fa-search search__icon"></i>
-          <input type="text" class="search__input" placeholder="Search modules, quizzes, cohorts..." aria-label="Search learning assignments and content">
+          <input type="search" class="search__input" placeholder="Filter modules, quizzes, cohorts…" aria-label="Filter assignments, library and cohorts">
         </div>
       </div>
 
@@ -1809,7 +1817,7 @@
           <button class="settings-toggle" type="button" aria-label="Open settings" aria-expanded="false">
             <i class="fas fa-cog header__icon" aria-hidden="true"></i>
           </button>
-          <div class="settings-menu" role="menu" aria-label="Dashboard appearance settings">
+          <div class="settings-menu" role="group" aria-label="Dashboard appearance settings">
             <div class="settings-menu__section">
               <span class="settings-menu__title">Theme mode</span>
               <div class="settings-menu__options">
@@ -1820,12 +1828,12 @@
             <div class="settings-menu__section">
               <span class="settings-menu__title">Accent color</span>
               <div class="settings-menu__options">
-                <button class="settings-option settings-option--swatch" type="button" data-accent="green" aria-pressed="false" style="color:#6fcf97;">Light green</button>
-                <button class="settings-option settings-option--swatch" type="button" data-accent="orange" aria-pressed="false" style="color:#f2994a;">Orange</button>
-                <button class="settings-option settings-option--swatch is-active" type="button" data-accent="blue" aria-pressed="true" style="color:#1bbae1;">Blue</button>
+                <button class="settings-option settings-option--swatch" type="button" data-accent="green" aria-pressed="false" data-swatch="green">Green</button>
+                <button class="settings-option settings-option--swatch" type="button" data-accent="orange" aria-pressed="false" data-swatch="orange">Orange</button>
+                <button class="settings-option settings-option--swatch is-active" type="button" data-accent="blue" aria-pressed="true" data-swatch="blue">Blue</button>
               </div>
             </div>
-            <a class="settings-logout" href="../index.html" role="menuitem">Log out to homepage</a>
+            <a class="settings-logout" href="../index.html">Log out to homepage</a>
           </div>
         </div>
         <div class="header__user">
@@ -1888,7 +1896,7 @@
     <div class="sidenav__brand">
       <i class="fas fa-graduation-cap sidenav__brand-icon"></i>
       <a class="sidenav__brand-link" href="education-dashboard.html">Byheir<span class="text-light">LearnOps</span></a>
-      <i class="fas fa-times sidenav__brand-close"></i>
+      <button class="sidenav__brand-close" type="button" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
 
     <div class="sidenav__profile">
@@ -1978,32 +1986,32 @@
             Welcome back, <strong>Education Team</strong>
           </h1>
           <div class="main-header__welcome-subtitle text-light">
-            Create modules, quizzes, and tests that power every learning assignment.
+            Build a module, quiz or test, and follow it through the pipeline. All figures are sample data.
           </div>
           <div class="main-header__meta">
             <span class="meta-pill"><i class="fas fa-calendar-alt"></i>Term 3 of 4</span>
-            <span class="meta-pill"><i class="fas fa-users"></i>Active cohorts: 8</span>
+            <span class="meta-pill"><i class="fas fa-users"></i>Active cohorts: <span data-stat="cohorts">4</span></span>
             <span class="meta-pill"><i class="fas fa-sync-alt"></i>Last data sync 6 min ago</span>
           </div>
         </div>
 
         <div class="quickview" id="quickview">
           <div class="quickview__item">
-            <div class="quickview__item-total" data-stat="active-assignments">0</div>
+            <div class="quickview__item-total" data-stat="active-assignments">3</div>
             <div class="quickview__item-description">
               <i class="far fa-calendar-alt"></i>
               <span class="text-light">Active assignments</span>
             </div>
           </div>
           <div class="quickview__item">
-            <div class="quickview__item-total" data-stat="published-modules">0</div>
+            <div class="quickview__item-total" data-stat="published-modules">2</div>
             <div class="quickview__item-description">
               <i class="fas fa-book"></i>
               <span class="text-light">Modules published</span>
             </div>
           </div>
           <div class="quickview__item">
-            <div class="quickview__item-total" data-stat="assessments-review">0</div>
+            <div class="quickview__item-total" data-stat="assessments-review">2</div>
             <div class="quickview__item-description">
               <i class="fas fa-clipboard-check"></i>
               <span class="text-light">Assessments in review</span>
@@ -2017,10 +2025,11 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Saved learning views</div>
-          <div class="text-light">Pivot between tracks, cohorts, and assignment types.</div>
+          <div class="text-light">Pick a track. Assignments, library and cohorts all follow.</div>
         </div>
         <div class="panel-actions">
           <button class="btn-ghost" type="button" data-save-view>Save this view</button>
+          <button class="btn-ghost" type="button" data-copy-view>Copy link</button>
         </div>
       </div>
       <div class="chip-group" role="group" aria-label="Dashboard saved views">
@@ -2042,16 +2051,6 @@
             </select>
           </div>
           <div class="filter-control">
-            <label for="filter-track">Track</label>
-            <select id="filter-track" class="filter-select" data-filter-control="track">
-              <option value="all">All tracks</option>
-              <option value="onboarding">Onboarding</option>
-              <option value="compliance">Compliance</option>
-              <option value="leadership">Leadership</option>
-              <option value="product">Product</option>
-            </select>
-          </div>
-          <div class="filter-control">
             <label for="filter-status">Status</label>
             <select id="filter-status" class="filter-select" data-filter-control="status">
               <option value="all">All statuses</option>
@@ -2063,7 +2062,7 @@
           <button class="btn-ghost" type="button" id="reset-filters">Reset filters</button>
         </div>
         <div class="filter-summary" aria-live="polite">
-          Showing <strong id="filter-count">0</strong> of <span id="filter-total">0</span> assignment cards
+          Showing <strong id="filter-count">0</strong> of <span id="filter-total">0</span> cards
         </div>
       </div>
     </section>
@@ -2072,17 +2071,17 @@
       <div class="status-card">
         <div class="status-card__title">Learning health</div>
         <div class="status-card__value">Healthy</div>
-        <div class="status-card__meta">92% of cohorts on track</div>
+        <div class="status-card__meta"><span data-stat="on-track">4 of 4 cohorts past 60%</span></div>
       </div>
       <div class="status-card">
         <div class="status-card__title">Engagement</div>
-        <div class="status-card__value">74%</div>
-        <div class="status-card__meta">Weekly completion up 6%</div>
+        <div class="status-card__value" data-stat="engagement">76%</div>
+        <div class="status-card__meta">Average across cohorts</div>
       </div>
       <div class="status-card">
         <div class="status-card__title">Assessment risk</div>
         <div class="status-card__value">Low</div>
-        <div class="status-card__meta">3 exams waiting approval</div>
+        <div class="status-card__meta"><span data-stat="exams-review">1 exam waiting for approval</span></div>
       </div>
     </section>
 
@@ -2090,7 +2089,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Learning insights</div>
-          <div class="text-light">Dynamic trends connected to your modules, quizzes, and tests.</div>
+          <div class="text-light">Pick a range to compare with the one before it.</div>
         </div>
         <div class="panel-actions">
           <div class="tab-group" role="group" aria-label="Insight range">
@@ -2183,7 +2182,7 @@
               <div class="builder-card__title">Quiz Builder</div>
               <div class="builder-card__subtitle">Pulse checks with adaptive difficulty.</div>
             </div>
-            <span class="status-pill status-pill--warning">8 drafts</span>
+            <span class="status-pill status-pill--warning" data-stat="quiz-drafts">1 draft</span>
           </div>
           <div class="builder-card__form">
             <label>
@@ -2193,15 +2192,16 @@
             <div class="builder-card__row">
               <label>
                 Linked module
-                <select>
-                  <option>Intro to Compliance</option>
+                <select data-module-options>
+                  <option>Customer Empathy Foundations</option>
                   <option>Data Privacy Essentials</option>
-                  <option>Customer Care Moments</option>
+                  <option>Product Discovery Sprint</option>
+                  <option>Leadership Feedback Loop</option>
                 </select>
               </label>
               <label>
                 Question count
-                <input type="number" value="12" />
+                <input type="number" value="12" min="1" max="100" />
               </label>
             </div>
             <label>
@@ -2262,10 +2262,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Assignment pipeline</div>
-          <div class="text-light">Every assignment connects back to modules, quizzes, and tests.</div>
-        </div>
-        <div class="panel-actions">
-          <span class="status-pill">Live updates</span>
+          <div class="text-light">What is being built, who has it and when it is due.</div>
         </div>
       </div>
       <div class="assignment-grid" data-filter-section>
@@ -2301,6 +2298,7 @@
         </div>
       </div>
       <div class="library-grid" id="library-grid"></div>
+      <p class="search-empty" id="library-empty">Nothing in the library matches these filters.</p>
     </section>
 
     <section class="panel" id="cohorts" aria-label="Cohort performance">
@@ -2314,16 +2312,14 @@
         </div>
       </div>
       <div class="cohort-grid" id="cohort-grid"></div>
+      <p class="search-empty" id="cohort-empty">No cohort matches these filters.</p>
     </section>
 
     <section class="panel" id="analytics" aria-label="Engagement analytics">
       <div class="panel-header">
         <div>
           <div class="panel-title">Engagement analytics</div>
-          <div class="text-light">Correlated insight between content production and learner outcomes.</div>
-        </div>
-        <div class="panel-actions">
-          <button class="btn-primary" type="button" data-learn="share">Copy link</button>
+          <div class="text-light">How finished, how ready and how fast.</div>
         </div>
       </div>
       <div class="analytics-grid">
@@ -2331,9 +2327,8 @@
           <div class="analytics-card__header">
             <div>
               <div class="analytics-card__title">Top-performing modules</div>
-              <div class="analytics-card__subtitle">Based on completion and quiz scores.</div>
+              <div class="analytics-card__subtitle">Share of learners who finished.</div>
             </div>
-            <span class="status-pill status-pill--success">+12%</span>
           </div>
           <div class="rank-list" id="top-modules"></div>
         </article>
@@ -2341,9 +2336,9 @@
           <div class="analytics-card__header">
             <div>
               <div class="analytics-card__title">Assessment readiness</div>
-              <div class="analytics-card__subtitle">Track exams aligned to each module cluster.</div>
+              <div class="analytics-card__subtitle">Share of each cluster ready to sit its exam. Aim for 80%.</div>
             </div>
-            <span class="status-pill status-pill--warning">3 at risk</span>
+            <span class="status-pill status-pill--warning" id="readiness-risk">2 under 80%</span>
           </div>
           <div class="progress-stack" id="assessment-readiness"></div>
         </article>
@@ -2351,11 +2346,11 @@
           <div class="analytics-card__header">
             <div>
               <div class="analytics-card__title">Content velocity</div>
-              <div class="analytics-card__subtitle">Weekly production across formats.</div>
+              <div class="analytics-card__subtitle">Pieces finished each week.</div>
             </div>
-            <span class="status-pill">4-week view</span>
+            <span class="status-pill">6 weeks</span>
           </div>
-          <div class="velocity-chart" id="velocity-chart"></div>
+          <div class="velocity-chart" id="velocity-chart" data-fixed-date></div>
         </article>
       </div>
     </section>
@@ -2372,9 +2367,9 @@
           <div class="settings-card__title">Approval workflow</div>
           <p class="text-light">Route modules to policy, legal, and training leads based on content tags.</p>
           <div class="chip-group">
-            <span class="chip-pill is-active">Policy review</span>
-            <span class="chip-pill">Legal QA</span>
-            <span class="chip-pill">Instructional Design</span>
+            <span class="tag-pill">Policy review</span>
+            <span class="tag-pill">Legal QA</span>
+            <span class="tag-pill">Instructional design</span>
           </div>
         </div>
         <div class="settings-card">
@@ -2392,8 +2387,8 @@
   </main>
 
     <footer class="footer">
-      <div>&copy; Byheir Wise. Education operations dashboard for your learning ecosystem.</div>
-      <div>Built with ❤️ by Byheir Wise</div>
+      <div>&copy; Byheir Wise. Sample data throughout.</div>
+      <div>Built by Byheir Wise</div>
     </footer>
   </div>
 
@@ -2510,12 +2505,22 @@
       ]
     };
 
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    const statusName = { live: 'Live', draft: 'Draft', review: 'In review' };
+    const statusTone = { live: ' status-pill--success', draft: '', review: ' status-pill--warning' };
+    const capital = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+
     const renderStats = () => {
       const count = (list, status) => list.filter((item) => item.status === status).length;
       const statsTargets = {
         'active-assignments': count(learningData.assignments, 'live'),
         'published-modules': count(learningData.modules, 'live'),
-        'assessments-review': count(learningData.quizzes, 'review') + count(learningData.tests, 'review')
+        'assessments-review': count(learningData.quizzes, 'review') + count(learningData.tests, 'review'),
+        cohorts: learningData.cohorts.length,
+        'on-track': `${learningData.cohorts.filter((item) => item.progress >= 60).length} of ${learningData.cohorts.length} cohorts past 60%`,
+        engagement: `${Math.round(learningData.cohorts.reduce((sum, item) => sum + item.engagement, 0) / learningData.cohorts.length)}%`,
+        'exams-review': plural(count(learningData.tests, 'review'), 'exam') + ' waiting for approval',
+        'quiz-drafts': plural(count(learningData.quizzes, 'draft'), 'draft')
       };
 
       Object.entries(statsTargets).forEach(([key, value]) => {
@@ -2617,8 +2622,8 @@
       });
     });
 
-    setThemeMode('light');
-    setAccent('blue');
+    setThemeMode(pageBody.classList.contains('theme-dark') ? 'dark' : 'light');
+    setAccent((pageBody.className.match(/accent-(\w+)/) || [])[1] || 'blue');
 
     const updateInsights = (range) => {
       insightCards.forEach((card) => {
@@ -2660,7 +2665,6 @@
       search: '',
       view: 'all',
       type: 'all',
-      track: 'all',
       status: 'all'
     };
 
@@ -2685,12 +2689,12 @@
         card.innerHTML = `
           <div class="assignment-card__header">
             <div class="assignment-title">${escapeHtml(assignment.title)}</div>
-            <span class="status-pill">${assignment.status}</span>
+            <span class="status-pill${statusTone[assignment.status]}">${statusName[assignment.status]}</span>
           </div>
           <div class="assignment-meta">
             <span><i class="fas fa-user"></i> ${assignment.owner}</span>
             <span><i class="fas fa-calendar"></i> Due ${dueDate(assignment)}</span>
-            <span><i class="fas fa-layer-group"></i> Track: ${assignment.track}</span>
+            <span><i class="fas fa-layer-group"></i> ${capital(assignment.track)} track</span>
           </div>
           <div class="assignment-tags">
             ${assignment.modules.map((item) => `<span class="tag-pill">${escapeHtml(item)}</span>`).join('')}
@@ -2723,16 +2727,17 @@
       if (!loadStack) return;
       loadStack.innerHTML = '';
       const stackItems = [
-        { label: 'Modules', value: 12 },
-        { label: 'Quizzes', value: 8 },
-        { label: 'Tests', value: 5 }
+        { label: 'Modules', value: learningData.modules.length },
+        { label: 'Quizzes', value: learningData.quizzes.length },
+        { label: 'Tests', value: learningData.tests.length }
       ];
+      const most = Math.max(...stackItems.map((item) => item.value));
       stackItems.forEach((item) => {
         const row = document.createElement('div');
         row.className = 'progress-stack__item';
         row.innerHTML = `
           <span>${item.label}</span>
-          <div class="progress-stack__bar"><span style="width: ${item.value * 7}%"></span></div>
+          <div class="progress-stack__bar"><span style="width: ${(item.value / most) * 100}%"></span></div>
           <strong>${item.value}</strong>
         `;
         loadStack.appendChild(row);
@@ -2755,17 +2760,10 @@
       ];
 
       libraryGrid.innerHTML = items.map((item) => `
-        <article class="library-card">
+        <article class="library-card" data-filterable="card" data-type="${item.type.toLowerCase()}" data-track="${item.track}" data-status="${item.status}">
           <div class="library-card__title">${escapeHtml(item.name)}</div>
-          <div class="library-card__meta">
-            <span>${item.type}</span>
-            <span>${item.track}</span>
-            <span>${item.status}</span>
-          </div>
-          <div class="assignment-progress">
-            <span>${item.meta}</span>
-            <div class="progress-bar"><span style="width: ${item.status === 'live' ? 90 : item.status === 'review' ? 65 : 40}%"></span></div>
-          </div>
+          <div class="library-card__meta">${item.type} · ${capital(item.track)} · ${escapeHtml(item.meta)}</div>
+          <span class="status-pill${statusTone[item.status]}">${statusName[item.status]}</span>
         </article>
       `).join('');
     };
@@ -2774,9 +2772,9 @@
       const cohortGrid = document.getElementById('cohort-grid');
       if (!cohortGrid) return;
       cohortGrid.innerHTML = learningData.cohorts.map((cohort) => `
-        <article class="cohort-card">
+        <article class="cohort-card" data-filterable="card" data-track="${cohort.track}">
           <div class="cohort-card__title">${cohort.name}</div>
-          <div class="cohort-card__meta">Track: ${cohort.track} · Next milestone ${dueDate(cohort)}</div>
+          <div class="cohort-card__meta">${capital(cohort.track)} track · Next milestone ${dueDate(cohort)}</div>
           <div class="assignment-progress">
             <span>Completion ${cohort.progress}%</span>
             <div class="progress-bar"><span style="width: ${cohort.progress}%"></span></div>
@@ -2808,6 +2806,7 @@
         { label: 'Leadership cluster', value: 78 },
         { label: 'Onboarding cluster', value: 88 }
       ];
+      document.getElementById('readiness-risk').textContent = `${readinessItems.filter((item) => item.value < 80).length} under 80%`;
       readiness.innerHTML = readinessItems.map((item) => `
         <div class="progress-stack__item">
           <span>${item.label}</span>
@@ -2820,8 +2819,15 @@
     const renderVelocityChart = () => {
       const velocity = document.getElementById('velocity-chart');
       if (!velocity) return;
-      const bars = [52, 68, 44, 72, 61, 82];
-      velocity.innerHTML = bars.map((value) => `<div class="velocity-bar" style="height: ${value}%"></div>`).join('');
+      const weeks = [11, 14, 9, 15, 13, 17];
+      const most = Math.max(...weeks);
+      const weekOf = (i) => new Date(Date.now() - (weeks.length - 1 - i) * 7 * 864e5).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      velocity.innerHTML = weeks.map((value, i) => `
+        <div class="velocity-week">
+          <strong>${value}</strong>
+          <div class="velocity-bar" style="height: ${(value / most) * 100}px"></div>
+          <span>${weekOf(i)}</span>
+        </div>`).join('');
     };
 
     const hasMatch = (value, filter) => {
@@ -2836,21 +2842,25 @@
       let visibleCount = 0;
 
       filterableCards.forEach((item) => {
-        const haystack = (item.dataset.search || '').toLowerCase();
+        const haystack = `${item.dataset.search || ''} ${item.textContent}`.toLowerCase().replace(/\s+/g, ' ');
         const matchesSearch = !normalized || haystack.includes(normalized);
         const matchesView = hasMatch(item.dataset.track, filterState.view);
-        const matchesType = hasMatch(item.dataset.type, filterState.type);
-        const matchesTrack = hasMatch(item.dataset.track, filterState.track);
-        const matchesStatus = hasMatch(item.dataset.status, filterState.status);
-        const isVisible = matchesSearch && matchesView && matchesType && matchesTrack && matchesStatus;
+        // Cohorts have no type or status, so only the track and the text narrow them
+        const isCohort = item.classList.contains('cohort-card');
+        const matchesType = isCohort || hasMatch(item.dataset.type, filterState.type);
+        const matchesStatus = isCohort || hasMatch(item.dataset.status, filterState.status);
+        const isVisible = matchesSearch && matchesView && matchesType && matchesStatus;
 
         item.style.display = isVisible ? '' : 'none';
         if (isVisible) visibleCount += 1;
       });
 
       if (filterCount) filterCount.textContent = String(visibleCount);
-      if (searchEmpty) searchEmpty.style.display = visibleCount ? 'none' : 'block';
+      [[assignmentList, searchEmpty], [document.getElementById('library-grid'), document.getElementById('library-empty')], [document.getElementById('cohort-grid'), document.getElementById('cohort-empty')]].forEach(([list, note]) => {
+        note.style.display = Array.from(list.children).some((card) => card.style.display !== 'none') ? 'none' : 'block';
+      });
       if (filterTotal) filterTotal.textContent = String(filterableCards.length);
+      document.dispatchEvent(new Event('dash:filter'));
     };
 
     if (searchInput) {
@@ -2904,7 +2914,6 @@
         filterState.search = '';
         filterState.view = 'all';
         filterState.type = 'all';
-        filterState.track = 'all';
         filterState.status = 'all';
         savedViewButtons.forEach((button) => {
           const isAll = button.dataset.view === 'all';
@@ -2942,6 +2951,9 @@
         assignment.track = selects[0].value.toLowerCase();
         assignment.modules.push(name);
         learningData.modules.unshift({ name, track: assignment.track, status, completion: 0, owner: 'You', minutes: 30 });
+        // A quiz can now be linked to it
+        const linkable = document.querySelector('[data-module-options]');
+        linkable.insertBefore(new Option(name), linkable.firstChild);
       } else if (type === 'quiz') {
         const linked = learningData.modules.find((item) => item.name === selects[0].value);
         assignment.track = linked ? linked.track : 'compliance';
@@ -2956,8 +2968,10 @@
 
       learningData.assignments.unshift(assignment);
       renderAll();
+      renderLoadStack();
+      const showing = document.querySelector('#assignment-list > :first-child').style.display !== 'none';
       nameInput.value = '';
-      window.dash.toast(`“${name}” ${statusWords[status]}. It is first in the pipeline and in the library.`);
+      window.dash.toast(`“${name}” ${statusWords[status]}. ${showing ? 'It is first in the pipeline and in the library.' : 'Your filters are hiding it; reset them to see it.'}`);
     };
 
     builders.forEach((builder) => {
@@ -2986,11 +3000,7 @@
         document.getElementById('modules').scrollIntoView({ block: 'center' });
         input.focus({ preventScroll: true });
       },
-      export: exportCatalog,
-      share: () => {
-        navigator.clipboard.writeText(location.href.split('#')[0] + '#analytics')
-          .then(() => window.dash.toast('Link copied.'), () => window.dash.toast('Your browser blocked copying. The link is in the address bar.'));
-      }
+      export: exportCatalog
     };
     document.querySelectorAll('[data-learn]').forEach((btn) => btn.addEventListener('click', () => learnActions[btn.dataset.learn]()));
 
@@ -3003,10 +3013,10 @@
       applyFilters();
     };
 
+    renderCohorts(); // before renderAll, which counts and filters the cards
     renderAll();
     renderLoadStack();
     renderFocusTags();
-    renderCohorts();
     renderAssessmentReadiness();
     renderVelocityChart();
   </script>

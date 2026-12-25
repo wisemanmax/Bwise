@@ -5,6 +5,7 @@
    Notifications   acknowledge, clear, filter; the bell's dot follows the count
    Insights        a falling number is only red when lower is worse
    Saved views     keep the current filters as a chip of your own
+   Shareable link  the current filters are kept in the address
    ============================================================================ */
 
 (function () {
@@ -31,19 +32,38 @@
   window.dash = { toast: toast };
 
   // --------------------------------------------------------------------------
-  // Theme and accent. The page's own buttons apply them; this remembers them.
+  // Theme and accent. The page's own buttons apply them and this remembers
+  // them; a script at the top of <body> puts them back before the first paint.
   // --------------------------------------------------------------------------
   [['data-theme-mode', 'byheir-dash-theme'], ['data-accent', 'byheir-dash-accent']].forEach(function (pair) {
     var attr = pair[0];
-    var saved = null;
-    try { saved = localStorage.getItem(pair[1]); } catch (e) {}
     $$('[' + attr + ']').forEach(function (btn) {
-      if (saved && btn.getAttribute(attr) === saved) btn.click();
       btn.addEventListener('click', function () {
         try { localStorage.setItem(pair[1], btn.getAttribute(attr)); } catch (e) {}
       });
     });
   });
+
+  // --------------------------------------------------------------------------
+  // The three pop-outs: Escape gives focus back to the button that opened them
+  // --------------------------------------------------------------------------
+  var menuBtn = document.querySelector('.header__menu');
+  var sidenav = document.querySelector('.sidenav');
+  var popouts = [
+    [sidenav, menuBtn],
+    [document.getElementById('notification-panel'), document.querySelector('.header__notification')],
+    [document.querySelector('.settings-menu'), document.querySelector('.settings-toggle')]
+  ].filter(function (p) { return p[0] && p[1]; });
+  // Capture, so this runs while the pop-out still holds focus
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    popouts.forEach(function (p) { if (p[0].contains(document.activeElement)) p[1].focus(); });
+  }, true);
+  var navClose = document.querySelector('.sidenav__brand-close');
+  if (menuBtn && navClose) {
+    menuBtn.addEventListener('click', function () { navClose.focus(); });
+    navClose.addEventListener('click', function () { menuBtn.focus(); });
+  }
 
   // --------------------------------------------------------------------------
   // Notifications
@@ -118,8 +138,9 @@
   $$('[data-range]').forEach(function (btn) { btn.addEventListener('click', tone); });
 
   // --------------------------------------------------------------------------
-  // Saved views. The page owns the filters: filterState, applyFilters() and the
-  // [data-filter-control] selects are top-level in its own script.
+  // Saved views and the shareable address. The page owns the filters:
+  // filterState, applyFilters() and the [data-filter-control] selects are
+  // top-level in its own script, and applyFilters() fires "dash:filter".
   // --------------------------------------------------------------------------
   var saveBtn = document.querySelector('[data-save-view]');
   if (saveBtn && typeof filterState === 'object') {
@@ -127,11 +148,34 @@
     var group = document.querySelector('.chip-group .chip-pill[data-view]').parentNode;
     var controls = $$('[data-filter-control]');
     var search = document.querySelector('.search__input');
+    var defaults = JSON.parse(JSON.stringify(filterState));
+    var keys = Object.keys(defaults);
     var views = [];
     try { views = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
-    if (!Array.isArray(views)) views = [];
+    views = Array.isArray(views) ? views.filter(function (v) { return v && typeof v === 'object'; }) : [];
 
     var store = function () { try { localStorage.setItem(KEY, JSON.stringify(views)); } catch (e) {} };
+
+    var optionOf = function (control, value) {
+      return $$('option', control).filter(function (o) { return o.value === value; })[0];
+    };
+
+    // Any stored or linked state, cut down to filters and values this page has
+    var tidy = function (state) {
+      var out = {};
+      keys.forEach(function (k) {
+        var value = typeof state[k] === 'string' ? state[k] : defaults[k];
+        var control = controls.filter(function (c) { return c.getAttribute('data-filter-control') === k; })[0];
+        var known = k === 'search' || (control ? optionOf(control, value)
+          : $$('[data-' + k + ']').some(function (b) { return b.getAttribute('data-' + k) === value; }));
+        out[k] = known ? value.slice(0, 80) : defaults[k];
+      });
+      return out;
+    };
+
+    var same = function (a, b) {
+      return keys.every(function (k) { return a[k].trim().toLowerCase() === b[k].trim().toLowerCase(); });
+    };
 
     var nameOf = function (state) {
       var words = [];
@@ -139,26 +183,37 @@
       if (state.view !== 'all' && chip) words.push(chip.textContent.trim());
       controls.forEach(function (c) {
         var value = state[c.getAttribute('data-filter-control')];
-        var option = value && value !== 'all' && $$('option', c).filter(function (o) { return o.value === value; })[0];
-        if (option) words.push(option.textContent.trim());
+        if (value !== 'all') words.push(optionOf(c, value).textContent.trim());
       });
+      if (state.range !== defaults.range) words.push(document.querySelector('[data-range="' + state.range + '"]').textContent.trim());
       if (state.search.trim()) words.push('“' + state.search.trim().slice(0, 24) + '”');
       return words.join(' · ');
     };
 
     var use = function (state) {
-      Object.keys(filterState).forEach(function (k) { filterState[k] = state[k] || (k === 'search' ? '' : 'all'); });
+      keys.forEach(function (k) { filterState[k] = state[k]; });
       controls.forEach(function (c) { c.value = filterState[c.getAttribute('data-filter-control')]; });
       if (search) search.value = filterState.search;
-      $$('.chip-pill[data-view]', group).forEach(function (b) {
-        var on = b.getAttribute('data-view') === filterState.view;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
+      ['view', 'range'].forEach(function (k) {
+        if (!(k in defaults)) return;
+        $$('button[data-' + k + ']').forEach(function (b) {
+          var on = b.getAttribute('data-' + k) === filterState[k];
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
       });
       applyFilters();
     };
 
-    var draw = function () {
+    var markCurrent = function () {
+      $$('.saved-view', group).forEach(function (el, i) {
+        var on = same(views[i], filterState);
+        el.classList.toggle('is-current', on);
+        el.firstChild.setAttribute('aria-pressed', String(on));
+      });
+    };
+
+    var drawViews = function () {
       $$('.saved-view', group).forEach(function (el) { el.parentNode.removeChild(el); });
       views.forEach(function (state, i) {
         var chip = document.createElement('span');
@@ -175,36 +230,56 @@
           e.stopPropagation();
           views.splice(i, 1);
           store();
-          draw();
+          drawViews();
           saveBtn.focus();
         });
         chip.appendChild(open);
         chip.appendChild(drop);
         group.appendChild(chip);
       });
+      markCurrent();
     };
 
     saveBtn.addEventListener('click', function () {
-      var state = {};
-      Object.keys(filterState).forEach(function (k) { state[k] = filterState[k]; });
+      var state = tidy(filterState);
       var name = nameOf(state);
       if (!name) return toast('Pick a filter or search for something first, then save it here.');
-      if (views.some(function (v) { return nameOf(v) === name; })) return toast('That view is already saved.');
+      if (views.some(function (v) { return same(v, state); })) return toast('That view is already saved.');
       views.push(state);
       store();
-      draw();
+      drawViews();
       toast('Saved “' + name + '” in this browser.');
     });
-    draw();
-  }
 
-  // "Reporting window: Week 32" → the current ISO week
-  var week = document.querySelector('[data-iso-week]');
-  if (week) {
-    var now = new Date();
-    var thursday = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-    thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
-    var dayOfYear = (thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1)) / 864e5;
-    week.textContent = Math.floor(dayOfYear / 7) + 1;
+    // The address carries whatever is not at its default, so a copied link
+    // opens the same view. Other parameters (?tour=…) are left alone.
+    var writeAddress = function () {
+      var params = new URLSearchParams(location.search);
+      keys.forEach(function (k) {
+        if (filterState[k].trim() && filterState[k] !== defaults[k]) params.set(k, filterState[k].trim());
+        else params.delete(k);
+      });
+      var query = params.toString();
+      var next = location.pathname + (query ? '?' + query : '') + location.hash;
+      if (next !== location.pathname + location.search + location.hash) {
+        // Safari refuses more than 100 changes in 30 seconds
+        try { history.replaceState(history.state, '', next); } catch (e) {}
+      }
+    };
+
+    var copyBtn = document.querySelector('[data-copy-view]');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var blocked = function () { toast('Your browser blocked copying. The link is in the address bar.'); };
+      if (!navigator.clipboard) return blocked();
+      navigator.clipboard.writeText(location.href).then(function () { toast('Link to this view copied.'); }, blocked);
+    });
+
+    views = views.map(tidy).filter(nameOf);
+    drawViews();
+    var linked = {};
+    new URLSearchParams(location.search).forEach(function (value, k) { linked[k] = value; });
+    linked = tidy(linked);
+    if (!same(linked, defaults)) use(linked);
+    document.addEventListener('dash:filter', function () { writeAddress(); markCurrent(); });
   }
 })();
