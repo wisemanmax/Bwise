@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/vendor/react/react-18.2.0.min.js"></script>
 <script src="../assets/vendor/react/react-dom-18.2.0.min.js"></script>
 <script src="../assets/vendor/react/prop-types-15.8.1.min.js"></script>
@@ -32,8 +33,8 @@
     --line-strong: rgba(255,255,255,0.12);
     --ink-0: #fafafa;
     --ink-1: #d4d4dc;
-    --ink-2: #8a8a98;
-    --ink-3: #5a5a68;
+    --ink-2: #9a9aa8;
+    --ink-3: #82828f;
     --cyan: #00d9f5;
     --cyan-dim: rgba(0, 217, 245, 0.15);
     --green: #00f5a0;
@@ -59,6 +60,23 @@
       radial-gradient(ellipse 60% 40% at 80% 100%, rgba(245, 184, 0, 0.04), transparent);
     background-attachment: fixed;
   }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* ===== SITE BAR ===== */
+  .demo-back {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 40px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px; font-weight: 500; color: var(--ink-1);
+  }
+  .demo-back a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px 5px 0; color: var(--ink-1); text-decoration: none;
+  }
+  .demo-back a:hover { color: var(--cyan); }
+  .demo-back__chev { color: var(--cyan); }
+  .demo-back__sub { padding-left: 12px; border-left: 1px solid var(--line-strong); color: var(--ink-2); }
+
   .app { max-width: 1440px; margin: 0 auto; padding: 32px 40px 80px; }
   .mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
   .serif { font-family: 'Fraunces', serif; font-weight: 400; }
@@ -217,10 +235,12 @@
   .kpi-delta.up { color: var(--green); }
   .kpi-delta.down { color: var(--rose); }
   .kpi-delta.flat { color: var(--ink-2); }
+  .kpi.no-data .kpi-val { color: var(--ink-3); }
   .kpi-delta .arrow { font-size: 9px; }
 
   /* ===== SECTION HEADERS ===== */
-  .section { margin-bottom: 48px; }
+  .section { margin-bottom: 48px; scroll-margin-top: 72px; }
+  #sec-overview { scroll-margin-top: 72px; }
   .section-head {
     display: flex; justify-content: space-between; align-items: baseline;
     margin-bottom: 20px; padding-bottom: 12px;
@@ -245,7 +265,7 @@
 
   /* ===== FUNNEL + INSIGHT TWO-COL ===== */
   .two-col {
-    display: grid; grid-template-columns: 1.4fr 1fr;
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 32px;
   }
   .panel {
@@ -338,7 +358,7 @@
     background: var(--green-dim); padding: 1px 8px;
     border-radius: 3px; font-size: 12px;
     color: var(--green); font-weight: 600;
-    cursor: pointer; border: 1px dashed transparent;
+    cursor: pointer; border: 1px dashed rgba(0, 245, 160, 0.45);
     transition: border-color 0.15s;
     font-family: 'JetBrains Mono', monospace;
   }
@@ -414,7 +434,7 @@
     display: block;
   }
   .cohort-cell .n {
-    font-size: 9px; color: rgba(255,255,255,0.5);
+    font-size: 9px; color: var(--ink-1);
     margin-top: 2px;
   }
   .cohort-hint {
@@ -545,7 +565,7 @@
 
   /* ===== TIME SELECTOR ===== */
   .time-select {
-    display: flex; gap: 2px; padding: 2px;
+    display: inline-flex; gap: 2px; padding: 2px;
     background: var(--bg-2);
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -754,7 +774,7 @@
 
   /* ===== HEADER ACTIONS + AI BADGE ===== */
   .header-actions {
-    display: flex; gap: 8px;
+    display: flex; gap: 8px; flex-wrap: wrap;
     margin-top: 14px;
     justify-content: flex-end;
   }
@@ -793,6 +813,7 @@
     font-weight: 500;
   }
   .prompt-expander {
+    display: block; background: none; border: none; padding: 0;
     margin-top: 12px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -847,13 +868,13 @@
   .sparkline {
     display: block;
     width: 100%;
-    height: 26px;
-    margin-top: 10px;
+    height: 32px;
+    margin-top: 12px;
     overflow: visible;
   }
   .sparkline-empty {
-    height: 26px;
-    margin-top: 10px;
+    height: 32px;
+    margin-top: 12px;
     border-bottom: 1px dashed var(--line);
     opacity: 0.4;
   }
@@ -1104,12 +1125,7 @@
   }
 
   /* ===== SPARKLINES + ANOMALIES ===== */
-  .kpi-spark-wrap {
-    margin: 10px 0 6px;
-    height: 30px;
-    position: relative;
-  }
-  .sparkline { display: block; width: 100%; height: 100%; }
+  .kpi-lbl .kpi-anomaly { text-transform: none; margin-top: -3px; margin-bottom: -3px; vertical-align: middle; }
   .kpi-anomaly {
     display: inline-flex; align-items: center; gap: 4px;
     margin-left: 8px;
@@ -1181,6 +1197,38 @@
     .vintage-header { grid-template-columns: 1fr; gap: 18px; }
     .vintage-stats { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .section-nav { padding: 12px 20px; margin: 0 -20px 20px; }
+    .demo-back { padding: 8px 20px; }
+    .header-actions { justify-content: flex-start; }
+    .app .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .app { padding: 20px 16px 48px; }
+    .demo-back { padding: 8px 16px; }
+    .demo-back__sub { display: none; }
+    .section-nav { padding: 10px 16px; margin: 0 -16px 20px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .panel, .insight-panel, .vintage-wrap, .calc-inputs, .calc-results,
+    .app .sim-controls, .app .sim-results { padding: 18px 16px; }
+    .kpi { padding: 16px 14px; }
+    .kpi-val { font-size: 22px; }
+    .kpi-lbl .kpi-anomaly { margin: 6px 0 0; display: flex; width: max-content; }
+    .funnel-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 14px; }
+    .funnel-bar-wrap { grid-column: 1 / -1; grid-row: 2; height: 14px; }
+    .cohort-table { min-width: 560px; }
+    .cohort-table .row-lbl { position: sticky; left: 0; z-index: 2; }
+    .cohort-hint { text-align: left; line-height: 2; }
+    .cohort-legend { flex-wrap: wrap; }
+    .cohort-legend-bar { width: 110px; }
+    .app .decision-row { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 4px 10px; }
+    .decision-msg { grid-column: 1 / -1; grid-row: 2; }
+    .loan-table-pager { flex-wrap: wrap; gap: 12px; }
+    .pager-btns { gap: 4px; flex-wrap: wrap; }
+    .pager-btn { padding: 5px 0; min-width: 32px; }
+    .app .compare-grid { grid-template-columns: minmax(0, 1fr); }
+    .drill-kpis { grid-template-columns: repeat(2, 1fr) !important; }
+    .app .sim-cell { padding: 12px 10px; }
+    .app .sim-cell-base, .app .sim-cell-sim { font-size: 13px; }
+    .drawer-footer { flex-wrap: wrap; }
   }
 
   @keyframes fadeUp {
@@ -1669,6 +1717,8 @@
                 0 0 24px rgba(0, 217, 245, 0.08);
     z-index: 302;
     overflow: hidden;
+    display: flex; flex-direction: column;
+    max-height: calc(100vh - 24px);
     animation: walkIn 0.22s ease-out;
   }
   @keyframes walkIn {
@@ -1703,7 +1753,7 @@
     color: var(--ink-3);
   }
   .walk-tip-step strong { color: var(--ink-1); }
-  .walk-tip-body { padding: 16px 20px 14px; }
+  .walk-tip-body { padding: 16px 20px 14px; overflow-y: auto; }
   .walk-tip-title {
     font-family: 'Fraunces', serif;
     font-size: 19px; font-weight: 400;
@@ -1810,6 +1860,28 @@
     color: var(--ink-2);
     font-size: 9px;
   }
+  /* First-visit invitation: sits in the corner and leaves the page usable */
+  .tour-invite {
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    display: flex; align-items: center; gap: 14px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 14px 12px 18px;
+    background: var(--bg-2);
+    border: 1px solid var(--line-strong);
+    border-left: 2px solid var(--amber);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    font-size: 13px; color: var(--ink-1);
+    animation: fadeUp 0.4s ease-out;
+  }
+  .tour-invite strong { display: block; color: var(--ink-0); font-weight: 500; }
+  @media (max-width: 620px) { .tour-invite { right: 16px; left: 16px; bottom: 16px; justify-content: space-between; } }
+  .calc-msg { color: var(--amber); font-size: 12px; }
+  .input-grp input[aria-invalid="true"] { border-color: var(--amber); }
+  .sn-item.current { color: var(--cyan); border-color: var(--line-strong); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
   .icon-btn.tour-btn {
     color: var(--amber);
     border-color: rgba(245, 184, 0, 0.35);
@@ -1823,7 +1895,7 @@
     .walk-tooltip { width: calc(100vw - 24px); }
   }
   @media print {
-    .walk-backdrop, .walk-spotlight, .walk-tooltip { display: none !important; }
+    .walk-backdrop, .walk-spotlight, .walk-tooltip, .tour-invite, .demo-back { display: none !important; }
   }
 
   /* ===== PRINT STYLESHEET ===== */
@@ -1869,6 +1941,10 @@
 </style>
 </head>
 <body>
+<div class="demo-back" role="navigation" aria-label="Site navigation">
+  <a href="../index.html#work"><span class="demo-back__chev" aria-hidden="true">←</span> Portfolio</a>
+  <span class="demo-back__sub">byheir.com · Refi Intelligence</span>
+</div>
 <div id="root"></div>
 
 <script type="text/babel">
@@ -1878,6 +1954,8 @@ const { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsiv
 // ============================================================
 // SYNTHETIC DATA GENERATION
 // ============================================================
+const AI_MODEL = 'claude-sonnet-5-6';
+
 function mulberry32(seed) {
   return function() {
     seed |= 0; seed = seed + 0x6D2B79F5 | 0;
@@ -1920,8 +1998,9 @@ function generateLoans(n = 5000) {
     const ficoIdx = FICO_BANDS.indexOf(fico);
     const degBonus = ['MD','JD','MBA','PhD'].includes(degree) ? 0.08 : 0;
     const baseProg = 0.55 + ficoIdx * 0.07 + degBonus;
-    const channelPenalty = channel === 'Partner C' ? -0.18 : 0;
-    const progress = Math.max(0, Math.min(1, baseProg + channelPenalty + (rand() - 0.5) * 0.2));
+    const channelPenalty = channel === 'Partner C' ? -0.10 : 0;
+    // Wide enough that every stage has loans and Partner C still funds some
+    const progress = Math.max(0, Math.min(1, baseProg + channelPenalty + (rand() - 0.5) * 0.9));
 
     let stageIdx;
     if (progress > 0.85) stageIdx = 4;
@@ -1944,8 +2023,9 @@ function generateLoans(n = 5000) {
     const monthlySavings = Math.max(0, monthlyOrig - monthlyRefi);
     const lifetimeSavings = monthlySavings * term;
 
-    let delinq = 'Current';
+    let delinq = '—'; // only a funded loan can be current or late
     if (stage === 'Funded') {
+      delinq = 'Current';
       const delqProb = channel === 'Partner C' ? 0.12 : 0.04;
       const r = rand();
       if (r < delqProb * 0.3) delinq = '90+ DPD';
@@ -1953,7 +2033,7 @@ function generateLoans(n = 5000) {
       else if (r < delqProb) delinq = '30+ DPD';
     }
 
-    const daysAgo = Math.floor(Math.pow(rand(), 1.3) * 90);
+    const daysAgo = Math.floor(Math.pow(rand(), 1.05) * 90);
     const appDate = new Date(now); appDate.setDate(appDate.getDate() - daysAgo);
 
     loans.push({
@@ -1989,18 +2069,63 @@ function totalFilterCount(filters) {
   return filters.fico.length + filters.degree.length + filters.channel.length;
 }
 
-// Compute WoW deltas: last 7 days vs prior 7 days within the filtered/timed set.
-function computeDelta(currentLoans, allLoansInWindow) {
-  // Note: WoW is computed against the broader timed set's daysAgo,
-  // so it reflects week-over-week movement inside whatever filter is active.
-  const recent = currentLoans.filter(l => l.daysAgo <= 7);
-  const prior  = currentLoans.filter(l => l.daysAgo > 7 && l.daysAgo <= 14);
-  return { recent, prior };
+// Week over week: the last 7 days (0-6 days ago) against the 7 before (7-13).
+// Pass loans that are filtered but NOT cut to the time window, or a 7D window
+// would have no prior week to compare with.
+function weekSplit(loans) {
+  return {
+    recent: loans.filter(l => l.daysAgo < 7),
+    prior:  loans.filter(l => l.daysAgo >= 7 && l.daysAgo < 14),
+  };
 }
 
+const isFunded = l => l.stage === 'Funded';
+const isBad    = l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD';
+const badRate  = (funded) => funded.length ? (funded.filter(isBad).length / funded.length) * 100 : null;
+
 function pctDelta(curr, prev) {
-  if (prev === 0) return curr > 0 ? 100 : 0;
-  return ((curr - prev) / prev) * 100;
+  return prev === 0 ? null : ((curr - prev) / prev) * 100;
+}
+
+// "$11.0M", "$480K", "$0"
+function fmtUsd(n, digits = 1) {
+  if (Math.abs(n) >= 1e6) return '$' + (n / 1e6).toFixed(digits) + 'M';
+  if (Math.abs(n) >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+  return '$' + Math.round(n);
+}
+
+function ordinal(n) {
+  const t = n % 100;
+  if (t >= 11 && t <= 13) return n + 'th';
+  return n + (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+}
+
+// Lets a clickable cell, row or header work from the keyboard
+const onEnter = (fn) => (e) => {
+  if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(e); }
+};
+
+// Move focus into a dialog when it opens, keep Tab inside it, and hand focus
+// back to whatever opened it.
+function useDialogFocus(open, ref) {
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    if (ref.current && !ref.current.contains(opener)) ref.current.focus();
+    const trap = (e) => {
+      if (e.key !== 'Tab' || !ref.current) return;
+      const items = [...ref.current.querySelectorAll('button:not([disabled]), input, a[href], [tabindex="0"]')];
+      const first = items[0], last = items[items.length - 1];
+      if (!first) return;
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === ref.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trap);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      if (opener && opener.focus) opener.focus();
+    };
+  }, [open]);
 }
 
 // ============================================================
@@ -2020,15 +2145,20 @@ function decodeHash() {
   const out = { window: '90D', filters: { fico: [], degree: [], channel: [] }, compare: false };
   const h = (typeof window !== 'undefined' && window.location.hash || '').replace(/^#/, '');
   if (!h) return out;
+  // A shared link can be cut short or edited, so keep only values that exist
+  const known = (v, allowed) => {
+    try { return [...new Set(v.split(',').map(decodeURIComponent))].filter(x => allowed.includes(x)); }
+    catch (e) { return []; }
+  };
   h.split('&').forEach(part => {
     const eq = part.indexOf('=');
     if (eq < 0) return;
     const k = part.slice(0, eq);
     const v = part.slice(eq + 1);
     if (k === 'w' && ['7D','30D','90D'].includes(v)) out.window = v;
-    else if (k === 'f') out.filters.fico    = v.split(',').map(decodeURIComponent).filter(Boolean);
-    else if (k === 'd') out.filters.degree  = v.split(',').map(decodeURIComponent).filter(Boolean);
-    else if (k === 'c') out.filters.channel = v.split(',').map(decodeURIComponent).filter(Boolean);
+    else if (k === 'f') out.filters.fico    = known(v, FICO_BANDS);
+    else if (k === 'd') out.filters.degree  = known(v, DEGREES);
+    else if (k === 'c') out.filters.channel = known(v, CHANNELS);
     else if (k === 'cmp') out.compare = v === '1';
   });
   return out;
@@ -2047,7 +2177,8 @@ function exportLoansCSV(loans, filename) {
   const csv = [cols.join(',')].concat(
     loans.map(l => cols.map(c => escape(l[c])).join(','))
   ).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const blob = new Blob(['\ufeff' + csv], // BOM, so Excel reads the text as UTF-8
+    { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = filename || 'refi-loans.csv';
@@ -2060,14 +2191,13 @@ function exportLoansCSV(loans, filename) {
 // SPARKLINE DATA BUILDER + COMPONENT
 // ============================================================
 function buildSparklines(loans, windowDays) {
-  const buckets = 14;
+  const buckets = Math.min(14, windowDays); // days are whole numbers: 14 half-day buckets would leave every other one empty
   const bucketSize = windowDays / buckets;
   const bucketLoans = Array.from({length: buckets}, () => []);
 
   loans.forEach(l => {
     // Newest at right (idx = buckets-1), oldest at left (idx = 0)
-    const idx = Math.min(buckets - 1, Math.max(0,
-      Math.floor((windowDays - l.daysAgo) / bucketSize)));
+    const idx = Math.max(0, buckets - 1 - Math.floor(l.daysAgo / bucketSize));
     bucketLoans[idx].push(l);
   });
 
@@ -2129,6 +2259,9 @@ const sqlLibrary = {
   kpiStrip: (filters, win) => {
     const days = windowDays(win);
     const w = buildWhere(filters);
+    // WoW needs 14 days, so a 7d window reads more rows and narrows the headline KPIs
+    const base = Math.max(days, 14);
+    const cut = days < base ? `days_ago < ${days} AND ` : '';
     return `-- KPI Strip: portfolio totals + WoW deltas
 -- Window: trailing ${days}d, computed in a single pass via conditional aggregation
 
@@ -2138,31 +2271,31 @@ WITH base AS (
     delinq_status, channel, fico_band, degree_type,
     DATEDIFF('day', app_date, CURRENT_DATE()) AS days_ago
   FROM refi.loan_applications
-  WHERE app_date >= DATEADD('day', -${days}, CURRENT_DATE())${w}
+  WHERE app_date > DATEADD('day', -${base}, CURRENT_DATE())${w}
 )
 SELECT
   -- Headline KPIs (current filtered set)
-  SUM(CASE WHEN stage = 'Funded' THEN balance END)                     AS funded_volume,
-  AVG(CASE WHEN stage = 'Funded' THEN lifetime_savings END)::INT       AS avg_lifetime_savings,
-  100.0 * COUNT_IF(stage IN ('Approved','Funded'))
-        / NULLIF(COUNT_IF(stage NOT IN ('Applied','Soft Pull')), 0)    AS approval_rate_pct,
-  100.0 * COUNT_IF(stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(stage = 'Funded'), 0)                        AS dpd_60_rate_pct,
+  SUM(CASE WHEN ${cut}stage = 'Funded' THEN balance END)                     AS funded_volume,
+  AVG(CASE WHEN ${cut}stage = 'Funded' THEN lifetime_savings END)::INT       AS avg_lifetime_savings,
+  100.0 * COUNT_IF(${cut}stage IN ('Approved','Funded'))
+        / NULLIF(COUNT_IF(${cut}stage NOT IN ('Applied','Soft Pull')), 0)    AS approval_rate_pct,
+  100.0 * COUNT_IF(${cut}stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
+        / NULLIF(COUNT_IF(${cut}stage = 'Funded'), 0)                        AS dpd_60_rate_pct,
 
   -- WoW deltas: last 7d vs prior 7d, same filter
   100.0 * (
-    SUM(CASE WHEN days_ago <= 7 AND stage = 'Funded' THEN balance END)::FLOAT
-    / NULLIF(SUM(CASE WHEN days_ago BETWEEN 8 AND 14 AND stage = 'Funded' THEN balance END), 0)
+    SUM(CASE WHEN days_ago < 7 AND stage = 'Funded' THEN balance END)::FLOAT
+    / NULLIF(SUM(CASE WHEN days_ago BETWEEN 7 AND 13 AND stage = 'Funded' THEN balance END), 0)
     - 1
   )                                                                    AS volume_wow_pct,
-  100.0 * COUNT_IF(days_ago <= 7 AND stage = 'Funded'
+  10000.0 * COUNT_IF(days_ago < 7 AND stage = 'Funded'
                    AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(days_ago <= 7 AND stage = 'Funded'), 0)
+        / NULLIF(COUNT_IF(days_ago < 7 AND stage = 'Funded'), 0)
   -
-  100.0 * COUNT_IF(days_ago BETWEEN 8 AND 14 AND stage = 'Funded'
+  10000.0 * COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage = 'Funded'
                    AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(days_ago BETWEEN 8 AND 14 AND stage = 'Funded'), 0)
-                                                                       AS dpd_wow_bps_delta
+        / NULLIF(COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage = 'Funded'), 0)
+                                                                       AS dpd_wow_bps
 FROM base;`;
   },
 
@@ -2171,6 +2304,7 @@ FROM base;`;
     const w = buildWhere(filters);
     return `-- Application funnel: count reaching each stage + drop-off vs prior stage
 -- Uses LAG over the grouped result for clean stage-to-stage % drop
+-- Declined loans were decided in underwriting, so they count up to that stage
 
 WITH stage_def AS (
   SELECT * FROM (VALUES
@@ -2184,11 +2318,10 @@ loans AS (
     CASE stage
       WHEN 'Applied'      THEN 1 WHEN 'Soft Pull'    THEN 2
       WHEN 'Underwriting' THEN 3 WHEN 'Approved'     THEN 4
-      WHEN 'Funded'       THEN 5
+      WHEN 'Funded'       THEN 5 WHEN 'Declined'     THEN 3
     END AS reached_idx
   FROM refi.loan_applications
-  WHERE stage <> 'Declined'
-    AND app_date >= DATEADD('day', -${days}, CURRENT_DATE())${w}
+  WHERE app_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 ),
 counts AS (
   SELECT
@@ -2221,7 +2354,7 @@ WITH decisioned AS (
   SELECT fico_band, degree_type, stage
   FROM refi.loan_applications
   WHERE stage IN ('Underwriting','Approved','Funded','Declined')
-    AND app_date >= DATEADD('day', -${days}, CURRENT_DATE())${w}
+    AND app_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 )
 SELECT
   fico_band,
@@ -2249,7 +2382,7 @@ ORDER BY fico_band DESC, degree_type;`;
 WITH base AS (
   SELECT channel, stage, balance, lifetime_savings, delinq_status
   FROM refi.loan_applications
-  WHERE app_date >= DATEADD('day', -${days}, CURRENT_DATE())${w}
+  WHERE app_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 )
 SELECT
   channel,
@@ -2288,15 +2421,15 @@ WITH funded AS (
     DATEDIFF('day', fund_date, CURRENT_DATE())                  AS days_seasoned,
     DATE_TRUNC('week', fund_date)                               AS cohort_week,
     CASE
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) <= 14 THEN 'Last 2 weeks'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) <= 28 THEN '2-4 weeks ago'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) <= 42 THEN '4-6 weeks ago'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) <= 63 THEN '6-9 weeks ago'
+      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 14 THEN 'Last 2 weeks'
+      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 28 THEN '2-4 weeks ago'
+      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 42 THEN '4-6 weeks ago'
+      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 63 THEN '6-9 weeks ago'
       ELSE                                                          '9-12 weeks ago'
     END                                                         AS cohort_label
   FROM refi.loan_applications
   WHERE stage = 'Funded'
-    AND fund_date >= DATEADD('day', -${days}, CURRENT_DATE())${w}
+    AND fund_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 ),
 mob_grid AS (
   SELECT (SEQ4() / 4.0) AS mob_month
@@ -2434,17 +2567,24 @@ function SqlPanel({ sql }) {
 // API KEY MODAL
 // ============================================================
 function ApiKeyModal({ isOpen, onClose, currentKey, onSave, onClear }) {
+  const dialogRef = useRef(null);
+  useDialogFocus(isOpen, dialogRef);
   const [val, setVal] = useState('');
   useEffect(() => {
-    if (isOpen) setVal('');
+    if (!isOpen) return;
+    setVal('');
+    const handler = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handler);
+    return () => document.removeEventListener('keydown', handler);
   }, [isOpen]);
+  const save = () => { if (val.trim()) { onSave(val.trim()); onClose(); } };
   if (!isOpen) return null;
   const masked = currentKey
     ? currentKey.slice(0, 10) + '…' + currentKey.slice(-4)
     : null;
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={e => e.stopPropagation()}>
+      <div className="modal" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Anthropic API key" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <h3>Anthropic API Key</h3>
           <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
@@ -2462,9 +2602,12 @@ function ApiKeyModal({ isOpen, onClose, currentKey, onSave, onClear }) {
           <input
             className="modal-input"
             type="password"
+            aria-label="Anthropic API key"
+            autoComplete="off"
             placeholder="sk-ant-api03-..."
             value={val}
             onChange={e => setVal(e.target.value)}
+            onKeyDown={e => { if (e.key === 'Enter') save(); }}
             autoFocus
           />
           <div className="modal-actions">
@@ -2477,8 +2620,7 @@ function ApiKeyModal({ isOpen, onClose, currentKey, onSave, onClear }) {
             </div>
             <div style={{display:'flex', gap: 10}}>
               <button className="btn-secondary" onClick={onClose}>Cancel</button>
-              <button className="btn-primary"
-                onClick={() => { if (val.trim()) { onSave(val.trim()); onClose(); } }}>
+              <button className="btn-primary" onClick={save} disabled={!val.trim()}>
                 Save key
               </button>
             </div>
@@ -2503,12 +2645,10 @@ function buildKpiSeries(loans, weeks = 12) {
   const sumIf = (bs, pred, fn) => bs.filter(pred).reduce((s, l) => s + fn(l), 0);
   const avgIf = (bs, pred, fn) => {
     const f = bs.filter(pred);
-    return f.length ? f.reduce((s, l) => s + fn(l), 0) / f.length : 0;
+    return f.length ? f.reduce((s, l) => s + fn(l), 0) / f.length : null; // null: no loans that week
   };
-  const isFunded   = l => l.stage === 'Funded';
   const isDecided  = l => l.stage !== 'Applied' && l.stage !== 'Soft Pull';
   const isApproved = l => l.stage === 'Approved' || l.stage === 'Funded';
-  const isDpd      = l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD';
 
   return {
     volume:       buckets.map(bs => sumIf(bs, isFunded, l => l.balance)),
@@ -2516,12 +2656,12 @@ function buildKpiSeries(loans, weeks = 12) {
     approvalRate: buckets.map(bs => {
       const dec = bs.filter(isDecided).length;
       const app = bs.filter(isApproved).length;
-      return dec ? (app / dec) * 100 : 0;
+      return dec ? (app / dec) * 100 : null;
     }),
     dpd60Rate:    buckets.map(bs => {
       const f = bs.filter(isFunded).length;
-      const d = bs.filter(l => isFunded(l) && isDpd(l)).length;
-      return f ? (d / f) * 100 : 0;
+      const d = bs.filter(l => isFunded(l) && isBad(l)).length;
+      return f ? (d / f) * 100 : null;
     }),
   };
 }
@@ -2530,8 +2670,8 @@ function buildKpiSeries(loans, weeks = 12) {
 function detectAnomaly(series) {
   if (series.length < 4) return null;
   const recent = series[series.length - 1];
-  const historical = series.slice(0, -1).filter(v => v > 0);
-  if (historical.length < 3) return null;
+  const historical = series.slice(0, -1).filter(v => v !== null);
+  if (recent === null || historical.length < 6) return null;
   const mean = historical.reduce((a, b) => a + b, 0) / historical.length;
   const variance = historical.reduce((a, b) => a + (b - mean) ** 2, 0) / historical.length;
   const std = Math.sqrt(variance);
@@ -2561,7 +2701,7 @@ function Sparkline({ values, color, width = 110, height = 28 }) {
   const lastX = xAt(n - 1);
   const lastY = yAt(values[n - 1]);
   return (
-    <svg className="sparkline" viewBox={'0 0 ' + width + ' ' + height} preserveAspectRatio="none"
+    <svg className="sparkline" aria-hidden="true" viewBox={'0 0 ' + width + ' ' + height} preserveAspectRatio="none"
          xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
@@ -2570,8 +2710,9 @@ function Sparkline({ values, color, width = 110, height = 28 }) {
         </linearGradient>
       </defs>
       <polygon points={areaPts} fill={'url(#' + id + ')'} />
-      <polyline points={linePts} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx={lastX} cy={lastY} r="2.5" fill={color} />
+      <polyline points={linePts} fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      {/* a round-capped point: a circle would stretch with the svg */}
+      <path d={'M' + lastX + ' ' + lastY + 'h0.01'} stroke={color} strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -2589,11 +2730,11 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
           <span className="brand-dot"></span>
           <span>WISE / REFI INTELLIGENCE</span>
         </div>
-        <div className="header-title">
+        <h1 className="header-title">
           Refi Portfolio <em>Intelligence</em>
-        </div>
+        </h1>
         <div className="header-sub">
-          Live cohort, funnel, and savings analytics across 5,000 synthetic refi
+          Cohort, funnel, and savings analytics across 5,000 synthetic refi
           applications. Built as a portfolio demo by Byheir Wise.
         </div>
       </div>
@@ -2601,7 +2742,7 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
         <div className="demo-tag">Synthetic data · Demo build</div>
         <div><span className="lbl">As of</span> 2026-04-30</div>
         <div><span className="lbl">Cohort size</span> 5,000 apps</div>
-        <div><span className="lbl">Data refresh</span> Real-time</div>
+        <div><span className="lbl">Data</span> Fixed seed, same every load</div>
         <div className="header-actions">
           <button className="icon-btn tour-btn" onClick={openTour}
             title="Guided walkthrough — what each feature does and what the data represents">
@@ -2611,7 +2752,7 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
             title="How I built this — data model, SQL, prompt, stack">
             ✦ How I built this
           </button>
-          <button className={'icon-btn ' + (compareMode ? 'compare-on' : '')}
+          <button className={'icon-btn ' + (compareMode ? 'compare-on' : '')} aria-pressed={compareMode}
             onClick={() => setCompareMode(!compareMode)}
             title="Compare 7-day vs 30-day side-by-side">
             ⇄ Compare
@@ -2631,10 +2772,11 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
           </button>
         </div>
         <div style={{marginTop: 10}}>
-          <div className="time-select">
+          <div className="time-select" role="group" aria-label="Time window">
             {['7D', '30D', '90D'].map(w => (
               <button key={w}
                 className={'time-btn ' + (window === w ? 'active' : '')}
+                aria-pressed={window === w}
                 onClick={() => setWindow(w)}>{w}</button>
             ))}
           </div>
@@ -2671,7 +2813,7 @@ function FilterBar({ filters, removeFilter, clearFilters, totalCount, filteredCo
   );
 }
 
-function KpiStrip({ loans, isFiltered, filters, windowSel }) {
+function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
   const [showSql, setShowSql] = useState(false);
   const windowDays = windowSel === '7D' ? 7 : windowSel === '30D' ? 30 : 90;
   const sparks = useMemo(() => buildSparklines(loans, windowDays), [loans, windowDays]);
@@ -2688,8 +2830,7 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
     const dpd60Rate = funded.length ? (dpd60 / funded.length) * 100 : 0;
 
     // WoW deltas — last 7 days vs prior 7 days within current filter
-    const recent = loans.filter(l => l.daysAgo <= 7);
-    const prior  = loans.filter(l => l.daysAgo > 7 && l.daysAgo <= 14);
+    const { recent, prior } = weekSplit(history);
 
     const recentFunded = recent.filter(l => l.stage === 'Funded');
     const priorFunded  = prior.filter(l => l.stage === 'Funded');
@@ -2699,7 +2840,7 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
     );
     const recentAvgSav = recentFunded.length ? recentFunded.reduce((s,l)=>s+l.lifetimeSavings,0)/recentFunded.length : 0;
     const priorAvgSav  = priorFunded.length  ? priorFunded.reduce((s,l)=>s+l.lifetimeSavings,0)/priorFunded.length  : 0;
-    const savDelta = recentAvgSav - priorAvgSav;
+    const savDelta = recentFunded.length && priorFunded.length ? recentAvgSav - priorAvgSav : null;
 
     const recentDec = recent.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const priorDec  = prior.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
@@ -2707,19 +2848,17 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
     const priorAppr  = prior.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
     const recentApprRate = recentDec.length ? (recentAppr.length / recentDec.length) * 100 : 0;
     const priorApprRate  = priorDec.length  ? (priorAppr.length  / priorDec.length)  * 100 : 0;
-    const apprDelta = recentApprRate - priorApprRate;
+    const apprDelta = recentDec.length && priorDec.length ? recentApprRate - priorApprRate : null;
 
-    const recentDpd = recentFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const priorDpd  = priorFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const recentDpdRate = recentFunded.length ? (recentDpd / recentFunded.length) * 100 : 0;
-    const priorDpdRate  = priorFunded.length  ? (priorDpd  / priorFunded.length)  * 100 : 0;
-    const dpdDelta = (recentDpdRate - priorDpdRate) * 100; // bps
+    const dpdDelta = recentFunded.length && priorFunded.length
+      ? (badRate(recentFunded) - badRate(priorFunded)) * 100 : null; // bps
 
-    return { totalVolume, avgSavings, apprRate, dpd60Rate, volDelta, savDelta, apprDelta, dpdDelta };
-  }, [loans]);
+    return { funded: funded.length, decided: decisioned.length,
+      totalVolume, avgSavings, apprRate, dpd60Rate, volDelta, savDelta, apprDelta, dpdDelta };
+  }, [loans, history]);
 
   // 12-week sparkline series + anomaly detection (±2σ)
-  const series = useMemo(() => buildKpiSeries(loans, 12), [loans]);
+  const series = useMemo(() => buildKpiSeries(history, 12), [history]);
   const anomalies = useMemo(() => ({
     volume:       detectAnomaly(series.volume),
     avgSavings:   detectAnomaly(series.avgSavings),
@@ -2727,7 +2866,6 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
     dpd60Rate:    detectAnomaly(series.dpd60Rate),
   }), [series]);
 
-  const fmtCur = (n) => '$' + (n/1e6).toFixed(1) + 'M';
   const fmtNum = (n) => n.toLocaleString('en-US');
   const deltaClass = (v, inverse=false) => {
     const positive = inverse ? v < 0 : v > 0;
@@ -2738,6 +2876,13 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
     if (Math.abs(v) < 0.5) return '―';
     return v > 0 ? '▲' : '▼';
   };
+  // fmt writes the size of the change; the sign goes in front of it
+  const renderDelta = (v, fmt, inverse) => v == null
+    ? <div className="kpi-delta flat">No prior week to compare</div>
+    : <div className={'kpi-delta ' + deltaClass(v, inverse)}>
+        <span className="arrow">{deltaArrow(v)}</span>
+        {(v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v))}
+      </div>;
 
   // For DPD, "up" is bad (rose); for the others, "up" is good (green).
   const renderAnomalyChip = (key) => {
@@ -2764,46 +2909,34 @@ function KpiStrip({ loans, isFiltered, filters, windowSel }) {
         <span className="anomaly-strip-lbl">⚠ Anomalies detected</span>
         {anomalyDescriptions.map((d, i) => (
           <span key={i} className="anomaly-strip-item">
-            <strong>{d.lbl}</strong> {d.a.dir === 'up' ? 'spiked' : 'dropped'} to {Math.abs(d.a.z).toFixed(1)}σ {d.a.dir === 'up' ? 'above' : 'below'} 12-wk norm
+            <strong>{d.lbl}</strong> this week is {Math.abs(d.a.z).toFixed(1)}σ {d.a.dir === 'up' ? 'above' : 'below'} its prior 11 weeks
           </span>
         ))}
       </div>
     )}
     <div className="kpi-grid fade-in" style={{animationDelay: '0.05s'}}>
-      <div className="kpi">
-        <div className="kpi-lbl">Funded Volume {isFiltered && <span style={{color:'var(--cyan)'}}>·</span>}</div>
-        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{fmtCur(stats.totalVolume)}</div>
-        <div className={'kpi-delta ' + deltaClass(stats.volDelta)}>
-          <span className="arrow">{deltaArrow(stats.volDelta)}</span>
-          {stats.volDelta > 0 ? '+' : ''}{stats.volDelta.toFixed(1)}% WoW
-        </div>
+      <div className={'kpi' + (stats.funded ? '' : ' no-data')}>
+        <div className="kpi-lbl">Funded Volume {renderAnomalyChip('volume')}</div>
+        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{fmtUsd(stats.totalVolume)}</div>
+        {renderDelta(stats.volDelta, v => v.toFixed(1) + '% WoW')}
         <Sparkline values={sparks.volume} color="#00d9f5" />
       </div>
-      <div className="kpi">
-        <div className="kpi-lbl">Avg Lifetime Savings</div>
-        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>${fmtNum(stats.avgSavings)}</div>
-        <div className={'kpi-delta ' + deltaClass(stats.savDelta)}>
-          <span className="arrow">{deltaArrow(stats.savDelta)}</span>
-          {stats.savDelta > 0 ? '+' : ''}${Math.round(stats.savDelta).toLocaleString()} vs prior
-        </div>
+      <div className={'kpi' + (stats.funded ? '' : ' no-data')}>
+        <div className="kpi-lbl">Avg Lifetime Savings {renderAnomalyChip('avgSavings')}</div>
+        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.funded ? '$' + fmtNum(stats.avgSavings) : '—'}</div>
+        {renderDelta(stats.savDelta, v => '$' + Math.round(v).toLocaleString() + ' WoW')}
         <Sparkline values={sparks.savings} color="#00f5a0" />
       </div>
-      <div className="kpi">
-        <div className="kpi-lbl">Approval Rate</div>
-        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.apprRate.toFixed(1)}%</div>
-        <div className={'kpi-delta ' + deltaClass(stats.apprDelta)}>
-          <span className="arrow">{deltaArrow(stats.apprDelta)}</span>
-          {stats.apprDelta > 0 ? '+' : ''}{stats.apprDelta.toFixed(1)} pts
-        </div>
+      <div className={'kpi' + (stats.decided ? '' : ' no-data')}>
+        <div className="kpi-lbl">Approval Rate {renderAnomalyChip('approvalRate')}</div>
+        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.decided ? stats.apprRate.toFixed(1) + '%' : '—'}</div>
+        {renderDelta(stats.apprDelta, v => v.toFixed(1) + ' pts WoW')}
         <Sparkline values={sparks.approval} color="#f5b800" />
       </div>
-      <div className="kpi">
-        <div className="kpi-lbl">60+ DPD Rate</div>
-        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.dpd60Rate.toFixed(2)}%</div>
-        <div className={'kpi-delta ' + deltaClass(stats.dpdDelta, true)}>
-          <span className="arrow">{deltaArrow(stats.dpdDelta)}</span>
-          {stats.dpdDelta > 0 ? '+' : ''}{Math.round(stats.dpdDelta)} bps WoW
-        </div>
+      <div className={'kpi' + (stats.funded ? '' : ' no-data')}>
+        <div className="kpi-lbl">60+ DPD Rate {renderAnomalyChip('dpd60Rate')}</div>
+        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.funded ? stats.dpd60Rate.toFixed(2) + '%' : '—'}</div>
+        {renderDelta(stats.dpdDelta, v => Math.round(v) + ' bps WoW', true)}
         <Sparkline values={sparks.dpd} color="#ff5577" />
       </div>
     </div>
@@ -2826,8 +2959,8 @@ function Funnel({ loans, filters, windowSel }) {
   const counts = useMemo(() => {
     const c = { Applied: 0, 'Soft Pull': 0, Underwriting: 0, Approved: 0, Funded: 0 };
     loans.forEach(l => {
-      if (l.stage === 'Declined') return;
-      const idx = STAGES.indexOf(l.stage);
+      // A decline is an underwriting decision, so the loan got that far
+      const idx = STAGES.indexOf(l.stage === 'Declined' ? 'Underwriting' : l.stage);
       for (let i = 0; i <= idx; i++) c[STAGES[i]]++;
     });
     return c;
@@ -2866,7 +2999,7 @@ function Funnel({ loans, filters, windowSel }) {
             </div>
             <div className="funnel-count mono">{count.toLocaleString()}</div>
             <div className={'funnel-drop ' + dropClass}>
-              {i === 0 ? '—' : (dropPct > 0 ? '−' + dropPct.toFixed(1) + '%' : '+' + Math.abs(dropPct).toFixed(1) + '%')}
+              {i === 0 || !prevCount ? '—' : (dropPct > 0 ? '−' : '') + dropPct.toFixed(1) + '%'}
             </div>
           </div>
         );
@@ -2881,22 +3014,39 @@ function Funnel({ loans, filters, windowSel }) {
   );
 }
 
-function InsightPanel({ loans, addFilter, isFiltered, filters, windowSel, openKeyModal, hasApiKey }) {
-  const partnerCStats = useMemo(() => {
-    const partnerC = loans.filter(l => l.channel === 'Partner C');
-    const partnerCFunded = partnerC.filter(l => l.stage === 'Funded');
-    const partnerCDelq = partnerCFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const partnerCDelqRate = partnerCFunded.length ? (partnerCDelq / partnerCFunded.length) * 100 : 0;
-    const otherFunded = loans.filter(l => l.channel !== 'Partner C' && l.stage === 'Funded');
-    const otherDelq = otherFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const otherDelqRate = otherFunded.length ? (otherDelq / otherFunded.length) * 100 : 0;
-    return {
-      partnerCDelqRate: partnerCDelqRate.toFixed(2),
-      otherDelqRate: otherDelqRate.toFixed(2),
-      multiplier: otherDelqRate > 0.01 ? (partnerCDelqRate / otherDelqRate).toFixed(1) : '—',
-      fundedCount: partnerCFunded.length,
-    };
-  }, [loans]);
+// The narrative is worked out from the loans on screen, so it can never
+// disagree with the KPIs beside it.
+function buildStory(loans, history) {
+  const funded = loans.filter(isFunded);
+  const bad = funded.filter(isBad);
+  const { recent, prior } = weekSplit(history.filter(isFunded));
+  const story = {
+    apps: loans.length, funded: funded.length, bad: bad.length, rate: badRate(funded),
+    wow: recent.length && prior.length ? (badRate(recent) - badRate(prior)) * 100 : null,
+    top: null,
+  };
+  const rows = CHANNELS.map(channel => {
+    const f = funded.filter(l => l.channel === channel);
+    return { channel, funded: f, bad: f.filter(isBad), rate: badRate(f) };
+  }).filter(r => r.funded.length >= 20 && r.bad.length);
+  if (!rows.length) return story;
+
+  const top = rows.reduce((a, b) => b.rate > a.rate ? b : a);
+  const rest = funded.filter(l => l.channel !== top.channel);
+  const byFico = FICO_BANDS.map(f => ({ f, n: top.bad.filter(l => l.fico === f).length }));
+  story.top = {
+    channel: top.channel, rate: top.rate, funded: top.funded.length, bad: top.bad.length,
+    exposure: top.bad.reduce((s, l) => s + l.balance, 0),
+    fico: byFico.reduce((a, b) => b.n > a.n ? b : a).f,
+    restRate: badRate(rest),
+    badShare: Math.round((top.bad.length / bad.length) * 100),
+    fundedShare: Math.round((top.funded.length / funded.length) * 100),
+  };
+  return story;
+}
+
+function InsightPanel({ loans, history, addFilter, isFiltered, filters, windowSel, openKeyModal, hasApiKey }) {
+  const story = useMemo(() => buildStory(loans, history), [loans, history]);
 
   const [analyzing, setAnalyzing] = useState(false);
   const [aiResponse, setAiResponse] = useState(null);
@@ -2906,7 +3056,10 @@ function InsightPanel({ loans, addFilter, isFiltered, filters, windowSel, openKe
 
   // Clear AI response when filters or window change — that snapshot is stale
   const filterKey = JSON.stringify(filters) + '|' + windowSel;
+  const latestKey = useRef(filterKey);
   useEffect(() => {
+    latestKey.current = filterKey;
+    setAnalyzing(false);
     setAiResponse(null);
     setAiError(null);
     setShowPrompt(false);
@@ -2928,9 +3081,9 @@ function InsightPanel({ loans, addFilter, isFiltered, filters, windowSel, openKe
       return {
         channel: ch,
         funded: chFunded.length,
-        dpdRate: chFunded.length ? (chDpd / chFunded.length * 100).toFixed(2) : '0.00'
+        dpdRate: chFunded.length ? (chDpd / chFunded.length * 100).toFixed(2) : 'n/a'
       };
-    }).sort((a, b) => parseFloat(b.dpdRate) - parseFloat(a.dpdRate));
+    }).sort((a, b) => (parseFloat(b.dpdRate) || 0) - (parseFloat(a.dpdRate) || 0));
 
     const filterDesc = isFiltered
       ? Object.entries(filters)
@@ -2967,7 +3120,8 @@ Return ONLY valid JSON, no prose, no markdown fences:
   };
 
   const handleReanalyze = async () => {
-    const apiKey = localStorage.getItem('refi_anthropic_key');
+    let apiKey = '';
+    try { apiKey = localStorage.getItem('refi_anthropic_key'); } catch (e) { /* storage blocked */ }
     if (!apiKey) {
       openKeyModal();
       return;
@@ -2976,6 +3130,7 @@ Return ONLY valid JSON, no prose, no markdown fences:
     setAiError(null);
     const prompt = buildPrompt();
     setLastPrompt(prompt);
+    const askedFor = filterKey; // an answer about an old filter must not show under a new one
     try {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
@@ -2986,8 +3141,9 @@ Return ONLY valid JSON, no prose, no markdown fences:
           'anthropic-dangerous-direct-browser-access': 'true',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 700,
+          model: AI_MODEL,
+          max_tokens: 4000, // covers the model's thinking as well as the short JSON answer
+          output_config: { effort: 'low' },
           messages: [{ role: 'user', content: prompt }],
         }),
       });
@@ -2996,17 +3152,20 @@ Return ONLY valid JSON, no prose, no markdown fences:
         throw new Error((errBody.error && errBody.error.message) || 'Request failed: HTTP ' + res.status);
       }
       const data = await res.json();
-      const text = (data.content && data.content[0] && data.content[0].text) || '';
+      if (data.stop_reason === 'refusal') throw new Error('Claude declined this request');
+      const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
       const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-      const parsed = JSON.parse(cleaned);
+      let parsed;
+      try { parsed = JSON.parse(cleaned); } catch (e) { throw new Error('The model did not return valid JSON. Try again.'); }
       if (!parsed.headline || !parsed.narrative) {
         throw new Error('Response missing required fields');
       }
-      setAiResponse(parsed);
+      if (latestKey.current !== askedFor) return;
+      setAiResponse({ headline: String(parsed.headline), narrative: String(parsed.narrative), recommendation: String(parsed.recommendation || 'None given') });
     } catch (e) {
-      setAiError(e.message || 'Unknown error');
+      if (latestKey.current === askedFor) setAiError(e.message || 'Unknown error');
     } finally {
-      setAnalyzing(false);
+      if (latestKey.current === askedFor) setAnalyzing(false);
     }
   };
 
@@ -3019,9 +3178,9 @@ Return ONLY valid JSON, no prose, no markdown fences:
 
   const renderPromptExpander = () => (
     <React.Fragment>
-      <div className="prompt-expander" onClick={() => setShowPrompt(!showPrompt)}>
+      <button className="prompt-expander" aria-expanded={showPrompt} onClick={() => setShowPrompt(!showPrompt)}>
         {showPrompt ? '⌃ Hide prompt' : '⌄ Show prompt sent to Claude'}
-      </div>
+      </button>
       {showPrompt && lastPrompt && <pre className="prompt-block">{lastPrompt}</pre>}
     </React.Fragment>
   );
@@ -3046,49 +3205,49 @@ Return ONLY valid JSON, no prose, no markdown fences:
     );
   }
 
-  // ---- Filtered cohort view (no AI yet) ----
-  if (isFiltered) {
-    return (
-      <div className="insight-panel fade-in" style={{animationDelay: '0.15s'}}>
-        <div className="insight-tag">Filtered cohort view</div>
-        <div className="insight-headline">
-          You're now looking at a <em>specific</em> slice of the portfolio.
-        </div>
-        <div className="insight-body">
-          The KPIs and funnel above have re-aggregated against your filters.
-          Click <strong>Analyze with Claude</strong> to generate a fresh narrative
-          and recommendation against this exact slice — KPIs, channel breakdown,
-          and active filters get sent as structured context.
-        </div>
-        {aiError && <div className="ai-error">⚠ {aiError}</div>}
-        {renderReanalyzeBtn('✦ Analyze this cohort with Claude')}
-        {lastPrompt && renderPromptExpander()}
-      </div>
+  // ---- Computed narrative (no AI yet) ----
+  const { top } = story;
+  const pct = v => v.toFixed(2) + '%';
+  let headline, body, rec;
+  if (!story.funded) {
+    headline = 'No funded loans in this slice yet.';
+    body = <React.Fragment>{story.apps.toLocaleString()} {story.apps === 1 ? 'application matches' : 'applications match'}, but none has funded, so there is no delinquency to read.</React.Fragment>;
+    rec = 'Widen the time window or remove a filter to bring funded loans back in.';
+  } else if (!story.bad) {
+    headline = 'Nothing here is 60+ days past due.';
+    body = <React.Fragment>All {story.funded.toLocaleString()} funded {story.funded === 1 ? 'loan is' : 'loans are'} under 60 DPD.{story.funded < 30 && ' That is a thin sample, so read it as early, not as safe.'}</React.Fragment>;
+    rec = story.funded < 30 ? 'Widen the window before drawing a conclusion.' : 'No action needed. Keep watching the 30+ DPD roll rate.';
+  } else if (top && top.restRate !== null && top.rate > top.restRate) {
+    headline = `${top.channel} funds ${top.fundedShare}% of loans but holds ${top.badShare}% of the 60+ DPD.`;
+    body = (
+      <React.Fragment>
+        <button className="channel-link" onClick={() => addFilter('channel', top.channel)}>{top.channel}</button>
+        {' '}has {top.bad} of its {top.funded} funded loans at 60+ DPD, a rate of <code>{pct(top.rate)}</code>.
+        {top.restRate > 0
+          ? <React.Fragment> That is <strong>{(top.rate / top.restRate).toFixed(1)}×</strong> the rest of the book (<code>{pct(top.restRate)}</code>).</React.Fragment>
+          : <React.Fragment> No other channel has any.</React.Fragment>}
+        {' '}Its largest group sits in the <strong>{top.fico}</strong> FICO band.
+        {story.wow !== null && Math.abs(story.wow) >= 1 && <React.Fragment> Across the slice, the rate is {story.wow > 0 ? 'up' : 'down'} {Math.round(Math.abs(story.wow))} bps on last week.</React.Fragment>}
+      </React.Fragment>
     );
+    rec = `Pull the ${top.bad} delinquent ${top.channel} ${top.bad === 1 ? 'loan' : 'loans'} for manual review, starting with ${top.fico} FICO. Together they hold ${fmtUsd(top.exposure)} in balance.`;
+  } else {
+    headline = `${story.bad} of ${story.funded.toLocaleString()} funded ${story.funded === 1 ? 'loan is' : 'loans are'} 60+ days past due.`;
+    body = <React.Fragment>That is a rate of <code>{pct(story.rate)}</code>. {isFiltered ? 'Compare it with the full book by clearing a filter.' : 'No single channel has enough funded loans in this window to blame.'}</React.Fragment>;
+    rec = 'Open the loan table below, sort by Status, and review these loans one by one.';
   }
 
-  // ---- Default canned narrative ----
   return (
     <div className="insight-panel fade-in" style={{animationDelay: '0.15s'}}>
-      <div className="insight-tag">What changed this week</div>
-      <div className="insight-headline">
-        60+ DPD is up 14 bps — and 74% of it is concentrated in one partner channel.
-      </div>
-      <div className="insight-body">
-        <span className="channel-link" onClick={() => addFilter('channel', 'Partner C')}>Partner C</span>
-        {' '}is showing a 60+ DPD rate of <code>{partnerCStats.partnerCDelqRate}%</code>,
-        roughly <strong>{partnerCStats.multiplier}×</strong> the rate of every other channel
-        combined (<code>{partnerCStats.otherDelqRate}%</code>). The pattern shows up almost entirely in the
-        first 30 days post-funding, which points to <strong>application-side quality</strong> rather than
-        servicing. Cohort drill-down isolates it further to <strong>700–739 FICO + Bachelor's</strong>.
-      </div>
+      <div className="insight-tag">{isFiltered ? 'Filtered cohort view' : 'What stands out'} · {windowSel}</div>
+      <div className="insight-headline">{headline}</div>
+      <div className="insight-body">{body}</div>
       <div className="insight-rec">
         <strong>Recommendation</strong>
-        Pause auto-approval threshold for Partner C × 700–739 FICO pending a manual review of the last
-        90 days of funded volume. Estimated avoidable loss exposure: ~$420K annualized.
+        {rec}
       </div>
-      {aiError && <div className="ai-error">⚠ {aiError}</div>}
-      {renderReanalyzeBtn('Re-analyze with Claude ✦')}
+      {aiError && <div className="ai-error" role="alert">⚠ {aiError}</div>}
+      {renderReanalyzeBtn(isFiltered ? '✦ Analyze this cohort with Claude' : 'Re-analyze with Claude ✦')}
       {lastPrompt && renderPromptExpander()}
     </div>
   );
@@ -3188,7 +3347,8 @@ function CohortHeatmap({ loans, filters, toggleFilter, windowSel, openDrill }) {
                     <td key={d}
                         className={'cohort-cell' + (active ? ' active-filter' : '') + anomalyClass}
                         style={{background: cell.total ? colorFor(rate) : 'var(--bg-2)'}}
-                        title={`${fico} × ${d} — Approval ${(rate*100).toFixed(1)}% on n=${cell.total}${anomalyTip}. Click to drill in · alt-click to filter.`}
+                        tabIndex={0} onKeyDown={onEnter(e => handleCellClick(fico, d, e))}
+                        title={`${fico} × ${d} — ${cell.total ? `Approval ${(rate*100).toFixed(1)}%` : 'No decisions'} on n=${cell.total}${anomalyTip}. Click to drill in · alt-click to filter.`}
                         onClick={(e) => handleCellClick(fico, d, e)}>
                       <span className="v">{cell.total ? (rate*100).toFixed(0) + '%' : '—'}</span>
                       <span className="n">n={cell.total}</span>
@@ -3222,28 +3382,42 @@ function CohortHeatmap({ loans, filters, toggleFilter, windowSel, openDrill }) {
           {showSql ? '⌃ Hide SQL' : '⌄ View SQL'}
         </button>
       </div>
-      {showSql && <SqlPanel sql={sqlLibrary.cohort(filters, windowSel)} />}
+      {showSql && <SqlPanel sql={sqlLibrary.cohort({ fico: [], degree: [], channel: filters.channel }, windowSel)} />}
     </div>
   );
 }
 
 function Calculator({ loans }) {
-  const [rate, setRate] = useState(7.85);
-  const [newRate, setNewRate] = useState(5.45);
-  const [balance, setBalance] = useState(58000);
-  const [term, setTerm] = useState(120);
+  // Kept as text, so a field can be cleared and retyped
+  const [form, setForm] = useState({ rate: '7.85', newRate: '5.45', balance: '58000', term: '120' });
+
+  const FIELDS = [
+    { k: 'rate',    label: 'Current Rate',  unit: '%',  step: 0.05, min: 0,    max: 40 },
+    { k: 'newRate', label: 'New Refi Rate', unit: '%',  step: 0.05, min: 0,    max: 40 },
+    { k: 'balance', label: 'Loan Balance',  unit: '$',  step: 1000, min: 1000, max: 1000000 },
+    { k: 'term',    label: 'Term (months)', unit: 'mo', step: 12,   min: 12,   max: 360, whole: true },
+  ];
+  const isValid = f => {
+    const v = Number(form[f.k]);
+    return form[f.k].trim() !== '' && v >= f.min && v <= f.max && (!f.whole || Number.isInteger(v));
+  };
+  const badField = FIELDS.find(f => !isValid(f));
+  const term = Number(form.term);
 
   const r = useMemo(() => {
+    if (badField) return null;
+    const [rate, newRate, balance] = [form.rate, form.newRate, form.balance].map(Number);
     const monthlyOrig = pmt(rate/100/12, term, balance);
     const monthlyRefi = pmt(newRate/100/12, term, balance);
-    const monthlySavings = Math.max(0, monthlyOrig - monthlyRefi);
-    const lifetimeSavings = monthlySavings * term;
+    const monthly = monthlyOrig - monthlyRefi; // below zero, the refi costs more
     return {
       monthlyOrig, monthlyRefi,
-      monthlySavings: Math.round(monthlySavings),
-      lifetimeSavings: Math.round(lifetimeSavings),
+      monthlySavings: Math.round(monthly),
+      lifetimeSavings: Math.round(monthly * term),
     };
-  }, [rate, newRate, balance, term]);
+  }, [form]);
+  const saves = !r || r.lifetimeSavings >= 0;
+  const usd = n => '$' + Math.abs(Math.round(n)).toLocaleString();
 
   const hist = useMemo(() => {
     const buckets = [
@@ -3262,15 +3436,16 @@ function Calculator({ loans }) {
     return { buckets, max };
   }, [loans]);
 
-  const yourBucketIdx = hist.buckets.findIndex(b =>
+  const yourBucketIdx = !r ? -1 : hist.buckets.findIndex(b =>
     r.lifetimeSavings >= b.min && r.lifetimeSavings < b.max);
   const pctile = useMemo(() => {
+    if (!r) return 0;
     const all = loans.filter(l => l.stage === 'Funded')
       .map(l => l.lifetimeSavings).sort((a,b) => a-b);
     if (all.length === 0) return 0;
     const below = all.filter(v => v < r.lifetimeSavings).length;
     return Math.round((below / all.length) * 100);
-  }, [loans, r.lifetimeSavings]);
+  }, [loans, r]);
 
   return (
     <div className="calc-grid fade-in" style={{animationDelay: '0.25s'}}>
@@ -3281,52 +3456,35 @@ function Calculator({ loans }) {
             Drop in your numbers — see where you fall in the portfolio.
           </div>
         </div>
-        <div className="input-grp">
-          <label>Current Rate</label>
-          <div className="suffix">
-            <input type="number" step="0.05" value={rate}
-              onChange={e => setRate(parseFloat(e.target.value) || 0)} />
-            <span className="unit">%</span>
+        {FIELDS.map(f => (
+          <div className="input-grp" key={f.k}>
+            <label htmlFor={'calc-' + f.k}>{f.label}</label>
+            <div className="suffix">
+              <input id={'calc-' + f.k} type="number" inputMode="decimal"
+                min={f.min} max={f.max} step={f.step} value={form[f.k]}
+                aria-invalid={!isValid(f)}
+                onChange={e => { const v = e.target.value; setForm(p => ({ ...p, [f.k]: v })); }} />
+              <span className="unit">{f.unit}</span>
+            </div>
           </div>
-        </div>
-        <div className="input-grp">
-          <label>New Refi Rate</label>
-          <div className="suffix">
-            <input type="number" step="0.05" value={newRate}
-              onChange={e => setNewRate(parseFloat(e.target.value) || 0)} />
-            <span className="unit">%</span>
-          </div>
-        </div>
-        <div className="input-grp">
-          <label>Loan Balance</label>
-          <div className="suffix">
-            <input type="number" step="1000" value={balance}
-              onChange={e => setBalance(parseFloat(e.target.value) || 0)} />
-            <span className="unit">$</span>
-          </div>
-        </div>
-        <div className="input-grp">
-          <label>Term (months)</label>
-          <div className="suffix">
-            <input type="number" step="12" value={term}
-              onChange={e => setTerm(parseInt(e.target.value) || 0)} />
-            <span className="unit">mo</span>
-          </div>
+        ))}
+        <div className="calc-msg" role="status">
+          {badField && `${badField.label}: enter ${badField.whole ? 'a whole number' : 'a value'} from ${badField.min.toLocaleString()} to ${badField.max.toLocaleString()}.`}
         </div>
       </div>
 
       <div className="calc-results">
         <div className="result-block">
-          <div className="result-lbl">Monthly Savings</div>
-          <div className="result-val">${r.monthlySavings.toLocaleString()}</div>
+          <div className="result-lbl">{saves ? 'Monthly Savings' : 'Extra Cost per Month'}</div>
+          <div className="result-val" style={saves ? null : {color: 'var(--rose)'}}>{r ? usd(r.monthlySavings) : '—'}</div>
           <div className="result-sub">
-            ${Math.round(r.monthlyOrig).toLocaleString()}/mo → ${Math.round(r.monthlyRefi).toLocaleString()}/mo
+            {r ? `${usd(r.monthlyOrig)}/mo → ${usd(r.monthlyRefi)}/mo` : 'Check the inputs to see a result'}
           </div>
         </div>
         <div className="result-block">
-          <div className="result-lbl">Lifetime Savings</div>
-          <div className="result-val lifetime">${r.lifetimeSavings.toLocaleString()}</div>
-          <div className="result-sub">Over the full {term}-month term</div>
+          <div className="result-lbl">{saves ? 'Lifetime Savings' : 'Extra Lifetime Cost'}</div>
+          <div className="result-val lifetime" style={saves ? null : {color: 'var(--rose)'}}>{r ? usd(r.lifetimeSavings) : '—'}</div>
+          <div className="result-sub">{r ? `Over the full ${term}-month term` : ''}</div>
         </div>
         <div className="result-block">
           <div className="result-lbl">Where you fit in the portfolio</div>
@@ -3343,8 +3501,9 @@ function Calculator({ loans }) {
             ))}
           </div>
           <div className="your-fit">
-            ▶ You'd land in the <strong style={{color: 'var(--amber)'}}>{pctile}th percentile</strong> of
-            funded borrowers by lifetime savings.
+            {!r ? null : r.lifetimeSavings === 0 ? 'Both rates cost the same, so there is nothing to save.' : !saves
+              ? 'The new rate is higher than the current one, so this refi costs the borrower money.'
+              : <React.Fragment>▶ You'd save more than <strong style={{color: 'var(--amber)'}}>{pctile}%</strong> of funded borrowers ({ordinal(pctile)} percentile by lifetime savings).</React.Fragment>}
           </div>
         </div>
       </div>
@@ -3381,10 +3540,29 @@ function SectionNav() {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  // Highlight the section being read
+  const [current, setCurrent] = useState('sec-overview');
+  useEffect(() => {
+    const onScroll = () => {
+      const passed = items.filter(it => {
+        const el = document.getElementById(it.id);
+        return el && el.getBoundingClientRect().top < 140;
+      });
+      setCurrent(passed.length ? passed[passed.length - 1].id : 'sec-overview');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const navRef = useRef(null);
+  useEffect(() => {
+    const nav = navRef.current, a = nav && nav.querySelector('.current');
+    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
+  }, [current]);
   return (
-    <nav className="section-nav">
+    <nav className="section-nav" ref={navRef} aria-label="Dashboard sections">
       {items.map(it => (
-        <a key={it.id} href={'#' + it.id} className="sn-item" onClick={(e) => handleClick(e, it.id)}>
+        <a key={it.id} href={'#' + it.id} className={'sn-item' + (current === it.id ? ' current' : '')} aria-current={current === it.id ? 'true' : undefined} onClick={(e) => handleClick(e, it.id)}>
           <span className="sn-num">{it.num}</span>{it.label}
         </a>
       ))}
@@ -3412,10 +3590,10 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
         apps_n: chLoans.length,
         funded_n: funded.length,
         funded_volume: funded.reduce((s, l) => s + l.balance, 0),
-        approval_rate_pct: decisioned.length ? (approved.length / decisioned.length) * 100 : 0,
-        dpd_60_rate_pct: funded.length ? (dpd / funded.length) * 100 : 0,
+        approval_rate_pct: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
+        dpd_60_rate_pct: funded.length ? (dpd / funded.length) * 100 : null,
         avg_lifetime_savings: funded.length
-          ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : 0,
+          ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
       };
     });
   }, [loans]);
@@ -3445,7 +3623,7 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
     const sorted = [...baseRows].sort((a, b) => {
       const va = a[sortKey], vb = b[sortKey];
       if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-      return sortDir === 'asc' ? va - vb : vb - va;
+      return sortDir === 'asc' ? (va ?? -1) - (vb ?? -1) : (vb ?? -1) - (va ?? -1);
     });
     return sorted;
   }, [baseRows, sortKey, sortDir]);
@@ -3476,6 +3654,8 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
               {cols.map(c => (
                 <th key={c.key}
                     className={(c.numeric ? 'numeric ' : '') + (sortKey === c.key ? 'sorted' : '')}
+                    aria-sort={sortKey === c.key ? (sortDir === 'desc' ? 'descending' : 'ascending') : undefined}
+                    tabIndex={0} onKeyDown={onEnter(() => handleSort(c.key))}
                     onClick={() => handleSort(c.key)}>
                   {c.label}
                   {sortKey === c.key && <span className="sort-arrow">{sortDir === 'desc' ? '▼' : '▲'}</span>}
@@ -3492,6 +3672,7 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
               const isTopRisk = riskRank[r.channel] === 1 && r.dpd_60_rate_pct > 0;
               return (
                 <tr key={r.channel} className={isActive ? 'row-active' : ''}
+                    tabIndex={0} onKeyDown={onEnter(() => toggleFilter('channel', r.channel, !isActive))}
                     onClick={() => toggleFilter('channel', r.channel, !isActive)}
                     title={isActive ? 'Click to remove filter' : 'Click to filter dashboard to ' + r.channel}>
                   <td>
@@ -3505,12 +3686,13 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
                   </td>
                   <td className="numeric">{r.apps_n.toLocaleString()}</td>
                   <td className="numeric">{r.funded_n.toLocaleString()}</td>
-                  <td className="numeric">${(r.funded_volume / 1e6).toFixed(2)}M</td>
-                  <td className="numeric">{r.approval_rate_pct.toFixed(1)}%</td>
+                  <td className="numeric">{fmtUsd(r.funded_volume, 2)}</td>
+                  <td className="numeric">{r.approval_rate_pct === null ? '—' : r.approval_rate_pct.toFixed(1) + '%'}</td>
                   <td className="numeric">
-                    <span className={'dpd-badge ' + dpdClass(r.dpd_60_rate_pct)}>
-                      {r.dpd_60_rate_pct.toFixed(2)}%
-                    </span>
+                    {r.dpd_60_rate_pct === null ? '—' :
+                      <span className={'dpd-badge ' + dpdClass(r.dpd_60_rate_pct)}>
+                        {r.dpd_60_rate_pct.toFixed(2)}%
+                      </span>}
                     {anomalies[r.channel] && (
                       <span className={'anomaly-chip ' + (anomalies[r.channel].direction === 'high' ? 'high-bad' : 'high-good')}
                         title={'Outlier vs other channels: ' + anomalies[r.channel].zscore.toFixed(1) + 'σ from mean (' + anomalies[r.channel].mean.toFixed(2) + '%)'}>
@@ -3518,7 +3700,7 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
                       </span>
                     )}
                   </td>
-                  <td className="numeric">${Math.round(r.avg_lifetime_savings).toLocaleString()}</td>
+                  <td className="numeric">{r.avg_lifetime_savings === null ? '—' : '$' + Math.round(r.avg_lifetime_savings).toLocaleString()}</td>
                 </tr>
               );
             })}
@@ -3533,7 +3715,7 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
           {showSql ? '⌃ Hide SQL' : '⌄ View SQL'}
         </button>
       </div>
-      {showSql && <SqlPanel sql={sqlLibrary.channelScorecard(filters, windowSel)} />}
+      {showSql && <SqlPanel sql={sqlLibrary.channelScorecard({ ...filters, channel: [] }, windowSel)} />}
     </div>
   );
 }
@@ -3559,7 +3741,8 @@ function VintageCurves({ loans, filters, windowSel }) {
           Cumulative <strong>60+ DPD rate</strong> across months on book, broken
           out by funding cohort. Newer cohorts haven't fully seasoned — watch the
           older curves for terminal risk and the slope of the newer ones for
-          early-warning signal.
+          early-warning signal. Each curve is modelled: a standard seasoning shape
+          scaled to the cohort's actual 60+ DPD rate today.
           {totalFunded < 30 && (
             <div style={{marginTop: 10, color: 'var(--amber)', fontSize: 12}}>
               ⚠ Thin sample under current filters (n={totalFunded}). Curves may be noisy.
@@ -3745,6 +3928,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
     <div className="panel">
       <div className="loan-table-toolbar">
         <input type="search" className="loan-search"
+          aria-label="Search loans"
           placeholder="Search id, fico, degree, channel, stage…"
           value={search} onChange={e => setSearch(e.target.value)} />
         <span style={{fontFamily:'JetBrains Mono, monospace', fontSize:11, color:'var(--ink-3)'}}>
@@ -3762,6 +3946,8 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
               {cols.map(c => (
                 <th key={c.k}
                     className={(c.n ? 'numeric ' : '') + (sortKey === c.k ? 'sorted' : '')}
+                    aria-sort={sortKey === c.k ? (sortDir === 'desc' ? 'descending' : 'ascending') : undefined}
+                    tabIndex={0} onKeyDown={onEnter(() => handleSort(c.k))}
                     onClick={() => handleSort(c.k)}>
                   {c.l}
                   {sortKey === c.k && <span style={{marginLeft: 5, fontSize: 9}}>{sortDir === 'asc' ? '▲' : '▼'}</span>}
@@ -3782,7 +3968,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
                 <td className="numeric">${l.monthlySavings.toLocaleString()}</td>
                 <td className="numeric">${l.lifetimeSavings.toLocaleString()}</td>
                 <td>
-                  <span className={'dpd-badge ' + (l.delinq === 'Current' ? 'low' : l.delinq === '30+ DPD' ? 'mid' : 'high')}>
+                  <span className={l.delinq === '—' ? '' : 'dpd-badge ' + (l.delinq === 'Current' ? 'low' : l.delinq === '30+ DPD' ? 'mid' : 'high')}>
                     {l.delinq}
                   </span>
                 </td>
@@ -3790,7 +3976,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
             ))}
             {pageRows.length === 0 && (
               <tr><td colSpan={cols.length} style={{textAlign:'center', padding:'40px 0', color:'var(--ink-3)'}}>
-                No loans match your search.
+                {search.trim() ? 'No loans match your search.' : 'No loans match the current filters.'}
               </td></tr>
             )}
           </tbody>
@@ -3805,13 +3991,13 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
           <strong>{sorted.length.toLocaleString()}</strong>
         </div>
         <div className="pager-btns">
-          <button className="pager-btn" disabled={safePage === 0} onClick={() => setPage(0)}>‹‹</button>
-          <button className="pager-btn" disabled={safePage === 0} onClick={() => setPage(p => Math.max(0, p - 1))}>‹</button>
+          <button className="pager-btn" disabled={safePage === 0} aria-label="First page" onClick={() => setPage(0)}>‹‹</button>
+          <button className="pager-btn" disabled={safePage === 0} aria-label="Previous page" onClick={() => setPage(p => Math.max(0, p - 1))}>‹</button>
           {pagerWindow().map(i => (
-            <button key={i} className={'pager-btn ' + (i === safePage ? 'active' : '')} onClick={() => setPage(i)}>{i + 1}</button>
+            <button key={i} className={'pager-btn ' + (i === safePage ? 'active' : '')} aria-label={'Page ' + (i + 1)} aria-current={i === safePage ? 'page' : undefined} onClick={() => setPage(i)}>{i + 1}</button>
           ))}
-          <button className="pager-btn" disabled={safePage >= totalPages - 1} onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}>›</button>
-          <button className="pager-btn" disabled={safePage >= totalPages - 1} onClick={() => setPage(totalPages - 1)}>››</button>
+          <button className="pager-btn" disabled={safePage >= totalPages - 1} aria-label="Next page" onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}>›</button>
+          <button className="pager-btn" disabled={safePage >= totalPages - 1} aria-label="Last page" onClick={() => setPage(totalPages - 1)}>››</button>
         </div>
       </div>
     </div>
@@ -3834,9 +4020,9 @@ function ScenarioSimulator({ loans }) {
       n: loans.length,
       fundedN: funded.length,
       volume: funded.reduce((s, l) => s + l.balance, 0),
-      apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : 0,
-      dpdRate: funded.length ? (dpdN / funded.length) * 100 : 0,
-      avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : 0,
+      apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
+      dpdRate: funded.length ? (dpdN / funded.length) * 100 : null,
+      avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
     };
   }, [loans]);
 
@@ -3862,19 +4048,21 @@ function ScenarioSimulator({ loans }) {
       : 0;
     const bumpEff = 1 + (bump / 0.25) * 0.05;
     const floorEff = Math.pow(0.85, floorIdx);
-    const adjDpd = Math.max(0, baseDpd * bumpEff * floorEff);
+    const adjDpd = sFunded.length ? Math.max(0, baseDpd * bumpEff * floorEff) : null;
 
     return {
       n: passed.length,
       fundedN: sFunded.length,
       volume,
-      apprRate: sDec.length ? (sAppr.length / sDec.length) * 100 : 0,
+      apprRate: sDec.length ? (sAppr.length / sDec.length) * 100 : null,
       dpdRate: adjDpd,
-      avgSavings: sFunded.length ? savings / sFunded.length : 0,
+      avgSavings: sFunded.length ? savings / sFunded.length : null,
     };
   }, [loans, floorIdx, bump]);
 
-  const fmtCur = (n) => '$' + (Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : (n / 1e3).toFixed(0) + 'K');
+  const fmtCur = (n) => fmtUsd(n, 2);
+  const fmtPct = (v, d) => v === null ? '—' : v.toFixed(d) + '%';
+  const diff = (a, b) => a === null || b === null ? null : a - b;
   const dCls = (v, inverse) => {
     if (Math.abs(v) < 0.005) return 'flat';
     return (inverse ? v < 0 : v > 0) ? 'up' : 'down';
@@ -3882,9 +4070,9 @@ function ScenarioSimulator({ loans }) {
   const arrow = (v) => Math.abs(v) < 0.005 ? '―' : (v > 0 ? '▲' : '▼');
 
   const dVol = scenario.volume - baseline.volume;
-  const dAppr = scenario.apprRate - baseline.apprRate;
-  const dDpd = scenario.dpdRate - baseline.dpdRate;
-  const dSav = scenario.avgSavings - baseline.avgSavings;
+  const dAppr = diff(scenario.apprRate, baseline.apprRate);
+  const dDpd = diff(scenario.dpdRate, baseline.dpdRate);
+  const dSav = diff(scenario.avgSavings, baseline.avgSavings);
 
   const floorLabel = ['660+ (all)', '700+', '740+', '780+'][floorIdx];
   const bumpLabel = (bump >= 0 ? '+' : '') + bump.toFixed(2) + '%';
@@ -3893,6 +4081,7 @@ function ScenarioSimulator({ loans }) {
     if (floorIdx === 0 && bump === 0) {
       return <span>Move either slider to model a policy change. Volume, approval, DPD, and avg savings re-compute against the same loan pool.</span>;
     }
+    if (!scenario.n) return <span>No application in this slice clears a <strong>{floorLabel}</strong> floor, so there is nothing left to fund.</span>;
     const tighter = floorIdx > 0 ? 'tightening to ' + floorLabel : null;
     const rateBump = Math.abs(bump) > 0.001 ? (bump > 0 ? 'bumping rate ' : 'cutting rate ') + Math.abs(bump).toFixed(2) + '%' : null;
     const lever = [tighter, rateBump].filter(Boolean).join(' and ');
@@ -3924,6 +4113,7 @@ function ScenarioSimulator({ loans }) {
           </div>
           <input type="range" className="sim-slider"
             min={0} max={3} step={1} value={floorIdx}
+            aria-label="Minimum FICO band" aria-valuetext={floorLabel}
             onChange={e => setFloorIdx(parseInt(e.target.value))} />
           <div className="sim-slider-tag">Drop applications below this band</div>
         </div>
@@ -3935,8 +4125,9 @@ function ScenarioSimulator({ loans }) {
           </div>
           <input type="range" className="sim-slider"
             min={-1.5} max={1.5} step={0.25} value={bump}
+            aria-label="Refi rate adjustment" aria-valuetext={bumpLabel}
             onChange={e => setBump(parseFloat(e.target.value))} />
-          <div className="sim-slider-tag">Add or subtract from offered refi APR</div>
+          <div className="sim-slider-tag">Add or subtract from offered refi APR (take-up held constant)</div>
         </div>
 
         <button className="reanalyze-btn" style={{marginTop: 8}}
@@ -3955,15 +4146,15 @@ function ScenarioSimulator({ loans }) {
           </div>
           <div className="sim-cell">
             <div className="sim-cell-lbl">Approval</div>
-            <div className="sim-cell-base">{baseline.apprRate.toFixed(1)}%</div>
-            <div className="sim-cell-sim">→ {scenario.apprRate.toFixed(1)}%</div>
-            <div className={'sim-cell-delta ' + dCls(dAppr)}>{arrow(dAppr)} {dAppr >= 0 ? '+' : ''}{dAppr.toFixed(1)}pts</div>
+            <div className="sim-cell-base">{fmtPct(baseline.apprRate, 1)}</div>
+            <div className="sim-cell-sim">→ {fmtPct(scenario.apprRate, 1)}</div>
+            <div className={'sim-cell-delta ' + dCls(dAppr)}>{dAppr === null ? '—' : `${arrow(dAppr)} ${dAppr >= 0 ? '+' : ''}${dAppr.toFixed(1)}pts`}</div>
           </div>
           <div className="sim-cell">
             <div className="sim-cell-lbl">60+ DPD (proj.)</div>
-            <div className="sim-cell-base">{baseline.dpdRate.toFixed(2)}%</div>
-            <div className="sim-cell-sim">→ {scenario.dpdRate.toFixed(2)}%</div>
-            <div className={'sim-cell-delta ' + dCls(dDpd, true)}>{arrow(dDpd)} {dDpd >= 0 ? '+' : ''}{dDpd.toFixed(2)}pts</div>
+            <div className="sim-cell-base">{fmtPct(baseline.dpdRate, 2)}</div>
+            <div className="sim-cell-sim">→ {fmtPct(scenario.dpdRate, 2)}</div>
+            <div className={'sim-cell-delta ' + dCls(dDpd, true)}>{dDpd === null ? '—' : `${arrow(dDpd)} ${dDpd >= 0 ? '+' : ''}${dDpd.toFixed(2)}pts`}</div>
           </div>
         </div>
 
@@ -4026,7 +4217,7 @@ function DecisionLog({ loans }) {
     return () => { mounted = false; clearInterval(interval); };
   }, [pool]);
 
-  const fmtTime = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const fmtTime = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 
   const rowFor = (l) => {
     if (l.stage === 'Funded')      return { cls: '', amt: '+$' + l.balance.toLocaleString(), msg: 'Funded · ' + l.degree + ' · ' + l.channel };
@@ -4036,12 +4227,12 @@ function DecisionLog({ loans }) {
   };
 
   return (
-    <div className="decision-log">
+    <div className="decision-log" tabIndex={0} role="group" aria-label="Decision feed">
       <div className="decision-log-header">
         <div style={{fontFamily:'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.15em', color: 'var(--ink-2)', textTransform: 'uppercase'}}>
           Decision feed
         </div>
-        <span className="live-pill"><span className="live-dot"></span> Live · streaming</span>
+        <span className="live-pill"><span className="live-dot"></span> Simulated stream</span>
       </div>
       {feed.map(l => {
         const r = rowFor(l);
@@ -4063,7 +4254,7 @@ function DecisionLog({ loans }) {
 // ============================================================
 function ComparePanel({ allLoans, filters }) {
   const compute = (windowDays) => {
-    const timed = allLoans.filter(l => l.daysAgo <= windowDays);
+    const timed = allLoans.filter(l => l.daysAgo < windowDays);
     const filt = applyFilters(timed, filters);
     const funded = filt.filter(l => l.stage === 'Funded');
     const decisioned = filt.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
@@ -4072,21 +4263,19 @@ function ComparePanel({ allLoans, filters }) {
     return {
       n: filt.length,
       volume: funded.reduce((s, l) => s + l.balance, 0),
-      avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : 0,
-      apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : 0,
-      dpdRate: funded.length ? (dpdN / funded.length) * 100 : 0,
+      avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
+      apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
+      dpdRate: funded.length ? (dpdN / funded.length) * 100 : null,
       fundedN: funded.length,
     };
   };
   const a = compute(7);
   const b = compute(30);
-  const fmtCur = (n) => '$' + (n / 1e6).toFixed(2) + 'M';
-  const fmtNum = (n) => Math.round(n).toLocaleString();
+  const fmtPct = (v, d) => v === null ? '—' : v.toFixed(d) + '%';
+  const vs30 = (x, y, d) => x === null || y === null ? 'not enough data' : (x >= y ? '+' : '−') + Math.abs(x - y).toFixed(d) + ' pts vs 30D';
 
   const expectedDaily7 = b.volume / 30 * 7;
-  const pacePct = expectedDaily7 > 0 ? ((a.volume - expectedDaily7) / expectedDaily7) * 100 : 0;
-  const apprDelta = a.apprRate - b.apprRate;
-  const dpdDelta  = a.dpdRate - b.dpdRate;
+  const pacePct = expectedDaily7 > 0 ? ((a.volume - expectedDaily7) / expectedDaily7) * 100 : null;
 
   const renderCol = (title, tag, tagCls, s) => (
     <div className="compare-col">
@@ -4096,10 +4285,10 @@ function ComparePanel({ allLoans, filters }) {
       </div>
       <div className="compare-kpi"><span className="lbl">Apps</span><span className="val">{s.n.toLocaleString()}</span></div>
       <div className="compare-kpi"><span className="lbl">Funded</span><span className="val">{s.fundedN.toLocaleString()}</span></div>
-      <div className="compare-kpi"><span className="lbl">Volume</span><span className="val">{fmtCur(s.volume)}</span></div>
-      <div className="compare-kpi"><span className="lbl">Avg Savings</span><span className="val">${fmtNum(s.avgSavings)}</span></div>
-      <div className="compare-kpi"><span className="lbl">Approval</span><span className="val">{s.apprRate.toFixed(1)}%</span></div>
-      <div className="compare-kpi"><span className="lbl">60+ DPD</span><span className="val">{s.dpdRate.toFixed(2)}%</span></div>
+      <div className="compare-kpi"><span className="lbl">Volume</span><span className="val">{fmtUsd(s.volume, 2)}</span></div>
+      <div className="compare-kpi"><span className="lbl">Avg Savings</span><span className="val">{s.avgSavings === null ? '—' : '$' + Math.round(s.avgSavings).toLocaleString()}</span></div>
+      <div className="compare-kpi"><span className="lbl">Approval</span><span className="val">{fmtPct(s.apprRate, 1)}</span></div>
+      <div className="compare-kpi"><span className="lbl">60+ DPD</span><span className="val">{fmtPct(s.dpdRate, 2)}</span></div>
     </div>
   );
 
@@ -4116,13 +4305,13 @@ function ComparePanel({ allLoans, filters }) {
       }}>
         <span className="anomaly-strip-lbl" style={{color: 'var(--cyan)'}}>▸ Pace check</span>
         <span className="anomaly-strip-item">
-          <strong>Funded volume</strong> running {pacePct >= 0 ? '+' : ''}{pacePct.toFixed(1)}% vs the 30-day daily pace
+          <strong>Funded volume</strong> {pacePct === null ? 'nothing funded in 30 days' : `running ${pacePct >= 0 ? '+' : '−'}${Math.abs(pacePct).toFixed(1)}% vs the 30-day daily pace`}
         </span>
         <span className="anomaly-strip-item">
-          <strong>Approval</strong> {apprDelta >= 0 ? '+' : ''}{apprDelta.toFixed(1)}pts WoW
+          <strong>Approval</strong> {vs30(a.apprRate, b.apprRate, 1)}
         </span>
         <span className="anomaly-strip-item">
-          <strong>60+ DPD</strong> {dpdDelta >= 0 ? '+' : ''}{dpdDelta.toFixed(2)}pts WoW
+          <strong>60+ DPD</strong> {vs30(a.dpdRate, b.dpdRate, 2)}
         </span>
       </div>
     </div>
@@ -4132,7 +4321,9 @@ function ComparePanel({ allLoans, filters }) {
 // ============================================================
 // COHORT DRILL-DOWN SLIDE-OVER
 // ============================================================
-function CohortDrillover({ cell, loans, onClose, addFilter }) {
+function CohortDrillover({ cell, loans, onClose, onFilter }) {
+  const dialogRef = useRef(null);
+  useDialogFocus(!!cell, dialogRef);
   useEffect(() => {
     if (!cell) return;
     const handler = (e) => { if (e.key === 'Escape') onClose(); };
@@ -4150,15 +4341,15 @@ function CohortDrillover({ cell, loans, onClose, addFilter }) {
   const decisioned = cellLoans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
   const approved = cellLoans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
   const funded = cellLoans.filter(l => l.stage === 'Funded');
-  const apprRate = decisioned.length ? (approved.length / decisioned.length) * 100 : 0;
+  const apprRate = decisioned.length ? (approved.length / decisioned.length) * 100 : null;
   const fundedVol = funded.reduce((s, l) => s + l.balance, 0);
   const dpdN = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-  const dpdRate = funded.length ? (dpdN / funded.length) * 100 : 0;
+  const dpdRate = funded.length ? (dpdN / funded.length) * 100 : null;
 
   return (
     <React.Fragment>
       <div className="drawer-backdrop" onClick={onClose}></div>
-      <div className="drawer">
+      <div className="drawer" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Cohort ${cell.fico} × ${cell.degree}`}>
         <div className="drawer-head">
           <div>
             <h3>{cell.fico} × {cell.degree}</h3>
@@ -4167,14 +4358,14 @@ function CohortDrillover({ cell, loans, onClose, addFilter }) {
           <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
         </div>
         <div className="drawer-body">
-          <div style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap: 1, background:'var(--line)', border:'1px solid var(--line)', borderRadius: 6, overflow:'hidden', marginBottom: 18}}>
+          <div className="drill-kpis" style={{display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap: 1, background:'var(--line)', border:'1px solid var(--line)', borderRadius: 6, overflow:'hidden', marginBottom: 18}}>
             <div className="kpi" style={{padding: '14px 16px'}}>
               <div className="kpi-lbl">Approval</div>
-              <div className="kpi-val" style={{fontSize: 20, color: 'var(--cyan)'}}>{apprRate.toFixed(1)}%</div>
+              <div className="kpi-val" style={{fontSize: 20, color: 'var(--cyan)'}}>{apprRate === null ? '—' : apprRate.toFixed(1) + '%'}</div>
             </div>
             <div className="kpi" style={{padding: '14px 16px'}}>
               <div className="kpi-lbl">Funded vol</div>
-              <div className="kpi-val" style={{fontSize: 20, color: 'var(--green)'}}>${(fundedVol/1e6).toFixed(2)}M</div>
+              <div className="kpi-val" style={{fontSize: 20, color: 'var(--green)'}}>{fmtUsd(fundedVol, 2)}</div>
             </div>
             <div className="kpi" style={{padding: '14px 16px'}}>
               <div className="kpi-lbl">Funded N</div>
@@ -4182,7 +4373,7 @@ function CohortDrillover({ cell, loans, onClose, addFilter }) {
             </div>
             <div className="kpi" style={{padding: '14px 16px'}}>
               <div className="kpi-lbl">60+ DPD</div>
-              <div className="kpi-val" style={{fontSize: 20, color: dpdRate > 5 ? 'var(--rose)' : 'var(--ink-0)'}}>{dpdRate.toFixed(2)}%</div>
+              <div className="kpi-val" style={{fontSize: 20, color: dpdRate > 5 ? 'var(--rose)' : 'var(--ink-0)'}}>{dpdRate === null ? '—' : dpdRate.toFixed(2) + '%'}</div>
             </div>
           </div>
           <LoanTable loans={cellLoans} pageSize={10}
@@ -4191,8 +4382,7 @@ function CohortDrillover({ cell, loans, onClose, addFilter }) {
         <div className="drawer-footer">
           <button className="btn-secondary" onClick={onClose}>Close</button>
           <button className="btn-primary" onClick={() => {
-            addFilter('fico', cell.fico);
-            addFilter('degree', cell.degree);
+            onFilter(cell);
             onClose();
           }}>Filter dashboard to this cohort →</button>
         </div>
@@ -4205,6 +4395,8 @@ function CohortDrillover({ cell, loans, onClose, addFilter }) {
 // HOW I BUILT THIS DRAWER
 // ============================================================
 function HowIBuiltDrawer({ open, onClose }) {
+  const dialogRef = useRef(null);
+  useDialogFocus(open, dialogRef);
   const [tab, setTab] = useState('data');
 
   useEffect(() => {
@@ -4252,7 +4444,7 @@ Return ONLY valid JSON:
   return (
     <React.Fragment>
       <div className="drawer-backdrop" onClick={onClose}></div>
-      <div className="drawer">
+      <div className="drawer" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="How I built this">
         <div className="drawer-head">
           <div>
             <h3>How I built this</h3>
@@ -4301,7 +4493,7 @@ Return ONLY valid JSON:
             <React.Fragment>
               <div className="build-section">
                 <h4>Production translation</h4>
-                <p>Every panel ships a <code>View SQL</code> button. Each query is auto-rewritten against the active filters and time window — copy/paste into Snowflake against <code>refi.loan_applications</code> and you'll get matching numbers.</p>
+                <p>Every panel ships a <code>View SQL</code> button. Each query is auto-rewritten against the active filters and time window — copy/paste into Snowflake against <code>refi.loan_applications</code> to run the same logic on a table with this schema.</p>
               </div>
               <div className="build-section">
                 <h4>Pattern: one query per panel</h4>
@@ -4309,7 +4501,7 @@ Return ONLY valid JSON:
                 <div className="schema-block">{`WITH base AS (
   SELECT *
   FROM refi.loan_applications
-  WHERE app_date >= DATEADD('day', -<window>, CURRENT_DATE())
+  WHERE app_date > DATEADD('day', -<window>, CURRENT_DATE())
     AND fico_band IN (<active fico filters>)
 )
 SELECT
@@ -4331,7 +4523,7 @@ FROM base;`}</div>
             <React.Fragment>
               <div className="build-section">
                 <h4>Live AI re-analysis</h4>
-                <p>The Insight panel ships the current portfolio snapshot (KPIs, channel breakdown, active filters) to Claude (<code>claude-sonnet-4</code>) and asks for a one-line headline + 2-3 sentence narrative + a recommendation, returned as JSON.</p>
+                <p>The Insight panel ships the current portfolio snapshot (KPIs, channel breakdown, active filters) to Claude (<code>{AI_MODEL}</code>) and asks for a one-line headline + 2-3 sentence narrative + a recommendation, returned as JSON.</p>
               </div>
               <div className="build-section">
                 <h4>Prompt template</h4>
@@ -4347,7 +4539,7 @@ FROM base;`}</div>
             <React.Fragment>
               <div className="build-section">
                 <h4>Single-file React</h4>
-                <p>The whole demo is one HTML file: React 18 + Recharts loaded from CDN, Babel standalone for in-browser JSX. No build step, no bundler — drag-and-drop deployment to anywhere that can serve static HTML. The whole thing ships in &lt;100KB unminified.</p>
+                <p>The whole demo is one HTML file: React 18, Recharts and Babel standalone (for in-browser JSX) are served from the same site. No build step, no bundler — it runs anywhere that can serve static files.</p>
               </div>
               <div className="build-section">
                 <h4>State management</h4>
@@ -4360,7 +4552,7 @@ FROM base;`}</div>
               <div className="build-section">
                 <h4>Polish layer</h4>
                 <ul>
-                  <li>Sparklines + ±2σ anomaly chips on every KPI</li>
+                  <li>Sparklines + ±2σ anomaly chips on the KPIs</li>
                   <li>Click-to-filter cohort heatmap with slide-over drill-down</li>
                   <li>A/B scenario simulator for FICO floor + rate bumps</li>
                   <li>Saveable views via URL hash</li>
@@ -4389,7 +4581,7 @@ FROM base;`}</div>
 // ============================================================
 // Step-by-step tour explaining every feature on the page: what it does,
 // what the underlying data represents, and how to interact. Triggered by
-// the header's "? Tour" button or auto-opened on a user's first visit.
+// the header's "? Tour" button or the first-visit invitation.
 const TOUR_STEPS = [
   {
     target: null,
@@ -4404,8 +4596,8 @@ const TOUR_STEPS = [
     tag: 'Time window',
     title: 'Rolling time window',
     what: 'Toggle the analysis window across the last <strong>7 / 30 / 90 days</strong>. Every KPI, funnel, cohort cell, channel row, and chart re-aggregates against this window.',
-    data: 'Each loan carries an <code>appDate</code> and <code>daysAgo</code> field. The window is a simple <code>daysAgo &lt;= N</code> filter applied before any other slicing.',
-    tryIt: 'Click <strong>7D</strong> to see only the last week. The KPI sparklines compress, and the funnel re-counts off the smaller pool.',
+    data: 'Each loan carries an <code>appDate</code> and <code>daysAgo</code> field. The window is a simple <code>daysAgo &lt; N</code> filter applied before any other slicing.',
+    tryIt: 'Click <strong>7D</strong> to see only the last week. The KPI sparklines switch to daily points, and the funnel re-counts off the smaller pool.',
   },
   {
     target: '.kpi-grid',
@@ -4413,14 +4605,14 @@ const TOUR_STEPS = [
     title: 'Top-line portfolio health',
     what: 'Four headline metrics: <strong>Funded Volume</strong>, <strong>Approval Rate</strong>, <strong>60+ DPD Rate</strong>, and <strong>Avg Lifetime Savings</strong>.',
     data: 'Volume = sum of <code>balance</code> on Funded loans. Approval = (Approved + Funded) ÷ all decisioned apps. 60+ DPD = share of funded loans with delinquency ≥ 60 days. Lifetime Savings = monthly savings × term, averaged across funded loans.',
-    tryIt: 'Sparklines show 14 buckets across the active window. <code>⚡</code> chips flag any KPI that is <strong>±2σ</strong> from the prior baseline — fast outlier scan.',
+    tryIt: 'Sparklines split the active window into up to 14 buckets. A <code>⚡</code> chip appears on any KPI whose latest week is <strong>±2σ</strong> from the 11 weeks before it.',
   },
   {
     target: '#sec-funnel .panel',
     tag: '01 · Funnel',
     title: 'Application funnel — stage drop-off',
     what: 'Conversion from <strong>Applied → Soft Pull → Underwriting → Approved → Funded</strong>, with the % drop at each step.',
-    data: 'Each loan is bucketed by its current <code>stage</code>. Loans count cumulatively into every prior stage they passed through, so the funnel is monotone-decreasing.',
+    data: 'Each loan is bucketed by its current <code>stage</code>. Loans count cumulatively into every prior stage they passed through, so the funnel only ever narrows. Declined loans count up to Underwriting, where the decision was made.',
     tryIt: 'Bars turn <strong>amber</strong> when a stage loses more than 30% — that is the lever where most candidates fall out. <code>View SQL</code> reveals the equivalent query against the underlying schema.',
   },
   {
@@ -4428,7 +4620,7 @@ const TOUR_STEPS = [
     tag: '01 · Insight',
     title: 'Narrative insight + AI re-analysis',
     what: 'Plain-English interpretation of the current funnel and KPIs — what changed, where the risk is concentrated, and a recommended action with rough $ impact.',
-    data: 'The default narrative is hand-authored against the synthetic distribution. Add an <strong>Anthropic API key</strong> (button up top) and the panel sends a structured snapshot — KPIs + per-channel DPD + active filters — to <code>claude-sonnet-4</code> for a fresh, filter-aware narrative.',
+    data: 'The default narrative is computed from the loans on screen. Add an <strong>Anthropic API key</strong> (button up top) and the panel sends a structured snapshot — KPIs + per-channel DPD + active filters — to <code>claude-sonnet-5-6</code> for a fresh, filter-aware narrative.',
     tryIt: 'Click <strong>Show prompt sent to Claude</strong> after running the AI to inspect the exact request. Filtering the dashboard invalidates the AI snapshot and prompts a re-analysis.',
   },
   {
@@ -4436,8 +4628,8 @@ const TOUR_STEPS = [
     tag: '01 · Live feed',
     title: 'Live underwriting decisions',
     what: 'A simulated stream of decision events — <strong>Approved · Declined · Referred</strong> — to convey the operational tempo behind the aggregate metrics.',
-    data: 'Rows are sampled from the loan dataset (skipping pre-decision stages) and timestamped on a 2-second cadence. Each entry carries the loan ID, action, FICO band, and balance.',
-    tryIt: 'New rows fade in at the top in cyan. The feed pauses if you scroll inside it; it resumes when you scroll back to the bottom.',
+    data: 'Rows are sampled from the loan dataset (skipping pre-decision stages) and stamped with the current time, about one every three seconds. Each entry carries the loan ID, action, FICO band, and balance.',
+    tryIt: 'Watch the newest row arrive at the top. The feed follows the time window, not the filters.',
   },
   {
     target: '#sec-cohort .panel',
@@ -4445,7 +4637,7 @@ const TOUR_STEPS = [
     title: 'Approval by FICO × Degree',
     what: 'A 4×6 heatmap of <strong>approval rate by FICO band (rows) × Degree type (columns)</strong>. Color goes red → amber → green; cell value shows % approved on n applications.',
     data: 'For each cell: <code>approved / total decisioned</code>, where decisioned = anything past Soft Pull. Cells with n ≥ 10 are scored for ±2σ outliers vs. the cohort mean — outliers get a green/red outline + corner dot.',
-    tryIt: '<strong>Click</strong> a cell to slide open a drill-over with the underlying loans. <strong>Alt+Click</strong> to filter the entire dashboard to that FICO × Degree slice.',
+    tryIt: '<strong>Click</strong> a cell to slide open a drill-over with the underlying loans. <strong>Alt+Click</strong> to filter the entire dashboard to that FICO × Degree slice. A channel filter re-colors the whole grid.',
   },
   {
     target: '#sec-channels .panel',
@@ -4460,7 +4652,7 @@ const TOUR_STEPS = [
     tag: '04 · Vintage',
     title: 'Vintage curves — risk seasoning',
     what: 'Cumulative <strong>60+ DPD rate</strong> across <strong>Months on Book (MOB)</strong>, broken out by funding cohort. The classic credit vintage chart: are newer cohorts going bad faster than older ones?',
-    data: 'Each cohort = a calendar month of funded loans. For each MOB, we report the cumulative share of that cohort that has ever hit 60+ DPD. Fully-seasoned older cohorts on the right show terminal risk; newer cohorts (steep early slope) give early-warning signal.',
+    data: 'Each cohort is a 2–4 week band of funded loans. Its curve is modelled: a standard seasoning shape scaled to the share of the cohort that is 60+ DPD today, and cut off at the age of the cohort.',
     tryIt: 'The right-side stat panel calls out the <strong>Peak risk cohort</strong>, total funded loans across cohorts, and the most-seasoned cohort. Filter the dashboard to a channel or FICO band to see how vintage shifts.',
   },
   {
@@ -4492,7 +4684,7 @@ const TOUR_STEPS = [
     tag: 'Tools',
     title: 'Header tools — share, compare, export',
     what: 'Quick access to the page\'s utility actions: <strong>How I built this</strong>, <strong>Compare</strong>, <strong>CSV</strong>, <strong>PDF</strong>, and the <strong>API key</strong> manager.',
-    data: '<strong>Compare</strong> renders the last 7 days vs. the prior 7 days side-by-side. <strong>CSV</strong> exports the current filtered loans. <strong>PDF</strong> prints a clean print-stylesheet version. <strong>API key</strong> stores your Anthropic key in <code>localStorage</code> to enable AI insights — never sent anywhere except api.anthropic.com.',
+    data: '<strong>Compare</strong> puts the last 7 days next to the trailing 30. <strong>CSV</strong> exports the current filtered loans. <strong>PDF</strong> prints a clean print-stylesheet version. <strong>API key</strong> stores your Anthropic key in <code>localStorage</code> to enable AI insights — never sent anywhere except api.anthropic.com.',
     tryIt: 'Active filters and the time window are encoded into the URL hash, so any view is shareable by copying the link. Reopen this tour anytime with the <code>? Tour</code> button.',
   },
 ];
@@ -4502,6 +4694,7 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
   const [pos, setPos] = useState(null);
   const [tipPos, setTipPos] = useState(null);
   const tipRef = useRef(null);
+  useDialogFocus(open, tipRef);
 
   useEffect(() => { if (open) setStep(0); }, [open]);
 
@@ -4522,7 +4715,8 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
       setTipPos(null);
       return;
     }
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // a section taller than the screen starts at its top
+    el.scrollIntoView({ behavior: 'smooth', block: el.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center' });
     const measure = () => {
       const r = el.getBoundingClientRect();
       const pad = 8;
@@ -4537,7 +4731,7 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
       // Tooltip placement: prefer below, then above, then right, then center.
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const tipW = Math.min(420, vw - 24);
+      const tipW = (tipRef.current && tipRef.current.offsetWidth) || Math.min(440, vw - 24);
       const tipH = (tipRef.current && tipRef.current.offsetHeight) || 320;
       const margin = 18;
       let top, left, placement = 'below';
@@ -4582,7 +4776,7 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
     if (!open) return;
     const handler = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); onClose(); }
-      else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+      else if (e.key === 'ArrowRight' || (e.key === 'Enter' && !e.target.closest('button'))) { // Enter on a button presses it
         e.preventDefault();
         setStep(s => Math.min(TOUR_STEPS.length - 1, s + 1));
       }
@@ -4618,6 +4812,7 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
         }} />
       )}
       <div ref={tipRef}
+           tabIndex={-1} role="dialog" aria-modal="true" aria-label="Guided tour"
            className={'walk-tooltip' + (isCenter ? ' center' : '')}
            style={tipStyle}>
         <div className="walk-tip-head">
@@ -4683,7 +4878,8 @@ function App() {
   const [showHibt, setShowHibt] = useState(false);
   const [drillCell, setDrillCell] = useState(null);
   const [showTour, setShowTour] = useState(false);
-  const [apiKey, setApiKey] = useState(() => localStorage.getItem('refi_anthropic_key') || '');
+  const [apiKey, setApiKey] = useState(() => { try { return localStorage.getItem('refi_anthropic_key') || ''; } catch (e) { return ''; } });
+  const [showInvite, setShowInvite] = useState(false);
 
   const allLoans = useMemo(() => generateLoans(5000), []);
 
@@ -4694,22 +4890,30 @@ function App() {
     return () => clearTimeout(t);
   }, []);
 
-  // Auto-open the guided tour on a user's first visit. The flag persists in
-  // localStorage so we never re-prompt; the header "? Tour" button reopens it.
+  // Invite first-time visitors to the tour without covering the page. Taking it
+  // or dismissing it is remembered; the header "? Tour" button is always there.
   useEffect(() => {
     if (loading) return;
     try {
       if (!localStorage.getItem('refi_tour_seen')) {
-        const t = setTimeout(() => setShowTour(true), 600);
+        const t = setTimeout(() => setShowInvite(true), 1200);
         return () => clearTimeout(t);
       }
-    } catch (e) { /* localStorage may be blocked — silently skip autoshow */ }
+    } catch (e) { /* localStorage may be blocked — silently skip the invitation */ }
   }, [loading]);
 
-  const closeTour = () => {
-    setShowTour(false);
+  const dismissInvite = () => {
+    setShowInvite(false);
     try { localStorage.setItem('refi_tour_seen', '1'); } catch (e) {}
   };
+  const openTour = () => { dismissInvite(); setShowTour(true); };
+
+  // A link to one section (#sec-cohort) lands before React has drawn it
+  const [linkedSection] = useState(() => window.location.hash.slice(1));
+  useEffect(() => {
+    const el = !loading && linkedSection.startsWith('sec-') && document.getElementById(linkedSection);
+    if (el) el.scrollIntoView();
+  }, [loading]);
 
   // Sync state → URL hash so views are shareable / bookmarkable
   const hashWriteGuardRef = useRef(false);
@@ -4730,7 +4934,7 @@ function App() {
   // Listen for back/forward hash changes
   useEffect(() => {
     const handler = () => {
-      if (hashWriteGuardRef.current) return;
+      if (hashWriteGuardRef.current || window.location.hash.startsWith('#sec-')) return;
       const s = decodeHash();
       setWindowSel(s.window);
       setFilters(s.filters);
@@ -4742,13 +4946,22 @@ function App() {
 
   const timedLoans = useMemo(() => {
     const cutoff = windowSel === '7D' ? 7 : windowSel === '30D' ? 30 : 90;
-    return allLoans.filter(l => l.daysAgo <= cutoff);
+    return allLoans.filter(l => l.daysAgo < cutoff);
   }, [allLoans, windowSel]);
 
   const filteredLoans = useMemo(
     () => applyFilters(timedLoans, filters),
     [timedLoans, filters]
   );
+
+  // Filtered but not cut to the window: week-over-week and the 12-week baseline need it
+  const history12w = useMemo(() => applyFilters(allLoans, filters), [allLoans, filters]);
+  // A panel that lists every value of a dimension leaves that dimension's own
+  // filter out, otherwise the rows not picked would all read zero.
+  const heatmapLoans = useMemo(
+    () => applyFilters(timedLoans, { fico: [], degree: [], channel: filters.channel }), [timedLoans, filters.channel]);
+  const scorecardLoans = useMemo(
+    () => applyFilters(timedLoans, { ...filters, channel: [] }), [timedLoans, filters.fico, filters.degree]);
 
   const isFiltered = totalFilterCount(filters) > 0;
   const hasApiKey = !!apiKey;
@@ -4770,11 +4983,11 @@ function App() {
   const clearFilters = () => setFilters({ fico: [], degree: [], channel: [] });
 
   const handleSaveKey = (k) => {
-    localStorage.setItem('refi_anthropic_key', k);
+    try { localStorage.setItem('refi_anthropic_key', k); } catch (e) { return; }
     setApiKey(k);
   };
   const handleClearKey = () => {
-    localStorage.removeItem('refi_anthropic_key');
+    try { localStorage.removeItem('refi_anthropic_key'); } catch (e) {}
     setApiKey('');
   };
 
@@ -4786,7 +4999,7 @@ function App() {
   if (loading) return <LoadingSkeleton />;
 
   return (
-    <div className="app">
+    <main className="app">
       <Header
         window={windowSel} setWindow={setWindowSel}
         openKeyModal={() => setShowKeyModal(true)}
@@ -4794,7 +5007,7 @@ function App() {
         compareMode={compareMode} setCompareMode={setCompareMode}
         openHibt={() => setShowHibt(true)}
         exportAll={handleExportAll}
-        openTour={() => setShowTour(true)}
+        openTour={openTour}
       />
 
       <SectionNav />
@@ -4812,13 +5025,13 @@ function App() {
       {compareMode ? (
         <ComparePanel allLoans={allLoans} filters={filters} />
       ) : (
-        <KpiStrip loans={filteredLoans} isFiltered={isFiltered}
+        <KpiStrip loans={filteredLoans} history={history12w} isFiltered={isFiltered}
           filters={filters} windowSel={windowSel} />
       )}
 
       <div className="section" id="sec-funnel">
         <div className="section-head">
-          <div className="section-title"><span className="num">01</span>Application Funnel</div>
+          <h2 className="section-title"><span className="num">01</span>Application Funnel</h2>
           <div className="section-meta">
             {filteredLoans.length.toLocaleString()} apps · {windowSel}
             {isFiltered && <span style={{color:'var(--cyan)', marginLeft: 8}}>· filtered</span>}
@@ -4828,6 +5041,7 @@ function App() {
           <Funnel loans={filteredLoans} filters={filters} windowSel={windowSel} />
           <InsightPanel
             loans={filteredLoans}
+            history={history12w}
             addFilter={addFilter}
             isFiltered={isFiltered}
             filters={filters}
@@ -4843,26 +5057,26 @@ function App() {
 
       <div className="section" id="sec-cohort">
         <div className="section-head">
-          <div className="section-title"><span className="num">02</span>Cohort Approval Heatmap</div>
+          <h2 className="section-title"><span className="num">02</span>Cohort Approval Heatmap</h2>
           <div className="section-meta">FICO band × Degree type · click to drill</div>
         </div>
-        <CohortHeatmap loans={timedLoans} filters={filters}
+        <CohortHeatmap loans={heatmapLoans} filters={filters}
           toggleFilter={toggleFilter} windowSel={windowSel}
           openDrill={setDrillCell} />
       </div>
 
       <div className="section" id="sec-channels">
         <div className="section-head">
-          <div className="section-title"><span className="num">03</span>Channel Scorecard</div>
+          <h2 className="section-title"><span className="num">03</span>Channel Scorecard</h2>
           <div className="section-meta">Sortable · click row to filter</div>
         </div>
-        <ChannelScorecard loans={filteredLoans} filters={filters}
+        <ChannelScorecard loans={scorecardLoans} filters={filters}
           toggleFilter={toggleFilter} windowSel={windowSel} />
       </div>
 
       <div className="section" id="sec-vintage">
         <div className="section-head">
-          <div className="section-title"><span className="num">04</span>Vintage Curves</div>
+          <h2 className="section-title"><span className="num">04</span>Vintage Curves</h2>
           <div className="section-meta">Cumulative 60+ DPD · cohort × MOB</div>
         </div>
         <VintageCurves loans={filteredLoans} filters={filters} windowSel={windowSel} />
@@ -4870,7 +5084,7 @@ function App() {
 
       <div className="section" id="sec-simulator">
         <div className="section-head">
-          <div className="section-title"><span className="num">05</span>A/B Scenario Simulator</div>
+          <h2 className="section-title"><span className="num">05</span>A/B Scenario Simulator</h2>
           <div className="section-meta">Model FICO floor + rate bump</div>
         </div>
         <ScenarioSimulator loans={filteredLoans} />
@@ -4878,7 +5092,7 @@ function App() {
 
       <div className="section" id="sec-loans">
         <div className="section-head">
-          <div className="section-title"><span className="num">06</span>Loan-Level Detail</div>
+          <h2 className="section-title"><span className="num">06</span>Loan-Level Detail</h2>
           <div className="section-meta">{filteredLoans.length.toLocaleString()} loans · sortable · searchable</div>
         </div>
         <LoanTable loans={filteredLoans} pageSize={15}
@@ -4887,7 +5101,7 @@ function App() {
 
       <div className="section" id="sec-calculator">
         <div className="section-head">
-          <div className="section-title"><span className="num">07</span>Borrower Savings Calculator</div>
+          <h2 className="section-title"><span className="num">07</span>Borrower Savings Calculator</h2>
           <div className="section-meta">Live · interactive</div>
         </div>
         <Calculator loans={allLoans} />
@@ -4903,18 +5117,27 @@ function App() {
         onClear={handleClearKey}
       />
 
-      <CohortDrillover cell={drillCell} loans={timedLoans}
+      <CohortDrillover cell={drillCell} loans={heatmapLoans}
         onClose={() => setDrillCell(null)}
-        addFilter={addFilter} />
+        onFilter={cell => setFilters(prev => ({ ...prev, fico: [cell.fico], degree: [cell.degree] }))} />
 
       <HowIBuiltDrawer open={showHibt} onClose={() => setShowHibt(false)} />
 
-      <FeatureTour open={showTour} onClose={closeTour} />
-    </div>
+      <FeatureTour open={showTour} onClose={() => setShowTour(false)} />
+
+      {showInvite && !showTour && (
+        <div className="tour-invite" role="region" aria-label="Tour invitation">
+          <span><strong>First time here?</strong>See what each panel answers.</span>
+          <button className="walk-btn primary" onClick={openTour}>Take the tour</button>
+          <button className="modal-close" onClick={dismissInvite} aria-label="Dismiss">×</button>
+        </div>
+      )}
+    </main>
   );
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

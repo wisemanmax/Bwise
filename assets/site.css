@@ -191,3 +191,93 @@
 .embed.is-loaded { padding: 0.75rem; }
 .embed.is-loaded .embed__title,
 .embed.is-loaded .embed__text { display: none; }
+
+/* Keep exploring — the last thing on every sub-page (site.js) */
+.site-next {
+    box-sizing: border-box;
+    flex: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem);
+    background: #0c0d10;
+    color: #eceae3;
+    font: 400 1rem/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-align: left;
+}
+
+.site-next > * {
+    max-width: 82.5rem;
+    margin-inline: auto;
+}
+
+.site-next__title {
+    margin-block: 0 1.25rem;
+    font: 400 clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem)/1.1 "Instrument Serif", Georgia, serif;
+}
+
+.site-next ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin-block: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(236, 234, 227, 0.24);
+}
+
+.site-next li { margin: 0; }
+
+.site-next li a {
+    display: grid;
+    gap: 0.35rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.1rem 1.25rem 1.25rem 0;
+    border-bottom: 1px solid rgba(236, 234, 227, 0.13);
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-next small {
+    color: #a3a29b;
+    font: 400 0.75rem/1.4 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.site-next li span {
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.site-next li span::after {
+    content: " →";
+    color: #ff6a3d;
+}
+
+.site-next li a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.site-next__end {
+    display: flex;
+    gap: 1.5rem;
+    margin-block: 1.25rem 0;
+}
+
+.site-next__end a {
+    color: #b9b7af;
+    font-size: 0.9375rem;
+    text-underline-offset: 0.25em;
+}
+
+.site-next a:hover { color: #fff; }
+
+.site-next a:focus-visible {
+    outline: 2px solid #ff6a3d;
+    outline-offset: 3px;
+}
+
+@media print {
+    .site-next { display: none; }
+}

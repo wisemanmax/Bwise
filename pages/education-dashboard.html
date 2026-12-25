@@ -2792,7 +2792,7 @@
     const renderTopModules = () => {
       const topModules = document.getElementById('top-modules');
       if (!topModules) return;
-      topModules.innerHTML = learningData.modules.filter((module) => module.completion).slice(0, 5).map((module, index) => `
+      topModules.innerHTML = learningData.modules.filter((module) => module.completion).sort((a, b) => b.completion - a.completion).slice(0, 5).map((module, index) => `
         <div class="rank-item">
           <span>${index + 1}. ${escapeHtml(module.name)}</span>
           <span class="rank-score">${module.completion}%</span>

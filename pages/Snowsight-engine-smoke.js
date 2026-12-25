@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 /**
  * Engine adapter smoke test — guardrail for the createEngine block in
- * pages/Snowsight. The main harness (Snowsight-test.js) only exercises
+ * pages/Snowsight.html. The main harness (Snowsight-test.js) only exercises
  * the translator + data + TEMPLATES; this file extracts the engine
  * adapter block alone, evaluates it, and exercises every public method.
  *
  * sqljs path runs end-to-end against npm sql.js.
  *
- * duckdb path: the page's adapter calls a browser-only ESM import from
- * jsDelivr, which can't run under Node. We verify the adapter shape
+ * duckdb path: the page's adapter calls a browser-only ESM import, which can't run under Node. We verify the adapter shape
  * (kind, ready, async exec/bulkInsert) and rejection paths only.
  *
  * Run: node pages/Snowsight-engine-smoke.js
@@ -20,13 +19,13 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const html = fs.readFileSync(path.join(__dirname, 'Snowsight'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'Snowsight.html'), 'utf8');
 
 // Pull the entire engine block — adapter factory + sub-builders + helpers.
 // Anchored on banner comment + the closing helper function.
 const m = html.match(/(\/\/ ---------- Engine adapter[\s\S]*?function selectedEngineKind\(\)[\s\S]*?\n\})/);
 if (!m) {
-  console.error('Engine adapter block not found in pages/Snowsight.');
+  console.error('Engine adapter block not found in pages/Snowsight.html.');
   process.exit(2);
 }
 
@@ -61,6 +60,11 @@ const check = (name, ok, detail = '') => {
 };
 
 (async () => {
+  // pages/Snowsight is the original extensionless address of the page (and what
+  // Snowsight-data-gen.js reads), so it has to stay a byte-for-byte copy.
+  check('pages/Snowsight matches pages/Snowsight.html (if not: cp pages/Snowsight.html pages/Snowsight)',
+    html === fs.readFileSync(path.join(__dirname, 'Snowsight'), 'utf8'));
+
   // ---------- Dispatcher ----------
   check('default engine kind is sqljs', selectedEngineKind() === 'sqljs');
   try { createEngine('bogus'); check('createEngine(bogus) rejects', false); }

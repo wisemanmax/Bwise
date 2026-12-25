@@ -825,3 +825,37 @@ html[data-dash="education"] .sidebar-card {
         gap: 12px;
     }
 }
+
+html[data-dash] :is(.btn-primary, .btn-ghost, .status-pill, .tab-button) {
+    white-space: nowrap;
+}
+
+html[data-dash] :is(a.btn-primary, a.btn-ghost) {
+    justify-self: start;
+}
+
+@media (max-width: 700px) {
+    /* Title first, its buttons on the next line */
+    html[data-dash] .panel-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    html[data-dash] .panel > .panel-header > :first-child:not(:last-child) {
+        flex-basis: 100%;
+    }
+
+    html[data-dash="education"] .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    html[data-dash="education"] .library-card {
+        min-width: 0;
+        padding: 14px;
+    }
+
+    html[data-dash] .status-banner > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}

@@ -1543,9 +1543,20 @@ class SiteTour {
     const watch = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting || entry.boundingClientRect.top >= 0) return;
       watch.disconnect();
+      // Someone who came for the guardrails demo has already picked where to go
+      if (window.location.hash === '#guardrails') return;
       if (!this.active && !this.hasBeenSeen()) this.openPrompt();
     });
     watch.observe(hero);
+
+    // Playing with it means "not now" for the prompt, which can cover its verdict
+    const guard = safeQuery('[data-guard]');
+    if (guard) {
+      guard.addEventListener('input', () => {
+        const { prompt } = this.elements;
+        if (prompt && prompt.classList.contains('is-visible')) this.dismissPrompt();
+      });
+    }
   }
 
   readUrlMode() {

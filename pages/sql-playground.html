@@ -31,7 +31,7 @@
 <script src="../assets/vendor/chart-4.4.1.umd.js"></script>
 
 <style id="demo-back-styles">
-.demo-back{position:sticky;top:0;z-index:999999;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(8,8,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(160,158,150,.18);font:600 .85rem/1.3 'Outfit',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#eceae3}
+.demo-back{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(8,8,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(160,158,150,.18);font:600 .85rem/1.3 'Outfit',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#eceae3}
 .demo-back a{display:inline-flex;align-items:center;gap:.4rem;color:#eceae3;text-decoration:none;padding:.3rem .7rem;border-radius:999px;transition:background .15s ease}
 .demo-back a:hover,.demo-back a:focus-visible{background:rgba(160,158,150,.18)}
 .demo-back__chev{font-size:1rem;line-height:1}
@@ -49,7 +49,7 @@
     --border-strong: rgba(255,255,255,0.12);
     --ink: #e9e9f0;
     --ink-dim: #8b8b9a;
-    --ink-faint: #555566;
+    --ink-faint: #808092;
     --green: #00f5a0;
     --cyan: #00d9f5;
     --gold: #ffc857;
@@ -86,7 +86,7 @@
   }
   .brand { display: flex; align-items: center; gap: 14px; }
   .brand-mark {
-    width: 36px; height: 36px; border-radius: 8px;
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
     background: linear-gradient(135deg, var(--green), var(--cyan));
     display: grid; place-items: center;
     color: var(--bg); font-weight: 800; font-size: 18px;
@@ -200,14 +200,14 @@
     display: grid; grid-template-columns: 280px 1fr; gap: 16px;
     min-height: calc(100vh - 100px);
   }
-  @media (max-width: 1000px) { .workspace { grid-template-columns: 1fr; } }
+  
 
   .schema-panel {
     background: rgba(14, 14, 22, 0.7);
     border: 1px solid var(--border);
     border-radius: 14px; padding: 18px;
-    height: fit-content; position: sticky; top: 16px;
-    max-height: calc(100vh - 32px); overflow-y: auto;
+    height: fit-content; position: sticky; top: 60px;
+    max-height: calc(100vh - 76px); overflow-y: auto;
   }
   .schema-panel h3 {
     font-family: 'JetBrains Mono', monospace; font-size: 10px;
@@ -232,10 +232,12 @@
   }
   .schema-table-header:hover { background: rgba(0, 217, 245, 0.06); }
   .schema-table-name {
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    min-width: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
     color: var(--green);
   }
   .schema-table-name.fact { color: var(--cyan); }
+  .schema-table-header-meta { flex-shrink: 0; margin-left: 8px; }
   .schema-row-count {
     font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-faint);
   }
@@ -522,7 +524,7 @@
   .solution-drawer .insight em { color: var(--purple); font-style: italic; }
 
   .toast {
-    position: fixed; bottom: 24px; right: 24px; z-index: 50;
+    position: fixed; bottom: 24px; right: 24px; z-index: 210;
     background: var(--bg-elev-2); border: 1px solid var(--green);
     color: var(--green); padding: 12px 18px; border-radius: 8px;
     font-family: 'JetBrains Mono', monospace; font-size: 12px;
@@ -542,7 +544,7 @@
   .foot a:hover { color: var(--cyan); }
 
   .loader {
-    position: fixed; inset: 0; z-index: 100;
+    position: fixed; inset: 0; z-index: 79;
     background: var(--bg); display: grid; place-items: center;
     transition: opacity 0.4s, visibility 0.4s;
   }
@@ -583,7 +585,7 @@
   li.CodeMirror-hint-active { background: var(--cyan) !important; color: var(--bg) !important; }
 
   /* ===== IDE CHROME (added) ===== */
-  .editor-panel { position: relative; }
+  .editor-panel { position: relative; scroll-margin-top: 56px; }
 
   /* tabs bar */
   .ide-tabs-bar { display: flex; align-items: stretch; gap: 2px; padding: 6px 12px 0; background: rgba(0,0,0,0.28); border-bottom: 1px solid var(--border); overflow-x: auto; }
@@ -711,20 +713,7 @@
   .share-link-row code { flex: 1; font: 11px 'JetBrains Mono', monospace; color: var(--cyan); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .share-link-row .btn-copy-link { font: 10.5px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.04); color: var(--ink); cursor: pointer; }
   .share-link-row .btn-copy-link:hover { background: rgba(0, 245, 160, 0.06); border-color: var(--green); color: var(--green); }
-  .share-toggle { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px; cursor: pointer; transition: all .15s; }
-  .share-toggle:hover { border-color: var(--border-strong); }
-  .share-toggle .toggle-track { width: 32px; height: 18px; border-radius: 9px; background: rgba(255,255,255,0.1); position: relative; transition: background .2s; flex: none; }
-  .share-toggle .toggle-knob { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); position: absolute; top: 2px; left: 2px; transition: all .2s; }
-  .share-toggle.on .toggle-track { background: var(--green); }
-  .share-toggle.on .toggle-knob { left: 16px; background: var(--bg); }
-  .share-toggle .toggle-text { flex: 1; }
-  .share-toggle .toggle-label { display: block; font: 12.5px/1.3 'Outfit', sans-serif; color: var(--ink); margin-bottom: 2px; }
-  .share-toggle .toggle-sub { display: block; font: 10px 'JetBrains Mono', monospace; color: var(--ink-faint); }
-  .share-members-label { font: 10px 'JetBrains Mono', monospace; color: var(--ink-faint); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; }
-  .share-member { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
-  .share-member .member-name { flex: 1; font: 12.5px 'Outfit', sans-serif; color: var(--ink); }
-  .share-member .member-name .you { color: var(--green); font-size: 10px; margin-left: 6px; }
-  .share-member select.member-role { font: 10.5px 'JetBrains Mono', monospace; color: var(--ink-dim); padding: 3px 8px; border-radius: 5px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); cursor: pointer; }
+  .share-note { font: 12.5px/1.5 'Outfit', sans-serif; color: var(--ink-dim); }
   .share-modal .share-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--ink-dim); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px; }
   .share-modal .share-close:hover { color: var(--ink); }
 
@@ -853,6 +842,59 @@
   /* explain-view replacement defaults so SVG fits */
   .explain-view .explain-tree { display: none; }
   .explain-view .explain-tree.legacy-on { display: block; }
+
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  /* A closed drawer must not take keyboard focus from off screen */
+  .history-panel:not(.open), .ai-drawer:not(.open) { visibility: hidden; transition: transform .25s, visibility 0s .25s; }
+
+  /* ===== CHALLENGE PROGRESS + GRADING ===== */
+  .progress { display: flex; align-items: center; gap: 10px; margin-left: auto; font: 11px 'JetBrains Mono', monospace; color: var(--ink-dim); }
+  .progress strong { color: var(--green); font-weight: 600; }
+  .progress-track { width: 120px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .progress-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: width .4s; }
+  .challenge-card.solved .challenge-num::after { content: "✓ solved"; float: right; color: var(--green); }
+  .challenge-brief { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .challenge-brief .expect { display: block; margin-top: 3px; font: 11px/1.5 'JetBrains Mono', monospace; color: var(--ink-dim); }
+  .grade { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; border-bottom: 1px solid var(--border); border-left: 2px solid var(--gold); background: rgba(255, 200, 87, 0.05); font-size: 13px; line-height: 1.5; }
+  .grade[hidden] { display: none; }
+  .grade.ok { border-left-color: var(--green); background: rgba(0, 245, 160, 0.06); }
+  .grade.ok strong { color: var(--green); }
+  .grade strong { color: var(--gold); }
+  .grade .grade-text { flex: 1 1 260px; }
+  .grade .btn { padding: 6px 12px; font-size: 11px; }
+  .grade .grade-insight { flex: 1 0 100%; color: var(--ink-dim); }
+  .grade .grade-insight strong { color: var(--ink); }
+  .chart-metric { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font: 11px 'JetBrains Mono', monospace; color: var(--ink-dim); }
+  .chart-metric select { font: inherit; padding: 4px 8px; border-radius: 5px; background: var(--bg-elev-2); color: var(--ink); border: 1px solid var(--border-strong); max-width: 100%; }
+  .chart-canvas-wrap { position: relative; height: 340px; }
+  .rows-note { padding: 10px 14px; font: 11px 'JetBrains Mono', monospace; color: var(--gold); position: sticky; left: 0; }
+
+  @media (max-width: 1000px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .schema-panel { position: static; max-height: 360px; }
+  }
+  @media (max-width: 640px) {
+    .header { flex-direction: column; align-items: flex-start; gap: 14px; padding: 16px; }
+    .header-meta { flex-wrap: wrap; gap: 10px 16px; }
+    .env-menu { right: auto; left: 0; }
+    .hero-strip { padding: 22px 16px 4px; }
+    .filter-bar { padding: 18px 16px 6px; gap: 14px; }
+    .pill { padding: 7px 12px; }
+    .progress { margin-left: 0; width: 100%; }
+    .progress-track { flex: 1; }
+    .challenges { padding: 12px 0 8px; }
+    .workspace { padding: 12px 16px 32px; }
+    /* One swipeable row, so the editor is not 21 cards down the page */
+    .challenge-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(78vw, 280px); overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 16px 10px; }
+    .challenge-card { scroll-snap-align: center; }
+    .results-table td, .results-table th { padding-inline: 10px; }
+    .results-header, .editor-header { padding: 10px 12px; }
+    .chart-view { padding: 14px 12px; }
+    .ide-status-bar #status-region, .ide-status-bar #status-cursor { display: none; }
+    .btn-primary .kbd, .key-hint { display: none; }
+    .ai-fab { bottom: 60px; padding: 9px 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -900,43 +942,46 @@
   <div class="hero-eyebrow">// portfolio · sql proof-of-craft</div>
   <h2 class="hero-title">A real SQL workbench against a synthetic <em>lending portfolio</em>. Pick a prompt, write the query, ship the answer.</h2>
   <p class="hero-sub">
-    Five tables, ~1,700 loans, ~28k payments — generated in your browser with seeded patterns that mirror real portfolio behavior:
+    Five tables, ~1,400 loans, ~32k payments — generated in your browser with seeded patterns that mirror real portfolio behavior:
     FICO-driven loss curves, channel funnel drop-off, vintage delinquency drift, repeat-borrower cross-sell signal. Open the schema,
-    pick a challenge, and verify the SQL runs against live data.
+    pick a challenge, and run your answer: it is checked against the expected result.
   </p>
 </div>
 
 <div class="filter-bar">
   <div class="filter-group">
     <span class="filter-label">CATEGORY</span>
-    <div class="pill active" data-filter-cat="all">All</div>
-    <div class="pill" data-filter-cat="Risk">Risk</div>
-    <div class="pill" data-filter-cat="Funnel">Funnel</div>
-    <div class="pill" data-filter-cat="Portfolio">Portfolio</div>
-    <div class="pill" data-filter-cat="Behavior">Behavior</div>
-    <div class="pill" data-filter-cat="Vintage">Vintage</div>
-    <div class="pill" data-filter-cat="Pricing">Pricing</div>
+    <div class="pill active" role="button" tabindex="0" aria-pressed="true" data-filter-cat="all">All</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Risk">Risk</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Funnel">Funnel</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Portfolio">Portfolio</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Behavior">Behavior</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Vintage">Vintage</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-cat="Pricing">Pricing</div>
   </div>
   <div class="filter-group">
     <span class="filter-label">DIFFICULTY</span>
-    <div class="pill active" data-filter-diff="all">All</div>
-    <div class="pill" data-filter-diff="easy">Easy</div>
-    <div class="pill" data-filter-diff="med">Medium</div>
-    <div class="pill" data-filter-diff="hard">Hard</div>
+    <div class="pill active" role="button" tabindex="0" aria-pressed="true" data-filter-diff="all">All</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-diff="easy">Easy</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-diff="med">Medium</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-diff="hard">Hard</div>
+    <div class="pill" role="button" tabindex="0" aria-pressed="false" data-filter-diff="open">Unsolved</div>
   </div>
+  <div class="progress" id="progress"><span id="progress-text"></span><span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span></div>
 </div>
 
 <div class="challenges">
   <div class="challenge-grid" id="challenge-grid"></div>
+  <div class="pane-empty" id="challenge-none" hidden>No challenges match these filters.</div>
 </div>
 
 <div class="workspace">
   <div class="schema-panel">
     <div class="workspace-tabs" id="workspace-tabs">
-      <div class="workspace-tab active" data-pane="schema">Schema</div>
-      <div class="workspace-tab" data-pane="saved">Saved</div>
-      <div class="workspace-tab" data-pane="templates">Templates</div>
-      <div class="workspace-tab" data-pane="history">History</div>
+      <div class="workspace-tab active" role="button" tabindex="0" data-pane="schema">Schema</div>
+      <div class="workspace-tab" role="button" tabindex="0" data-pane="saved">Saved</div>
+      <div class="workspace-tab" role="button" tabindex="0" data-pane="templates">Templates</div>
+      <div class="workspace-tab" role="button" tabindex="0" data-pane="history">History</div>
     </div>
     <div class="workspace-pane active" data-pane="schema">
       <h3>Schema <span class="schema-hint">click table to preview</span></h3>
@@ -951,7 +996,7 @@
     <div class="editor-panel">
       <div class="ide-tabs-bar" id="ide-tabs"></div>
       <div class="ide-meta-strip" id="ide-meta">
-        <input class="ide-title-input" id="ide-title" type="text" spellcheck="false" />
+        <input class="ide-title-input" id="ide-title" type="text" aria-label="Query title" spellcheck="false" />
         <span class="meta-tags" id="ide-tags"></span>
         <span class="meta-author" id="ide-author"></span>
         <button class="btn-share" id="btn-share" title="Share this query"><span>⤴</span> Share</button>
@@ -963,7 +1008,7 @@
         </div>
         <div class="editor-actions">
           <button class="btn btn-ghost" id="btn-history" title="Show query history">History</button>
-          <button class="btn btn-ghost" id="btn-format" title="Format SQL (⌘+K → Format)">Format</button>
+          <button class="btn btn-ghost" id="btn-format" title="Format SQL">Format</button>
           <button class="btn btn-ghost" id="btn-copy" title="Copy SQL to clipboard">Copy</button>
           <button class="btn btn-ghost" id="btn-solution" style="display:none">Show solution</button>
           <button class="btn btn-ghost" id="btn-clear">Clear</button>
@@ -971,15 +1016,16 @@
           <button class="btn btn-primary" id="btn-run">▶ Run<span class="kbd">⌘ ↵</span></button>
         </div>
       </div>
+      <div class="challenge-brief" id="challenge-brief" hidden></div>
       <div class="editor-body">
-        <textarea id="editor"></textarea>
+        <textarea id="editor" aria-label="SQL editor"></textarea>
       </div>
       <div class="solution-drawer" id="solution-drawer">
         <h4>// approach</h4>
         <p id="solution-text"></p>
         <div class="insight" id="solution-insight"></div>
       </div>
-      <button class="ai-fab" id="ai-fab" type="button" title="Ask AI"><span class="sparkle">✨</span> Ask AI</button>
+      <button class="ai-fab" id="ai-fab" type="button" title="Explain or check the active query"><span class="sparkle">✨</span> Query helper</button>
       <div class="ide-status-bar" id="ide-status">
         <span class="seg"><span class="s-dot green" id="status-conn-dot"></span><span id="status-conn">Connected</span></span>
         <span class="seg seg-strong" id="status-warehouse">Lending Warehouse · PROD</span>
@@ -992,6 +1038,7 @@
     </div>
 
     <div class="results-panel">
+      <div class="grade" id="grade" role="status" hidden></div>
       <div class="results-stats-strip" id="results-stats" hidden></div>
       <div class="viz-picker" id="viz-picker">
         <span class="viz-label">VISUALIZE</span>
@@ -999,15 +1046,12 @@
         <button class="viz-btn" data-view="chart" id="viz-chart" type="button" title="Chart view">📊</button>
         <button class="viz-btn" data-view="pivot" id="viz-pivot" type="button" title="Pivot view">⊞</button>
         <button class="viz-btn" data-view="plan" id="viz-plan" type="button" title="Plan view">⊟</button>
-        <button class="viz-btn disabled" type="button" title="Map — available with full dataset">🗺</button>
-        <button class="viz-btn disabled" type="button" title="Geo — available with full dataset">◎</button>
-        <button class="viz-btn disabled" type="button" title="KPI — available with full dataset">①</button>
       </div>
       <div class="results-header">
         <div class="results-tabs">
-          <div class="results-tab active" data-view="table">Table</div>
-          <div class="results-tab disabled" data-view="chart" id="tab-chart" title="Chart available when results have a category and a numeric column">Chart</div>
-          <div class="results-tab" data-view="plan" id="tab-plan" title="EXPLAIN QUERY PLAN — see how SQLite executes the query">Plan</div>
+          <div class="results-tab active" role="button" tabindex="0" data-view="table">Table</div>
+          <div class="results-tab disabled" role="button" tabindex="0" data-view="chart" id="tab-chart" title="Chart available when results have a category and a numeric column">Chart</div>
+          <div class="results-tab" role="button" tabindex="0" data-view="plan" id="tab-plan" title="EXPLAIN QUERY PLAN — see how SQLite executes the query">Plan</div>
         </div>
         <div class="results-meta">
           <span id="results-status">— ready —</span>
@@ -1015,7 +1059,7 @@
         </div>
       </div>
       <div class="results-body empty" id="results-body">
-        Press <span style="color:var(--green); margin: 0 4px">▶ Run</span> or hit <span class="kbd" style="margin: 0 4px">⌘ ↵</span> to execute the query.
+        <div>Press <span style="color:var(--green)">▶ Run</span><span class="key-hint"> or hit <span class="kbd">⌘ ↵</span></span> to execute the query.</div>
       </div>
       <div class="chart-view" id="chart-view">
         <canvas id="chart-canvas"></canvas>
@@ -1031,25 +1075,25 @@
 </div>
 
 <div class="foot">
-  built with sql.js · codemirror · vanilla js · synthetic data deterministically seeded · ~1,700 loans, ~28k payments
+  built with sql.js · codemirror · vanilla js · synthetic data deterministically seeded · ~1,400 loans, ~32k payments
 </div>
 
 <div class="history-overlay" id="history-overlay"></div>
-<div class="history-panel" id="history-panel">
+<div class="history-panel" id="history-panel" role="dialog" aria-label="Query history">
   <div class="history-header">
     <h3>// query history</h3>
     <button class="history-close" id="history-close" title="Close">×</button>
   </div>
-  <div class="history-list" id="history-list"></div>
+  <div class="history-list" id="history-list" tabindex="-1"></div>
   <div class="history-footer">
     <span id="history-count">0 queries</span>
     <button class="history-clear" id="history-clear">Clear all</button>
   </div>
 </div>
 
-<div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true">
+<div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
   <div class="cmd-palette" role="combobox" aria-expanded="true">
-    <input class="cmd-input" id="cmd-input" type="text" placeholder="Type a command — run, format, save, switch tab, open template…" autocomplete="off" spellcheck="false" />
+    <input class="cmd-input" id="cmd-input" aria-label="Search commands" type="text" placeholder="Type a command — run, format, save, switch tab, open template…" autocomplete="off" spellcheck="false" />
     <div class="cmd-list" id="cmd-list"></div>
     <div class="cmd-hint">
       <span>↑↓ navigate</span><span>↵ run</span><span>esc close</span>
@@ -1058,41 +1102,33 @@
 </div>
 
 <div class="share-overlay" id="share-overlay"></div>
-<div class="share-modal" id="share-modal">
+<div class="share-modal" id="share-modal" role="dialog" aria-modal="true" aria-label="Share query">
   <button class="share-close" id="share-close" type="button" aria-label="Close">×</button>
   <h3>Share query</h3>
   <div class="share-sub" id="share-sub">// vintage delinquency · v3</div>
   <div class="share-link-row">
-    <code id="share-link">https://lending-warehouse.byheir.com/q/abc123</code>
+    <code id="share-link"></code>
     <button class="btn-copy-link" id="share-copy-link" type="button">Copy link</button>
   </div>
-  <div class="share-toggle" id="share-toggle">
-    <div class="toggle-track"><div class="toggle-knob"></div></div>
-    <div class="toggle-text">
-      <span class="toggle-label" id="share-toggle-label">Anyone with link · view</span>
-      <span class="toggle-sub" id="share-toggle-sub">Click to require sign-in</span>
-    </div>
-  </div>
-  <div class="share-members-label">Workspace members</div>
-  <div id="share-members"></div>
+  <div class="share-note">The SQL is stored in the link itself. Nothing is uploaded: whoever opens it gets this query in a new tab, ready to run.</div>
 </div>
 
 <div class="ai-overlay" id="ai-overlay"></div>
 <div class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-title">
   <div class="ai-header">
-    <h3 id="ai-title"><span class="sparkle">✨</span> Ask AI <span class="ai-model-pill">claude · sql copilot · v0.4</span></h3>
+    <h3 id="ai-title"><span class="sparkle">✨</span> Query helper <span class="ai-model-pill">rule-based · no model</span></h3>
     <button class="ai-close" id="ai-close" type="button" aria-label="Close">×</button>
   </div>
   <div class="ai-presets" id="ai-presets">
     <button class="ai-preset-chip" data-preset="explain" type="button">Explain this query</button>
-    <button class="ai-preset-chip" data-preset="optimize" type="button">Optimize</button>
-    <button class="ai-preset-chip" data-preset="generate" type="button">Generate from English</button>
+    <button class="ai-preset-chip" data-preset="optimize" type="button">Check the plan</button>
+    <button class="ai-preset-chip" data-preset="generate" type="button">Find a ready-made query</button>
   </div>
   <div class="ai-msgs" id="ai-msgs"></div>
   <div class="ai-input-wrap">
-    <textarea class="ai-input" id="ai-input" placeholder="Ask anything about your query, schema, or portfolio metrics…" spellcheck="false"></textarea>
+    <textarea class="ai-input" id="ai-input" aria-label="Ask the query helper" placeholder="Try: explain, check the plan, or “APR by product”…" spellcheck="false"></textarea>
     <div class="ai-actions">
-      <span class="ai-hint">↵ to send · drafts stay in this session</span>
+      <span class="ai-hint">↵ to send · runs in your browser</span>
       <button class="ai-send" id="ai-send" type="button">Send</button>
     </div>
   </div>
@@ -1100,7 +1136,7 @@
 
 <div class="col-stats-popover" id="col-stats"></div>
 
-<div class="toast" id="toast">Copied</div>
+<div class="toast" id="toast" role="status">Copied</div>
 
 <script>
 // ===== SEEDED RANDOM =====
@@ -1421,10 +1457,12 @@ const SCHEMA = [
 ];
 
 // ===== 21 CHALLENGES =====
+// check: the solution columns a result is graded on (values only, any column name or order)
 const CHALLENGES = [
   // VINTAGE & COHORTS
   {
     id: 'cohort-delinq', num: '01', category: 'Vintage', difficulty: 'med',
+    check: ['DELINQ_RATE_PCT'],
     title: 'Vintage delinquency drift',
     desc: 'Compute 30+ DPD rate by origination quarter. Find the cohort with rising delinquency.',
     tags: ['cohort'],
@@ -1434,7 +1472,7 @@ const CHALLENGES = [
 SELECT
   /* your SQL here */
 FROM FACT_LOANS l
-JOIN FACT_PAYMENTS p ON p.LOAN_ID = l.LOAN_ID
+LEFT JOIN FACT_PAYMENTS p ON p.LOAN_ID = l.LOAN_ID
 GROUP BY 1
 ORDER BY 1;`,
     solution:
@@ -1454,16 +1492,18 @@ LEFT JOIN FACT_PAYMENTS p ON p.LOAN_ID = l.LOAN_ID
 GROUP BY 1
 ORDER BY 1;`,
     approach: 'Group loans by origination quarter, count distinct loans that ever hit DPD >= 30, divide. Quarter is the analytic-standard unit for cohort/vintage work.',
-    insight: '<strong>2024-Q3</strong> spikes well above prior quarters, with <strong>2024-Q4</strong> elevated as well. In a real portfolio this two-quarter drift triggers a <em>credit policy review</em>: did underwriting standards loosen? Did a marketing channel skew toward riskier applicants?'
+    insight: '<strong>2024-Q3</strong> spikes to 18.87%, against 5&ndash;12% for every earlier quarter. The newest cohorts look clean only because they have had little time to go bad. In a real portfolio a spike like this triggers a <em>credit policy review</em>: did underwriting standards loosen? Did a marketing channel skew toward riskier applicants?'
   },
   {
     id: 'vintage-curve', num: '17', category: 'Vintage', difficulty: 'hard',
+    check: ['CUM_DPD_BY_MOB6_PCT', 'CUM_DPD_BY_MOB12_PCT', 'CUM_DPD_BY_MOB18_PCT'],
     title: 'Vintage curve — months on book',
     desc: 'Cumulative 30+ DPD rate by months-on-book, broken out by origination quarter. The classic credit risk visualization.',
     tags: ['cohort', 'risk'],
     starter:
 `-- For each origination quarter, show cumulative % of loans that hit 30+ DPD
 -- by 6 months on book, 12 MoB, 18 MoB.
+-- MoB = days since origination / 30. Keep cohorts with at least 20 loans.
 
 WITH loan_age AS (
   /* compute cohort + origination date per loan */
@@ -1509,10 +1549,11 @@ GROUP BY la.COHORT
 HAVING COHORT_SIZE >= 20
 ORDER BY la.COHORT;`,
     approach: 'Two CTEs: one to attach the cohort label to each loan, another to find the MoB at first DPD event. Then aggregate cumulative rates at 6/12/18 MoB.',
-    insight: 'Older cohorts have had more time to mature, so their MoB18 number is the most reliable. <strong>2024-Q3 borrowers</strong> hit MoB6 trouble faster than any other cohort — the risk isn\'t just <em>more</em> defaults, they happen <em>earlier</em>. Both metrics matter for <code>CECL</code> reserves.'
+    insight: 'Older cohorts have had more time to mature, so their MoB18 number is the most reliable. <strong>2024-Q3</strong> is already high at MoB6 (only 2024-Q1 is higher) and then pulls away from every other cohort by MoB12. Reading the milestones side by side separates <em>more</em> delinquency from <em>earlier</em> delinquency, and both matter for <code>CECL</code> reserves.'
   },
   {
     id: 'cohort-retention', num: '21', category: 'Vintage', difficulty: 'hard',
+    check: ['CURRENT_PCT', 'PAID_OFF_PCT', 'DELINQUENT_PCT', 'CHARGED_OFF_PCT'],
     title: 'Cohort retention — still active',
     desc: 'For each origination quarter, what fraction of loans is still in current/active status today vs paid off vs defaulted?',
     tags: ['cohort', 'retention'],
@@ -1539,18 +1580,20 @@ ORDER BY 1;`,
 FROM FACT_LOANS
 GROUP BY 1
 ORDER BY 1;`,
-    approach: 'Single GROUP BY with conditional SUMs to pivot status into columns. Each row sums to roughly 100% (Active not yet matured + paid + delinquent + charged off).',
-    insight: 'Old cohorts (2022, 2023) have higher Paid Off % — they had time. The 2024-Q3 cohort has elevated Delinquent + Charged Off shares despite being relatively young — the <em>same finding</em> as Challenge 01 viewed from a different angle. Triangulating one issue from multiple queries is how analysts <strong>build conviction</strong>.'
+    approach: 'Single GROUP BY with conditional SUMs to pivot status into columns. Each row sums to roughly 100% (current + paid off + delinquent + charged off).',
+    insight: 'The oldest cohorts (2022) have the highest Paid Off % — they had time. The 2024-Q3 cohort has elevated Delinquent + Charged Off shares despite being relatively young — the <em>same finding</em> as Challenge 01 viewed from a different angle. Triangulating one issue from multiple queries is how analysts <strong>build conviction</strong>.'
   },
 
   // RISK & DELINQUENCY
   {
     id: 'fico-loss', num: '02', category: 'Risk', difficulty: 'easy',
+    check: ['CHARGE_OFF_RATE_PCT'],
     title: 'Loss curve by FICO band',
     desc: 'Charge-off rate stratified by FICO band. Quantify risk gradient across credit tiers.',
     tags: ['segmentation'],
     starter:
 `-- Bucket borrowers into FICO bands, then compute % of their loans charged off.
+-- Bands: under 580, 580-619, 620-679, 680-739, 740 and up.
 
 SELECT
   CASE /* your bands */ END AS FICO_BAND,
@@ -1577,15 +1620,19 @@ JOIN DIM_BORROWERS b ON b.BORROWER_ID = l.BORROWER_ID
 GROUP BY 1
 ORDER BY 1;`,
     approach: 'CASE expression to bucket FICO, COUNT and conditional SUM for charge-off rate, AVG(APR) to show the price-for-risk relationship.',
-    insight: 'Sub-580 charge-off should be ~10-15× the super-prime rate. This is the <strong>price-for-risk</strong> story you tell in a credit memo — and the same logic underwrites loss-given-default models.'
+    insight: 'Loss falls steeply as FICO rises: 13.2% in the 580-619 band, 1.6% in near prime, zero in super prime. The sub-580 rate rests on just 13 loans, so <em>check the band size</em> before quoting it. This is the <strong>price-for-risk</strong> story you tell in a credit memo — and the same logic underwrites loss-given-default models.'
   },
   {
     id: 'roll-rates', num: '04', category: 'Risk', difficulty: 'hard',
+    check: ['REACHED_30', 'REACHED_60', 'REACHED_90', 'ROLL_30_TO_60_PCT', 'ROLL_60_TO_90_PCT'],
     title: 'Roll rates: Current → 30 → 60 → 90+',
     desc: 'Of loans that hit 30 DPD, what fraction rolled to 60? To 90+? Classic loss-forecasting input.',
     tags: ['forecasting'],
     starter:
-`WITH max_dpd AS (
+`-- One row: how many loans ever reached 30, 60 and 90 DPD,
+-- then the 30 -> 60 and 60 -> 90 roll rates in %.
+
+WITH max_dpd AS (
   SELECT LOAN_ID, MAX(DAYS_PAST_DUE) AS PEAK_DPD
   FROM FACT_PAYMENTS GROUP BY LOAN_ID
 )
@@ -1612,10 +1659,11 @@ SELECT
   ROUND(100.0 * REACHED_120 / NULLIF(REACHED_90, 0), 1) AS ROLL_90_TO_120_PCT
 FROM tiers;`,
     approach: 'CTE to get peak DPD per loan, second CTE to count loans at each tier, then compute conditional rates with NULLIF to guard against divide-by-zero.',
-    insight: 'Roll rates above ~50% per stage are red flags. A healthy book might show 30→60 around 40-55%, with the 60→90 roll the most predictive of charge-off. This feeds <strong>CECL allowance models</strong> directly.'
+    insight: 'Roll rates above ~50% per stage are red flags. A healthy book might show 30→60 around 40-55%, with the 60→90 roll the most predictive of charge-off. The rates here run far higher because in this synthetic data almost every loan that reaches 30 DPD keeps sliding. This feeds <strong>CECL allowance models</strong> directly.'
   },
   {
     id: 'fpd', num: '12', category: 'Risk', difficulty: 'med',
+    check: ['FPD_RATE_PCT'],
     title: 'First payment default by product',
     desc: 'Loans where the borrower missed within the first 2 payments. Strong fraud + underwriting signal.',
     tags: ['fraud', 'underwriting'],
@@ -1659,11 +1707,13 @@ ORDER BY FPD_RATE_PCT DESC;`,
   },
   {
     id: 'state-delinq', num: '13', category: 'Risk', difficulty: 'med',
+    check: ['PROBLEM_RATE_PCT'],
     title: 'State delinquency hot spots',
     desc: 'Rank states by delinquency rate. Geographic risk concentration that goes beyond pure exposure.',
     tags: ['geographic'],
     starter:
-`-- For each state with at least 20 loans, compute the % currently delinquent.
+`-- For each state with at least 20 loans, compute the % of problem loans:
+-- anything delinquent or charged off. Show the 15 worst states.
 
 SELECT
   b.STATE,
@@ -1695,12 +1745,14 @@ LIMIT 15;`,
   },
   {
     id: 'dpd-progression', num: '20', category: 'Risk', difficulty: 'hard',
+    check: ['PAYMENT_TRANSITIONS'],
     title: 'DPD payment-to-payment transitions',
     desc: 'Use LAG to classify each payment as worsening, improving, curing, or stable. Powers transition matrix models.',
     tags: ['window-fn', 'forecasting'],
     starter:
 `-- For each payment, compare DPD to the previous payment on the same loan
--- using LAG(). Classify the transition and aggregate counts.
+-- using LAG(). Classify the transition and aggregate counts:
+-- stayed current, went delinquent, cured, worsened, partial cure, held.
 
 WITH dpd_seq AS (
   SELECT
@@ -1742,6 +1794,7 @@ ORDER BY 1;`,
   // FUNNEL & CONVERSION
   {
     id: 'funnel', num: '03', category: 'Funnel', difficulty: 'easy',
+    check: ['APPROVAL_RATE_PCT', 'FUND_RATE_PCT'],
     title: 'Application funnel by channel',
     desc: 'Submitted → approved → funded conversion. Which acquisition channel converts best?',
     tags: ['conversion'],
@@ -1769,10 +1822,11 @@ LEFT JOIN FACT_LOANS l ON l.APPLICATION_ID = a.APPLICATION_ID
 GROUP BY 1
 ORDER BY FUND_RATE_PCT DESC;`,
     approach: 'LEFT JOIN apps to loans so unfunded apps still appear. Conditional SUM for approval, COUNT(loans) for fund rate, JULIANDAY diff for cycle time.',
-    insight: '<strong>Branch and Phone</strong> typically have higher approval/fund rates than Online — but Online does the volume. The acquisition cost / unit economics conversation starts here.'
+    insight: '<strong>Branch and Phone</strong> approve and fund at higher rates than Online — but Online does the volume. The acquisition cost / unit economics conversation starts here.'
   },
   {
     id: 'channel-product', num: '14', category: 'Funnel', difficulty: 'med',
+    check: ['PERSONAL_APPS', 'AUTO_APPS', 'EDUCATION_APPS', 'MORTGAGE_APPS'],
     title: 'Channel × Product cross-tab',
     desc: 'Application count by channel and product as a pivot table. Reveals which channels sell which products.',
     tags: ['cross-tab'],
@@ -1805,12 +1859,14 @@ ORDER BY TOTAL_APPS DESC;`,
   },
   {
     id: 'decline-fico', num: '15', category: 'Funnel', difficulty: 'med',
+    check: ['DECLINE_RATE_PCT'],
     title: 'Decline rate by FICO band',
     desc: 'Of declined applications, what does the credit profile look like? Validates your underwriting cutoff.',
     tags: ['underwriting'],
     starter:
 `-- For each FICO band, count total apps and declined apps,
 -- then compute the decline rate.
+-- Bands: under 580, 580-619, 620-679, 680-739, 740 and up.
 
 SELECT
   CASE /* fico bands */ END AS FICO_BAND,
@@ -1841,11 +1897,14 @@ ORDER BY 1;`,
   // PORTFOLIO & EXPOSURE
   {
     id: 'concentration', num: '05', category: 'Portfolio', difficulty: 'easy',
+    check: ['TOTAL_EXPOSURE_USD'],
     title: 'Geographic concentration',
     desc: 'Top 5 states by outstanding principal exposure. Where is the portfolio most exposed?',
     tags: ['exposure'],
     starter:
-`SELECT
+`-- Active means not charged off and not paid off.
+
+SELECT
   /* state, count, sum, avg */
 FROM FACT_LOANS l
 JOIN DIM_BORROWERS b ON b.BORROWER_ID = l.BORROWER_ID
@@ -1869,16 +1928,19 @@ WHERE l.STATUS NOT IN ('Charged Off', 'Paid Off')
 GROUP BY b.STATE
 ORDER BY TOTAL_EXPOSURE_USD DESC
 LIMIT 5;`,
-    approach: 'Filter to active loans, sum by state, use a correlated subquery for portfolio share. Geographic concentration is a regulatory ask.',
+    approach: 'Filter to active loans, sum by state, use a scalar subquery for portfolio share. Geographic concentration is a regulatory ask.',
     insight: 'CA, TX, FL, NY usually dominate by population alone. The interesting follow-up: is delinquency rate <em>also</em> concentrated there? That drives <strong>geographic stress testing</strong> assumptions.'
   },
   {
     id: 'status-mix', num: '08', category: 'Portfolio', difficulty: 'easy',
+    check: ['LOAN_COUNT', 'PCT_OF_PORTFOLIO'],
     title: 'Loan status distribution',
     desc: 'Portfolio composition by status. The one-line snapshot every credit report opens with.',
     tags: ['snapshot'],
     starter:
-`SELECT STATUS, COUNT(*) AS LOAN_COUNT
+`-- Loans per status, plus each status as a % of all loans.
+
+SELECT STATUS, COUNT(*) AS LOAN_COUNT
 FROM FACT_LOANS
 GROUP BY STATUS
 ORDER BY ...;`,
@@ -1896,17 +1958,21 @@ ORDER BY LOAN_COUNT DESC;`,
   },
   {
     id: 'monthly-orig', num: '09', category: 'Portfolio', difficulty: 'easy',
+    check: ['TOTAL_PRINCIPAL_USD'],
     title: 'Monthly origination volume',
     desc: 'How much did we lend each month, and how is the trend shaped? Production charts open every board deck.',
     tags: ['trend'],
     starter:
-`SELECT
+`-- The last 24 months, newest first.
+
+SELECT
   SUBSTR(ORIGINATION_DATE, 1, 7) AS ORIG_MONTH,
   COUNT(*) AS LOAN_COUNT,
   SUM(PRINCIPAL) AS PRINCIPAL_USD
 FROM FACT_LOANS
 GROUP BY ...
-ORDER BY ...;`,
+ORDER BY ...
+LIMIT 24;`,
     solution:
 `SELECT
   SUBSTR(ORIGINATION_DATE, 1, 7) AS ORIG_MONTH,
@@ -1923,11 +1989,14 @@ LIMIT 24;`,
   },
   {
     id: 'top-loans', num: '10', category: 'Portfolio', difficulty: 'easy',
+    check: ['PRINCIPAL'],
     title: 'Top 10 active loan exposures',
     desc: 'Single-loan concentration risk. The biggest single-name exposures in the book.',
     tags: ['concentration'],
     starter:
-`SELECT
+`-- Active means not charged off and not paid off.
+
+SELECT
   l.LOAN_ID,
   b.FIRST_NAME || ' ' || b.LAST_NAME AS BORROWER,
   l.PRINCIPAL,
@@ -1958,12 +2027,14 @@ LIMIT 10;`,
   },
   {
     id: 'top-state-borrower', num: '18', category: 'Portfolio', difficulty: 'hard',
+    check: ['TOTAL_EXPOSURE'],
     title: 'Top borrower per state — window rank',
     desc: 'Use ROW_NUMBER to pick the highest-exposure borrower in each state.',
     tags: ['window-fn', 'concentration'],
     starter:
 `-- For each state, find the single borrower with the highest total active exposure.
 -- ROW_NUMBER() OVER (PARTITION BY state ORDER BY exposure DESC) makes this elegant.
+-- Active means not charged off and not paid off. Show the 15 largest.
 
 WITH ranked AS (
   SELECT
@@ -1999,11 +2070,15 @@ LIMIT 15;`,
   // BORROWER BEHAVIOR
   {
     id: 'repeat-borrowers', num: '06', category: 'Behavior', difficulty: 'med',
+    check: ['LOAN_COUNT', 'TOTAL_PRINCIPAL_USD', 'CURRENT_LOANS'],
     title: 'Repeat borrower portfolio',
     desc: 'Borrowers with 2+ loans. Exposure plus current portfolio status mix — the cross-sell story.',
     tags: ['cross-sell'],
     starter:
-`SELECT
+`-- Loan count, total principal and loans still current per repeat borrower.
+-- Show the 10 with the most total principal.
+
+SELECT
   /* ... */
 FROM DIM_BORROWERS b
 JOIN FACT_LOANS l ON l.BORROWER_ID = b.BORROWER_ID
@@ -2034,12 +2109,15 @@ LIMIT 10;`,
   },
   {
     id: 'age-fico-grid', num: '11', category: 'Behavior', difficulty: 'easy',
+    check: ['BORROWERS'],
     title: 'Borrower age × FICO grid',
     desc: 'How does credit profile vary across age cohorts? Two-dimensional segmentation.',
     tags: ['demographics'],
     starter:
-`-- Bucket borrowers into age groups (use today's date - DOB).
--- Then count by age band × FICO band.
+`-- Count borrowers by age band × FICO band. The data ends on 2025-12-15,
+-- so measure age on that date.
+-- Age: under 30, 30-44, 45-59, 60 and up.
+-- FICO: under 620, 620-679, 680-739, 740 and up.
 
 SELECT
   CASE /* age band */ END AS AGE_BAND,
@@ -2070,10 +2148,11 @@ FROM DIM_BORROWERS
 GROUP BY 1, 2
 ORDER BY 1, 2;`,
     approach: 'JULIANDAY date arithmetic gives age in years (after dividing by 365.25 for leap years). Two CASE expressions create the grid axes.',
-    insight: 'The under-30 cohort almost always under-indexes on Super Prime — credit history takes time to build. Watch the <strong>30-44 Prime/Super-Prime cell</strong>: that\'s the prime segment to target with HELOC and mortgage refi cross-sell — high lifetime value, low risk.'
+    insight: 'In a real book the under-30 cohort usually under-indexes on Super Prime, because credit history takes time to build. Here age and FICO were generated independently, so the bands look alike at every age. Watch the <strong>30-44 Prime/Super-Prime cell</strong>: that\'s the prime segment to target with HELOC and mortgage refi cross-sell — high lifetime value, low risk.'
   },
   {
     id: 'repeat-velocity', num: '16', category: 'Behavior', difficulty: 'med',
+    check: ['AVG_DAYS_TO_2ND_LOAN', 'MIN_DAYS', 'MAX_DAYS'],
     title: 'Days between repeat loans',
     desc: 'For multi-loan borrowers, how long between their 1st and 2nd loan? Time-to-revisit is a powerful retention KPI.',
     tags: ['retention'],
@@ -2118,12 +2197,14 @@ FROM gaps;`,
   },
   {
     id: 'rapid-refi', num: '19', category: 'Behavior', difficulty: 'hard',
+    check: ['DAYS_GAP'],
     title: 'Rapid refinance detection',
-    desc: 'Find borrowers who took a 2nd loan within 90 days of their 1st. Often distress signals or stacking behavior.',
+    desc: 'Find borrowers who took another loan within 90 days of their last one. Often distress signals or stacking behavior.',
     tags: ['fraud', 'window-fn'],
     starter:
 `-- Use LAG to see the previous loan's date for each borrower.
--- Flag rows where the gap is <= 90 days. List those borrowers + amounts.
+-- Flag rows where the gap is <= 90 days. List those borrowers + amounts,
+-- the 25 tightest gaps first.
 
 WITH numbered AS (
   SELECT
@@ -2136,7 +2217,8 @@ SELECT /* the rapid refi rows */
 FROM numbered
 WHERE PREV_DATE IS NOT NULL
   AND JULIANDAY(ORIGINATION_DATE) - JULIANDAY(PREV_DATE) <= 90
-ORDER BY ...;`,
+ORDER BY ...
+LIMIT 25;`,
     solution:
 `WITH numbered AS (
   SELECT
@@ -2149,10 +2231,10 @@ SELECT
   n.BORROWER_ID,
   b.FIRST_NAME || ' ' || b.LAST_NAME AS NAME,
   b.FICO_SCORE,
-  n.PREV_DATE AS FIRST_LOAN_DATE,
+  n.PREV_DATE AS PREV_LOAN_DATE,
   n.ORIGINATION_DATE AS RAPID_REFI_DATE,
   CAST(JULIANDAY(n.ORIGINATION_DATE) - JULIANDAY(n.PREV_DATE) AS INT) AS DAYS_GAP,
-  n.PREV_PRINCIPAL AS FIRST_LOAN_USD,
+  n.PREV_PRINCIPAL AS PREV_LOAN_USD,
   n.PRINCIPAL AS REFI_LOAN_USD,
   n.STATUS AS REFI_STATUS
 FROM numbered n
@@ -2168,11 +2250,14 @@ LIMIT 25;`,
   // PRICING & YIELD
   {
     id: 'apr-product', num: '07', category: 'Pricing', difficulty: 'easy',
+    check: ['AVG_APR_PCT', 'MIN_APR_PCT', 'MAX_APR_PCT', 'AVG_FICO'],
     title: 'Average APR by product',
     desc: 'Pricing snapshot. Where is the yield coming from, and how much does FICO move it?',
     tags: ['yield'],
     starter:
-`SELECT
+`-- Add the lowest and highest APR and the average FICO for each product.
+
+SELECT
   pr.PRODUCT_NAME,
   COUNT(*) AS LOAN_COUNT,
   ROUND(AVG(l.APR) * 100, 2) AS AVG_APR_PCT
@@ -2202,7 +2287,6 @@ ORDER BY AVG_APR_PCT DESC;`,
 // ===== UI WIRING =====
 let db = null;
 let editor = null;
-let currentChallenge = null;
 let lastResult = null;
 let lastSQL = '';
 let currentFilters = { cat: 'all', diff: 'all' };
@@ -2211,8 +2295,27 @@ let currentView = 'table';
 let historyList = [];
 const HISTORY_KEY = 'sqlplayground.history.v1';
 const HISTORY_MAX = 50;
+const TABS_KEY = 'sqlplayground.tabs.v1';
+const SOLVED_KEY = 'sqlplayground.solved.v1';
+const ROWS_SHOWN = 1000;     // rows drawn in the table; the CSV keeps every row fetched
+const ROWS_FETCHED = 100000; // stops a runaway cross join from filling memory
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+const KEY_RUN = IS_MAC ? '⌘ ↵' : 'Ctrl ↵';
 
 const el = (id) => document.getElementById(id);
+function readStored(key, isOk, fallback) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return isOk(v) ? v : fallback;
+  } catch (e) { return fallback; }
+}
+function writeStored(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage full or blocked */ }
+}
+function copyText(text, done) {
+  Promise.resolve().then(() => navigator.clipboard.writeText(text))
+    .then(() => showToast(done), () => showToast('Copy was blocked by the browser'));
+}
 function setLoaderStep(text) { el('loader-step').textContent = text; }
 
 function showLoaderError(msg, detail) {
@@ -2283,6 +2386,12 @@ async function boot() {
   wireColumnHeaderStats();
   wireVizPicker();
   wireAIDrawer();
+  wireKeyboard();
+  renderProgress();
+  document.querySelectorAll('.kbd').forEach(k => { k.textContent = KEY_RUN; });
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('pagehide', persistTabs);
 
   el('loader').classList.add('gone');
 }
@@ -2305,8 +2414,8 @@ function buildSchemaSidebar() {
     const refreshed = mockMin(t.table);
     const lin = LINEAGE[t.table] || { up: ['—'], down: '—' };
     html += `<div class="schema-table">
-      <div class="schema-table-header" data-table="${t.table}">
-        <span class="schema-table-name ${t.kind}">${t.table}</span>
+      <div class="schema-table-header" role="button" tabindex="0" title="Preview ${t.table}" data-table="${t.table}">
+        <span class="schema-table-name ${t.kind}">${t.table.replace('_', '_<wbr>')}</span>
         <span class="schema-table-header-meta">
           <span class="schema-row-count">${rowCount.toLocaleString()} rows</span>
           <span class="schema-refresh">refreshed ${refreshed}m ago</span>
@@ -2318,7 +2427,7 @@ function buildSchemaSidebar() {
       </div>
       <div class="schema-cols" data-cols-for="${t.table}">
         ${t.cols.map(([n, ty, pk]) => `
-          <div class="schema-col ${pk ? 'pk' : ''}" data-insert="${n}">
+          <div class="schema-col ${pk ? 'pk' : ''}" role="button" tabindex="0" title="Insert ${n}" data-insert="${n}">
             <span class="schema-col-name">${n}${isPII(n) ? '<span class="pii-badge" title="Contains personally identifiable information">PII</span>' : ''}${isVerified(n) ? '<span class="verified-badge" title="Verified by data-platform team">✓</span>' : ''}</span>
             <span class="schema-col-type">${ty}</span>
           </div>`).join('')}
@@ -2335,25 +2444,14 @@ function buildSchemaSidebar() {
       document.querySelectorAll('.lineage-block').forEach(b => {
         b.classList.toggle('open', b.dataset.lineageFor === tableName ? !b.classList.contains('open') : false);
       });
-      const previewSQL = `SELECT * FROM ${tableName} LIMIT 25;`;
-      if (typeof setActiveSQL === 'function') {
-        setActiveSQL(previewSQL, { title: `Preview: ${tableName}`, tags: ['preview'], markSaved: true });
-      } else {
-        editor.setValue(previewSQL);
-      }
-      el('current-prompt-name').textContent = '— scratch query —';
-      currentChallenge = null;
-      el('btn-solution').style.display = 'none';
-      el('solution-drawer').classList.remove('open');
-      document.querySelectorAll('.challenge-card').forEach(c => c.classList.remove('active'));
+      openQuery({ title: `Preview: ${tableName}`, sql: `SELECT * FROM ${tableName} LIMIT 25;`, tags: ['preview'] });
       runQuery();
       return;
     }
     const colEl = e.target.closest('.schema-col');
     if (colEl) {
       const text = colEl.dataset.insert;
-      const cur = editor.getCursor();
-      editor.replaceRange(text, cur);
+      editor.replaceSelection(text);
       editor.focus();
     }
   });
@@ -2370,7 +2468,7 @@ function countOf(tableName) {
 function buildChallengeCards() {
   const grid = el('challenge-grid');
   grid.innerHTML = CHALLENGES.map(c => `
-    <div class="challenge-card" data-id="${c.id}" data-cat="${c.category}" data-diff="${c.difficulty}">
+    <div class="challenge-card" role="button" tabindex="0" data-id="${c.id}" data-cat="${c.category}" data-diff="${c.difficulty}">
       <div class="challenge-num">CHALLENGE / ${c.num}</div>
       <div class="challenge-title">${c.title}</div>
       <div class="challenge-desc">${c.desc}</div>
@@ -2391,6 +2489,7 @@ function wireFilters() {
     p.addEventListener('click', () => {
       document.querySelectorAll('[data-filter-cat]').forEach(x => x.classList.remove('active'));
       p.classList.add('active');
+      p.parentNode.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', String(x === p)));
       currentFilters.cat = p.dataset.filterCat;
       applyFilters();
     });
@@ -2399,6 +2498,7 @@ function wireFilters() {
     p.addEventListener('click', () => {
       document.querySelectorAll('[data-filter-diff]').forEach(x => x.classList.remove('active'));
       p.classList.add('active');
+      p.parentNode.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', String(x === p)));
       currentFilters.diff = p.dataset.filterDiff;
       applyFilters();
     });
@@ -2409,9 +2509,12 @@ function wireFilters() {
 function applyFilters() {
   document.querySelectorAll('.challenge-card').forEach(card => {
     const catOk  = currentFilters.cat === 'all'  || card.dataset.cat === currentFilters.cat;
-    const diffOk = currentFilters.diff === 'all' || card.dataset.diff === currentFilters.diff;
+    const diffOk = currentFilters.diff === 'all' || card.dataset.diff === currentFilters.diff
+      || (currentFilters.diff === 'open' && !solved.has(card.dataset.id));
     card.classList.toggle('hidden', !(catOk && diffOk));
   });
+  const none = !document.querySelector('.challenge-card:not(.hidden)');
+  el('challenge-none').hidden = !none;
 }
 
 function updateFilterCounts() {
@@ -2430,23 +2533,131 @@ function updateFilterCounts() {
   });
 }
 
+// ===== CHALLENGES: one tab each, graded on run, solved list in localStorage =====
+const isChallenge = (id) => CHALLENGES.some(c => c.id === id);
+const solved = new Set(readStored(SOLVED_KEY, Array.isArray, []).filter(isChallenge));
+const expectedResults = new Map();
+
+function activeChallenge() {
+  const t = getActiveTab();
+  return (t && CHALLENGES.find(c => c.id === t.challenge)) || null;
+}
+
 function loadChallenge(id) {
   const c = CHALLENGES.find(x => x.id === id);
   if (!c) return;
-  currentChallenge = c;
-  document.querySelectorAll('.challenge-card').forEach(card => {
-    card.classList.toggle('active', card.dataset.id === id);
-  });
-  el('current-prompt-name').textContent = `${c.num} · ${c.title}`;
-  if (typeof setActiveSQL === 'function') {
-    setActiveSQL(c.starter, { title: `${c.num} · ${c.title}`, tags: [c.category.toLowerCase(), c.difficulty], markSaved: true });
-  } else {
-    editor.setValue(c.starter);
-  }
-  el('btn-solution').style.display = 'inline-flex';
-  el('btn-solution').textContent = 'Show solution';
-  el('solution-drawer').classList.remove('open');
+  const open = IDE.tabs.find(t => t.challenge === id);
+  if (open) switchTab(open.id);
+  else openQuery({ title: `${c.num} · ${c.title}`, sql: c.starter, tags: [c.category.toLowerCase(), c.difficulty], challenge: id });
   document.querySelector('.editor-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// The shipped solution's own result is the answer key
+function expectedFor(c) {
+  if (!expectedResults.has(c.id)) expectedResults.set(c.id, db.exec(c.solution)[0]);
+  return expectedResults.get(c.id);
+}
+
+// Everything around the editor that depends on which challenge the tab belongs to
+function renderChallengeUI() {
+  const c = activeChallenge();
+  const t = getActiveTab();
+  document.querySelectorAll('.challenge-card').forEach(card => {
+    card.classList.toggle('active', !!c && card.dataset.id === c.id);
+  });
+  el('current-prompt-name').textContent = c ? `${c.num} · ${c.title}` : '— scratch query —';
+  el('btn-solution').style.display = c ? 'inline-flex' : 'none';
+  el('btn-solution').textContent = t && t.showSolution ? 'Hide solution' : 'Show solution';
+  el('solution-drawer').classList.toggle('open', !!(c && t.showSolution));
+  if (c && t.showSolution) {
+    el('solution-text').innerHTML = c.approach;
+    el('solution-insight').innerHTML = c.insight;
+  }
+  const brief = el('challenge-brief');
+  brief.hidden = !c;
+  if (c) {
+    const n = expectedFor(c).values.length;
+    brief.innerHTML = `${c.desc}<span class="expect">Expected: ${n} row${n === 1 ? '' : 's'} · checked on ${c.check.join(', ')} (your column names and order don't matter)</span>`;
+  }
+  hideGrade();
+}
+
+function toggleSolution() {
+  const c = activeChallenge();
+  if (!c) return;
+  const t = getActiveTab();
+  t.showSolution = !t.showSolution;
+  if (t.showSolution) {
+    t.draft = t.doc.getValue();
+    setActiveSQL(c.solution);
+  } else if (typeof t.draft === 'string' && t.doc.getValue() === c.solution) {
+    setActiveSQL(t.draft); // give the reader their own attempt back
+  }
+  renderChallengeUI();
+}
+
+// Same values in any order. Rates may be rounded less or more than ours, or be fractions of 1.
+function columnMatches(want, got, isPct) {
+  if (got.some(v => typeof v !== 'number')) return false;
+  const near = want.every(Number.isInteger) && !isPct ? 0.501 : 0.051;
+  const asc = (a, b) => a - b;
+  const w = want.slice().sort(asc);
+  const g = got.slice().sort(asc);
+  const same = (scale) => w.every((v, i) => Math.abs(v - g[i] * scale) <= near);
+  return same(1) || (isPct && same(100));
+}
+
+function gradeResult(c, result) {
+  const want = expectedFor(c);
+  const rows = result ? result.values : [];
+  if (rows.length !== want.values.length) {
+    return { ok: false, why: `your result has ${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'}, the expected one has ${want.values.length}.` };
+  }
+  const missing = c.check.filter(name => {
+    const w = want.values.map(r => r[want.columns.indexOf(name)]);
+    return !result.columns.some((_, i) => columnMatches(w, rows.map(r => r[i]), /PCT/.test(name)));
+  });
+  if (missing.length) return { ok: false, why: `the row count is right, but no column holds the expected values for ${missing.join(', ')}.` };
+  return { ok: true };
+}
+
+const squash = (sql) => sql.replace(/\s+/g, ' ').replace(/[;\s]+$/, '').trim().toLowerCase();
+
+function renderGrade(c, sql, result) {
+  const g = gradeResult(c, result);
+  const box = el('grade');
+  box.className = 'grade' + (g.ok ? ' ok' : '');
+  box.hidden = false;
+  if (!g.ok) {
+    box.innerHTML = `<span class="grade-text"><strong>Not yet:</strong> ${g.why}</span><button class="btn" type="button" data-grade="hint">Hint</button>`;
+    return;
+  }
+  const copied = squash(sql) === squash(c.solution);
+  const already = solved.has(c.id);
+  if (!copied && !already) {
+    solved.add(c.id);
+    writeStored(SOLVED_KEY, [...solved]);
+    renderProgress();
+  }
+  const text = copied && !already ? '<strong>✓ Correct.</strong> This is the shipped solution, so it doesn\'t count as solved. Write your own version to earn the check mark.'
+    : solved.size === CHALLENGES.length && !already ? `<strong>✓ Correct. All ${CHALLENGES.length} challenges solved!</strong>`
+    : `<strong>✓ Correct.</strong> ${solved.size} of ${CHALLENGES.length} solved.`;
+  const next = nextChallenge(c);
+  box.innerHTML = `<span class="grade-text">${text}</span>${next ? `<button class="btn" type="button" data-grade="next" data-id="${next.id}">Next: ${next.title}</button>` : ''}<div class="grade-insight">${c.insight}</div>`;
+}
+function hideGrade() { el('grade').hidden = true; }
+
+// The next unsolved card in page order, wrapping round
+function nextChallenge(c) {
+  const at = CHALLENGES.indexOf(c);
+  return CHALLENGES.slice(at + 1).concat(CHALLENGES.slice(0, at)).find(x => !solved.has(x.id)) || null;
+}
+
+function renderProgress() {
+  const n = solved.size, total = CHALLENGES.length;
+  el('progress-text').innerHTML = `<strong>${n}</strong> / ${total} solved`;
+  el('progress-fill').style.width = (n / total * 100) + '%';
+  document.querySelectorAll('.challenge-card').forEach(card => card.classList.toggle('solved', solved.has(card.dataset.id)));
 }
 
 function buildEditor() {
@@ -2458,47 +2669,24 @@ function buildEditor() {
     lineNumbers: true, matchBrackets: true,
     indentUnit: 2, smartIndent: true, lineWrapping: true,
     extraKeys: {
-      'Cmd-Enter': runQuery, 'Ctrl-Enter': runQuery,
+      'Cmd-Enter': () => runQuery(), 'Ctrl-Enter': () => runQuery(),
+      'Cmd-S': saveActiveTab, 'Ctrl-S': saveActiveTab,
       'Ctrl-Space': 'autocomplete'
     },
     hintOptions: { tables }
   });
-  editor.setValue(`-- Welcome. The schema is loaded — try clicking a challenge above,
--- or write your own query. Cmd/Ctrl + Enter to run.
+  editor.getInputField().setAttribute('aria-label', 'SQL editor');
 
-SELECT
-  PRODUCT_CATEGORY,
-  COUNT(*) AS LOAN_COUNT,
-  ROUND(AVG(PRINCIPAL), 0) AS AVG_PRINCIPAL,
-  ROUND(AVG(APR) * 100, 2) AS AVG_APR_PCT
-FROM FACT_LOANS l
-JOIN DIM_PRODUCTS p ON p.PRODUCT_ID = l.PRODUCT_ID
-GROUP BY PRODUCT_CATEGORY
-ORDER BY LOAN_COUNT DESC;`);
-
-  el('btn-run').addEventListener('click', runQuery);
+  el('btn-run').addEventListener('click', () => runQuery());
   el('btn-clear').addEventListener('click', () => { editor.setValue(''); editor.focus(); });
-  el('btn-copy').addEventListener('click', () => {
-    const sql = editor.getValue();
-    navigator.clipboard.writeText(sql).then(() => showToast('Query copied'));
-  });
-  el('btn-solution').addEventListener('click', () => {
-    if (!currentChallenge) return;
-    const drawer = el('solution-drawer');
-    if (drawer.classList.contains('open')) {
-      drawer.classList.remove('open');
-      el('btn-solution').textContent = 'Show solution';
-    } else {
-      el('solution-text').textContent = currentChallenge.approach;
-      el('solution-insight').innerHTML = currentChallenge.insight;
-      drawer.classList.add('open');
-      el('btn-solution').textContent = 'Hide solution';
-      if (typeof setActiveSQL === 'function') {
-        setActiveSQL(currentChallenge.solution, { markSaved: true });
-      } else {
-        editor.setValue(currentChallenge.solution);
-      }
-    }
+  el('btn-copy').addEventListener('click', () => copyText(editor.getValue(), 'Query copied'));
+  el('btn-solution').addEventListener('click', toggleSolution);
+  el('grade').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-grade]');
+    const c = activeChallenge();
+    if (!btn || !c) return;
+    if (btn.dataset.grade === 'next') { loadChallenge(btn.dataset.id); return; }
+    btn.outerHTML = `<div class="grade-insight">${c.approach}</div>`;
   });
 }
 
@@ -2521,7 +2709,7 @@ function resultToCSV(result) {
   const escape = (v) => {
     if (v === null || v === undefined) return '';
     const s = String(v);
-    if (s.includes(',') || s.includes('"') || s.includes('\n')) return '"' + s.replace(/"/g, '""') + '"';
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
   };
   let csv = result.columns.map(escape).join(',') + '\n';
@@ -2539,16 +2727,11 @@ function showToast(text) {
 
 // ===== HISTORY (localStorage) =====
 function loadHistoryFromStorage() {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY);
-    historyList = raw ? JSON.parse(raw) : [];
-  } catch (e) { historyList = []; }
+  historyList = readStored(HISTORY_KEY, Array.isArray, [])
+    .filter(h => h && typeof h.sql === 'string' && h.sql.trim() && Number.isFinite(h.ts))
+    .slice(0, HISTORY_MAX);
 }
-
-function saveHistoryToStorage() {
-  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList)); }
-  catch (e) { /* quota or disabled storage — silent fail */ }
-}
+function saveHistoryToStorage() { writeStored(HISTORY_KEY, historyList); }
 
 function pushHistory(entry) {
   historyList.unshift(entry);
@@ -2568,6 +2751,7 @@ function wireHistoryPanel() {
     historyList = [];
     saveHistoryToStorage();
     renderHistory();
+    renderHistoryInline();
     showToast('History cleared');
   });
 }
@@ -2576,6 +2760,7 @@ function openHistory() {
   renderHistory();
   el('history-panel').classList.add('open');
   el('history-overlay').classList.add('open');
+  el('history-close').focus();
 }
 function closeHistory() {
   el('history-panel').classList.remove('open');
@@ -2590,6 +2775,8 @@ function timeAgo(ts) {
   return Math.floor(s / 86400) + 'd ago';
 }
 
+const historyTitle = (h) => (h.sql.split('\n').map(l => l.trim()).find(l => l && !l.startsWith('--')) || 'From history').slice(0, 50);
+
 function renderHistory() {
   const list = el('history-list');
   el('history-count').textContent = historyList.length + ' quer' + (historyList.length === 1 ? 'y' : 'ies');
@@ -2601,7 +2788,7 @@ function renderHistory() {
     const status = h.error
       ? '<span class="err">✗ error</span>'
       : '<span class="ok">✓ ' + (h.rowCount != null ? h.rowCount.toLocaleString() + ' row' + (h.rowCount === 1 ? '' : 's') : 'ok') + '</span>';
-    return `<div class="history-item" data-idx="${i}">
+    return `<div class="history-item" role="button" tabindex="0" data-idx="${i}">
       <div class="history-item-meta">
         <span>${timeAgo(h.ts)}${h.ms != null ? ' · ' + h.ms + 'ms' : ''}</span>
         ${status}
@@ -2614,17 +2801,7 @@ function renderHistory() {
       const idx = parseInt(item.dataset.idx);
       const entry = historyList[idx];
       if (!entry) return;
-      const firstLine = entry.sql.trim().split('\n')[0].slice(0, 50) || 'From history';
-      if (typeof setActiveSQL === 'function') {
-        setActiveSQL(entry.sql, { title: firstLine, markSaved: true });
-      } else {
-        editor.setValue(entry.sql);
-      }
-      el('current-prompt-name').textContent = '— from history —';
-      currentChallenge = null;
-      el('btn-solution').style.display = 'none';
-      el('solution-drawer').classList.remove('open');
-      document.querySelectorAll('.challenge-card').forEach(c => c.classList.remove('active'));
+      openQuery({ title: historyTitle(entry), sql: entry.sql });
       closeHistory();
     });
   });
@@ -2680,7 +2857,7 @@ function detectChartType(result) {
   if (numericIdxs.length === 0) return null;
 
   if (isTimeSeries) return { type: 'line', numericIdxs };
-  if (firstCol.every(v => typeof v === 'string')) return { type: 'bar', numericIdxs: numericIdxs.slice(0, 1) };
+  if (firstCol.every(v => typeof v === 'string')) return { type: 'bar', numericIdxs };
   return null;
 }
 
@@ -2696,7 +2873,7 @@ function updateChartTabAvailability() {
   }
 }
 
-function renderChart() {
+function renderChart(metric) {
   const view = el('chart-view');
   const detected = lastResult ? detectChartType(lastResult) : null;
 
@@ -2705,19 +2882,31 @@ function renderChart() {
     return;
   }
 
+  // One metric at a time, or every percentage together: other mixes don't share a scale
+  const cols = lastResult.columns;
+  const rates = detected.numericIdxs.filter(i => /PCT|RATE/i.test(cols[i]));
+  const allRates = detected.type === 'line' && rates.length > 1 ? rates.slice(0, 4) : null;
+  if (metric === undefined) metric = allRates ? 'rates' : String(rates.length ? rates[0] : detected.numericIdxs[0]);
+  const options = detected.numericIdxs.map(i => `<option value="${i}"${metric === String(i) ? ' selected' : ''}>${escapeHTML(cols[i])}</option>`);
+  if (allRates) options.unshift(`<option value="rates"${metric === 'rates' ? ' selected' : ''}>All percentages</option>`);
+
   // (re)create canvas
-  view.innerHTML = '<canvas id="chart-canvas"></canvas>';
+  view.innerHTML = `<label class="chart-metric">Metric <select id="chart-metric">${options.join('')}</select></label>
+    <div class="chart-canvas-wrap"><canvas id="chart-canvas" role="img" aria-label="Chart of the query result"></canvas></div>`;
+  el('chart-metric').addEventListener('change', e => { renderChart(e.target.value); el('chart-metric').focus(); });
   const ctx = el('chart-canvas').getContext('2d');
   if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
 
-  const labels = lastResult.values.map(r => String(r[0]));
-  // For line charts, plot up to 3 numeric series; for bar, just the first numeric column
-  const seriesIdxs = detected.type === 'line' ? detected.numericIdxs.slice(0, 3) : detected.numericIdxs;
-  const palette = ['#00f5a0', '#00d9f5', '#ffc857'];
+  // Time runs left to right whatever the query's own order
+  const rows = detected.type === 'line'
+    ? lastResult.values.slice().sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) : lastResult.values;
+  const labels = rows.map(r => String(r[0]));
+  const seriesIdxs = metric === 'rates' ? allRates : [Number(metric)];
+  const palette = ['#00f5a0', '#00d9f5', '#ffc857', '#b48aff'];
 
   const datasets = seriesIdxs.map((colIdx, i) => ({
     label: lastResult.columns[colIdx],
-    data: lastResult.values.map(r => r[colIdx]),
+    data: rows.map(r => r[colIdx]),
     borderColor: palette[i % palette.length],
     backgroundColor: detected.type === 'bar' ? palette[i % palette.length] + 'cc' : palette[i % palette.length] + '22',
     borderWidth: 2,
@@ -2767,7 +2956,7 @@ function renderChart() {
 function renderExplain() {
   const view = el('explain-view');
   if (!lastSQL) {
-    view.innerHTML = '<div class="chart-empty">Run a query, then come back to this tab to see the execution plan.</div>';
+    view.innerHTML = '<div class="chart-empty">Run a query that works, then come back to this tab to see its execution plan.</div>';
     return;
   }
   try {
@@ -2918,54 +3107,73 @@ function renderExplain() {
   }
 }
 
+// Runs every statement and returns the last result set, columns included even when it is empty.
+function execSQL(sql) {
+  let last = null, statement = '';
+  for (const stmt of db.iterateStatements(sql)) {
+    const columns = stmt.getColumnNames();
+    const values = [];
+    let capped = false;
+    while (stmt.step()) {
+      if (values.length >= ROWS_FETCHED) { capped = true; break; }
+      if (columns.length) values.push(stmt.get());
+    }
+    statement = stmt.getSQL();
+    if (columns.length) last = { columns, values, capped };
+  }
+  return { result: last, statement: statement.replace(/^[;\s]+/, '') };
+}
+
 function runQuery(overrideSQL) {
   if (!db) return;
   const sql = (typeof overrideSQL === 'string' ? overrideSQL : editor.getValue()).trim();
-  if (!sql) return;
+  if (!sql) { showToast('Write a query first'); return; }
   const status = el('results-status');
   const body = el('results-body');
+  const challenge = typeof overrideSQL === 'string' ? null : activeChallenge();
+  if (challenge) expectedFor(challenge); // before the query can change any table
   status.innerHTML = '<span style="color:var(--amber)">running…</span>';
   el('btn-export').disabled = true;
-  lastSQL = sql;
   if (currentView !== 'table') switchView('table');
-  if (typeof hideStatsStrip === 'function') hideStatsStrip();
+  hideStatsStrip();
+  hideGrade();
+  hideColStatsPopover();
 
   setTimeout(() => {
     const t0 = performance.now();
+    lastResult = null;
+    lastSQL = '';
+    let entry;
     try {
-      const results = db.exec(sql);
+      const { result, statement } = execSQL(sql);
       const ms = +(performance.now() - t0).toFixed(1);
-      if (!results.length) {
+      const rows = result ? result.values.length : 0;
+      lastSQL = statement;
+      entry = { ts: Date.now(), sql, ms, rowCount: rows };
+      if (rows) {
+        lastResult = result;
+        renderTable(result, body);
+        el('btn-export').disabled = false;
+      } else {
         body.className = 'results-body empty';
         body.innerHTML = `<div>Query executed — no rows returned.<br/><span style="color:var(--ink-faint)">(${ms} ms)</span></div>`;
-        status.innerHTML = `<span class="ok">✓ ok</span> · ${ms} ms · 0 rows`;
-        lastResult = null;
-        pushHistory({ ts: Date.now(), sql, ms, rowCount: 0 });
-        updateChartTabAvailability();
-      if (typeof updateVizAvailability === 'function') updateVizAvailability();
-        if (typeof renderStatsStrip === 'function') renderStatsStrip({ rows: 0, ms, sql });
-        if (typeof setPing === 'function') setPing(Math.max(8, Math.round(ms / 4) + 12));
-        return;
       }
-      const result = results[results.length - 1];
-      lastResult = result;
-      renderTable(result, body);
-      status.innerHTML = `<span class="ok">✓ ok</span> · ${ms} ms · ${result.values.length.toLocaleString()} row${result.values.length === 1 ? '' : 's'}`;
-      el('btn-export').disabled = false;
-      pushHistory({ ts: Date.now(), sql, ms, rowCount: result.values.length });
-      updateChartTabAvailability();
-      if (typeof updateVizAvailability === 'function') updateVizAvailability();
-      if (typeof renderStatsStrip === 'function') renderStatsStrip({ rows: result.values.length, ms, sql });
-      if (typeof setPing === 'function') setPing(Math.max(8, Math.round(ms / 4) + 12));
+      status.innerHTML = `<span class="ok">✓ ok</span> · ${ms} ms · ${rows.toLocaleString()} row${rows === 1 ? '' : 's'}`;
+      renderStatsStrip({ rows, ms, sql });
+      setPing(Math.max(8, Math.round(ms / 4) + 12));
+      if (challenge) renderGrade(challenge, sql, lastResult);
     } catch (err) {
+      // The starters are meant to be completed: say so instead of only quoting the parser
+      const gap = challenge && /\/\*[\s\S]*?\*\/|\.\.\./.test(sql)
+        ? '<br/><br/>The starter still has a gap to fill in: replace the <strong>/* … */</strong> and <strong>...</strong> parts with your SQL.' : '';
       body.className = 'results-body';
-      body.innerHTML = `<div class="err-msg"><strong>SQL error:</strong><br/>${escapeHTML(err.message)}</div>`;
+      body.innerHTML = `<div class="err-msg"><strong>SQL error:</strong><br/>${escapeHTML(err.message)}${gap}</div>`;
       status.innerHTML = `<span class="err">✗ error</span>`;
-      lastResult = null;
-      pushHistory({ ts: Date.now(), sql, error: err.message });
-      updateChartTabAvailability();
-      if (typeof updateVizAvailability === 'function') updateVizAvailability();
+      entry = { ts: Date.now(), sql, error: err.message };
     }
+    pushHistory(entry);
+    updateChartTabAvailability();
+    updateVizAvailability();
   }, 10);
 }
 
@@ -2978,6 +3186,9 @@ function detectColType(rows, colIdx) {
   if (sample.every(v => v === 0 || v === 1 || v === true || v === false)) return 'BOOL';
   return 'VARCHAR';
 }
+
+// Rates where high is bad. An approval or funding rate is not one of them.
+const BAD_RATE = /(DELINQ|DPD|CHARGE_?OFF|PROBLEM|DECLINE|DEFAULT|LOSS).*(PCT|RATE)/i;
 
 function renderTable(result, container) {
   container.className = 'results-body';
@@ -2993,7 +3204,7 @@ function renderTable(result, container) {
     html += `<th class="${numericCol[i] ? 'num' : ''}" data-col-idx="${i}" title="Click for column stats">${escapeHTML(c)}<span class="col-type-chip t-${colTypes[i]}">${colTypes[i]}</span></th>`;
   });
   html += '</tr></thead><tbody>';
-  rows.forEach(row => {
+  rows.slice(0, ROWS_SHOWN).forEach(row => {
     html += '<tr>';
     row.forEach((cell, i) => {
       let cls = numericCol[i] ? 'num' : '';
@@ -3001,20 +3212,28 @@ function renderTable(result, container) {
       if (cell === null) display = '<span style="color:var(--ink-faint)">NULL</span>';
       else if (typeof cell === 'number') display = formatNumber(cell, cols[i]);
       else display = escapeHTML(String(cell));
-      if (typeof cell === 'number' && /RATE_PCT|DELINQ/i.test(cols[i]) && cell > 20) cls += ' warn';
-      if (typeof cell === 'number' && /RATE_PCT/i.test(cols[i]) && cell < 5 && cell > 0) cls += ' good';
+      if (typeof cell === 'number' && BAD_RATE.test(cols[i]) && cell > 20) cls += ' warn';
+      if (typeof cell === 'number' && BAD_RATE.test(cols[i]) && cell < 5 && cell > 0) cls += ' good';
       html += `<td class="${cls}">${display}</td>`;
     });
     html += '</tr>';
   });
   html += '</tbody></table>';
+  if (rows.length > ROWS_SHOWN) {
+    html += `<div class="rows-note">Showing the first ${ROWS_SHOWN.toLocaleString()} of ${rows.length.toLocaleString()}${result.capped ? '+' : ''} rows. Export CSV has ${result.capped ? 'the first ' + rows.length.toLocaleString() : 'all of them'}.</div>`;
+  }
   container.innerHTML = html;
+  container.scrollTop = 0;
 }
 
 function formatNumber(n, colName) {
-  if (Number.isInteger(n)) return n.toLocaleString();
-  if (/PCT|RATE|APR/i.test(colName)) return n.toFixed(2);
-  if (/USD|AMOUNT|PRINCIPAL|INCOME|EXPOSURE/i.test(colName)) return '$' + Math.round(n).toLocaleString();
+  if (/(^|_)(ID|YEAR|YR)$/i.test(colName)) return String(n);
+  if (/PCT|RATE|APR/i.test(colName)) {
+    return Number.isInteger(n) ? n.toLocaleString() : n.toFixed(Math.abs(n) < 1 && !/PCT/i.test(colName) ? 4 : 2);
+  }
+  if (/USD|AMOUNT|PRINCIPAL|INCOME|EXPOSURE/i.test(colName) && !/COUNT|LOANS/i.test(colName)) {
+    return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  }
   return n.toLocaleString(undefined, { maximumFractionDigits: 4 });
 }
 
@@ -3034,14 +3253,6 @@ const IDE = {
   cachedHits: new Map(),
   saved: [],
   templates: [],
-  members: [
-    { name: 'Asha Patel', role: 'Owner',  initials: 'AP', color: 1 },
-    { name: 'Diego Ruiz', role: 'Editor', initials: 'DR', color: 2 },
-    { name: 'Mei Chen',   role: 'Viewer', initials: 'MC', color: 3 },
-    { name: 'Jordan Kim', role: 'Viewer', initials: 'JK', color: 4 },
-    { name: 'You',        role: 'Owner',  initials: 'YN', color: 5, you: true }
-  ],
-  share: { isPublic: true },
   cmd: { open: false, sel: 0, list: [], matches: [] }
 };
 
@@ -3105,11 +3316,13 @@ WHERE l.STATUS LIKE '%DPD%' OR l.STATUS LIKE '%Delinq%'
 GROUP BY b.STATE ORDER BY DELINQ_BORROWERS DESC LIMIT 10;` },
   { id: 's5', title: 'APR distribution by product', tags: ['pricing'], certified: false,
     owner: { name: 'Jordan K.', initials: 'JK', color: 4 }, lastRun: '4d ago',
-    sql: `SELECT PRODUCT_CATEGORY,
-       ROUND(MIN(APR)*100,2) AS MIN_APR_PCT,
-       ROUND(AVG(APR)*100,2) AS AVG_APR_PCT,
-       ROUND(MAX(APR)*100,2) AS MAX_APR_PCT
-FROM FACT_LOANS GROUP BY 1 ORDER BY AVG_APR_PCT;` },
+    sql: `SELECT p.PRODUCT_CATEGORY,
+       ROUND(MIN(l.APR)*100,2) AS MIN_APR_PCT,
+       ROUND(AVG(l.APR)*100,2) AS AVG_APR_PCT,
+       ROUND(MAX(l.APR)*100,2) AS MAX_APR_PCT
+FROM FACT_LOANS l
+JOIN DIM_PRODUCTS p ON p.PRODUCT_ID=l.PRODUCT_ID
+GROUP BY 1 ORDER BY AVG_APR_PCT;` },
   { id: 's6', title: 'Repeat borrower cross-sell signal', tags: ['behavior','growth'], certified: false,
     owner: { name: 'Diego R.', initials: 'DR', color: 2 }, lastRun: '6d ago',
     sql: `SELECT BORROWER_ID, COUNT(*) AS LOAN_COUNT
@@ -3184,11 +3397,12 @@ GROUP BY 1
 ORDER BY 1;` },
   { id: 't6', title: 'APR distribution by product', tags: ['pricing'],
     sql: `-- Template: APR distribution
-SELECT PRODUCT_CATEGORY,
-       ROUND(MIN(APR)*100,2) AS MIN_APR_PCT,
-       ROUND(AVG(APR)*100,2) AS AVG_APR_PCT,
-       ROUND(MAX(APR)*100,2) AS MAX_APR_PCT
-FROM FACT_LOANS
+SELECT p.PRODUCT_CATEGORY,
+       ROUND(MIN(l.APR)*100,2) AS MIN_APR_PCT,
+       ROUND(AVG(l.APR)*100,2) AS AVG_APR_PCT,
+       ROUND(MAX(l.APR)*100,2) AS MAX_APR_PCT
+FROM FACT_LOANS l
+JOIN DIM_PRODUCTS p ON p.PRODUCT_ID=l.PRODUCT_ID
 GROUP BY 1
 ORDER BY AVG_APR_PCT;` },
   { id: 't7', title: 'Payment cadence outliers', tags: ['behavior','collections'],
@@ -3248,20 +3462,62 @@ function renderTabs() {
   if (!wrap) return;
   const active = IDE.activeTabId;
   wrap.innerHTML = IDE.tabs.map(t => `
-    <div class="ide-tab ${t.id === active ? 'active' : ''} ${t.dirty ? 'dirty' : ''}" data-tab="${t.id}">
+    <div role="button" tabindex="0" class="ide-tab ${t.id === active ? 'active' : ''} ${t.dirty ? 'dirty' : ''}" data-tab="${t.id}">
       <span class="dirty-dot"></span>
       <span class="tab-title">${escapeHTML(t.title || 'Untitled')}</span>
-      <span class="close-x" data-close="${t.id}" title="Close">×</span>
-    </div>`).join('') + '<button class="ide-tab-add" id="ide-tab-add" type="button" title="New tab">+</button>';
+      <span class="close-x" role="button" tabindex="0" aria-label="Close ${escapeHTML(t.title || 'Untitled')}" data-close="${t.id}" title="Close">×</span>
+    </div>`).join('') + '<button class="ide-tab-add" id="ide-tab-add" type="button" title="New tab" aria-label="New tab">+</button>';
+  const on = wrap.querySelector('.ide-tab.active');
+  if (on) wrap.scrollLeft = Math.max(0, on.offsetLeft - wrap.offsetLeft - 60);
+  schedulePersist();
 }
 
-function addTab({ title='Untitled query', sql='', tags=[], owner=null, switchTo=true }) {
+// Open tabs, unsaved edits included, come back after a reload
+let persistTimer = null;
+function schedulePersist() { clearTimeout(persistTimer); persistTimer = setTimeout(persistTabs, 400); }
+function persistTabs() {
+  clearTimeout(persistTimer);
+  writeStored(TABS_KEY, {
+    active: IDE.tabs.findIndex(t => t.id === IDE.activeTabId),
+    tabs: IDE.tabs.map(t => ({ title: t.title, sql: t.doc.getValue(), savedSQL: t.savedSQL, tags: t.tags, challenge: t.challenge, editedAt: t.editedAt }))
+  });
+}
+function restoreTabs() {
+  const s = readStored(TABS_KEY, v => v && Array.isArray(v.tabs), { tabs: [] });
+  const ok = s.tabs.filter(t => t && typeof t.sql === 'string');
+  ok.forEach(t => {
+    const tab = addTab({
+      title: String(t.title || 'Untitled'), sql: t.sql, switchTo: false,
+      tags: Array.isArray(t.tags) ? t.tags.filter(x => typeof x === 'string') : [],
+      challenge: isChallenge(t.challenge) ? t.challenge : null
+    });
+    if (typeof t.savedSQL === 'string') { tab.savedSQL = t.savedSQL; tab.dirty = t.sql !== t.savedSQL; }
+    if (Number.isFinite(t.editedAt)) tab.editedAt = t.editedAt;
+  });
+  if (ok.length) switchTab((IDE.tabs[s.active] || IDE.tabs[0]).id);
+  return ok.length > 0;
+}
+
+// Opens a query without overwriting anyone's work: reuses a tab that already holds it,
+// or the active tab when that one is empty or an untouched preview.
+function openQuery({ title, sql, tags = [], challenge = null }) {
+  const same = IDE.tabs.find(t => t.challenge === challenge && t.doc.getValue() === sql);
+  if (same) { switchTab(same.id); return; }
+  const t = getActiveTab();
+  if (t && !t.challenge && !challenge && !t.dirty && (!t.doc.getValue().trim() || t.tags.includes('preview'))) {
+    setActiveSQL(sql, { title, tags, markSaved: true });
+    return;
+  }
+  addTab({ title, sql, tags, challenge });
+}
+
+function addTab({ title='Untitled query', sql='', tags=[], owner=null, challenge=null, switchTo=true }) {
   const id = newTabId();
   const doc = CodeMirror.Doc(sql, 'text/x-sql');
   const tab = {
     id, title, doc,
     savedSQL: sql, dirty: false,
-    tags: tags.slice(),
+    tags: tags.slice(), challenge,
     owner: owner || { name: 'You', initials: 'YN', color: 5 },
     editedAt: Date.now()
   };
@@ -3298,6 +3554,7 @@ function switchTab(id) {
   renderTabs();
   renderMetaStrip();
   renderStatusBar();
+  renderChallengeUI();
 }
 
 function setActiveSQL(sql, opts = {}) {
@@ -3308,12 +3565,12 @@ function setActiveSQL(sql, opts = {}) {
   if (opts.markSaved) { t.savedSQL = sql; t.dirty = false; }
   else t.dirty = (t.doc.getValue() !== t.savedSQL);
   t.editedAt = Date.now();
-  if (editor) editor.swapDoc(t.doc);
   renderTabs();
   renderMetaStrip();
 }
 
 function initIDETabs() {
+  if (restoreTabs()) return;
   const findCh = (id) => CHALLENGES.find(c => c.id === id);
   const c1 = findCh('vintage-curve');
   const c2 = findCh('funnel');
@@ -3336,7 +3593,7 @@ function wireTabsBar() {
   wrap.addEventListener('click', (e) => {
     const closeEl = e.target.closest('[data-close]');
     if (closeEl) { e.stopPropagation(); closeTab(closeEl.dataset.close); return; }
-    if (e.target.id === 'ide-tab-add') { addTab({ title: 'Untitled query', sql: '' }); return; }
+    if (e.target.id === 'ide-tab-add') { addTab({ title: 'Untitled query', sql: '' }); editor.focus(); return; }
     const tabEl = e.target.closest('[data-tab]');
     if (tabEl) switchTab(tabEl.dataset.tab);
   });
@@ -3388,12 +3645,23 @@ function setPing(ms) {
 }
 
 // ===== ENV SWITCHER =====
+let renderEnvMenu = () => {};
+function setEnv(env) {
+  IDE.env = { ...env };
+  renderStatusBar();
+  renderEnvMenu();
+  showToast('Env: ' + env.id);
+}
+function closeEnvMenu() {
+  el('env-menu').classList.remove('open');
+  el('env-pill').setAttribute('aria-expanded', 'false');
+}
 function wireEnvSwitcher() {
   const pill = el('env-pill');
   const menu = el('env-menu');
-  const renderMenu = () => {
+  renderEnvMenu = () => {
     menu.innerHTML = ENVIRONMENTS.map(e => `
-      <div class="env-row ${IDE.env.id === e.id ? 'active' : ''}" data-env-id="${e.id}">
+      <div role="menuitem" tabindex="0" class="env-row ${IDE.env.id === e.id ? 'active' : ''}" data-env-id="${e.id}">
         <span class="pill-dot ${e.dot}"></span>
         <div class="env-row-info">
           <span class="env-name">${e.warehouse} · ${e.id}</span>
@@ -3402,7 +3670,7 @@ function wireEnvSwitcher() {
         <span class="env-check">✓</span>
       </div>`).join('');
   };
-  renderMenu();
+  renderEnvMenu();
   pill.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = menu.classList.toggle('open');
@@ -3412,18 +3680,12 @@ function wireEnvSwitcher() {
     const row = e.target.closest('[data-env-id]');
     if (!row) return;
     const env = ENVIRONMENTS.find(x => x.id === row.dataset.envId);
-    if (env) {
-      IDE.env = { ...env };
-      renderStatusBar();
-      renderMenu();
-      showToast('Env: ' + env.id);
-    }
-    menu.classList.remove('open');
+    if (env) setEnv(env);
+    closeEnvMenu();
+    pill.focus();
   });
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('#env-menu') && !e.target.closest('#env-pill')) {
-      menu.classList.remove('open');
-    }
+    if (!e.target.closest('#env-menu') && !e.target.closest('#env-pill')) closeEnvMenu();
   });
 }
 
@@ -3442,7 +3704,7 @@ function wireWorkspaceTabs() {
 function renderSavedPane() {
   const wrap = el('pane-saved');
   wrap.innerHTML = IDE.saved.map(s => `
-    <div class="q-card" data-saved-id="${s.id}">
+    <div class="q-card" role="button" tabindex="0" data-saved-id="${s.id}">
       <div class="q-row1">
         <span class="avatar sm c-${s.owner.color}">${s.owner.initials}</span>
         <span class="q-title">${escapeHTML(s.title)}</span>
@@ -3458,15 +3720,15 @@ function renderSavedPane() {
     if (!card) return;
     const s = IDE.saved.find(x => x.id === card.dataset.savedId);
     if (!s) return;
-    setActiveSQL(s.sql, { title: s.title, tags: s.tags, markSaved: true });
-    showToast('Loaded into active tab');
+    openQuery(s);
+    showToast('Saved query opened');
   });
 }
 
 function renderTemplatesPane() {
   const wrap = el('pane-templates');
   wrap.innerHTML = IDE.templates.map(t => `
-    <div class="q-card" data-tpl-id="${t.id}">
+    <div class="q-card" role="button" tabindex="0" data-tpl-id="${t.id}">
       <div class="q-row1"><span class="q-title">${escapeHTML(t.title)}</span></div>
       <div class="q-row2">
         <span class="q-tags">${(t.tags||[]).map(tg => `<span class="q-tag">${escapeHTML(tg)}</span>`).join('')}</span>
@@ -3477,8 +3739,8 @@ function renderTemplatesPane() {
     if (!card) return;
     const t = IDE.templates.find(x => x.id === card.dataset.tplId);
     if (!t) return;
-    addTab({ title: t.title, sql: t.sql, tags: t.tags });
-    showToast('Template opened in new tab');
+    openQuery(t);
+    showToast('Template opened');
   });
 }
 
@@ -3493,8 +3755,8 @@ function renderHistoryInline() {
     const status = h.error
       ? '<span style="color:var(--red); font: 9px JetBrains Mono, monospace">✗ error</span>'
       : '<span style="color:var(--green); font: 9px JetBrains Mono, monospace">✓ ' + (h.rowCount != null ? h.rowCount.toLocaleString() + ' row' + (h.rowCount === 1 ? '' : 's') : 'ok') + '</span>';
-    return `<div class="q-card" data-hist-idx="${i}">
-      <div class="q-row1"><span class="q-title">${escapeHTML(h.sql.trim().split('\n')[0].slice(0, 60))}</span></div>
+    return `<div class="q-card" role="button" tabindex="0" data-hist-idx="${i}">
+      <div class="q-row1"><span class="q-title">${escapeHTML(historyTitle(h))}</span></div>
       <div class="q-row2"><span class="q-meta">${timeAgo(h.ts)}${h.ms != null ? ' · ' + h.ms + 'ms' : ''}</span>${status}</div>
     </div>`;
   }).join('');
@@ -3503,8 +3765,7 @@ function renderHistoryInline() {
       const idx = parseInt(item.dataset.histIdx, 10);
       const entry = historyList[idx];
       if (!entry) return;
-      const firstLine = entry.sql.trim().split('\n')[0].slice(0, 50) || 'From history';
-      setActiveSQL(entry.sql, { title: firstLine, markSaved: true });
+      openQuery({ title: historyTitle(entry), sql: entry.sql });
       showToast('Loaded from history');
     });
   });
@@ -3541,67 +3802,23 @@ function renderStatsStrip({ rows, ms, sql }) {
 function hideStatsStrip() { const s = el('results-stats'); if (s) s.hidden = true; }
 
 // ===== FORMAT SQL =====
-function formatSQL(input) {
-  if (!input) return input;
-  const parts = [];
-  let i = 0;
-  while (i < input.length) {
-    const ch = input[i];
-    if (ch === "'") {
-      let j = i + 1;
-      while (j < input.length && input[j] !== "'") {
-        if (input[j] === '\\') j += 2; else j++;
-      }
-      parts.push({ raw: input.slice(i, Math.min(j + 1, input.length)) });
-      i = j + 1;
-    } else if (ch === '-' && input[i + 1] === '-') {
-      let j = i;
-      while (j < input.length && input[j] !== '\n') j++;
-      parts.push({ raw: input.slice(i, j) });
-      i = j;
-    } else if (ch === '/' && input[i + 1] === '*') {
-      let j = i + 2;
-      while (j < input.length - 1 && !(input[j] === '*' && input[j + 1] === '/')) j++;
-      parts.push({ raw: input.slice(i, Math.min(j + 2, input.length)) });
-      i = j + 2;
-    } else {
-      let j = i;
-      while (j < input.length && input[j] !== "'" &&
-             !(input[j] === '-' && input[j + 1] === '-') &&
-             !(input[j] === '/' && input[j + 1] === '*')) j++;
-      parts.push({ code: input.slice(i, j) });
-      i = j;
-    }
+// The formatter is only fetched the first time it is used
+let formatterModule = null;
+async function formatActiveDoc() {
+  const doc = editor.getDoc();
+  const sel = doc.getSelection();
+  const sql = sel || doc.getValue();
+  if (!sql.trim()) return;
+  let out;
+  try {
+    formatterModule = formatterModule || await import('../assets/vendor/sql-formatter-15.10.1.min.mjs');
+    out = formatterModule.format(sql, { language: 'sqlite', keywordCase: 'upper', tabWidth: 2 });
+  } catch (err) {
+    showToast('Could not format: check the SQL for a gap or a typo');
+    return;
   }
-  const KEYWORDS = ['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','LEFT JOIN','RIGHT JOIN','INNER JOIN','FULL OUTER JOIN','CROSS JOIN','JOIN','ON','AS','AND','OR','CASE','WHEN','THEN','ELSE','END','WITH','UNION ALL','UNION','INSERT','UPDATE','DELETE','COUNT','SUM','AVG','MIN','MAX','DISTINCT','IS NOT NULL','IS NULL','NOT IN','IN','BETWEEN','OVER','PARTITION BY','LIKE','NULL'];
-  const NEWLINE_BEFORE = ['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','LEFT JOIN','RIGHT JOIN','INNER JOIN','FULL OUTER JOIN','CROSS JOIN','JOIN','UNION ALL','UNION','WITH'];
-  const sortedK = KEYWORDS.slice().sort((a, b) => b.length - a.length);
-  let out = '';
-  for (const p of parts) {
-    if (p.raw !== undefined) { out += p.raw; continue; }
-    let code = p.code.replace(/\s+/g, ' ');
-    for (const k of sortedK) {
-      const re = new RegExp('\\b' + k.replace(/ /g, '\\s+') + '\\b', 'gi');
-      code = code.replace(re, k);
-    }
-    for (const k of NEWLINE_BEFORE) {
-      const re = new RegExp('(?:^|\\s+)\\b' + k.replace(/ /g, '\\s+') + '\\b', 'g');
-      code = code.replace(re, '\n' + k);
-    }
-    code = code.replace(/,\s*/g, ',\n  ');
-    out += code;
-  }
-  return out.trim() + '\n';
-}
-function formatActiveDoc() {
-  const t = getActiveTab(); if (!t) return;
-  const sel = editor.getSelection();
-  if (sel) {
-    editor.replaceSelection(formatSQL(sel));
-  } else {
-    const v = editor.getValue();
-    editor.setValue(formatSQL(v));
-  }
+  if (sel) doc.replaceSelection(out);
+  else doc.setValue(out);
   showToast('Formatted');
 }
 function runSelectedQuery() {
@@ -3616,7 +3833,8 @@ function saveActiveTab() {
   t.editedAt = Date.now();
   renderTabs();
   renderMetaStrip();
-  showToast('Query saved');
+  persistTabs();
+  showToast('Query saved in this browser');
 }
 
 function wireFormatAndRunSelected() {
@@ -3627,11 +3845,11 @@ function wireFormatAndRunSelected() {
 // ===== COMMAND PALETTE =====
 function buildCommands() {
   const list = [
-    { id: 'run',        label: 'Run query',         cat: 'Editor', key: '⌘ ↵', icon: '▶', fn: () => runQuery() },
+    { id: 'run',        label: 'Run query',         cat: 'Editor', key: KEY_RUN, icon: '▶', fn: () => runQuery() },
     { id: 'run-sel',    label: 'Run selected',      cat: 'Editor', icon: '▶', fn: runSelectedQuery },
     { id: 'format',     label: 'Format SQL',        cat: 'Editor', icon: '⤳', fn: formatActiveDoc },
-    { id: 'save',       label: 'Save query',        cat: 'Editor', icon: '⤓', fn: saveActiveTab },
-    { id: 'copy',       label: 'Copy SQL to clipboard', cat: 'Editor', icon: '⎘', fn: () => { navigator.clipboard.writeText(editor.getValue()); showToast('Copied'); } },
+    { id: 'save',       label: 'Save query',        cat: 'Editor', key: IS_MAC ? '⌘ S' : 'Ctrl S', icon: '⤓', fn: saveActiveTab },
+    { id: 'copy',       label: 'Copy SQL to clipboard', cat: 'Editor', icon: '⎘', fn: () => copyText(editor.getValue(), 'Query copied') },
     { id: 'clear',      label: 'Clear editor',      cat: 'Editor', icon: '⌫', fn: () => { editor.setValue(''); editor.focus(); } },
     { id: 'new-tab',    label: 'New tab',           cat: 'Tabs', icon: '+', fn: () => addTab({ title: 'Untitled query', sql: '' }) },
     { id: 'close-tab',  label: 'Close current tab', cat: 'Tabs', icon: '×', fn: () => closeTab(IDE.activeTabId) },
@@ -3643,12 +3861,15 @@ function buildCommands() {
       list.push({ id: 'switch-' + t.id, label: 'Switch to: ' + t.title, cat: 'Tabs', icon: '↹', fn: () => switchTab(t.id) });
     }
   });
+  CHALLENGES.forEach(c => {
+    list.push({ id: 'ch-' + c.id, label: `Challenge ${c.num}: ${c.title}`, cat: solved.has(c.id) ? 'Solved' : 'Challenge', icon: solved.has(c.id) ? '✓' : '◇', fn: () => loadChallenge(c.id) });
+  });
   IDE.templates.forEach(t => {
-    list.push({ id: 'tpl-' + t.id, label: 'Open template: ' + t.title, cat: 'Templates', icon: '⊞', fn: () => addTab({ title: t.title, sql: t.sql, tags: t.tags }) });
+    list.push({ id: 'tpl-' + t.id, label: 'Open template: ' + t.title, cat: 'Templates', icon: '⊞', fn: () => openQuery(t) });
   });
   ENVIRONMENTS.forEach(e => {
     if (e.id !== IDE.env.id) {
-      list.push({ id: 'env-' + e.id, label: 'Switch env: ' + e.id, cat: 'Env', icon: '◉', fn: () => { IDE.env = { ...e }; renderStatusBar(); showToast('Env: ' + e.id); } });
+      list.push({ id: 'env-' + e.id, label: 'Switch env: ' + e.id, cat: 'Env', icon: '◉', fn: () => setEnv(e) });
     }
   });
   return list;
@@ -3696,7 +3917,7 @@ function openPalette() {
   const input = el('cmd-input');
   input.value = '';
   renderCmdList('');
-  setTimeout(() => input.focus(), 0);
+  input.focus();
 }
 function closePalette() {
   IDE.cmd.open = false;
@@ -3715,9 +3936,6 @@ function wireCommandPalette() {
       e.preventDefault();
       if (IDE.cmd.open) closePalette(); else openPalette();
       return;
-    }
-    if (IDE.cmd.open && e.key === 'Escape') {
-      e.preventDefault(); closePalette();
     }
   });
   el('cmd-overlay').addEventListener('click', (e) => {
@@ -3744,26 +3962,34 @@ function wireCommandPalette() {
 }
 
 // ===== SHARE MODAL =====
+// The query travels in the link itself: #q=<base64url of JSON {t: title, s: sql, c: challenge}>
+function shareLink(t) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ t: t.title, s: t.doc.getValue(), c: t.challenge || undefined }));
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return location.href.split('#')[0] + '#q=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function openFromHash() {
+  const m = location.hash.match(/^#q=(.+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const q = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+    if (typeof q.s !== 'string' || !q.s.trim()) throw new Error('empty');
+    openQuery({ title: String(q.t || 'Shared query').slice(0, 80), sql: q.s, tags: ['shared'], challenge: isChallenge(q.c) ? q.c : null });
+    showToast('Shared query opened');
+    document.querySelector('.editor-panel').scrollIntoView({ block: 'start' });
+  } catch (e) { showToast('That share link is damaged'); }
+}
 function openShare() {
   const t = getActiveTab(); if (!t) return;
+  if (!t.doc.getValue().trim()) { showToast('Write a query first'); return; }
   el('share-sub').textContent = `// ${t.title}`;
-  el('share-link').textContent = `https://lending-warehouse.byheir.com/q/${t.id}`;
-  el('share-members').innerHTML = IDE.members.map(m => `
-    <div class="share-member">
-      <span class="avatar sm c-${m.color}">${m.initials}</span>
-      <span class="member-name">${escapeHTML(m.name)}${m.you ? ' <span class="you">YOU</span>' : ''}</span>
-      <select class="member-role">
-        <option ${m.role==='Owner'?'selected':''}>Owner</option>
-        <option ${m.role==='Editor'?'selected':''}>Editor</option>
-        <option ${m.role==='Viewer'?'selected':''}>Viewer</option>
-      </select>
-    </div>`).join('');
-  const toggle = el('share-toggle');
-  toggle.classList.toggle('on', IDE.share.isPublic);
-  el('share-toggle-label').textContent = IDE.share.isPublic ? 'Anyone with link · view' : 'Restricted · members only';
-  el('share-toggle-sub').textContent = IDE.share.isPublic ? 'Click to require sign-in' : 'Click to allow link sharing';
+  el('share-link').textContent = shareLink(t);
   el('share-overlay').classList.add('open');
   el('share-modal').classList.add('open');
+  el('share-copy-link').focus();
 }
 function closeShare() {
   el('share-overlay').classList.remove('open');
@@ -3772,16 +3998,7 @@ function closeShare() {
 function wireShareModal() {
   el('share-close').addEventListener('click', closeShare);
   el('share-overlay').addEventListener('click', closeShare);
-  el('share-toggle').addEventListener('click', () => {
-    IDE.share.isPublic = !IDE.share.isPublic;
-    el('share-toggle').classList.toggle('on', IDE.share.isPublic);
-    el('share-toggle-label').textContent = IDE.share.isPublic ? 'Anyone with link · view' : 'Restricted · members only';
-    el('share-toggle-sub').textContent = IDE.share.isPublic ? 'Click to require sign-in' : 'Click to allow link sharing';
-  });
-  el('share-copy-link').addEventListener('click', () => {
-    const link = el('share-link').textContent;
-    navigator.clipboard.writeText(link).then(() => showToast('Link copied'));
-  });
+  el('share-copy-link').addEventListener('click', () => copyText(el('share-link').textContent, 'Link copied'));
 }
 
 // =====================================================================
@@ -3802,8 +4019,8 @@ function computeColumnStats(result, colIdx) {
   if (type === 'INT' || type === 'DECIMAL') {
     const nums = non.filter(v => typeof v === 'number');
     if (nums.length) {
-      stats.min = Math.min(...nums);
-      stats.max = Math.max(...nums);
+      stats.min = nums.reduce((a, b) => Math.min(a, b));
+      stats.max = nums.reduce((a, b) => Math.max(a, b));
       stats.avg = nums.reduce((s, v) => s + v, 0) / nums.length;
     }
   } else {
@@ -3850,7 +4067,7 @@ function showColStatsPopover(thEl, colIdx) {
   const popRect = pop.getBoundingClientRect();
   let left = rect.left + window.scrollX;
   let top = rect.bottom + window.scrollY + 6;
-  if (left + popRect.width > window.innerWidth - 12) left = window.innerWidth - popRect.width - 12;
+  left = Math.max(12, Math.min(left, window.innerWidth - popRect.width - 12));
   pop.style.left = left + 'px';
   pop.style.top = top + 'px';
 }
@@ -3928,8 +4145,9 @@ function renderPivot() {
     map[rk][ck] = cur;
   }
   // Sort keys
-  rowKeys.sort();
-  colKeys.sort();
+  const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+  rowKeys.sort(natural);
+  colKeys.sort(natural);
   const cells = rowKeys.length * colKeys.length;
   let truncatedNote = '';
   let useRows = rowKeys; let useCols = colKeys;
@@ -4019,76 +4237,77 @@ function updateVizAvailability() {
   if (planBtn)  planBtn.classList.toggle('disabled', !lastSQL);
 }
 
-// ===== AI DRAWER (mocked) =====
-const AI_RESPONSES = [
-  {
-    match: /^(explain|what does|describe)/i, label: 'Explain',
-    pickSql: () => null,
-    text: `This query rolls loans up by **product category** and computes three per-group metrics:
+// ===== QUERY HELPER (rules, no model) =====
+const listOf = (items) => items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+const code = (s) => '`' + s + '`';
 
-1. \`COUNT(*)\` — how many loans live in each category.
-2. \`AVG(PRINCIPAL)\` rounded to whole dollars — gives you the typical loan size.
-3. \`AVG(APR) * 100\` formatted as a percentage — the weighted-average rate (weighted by loan count, not by dollars).
+// Strings and comments out, so keywords inside them don't count
+const bareSQL = (sql) => sql.replace(/'(?:[^']|'')*'/g, "''").replace(/--[^\n]*/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ');
 
-Joining \`DIM_PRODUCTS\` is only needed to expose \`PRODUCT_CATEGORY\` for the GROUP BY. If you want **dollar-weighted APR** instead of loan-count-weighted, swap \`AVG(APR)\` for \`SUM(APR * PRINCIPAL) / SUM(PRINCIPAL)\`.`
-  },
-  {
-    match: /(optimi[sz]e|faster|slow|perf)/i, label: 'Optimize',
-    pickSql: () => `-- Optimized: skip the join (PRODUCT_CATEGORY already lives on FACT_LOANS via index)
-SELECT
-  p.PRODUCT_CATEGORY,
-  COUNT(*) AS LOAN_COUNT,
-  ROUND(AVG(l.PRINCIPAL), 0) AS AVG_PRINCIPAL,
-  ROUND(SUM(l.APR * l.PRINCIPAL) / NULLIF(SUM(l.PRINCIPAL), 0) * 100, 2) AS DOLLAR_WTD_APR_PCT
-FROM FACT_LOANS l
-JOIN DIM_PRODUCTS p USING (PRODUCT_ID)
-GROUP BY p.PRODUCT_CATEGORY
-ORDER BY LOAN_COUNT DESC;`,
-    text: `A few easy wins:
+// Every plan step of the last statement, as SQLite reports it
+function planSteps(sql) {
+  let last = null;
+  for (const stmt of db.iterateStatements(sql)) last = stmt.getSQL();
+  if (!last) return [];
+  const r = db.exec('EXPLAIN QUERY PLAN ' + last.replace(/^[;\s]+/, ''))[0];
+  return r ? r.values.map(v => String(v[r.columns.indexOf('detail')])) : [];
+}
 
-- Use \`USING (PRODUCT_ID)\` to flatten the join condition — same plan, cleaner SQL.
-- For APR, switch to a **dollar-weighted** average; it's the metric finance actually wants and uses one extra multiplication.
-- \`NULLIF(SUM(PRINCIPAL), 0)\` keeps the division safe if a category is empty.
+function explainQuery(sql) {
+  const q = bareSQL(sql);
+  if (!q.trim()) return 'The editor is empty. Write a query or pick a challenge first.';
+  try { planSteps(sql); } catch (e) { return `SQLite can't read this query yet: ${code(e.message)}. Fix that and ask again.`; }
+  const has = (re) => re.test(q);
+  const tables = SCHEMA.map(t => t.table).filter(t => new RegExp('\\b' + t + '\\b', 'i').test(q));
+  const lines = [];
+  const ctes = [...q.matchAll(/(?:\bWITH\s+|,\s*)(\w+)\s+AS\s*\(\s*(?:SELECT|WITH)\b/gi)].map(m => m[1]);
+  if (ctes.length) lines.push(`Builds ${ctes.length} named step${ctes.length > 1 ? 's' : ''} first (CTEs): ${listOf(ctes.map(code))}.`);
+  if (tables.length) lines.push(`Reads ${listOf(tables.map(code))}.`);
+  const left = (q.match(/\bLEFT\s+(?:OUTER\s+)?JOIN\b/gi) || []).length;
+  const joins = (q.match(/\bJOIN\b/gi) || []).length;
+  if (joins) lines.push(`Joins ${joins} time${joins > 1 ? 's' : ''}` + (left ? `, ${left === joins ? 'always' : left + ' of them'} with a **LEFT JOIN**, which keeps left-hand rows that have no match.` : '. Only rows that match on both sides survive.'));
+  if (has(/\bWHERE\b/i)) lines.push('Filters rows with `WHERE` before any grouping.');
+  if (has(/\bGROUP\s+BY\b/i)) lines.push('Collapses rows into one per `GROUP BY` value.');
+  const aggs = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'].filter(f => new RegExp('\\b' + f + '\\s*\\(', 'i').test(q));
+  if (aggs.length) lines.push(`Computes ${listOf(aggs.map(code))}` + (has(/\b(SUM|COUNT|AVG)\s*\(\s*(DISTINCT\s+)?CASE\b/i) ? ', some of them conditional through `CASE`.' : '.'));
+  if (has(/\bOVER\s*\(/i)) lines.push('Uses a **window function** (`OVER`), which looks across rows without collapsing them.');
+  if (has(/\bHAVING\b/i)) lines.push('Drops whole groups with `HAVING` after they are computed.');
+  if (has(/\bORDER\s+BY\b/i)) lines.push('Sorts with `ORDER BY`.');
+  const limit = [...q.matchAll(/\bLIMIT\s+(\d+)/gi)].pop();
+  if (limit) lines.push(`Returns at most ${limit[1]} rows.`);
+  return 'Reading the active query, in the order the database works:\n\n' + lines.map((l, i) => `${i + 1}. ${l}`).join('\n');
+}
 
-The plan stays index-driven: \`SEARCH FACT_LOANS USING IDX_LOANS_*\` then a \`SEARCH DIM_PRODUCTS USING INTEGER PRIMARY KEY\` per group. No full-table scans.`
-  },
-  {
-    match: /(top|borrowers?|state|dpd|delinq)/i, label: 'Generate',
-    pickSql: () => `-- Top 10 states by 30+ DPD borrowers (with exposure)
-SELECT
-  b.STATE,
-  COUNT(DISTINCT l.BORROWER_ID) AS DELINQ_BORROWERS,
-  SUM(l.PRINCIPAL)              AS EXPOSURE_USD,
-  ROUND(100.0 * COUNT(DISTINCT l.BORROWER_ID) / SUM(COUNT(DISTINCT l.BORROWER_ID)) OVER (), 2) AS PCT_OF_DELINQ
-FROM FACT_LOANS l
-JOIN DIM_BORROWERS b ON b.BORROWER_ID = l.BORROWER_ID
-WHERE l.STATUS LIKE '%DPD%' OR l.STATUS LIKE '%Delinq%'
-GROUP BY b.STATE
-ORDER BY DELINQ_BORROWERS DESC
-LIMIT 10;`,
-    text: `Generated a state-level delinquency rollup. It counts **distinct borrowers** with any delinquent loan (so a borrower with 2 bad loans only counts once), exposes principal exposure per state, and shows each state's share of the delinquent population using a window function. Pair this with a heatmap pivot for the deck.`
-  },
-  {
-    match: /(funnel|channel|conversion|approval)/i, label: 'Generate',
-    pickSql: () => `-- Channel funnel — apps → approved → funded
-SELECT
-  a.CHANNEL,
-  COUNT(*)                                                  AS APPS,
-  SUM(CASE WHEN a.STATUS = 'Approved' THEN 1 ELSE 0 END)    AS APPROVED,
-  COUNT(l.LOAN_ID)                                          AS FUNDED,
-  ROUND(100.0 * COUNT(l.LOAN_ID) / COUNT(*), 2)             AS APP_TO_FUND_PCT
-FROM FACT_APPLICATIONS a
-LEFT JOIN FACT_LOANS l ON l.APPLICATION_ID = a.APPLICATION_ID
-GROUP BY a.CHANNEL
-ORDER BY APPS DESC;`,
-    text: `Channel-level funnel: applications → approvals → fundings, plus an end-to-end conversion rate. The \`LEFT JOIN\` to \`FACT_LOANS\` is what lets you count fundings without dropping channels that have zero fundings — important for spotting weak channels rather than just hiding them.`
-  },
-  {
-    match: /.*/i, label: 'Generate',
-    pickSql: (currentSQL) => currentSQL && currentSQL.trim() ? null : `SELECT * FROM FACT_LOANS LIMIT 25;`,
-    text: `I can answer questions about the schema (\`DIM_BORROWERS\`, \`DIM_PRODUCTS\`, \`FACT_APPLICATIONS\`, \`FACT_LOANS\`, \`FACT_PAYMENTS\`), explain or optimize the active query, or draft a new query from a plain-English description. Try: *"top 5 products by charge-off rate"*, *"vintage curve for Q3 2024"*, or *"cohort triangle of 90+ DPD"*.`
-  }
-];
+function checkPlan(sql) {
+  let steps;
+  try { steps = planSteps(sql); } catch (e) { return `SQLite can't plan this query yet: ${code(e.message)}.`; }
+  if (!steps.length) return 'There is no plan to read. Write a `SELECT` first.';
+  const scans = steps.filter(d => /^SCAN\b/.test(d) && !/CONSTANT ROW/.test(d));
+  const searches = steps.filter(d => /^SEARCH\b/.test(d));
+  const sorts = steps.filter(d => /TEMP B-TREE/.test(d));
+  const out = [];
+  if (scans.length) out.push(`**${scans.length} full scan${scans.length > 1 ? 's' : ''}:** ${listOf(scans.map(code))}. That is the right plan when most rows are needed. A \`WHERE\` on an indexed column would turn it into a search.`);
+  if (searches.length) out.push(`**${searches.length} index lookup${searches.length > 1 ? 's' : ''}:** ${listOf(searches.map(code))}.`);
+  if (sorts.length) out.push(`**${sorts.length} temporary sort${sorts.length > 1 ? 's' : ''}:** ${listOf(sorts.map(code))}. Grouping, distinct counts and ordering need one when no index already has the right order.`);
+  if (steps.some(d => /CORRELATED/.test(d))) out.push('**A correlated subquery** runs once per outer row. A join or a window function is usually cheaper.');
+  if (/\bSELECT\s+\*/i.test(bareSQL(sql))) out.push('`SELECT *` reads every column. Naming the ones you need lets a covering index do the work.');
+  return 'From `EXPLAIN QUERY PLAN` on the active query:\n\n' + (out.join('\n\n') || listOf(steps.map(code))) + '\n\nThe **Plan** tab draws the same steps after a run.';
+}
+
+const SMALL_WORDS = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'top', 'show', 'give', 'find', 'query', 'ready', 'made', 'what', 'which', 'how', 'per']);
+const wordsOf = (s) => (s.toLowerCase().match(/[a-z0-9+]{2,}/g) || []).filter(w => !SMALL_WORDS.has(w)).map(w => w.replace(/s$/, ''));
+
+// Nothing here writes SQL: it finds the closest query that ships with the page
+function findQuery(prompt) {
+  const asked = new Set(wordsOf(prompt));
+  const best = (list, text) => list.map(x => ({ x, n: new Set(wordsOf(text(x)).filter(w => asked.has(w))).size })).sort((a, b) => b.n - a.n)[0];
+  const t = best(IDE.templates, x => x.title + ' ' + x.tags.join(' '));
+  const c = best(CHALLENGES, x => x.title + ' ' + x.desc + ' ' + x.tags.join(' '));
+  if (!t.n && !c.n) return { text: 'I only know the queries that ship with this page, and none of them matches that. Try words like **APR**, **funnel**, **FICO**, **vintage**, **state** or **repeat**.', sql: null };
+  const also = c.n ? `\n\nTo work it out yourself, try **challenge ${c.x.num}: ${c.x.title}**.` : '';
+  if (!t.n) return { text: `No template covers that.${also}`, sql: null };
+  return { text: `The closest ready-made query is **${t.x.title}**.${also}`, sql: t.x.sql };
+}
 
 const AIState = { open: false, history: [], stream: null };
 function openAI() {
@@ -4097,7 +4316,7 @@ function openAI() {
   el('ai-drawer').classList.add('open');
   setTimeout(() => el('ai-input').focus(), 250);
   if (AIState.history.length === 0) {
-    appendAI({ role: 'assistant', text: 'Hi — ask me about the active query, the schema, or draft a new query from a description. The presets above are the fastest way in.' });
+    appendAI({ role: 'assistant', text: 'I read the active query and its SQLite plan with a set of rules, and I can look up the ready-made queries on this page. There is no AI model behind this and nothing leaves your browser.' });
   }
 }
 function closeAI() {
@@ -4111,7 +4330,7 @@ function appendAI(msg) {
   const wrap = el('ai-msgs');
   const div = document.createElement('div');
   div.className = 'ai-msg ' + msg.role;
-  div.innerHTML = `<div class="ai-msg-role">${msg.role === 'user' ? 'YOU' : 'COPILOT'}</div><div class="ai-msg-body" data-body></div>`;
+  div.innerHTML = `<div class="ai-msg-role">${msg.role === 'user' ? 'YOU' : 'HELPER'}</div><div class="ai-msg-body" data-body></div>`;
   wrap.appendChild(div);
   wrap.scrollTop = wrap.scrollHeight;
   if (msg.role === 'assistant' && msg.streaming) {
@@ -4127,17 +4346,13 @@ function renderAIBody(text, sqlInsert) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.3); padding:1px 4px; border-radius:3px; color:var(--cyan); font-family:JetBrains Mono,monospace; font-size:11.5px">$1</code>')
-    .replace(/\n\n/g, '<br/><br/>');
-  return md + (sqlInsert ? `<pre>${escapeHTML(sqlInsert)}</pre><button class="apply-btn" data-apply="${escapeHTML(btoa(unescape(encodeURIComponent(sqlInsert))))}">Apply to editor</button>` : '');
+    .replace(/\n/g, '<br/>');
+  return md + (sqlInsert ? `<pre>${escapeHTML(sqlInsert)}</pre><button class="apply-btn" data-apply="${escapeHTML(btoa(unescape(encodeURIComponent(sqlInsert))))}">Open in a tab</button>` : '');
 }
 function pickAIResponse(prompt, currentSQL) {
-  for (const r of AI_RESPONSES) {
-    if (r.match.test(prompt)) {
-      const sql = r.pickSql ? r.pickSql(currentSQL) : null;
-      return { text: r.text, sql };
-    }
-  }
-  return { text: 'I don\'t have a canned response for that yet — but the schema is loaded; try a more specific question about a table or metric.', sql: null };
+  if (/^\s*(explain|describe|what does)\b/i.test(prompt)) return { text: explainQuery(currentSQL), sql: null };
+  if (/\b(optimi[sz]e|plan|faster|slow|performance)\b/i.test(prompt)) return { text: checkPlan(currentSQL), sql: null };
+  return findQuery(prompt);
 }
 function streamAIResponse(prompt) {
   if (AIState.stream) { clearInterval(AIState.stream); AIState.stream = null; }
@@ -4150,7 +4365,7 @@ function streamAIResponse(prompt) {
   target.appendChild(caret);
   let i = 0;
   AIState.stream = setInterval(() => {
-    const chunk = 2 + Math.floor(Math.random() * 3);
+    const chunk = 8;
     for (let k = 0; k < chunk && i < text.length; k++) {
       caret.before(document.createTextNode(text[i]));
       i++;
@@ -4181,8 +4396,8 @@ function wireAIDrawer() {
     if (!chip) return;
     const preset = chip.dataset.preset;
     const promptText = preset === 'explain' ? 'Explain this query'
-                     : preset === 'optimize' ? 'Optimize this query for performance'
-                     : 'Generate from English: top 10 states by 30+ DPD borrowers with exposure';
+                     : preset === 'optimize' ? 'Check the plan of this query'
+                     : 'Find: borrowers 30+ DPD by state';
     el('ai-input').value = promptText;
     sendAI();
   });
@@ -4195,9 +4410,10 @@ function wireAIDrawer() {
     if (!btn) return;
     try {
       const sql = decodeURIComponent(escape(atob(btn.dataset.apply)));
-      setActiveSQL(sql, { markSaved: false });
-      showToast('Inserted');
+      const t = IDE.templates.find(x => x.sql === sql);
       closeAI();
+      openQuery(t || { title: 'From the helper', sql });
+      showToast('Opened in a tab');
     } catch (err) { console.warn(err); }
   });
 }
@@ -4213,7 +4429,29 @@ function wireEditorHooks() {
     const t = getActiveTab(); if (!t) return;
     const wasDirty = t.dirty;
     t.dirty = (t.doc.getValue() !== t.savedSQL);
+    t.editedAt = Date.now();
     if (wasDirty !== t.dirty) renderTabs();
+    schedulePersist();
+  });
+}
+
+// ===== KEYBOARD: Escape closes the top layer, Enter/Space press the clickable rows =====
+function wireKeyboard() {
+  const layers = [
+    ['cmd-overlay', closePalette, null], ['share-modal', closeShare, 'btn-share'], ['ai-drawer', closeAI, 'ai-fab'],
+    ['history-panel', closeHistory, 'btn-history'], ['env-menu', closeEnvMenu, 'env-pill'], ['col-stats', hideColStatsPopover, null]
+  ];
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const top = layers.find(([id]) => el(id).classList.contains('open'));
+      if (!top) return;
+      e.preventDefault();
+      top[1]();
+      if (top[2]) el(top[2]).focus();
+    } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('div[role="button"], span[role="button"], [role="menuitem"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
   });
 }
 

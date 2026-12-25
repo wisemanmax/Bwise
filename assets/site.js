@@ -5,6 +5,9 @@
 
    PAGES is the index. `npm run check` fails if a page is missing from it.
    Fields: file | title | group | extra search words
+
+   Also here, for the same pages: "Keep exploring" links at the end of each
+   sub-page, taken from the same index, and click-to-load embeds.
    ============================================================================ */
 
 (function () {
@@ -12,6 +15,7 @@
 
   var PAGES = [
     'index.html#work|Selected work|Portfolio|projects gallery screenshots',
+    'index.html#guardrails|Guardrails: try to break the rules|Portfolio|play interactive ai agent fdcpa scra game',
     'index.html#experience|Experience|Portfolio|sallie mae lendkey history career',
     'index.html#skills|Skills|Portfolio|stack tools databricks sigma snowflake power bi',
     'index.html#contact|Contact|Portfolio|email hire linkedin',
@@ -142,13 +146,83 @@
 
   var dialog, input, list, results = [], cursor = 0;
 
+  // --------------------------------------------------------------------------
+  // Pages seen lately, newest first, for the search box before you type
+  // --------------------------------------------------------------------------
+  var RECENT = 'byheir-recent';
+  var here = PAGES.filter(function (p) { return location.href.split(/[?#]/)[0] === root + p.url; })[0];
+  var recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RECENT)) || []; } catch (e) {}
+  if (!Array.isArray(recent)) recent = [];
+  if (here) {
+    recent = [here.url].concat(recent.filter(function (u) { return u !== here.url; })).slice(0, 6);
+    try { localStorage.setItem(RECENT, JSON.stringify(recent)); } catch (e) {}
+  }
+
+  // --------------------------------------------------------------------------
+  // Keep exploring — sub-pages used to end with no way on but Back
+  // --------------------------------------------------------------------------
+  var STARS = ['pages/loanops-control-plane.html', 'pages/banking.html', 'pages/cowork.html', 'pages/sql-playground.html', 'pages/refi-intelligence.html', 'pages/power-bi-dashboards.html'];
+
+  function keepExploring() {
+    if (!here || !document.querySelector('.demo-back, .back-bar, .nav-container, .top-nav') || document.documentElement.hasAttribute('data-no-next')) return;
+    var group = PAGES.filter(function (p) { return p.group === here.group && /^pages\//.test(p.url); });
+    var at = group.indexOf(here);
+    var picks = [];
+    var add = function (p) { if (p && p !== here && picks.indexOf(p) === -1 && picks.length < 3) picks.push(p); };
+    if (group.length > 2) { add(group[(at + 1) % group.length]); add(group[(at + 2) % group.length]); }
+    // One of the main demos, a different one from page to page
+    var turn = PAGES.indexOf(here);
+    for (var i = 0; i < STARS.length; i++) {
+      var url = STARS[(turn + i) % STARS.length];
+      if (recent.indexOf(url) === -1 || i >= STARS.length - 3) add(PAGES.filter(function (p) { return p.url === url; })[0]);
+    }
+
+    var nav = document.createElement('nav');
+    nav.className = 'site-next';
+    nav.setAttribute('aria-label', 'Keep exploring');
+    var title = document.createElement('p');
+    title.className = 'site-next__title';
+    title.textContent = 'Keep exploring';
+    nav.appendChild(title);
+    var ul = document.createElement('ul');
+    picks.forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = root + p.url;
+      var g = document.createElement('small');
+      g.textContent = p.group;
+      var t = document.createElement('span');
+      t.textContent = p.title;
+      a.appendChild(g);
+      a.appendChild(t);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    var end = document.createElement('p');
+    end.className = 'site-next__end';
+    [['index.html#work', 'All work'], ['index.html#contact', 'Get in touch']].forEach(function (l) {
+      var a = document.createElement('a');
+      a.href = root + l[0];
+      a.textContent = l[1];
+      end.appendChild(a);
+    });
+    nav.appendChild(end);
+    document.body.appendChild(nav);
+  }
+  keepExploring();
+
   // Every word must match. Title starts beat word starts, which beat the rest.
   function search(q) {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) {
-      return PAGES.filter(function (p) {
-        return /^(Case studies|Live demos)$/.test(p.group) || p.url === 'pages/for-hiring-managers.html';
-      }).slice(0, MAX);
+      var seen = PAGES.filter(function (p) { return p !== here && recent.indexOf(p.url) !== -1; })
+        .sort(function (a, b) { return recent.indexOf(a.url) - recent.indexOf(b.url); }).slice(0, 3);
+      var rest = PAGES.filter(function (p) {
+        return p !== here && seen.indexOf(p) === -1 && (/^(Case studies|Live demos)$/.test(p.group) || /#guardrails|for-hiring-managers/.test(p.url));
+      });
+      return seen.concat(rest).slice(0, MAX);
     }
     return PAGES.map(function (p, i) {
       var title = p.title.toLowerCase(), score = 0;
@@ -177,7 +251,7 @@
       var t = document.createElement('span');
       t.textContent = p.title;
       var g = document.createElement('small');
-      g.textContent = p.group;
+      g.textContent = !input.value.trim() && p !== here && recent.indexOf(p.url) !== -1 ? 'Seen lately' : p.group;
       a.appendChild(t);
       a.appendChild(g);
       a.addEventListener('pointermove', function () { if (cursor !== i) mark(i); });

@@ -39,10 +39,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="banking.css?v=5.0.1" />
+<link rel="stylesheet" href="banking.css?v=5.1.0" />
 <script>try{var t=JSON.parse(localStorage.getItem('meridian.v5')||'{}').theme;document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
 </head>
 <body>
+
+<h1 class="sr-only">Meridian mobile banking demo</h1>
+
+<!-- Wide browser windows only; hidden on phones and in the installed app -->
+<a class="demo-back" href="../index.html">← Portfolio</a>
+<aside class="demo-side" aria-label="About this demo">
+  <p class="demo-kicker">Demo · sample data</p>
+  <p class="demo-name">Meridian</p>
+  <p class="demo-lede">A mobile banking app in plain HTML, CSS and JavaScript. It installs to a phone and works offline. No real money moves.</p>
+  <div class="demo-try" role="group" aria-label="Things to try">
+    <button type="button" onclick="tryDemo('transfer')">Move money between accounts</button>
+    <button type="button" onclick="tryDemo('payBill')">Schedule a bill for its due date</button>
+    <button type="button" onclick="tryDemo('cards')">Lock the debit card</button>
+    <button type="button" onclick="tryDemo('insights')">See where the money went</button>
+  </div>
+  <p class="demo-keys"><kbd>0–9</kbd> passcode <kbd>Tab</kbd> move <kbd>Esc</kbd> back</p>
+</aside>
 
 <div class="frame no-bar" id="frame">
 
@@ -98,7 +115,7 @@
   <div class="lock-hero">
     <div class="lock-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 34 V15 L24 27 L36 15 V34" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="setup-step" id="lockStep" style="display:none">Step 1 of 2</div>
-    <h1 class="lock-name" id="lockName">Welcome back</h1>
+    <h2 class="lock-name" id="lockName">Welcome back</h2>
     <div class="lock-greet" id="lockGreet">Enter passcode to continue</div>
     <div class="lock-prompt" id="lockPrompt"></div>
     <div class="pin-dots" id="pinDots" role="img" aria-label="Passcode entry">
@@ -282,7 +299,7 @@
     <div class="form-label">Amount</div>
     <div class="amount-input">
       <span class="currency">$</span>
-      <input type="text" inputmode="decimal" id="amountInput" placeholder="0.00" autocomplete="off" />
+      <input type="text" inputmode="decimal" id="amountInput" placeholder="0.00" aria-label="Amount" autocomplete="off" />
       <div class="amount-quick">
         <button onclick="setAmt(25)">$25</button>
         <button onclick="setAmt(50)">$50</button>
@@ -291,11 +308,12 @@
         <button onclick="setAmtMax()">Max</button>
       </div>
     </div>
+    <div class="amt-hint" id="xferHint" role="status"></div>
   </div>
 
   <div class="form-section">
     <div class="form-label">Memo (optional)</div>
-    <input type="text" class="memo-input" id="memoInput" placeholder="What's this for?" maxlength="40" />
+    <input type="text" class="memo-input" id="memoInput" aria-label="Memo" placeholder="What's this for?" maxlength="40" />
   </div>
 </div>
 
@@ -425,8 +443,9 @@
     </div>
     <div class="help-search" style="margin-top:14px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16.2 16.2"/></svg>
-      <input placeholder="Search help articles" aria-label="Search help articles" />
+      <input placeholder="Search help" aria-label="Search help" oninput="filterHelp(this.value)" />
     </div>
+    <div class="empty" id="helpNone" hidden>Nothing matches that. Try “card” or “wire”, or start a chat.</div>
     <div class="section-h">Popular topics</div>
     <div class="list">
       <div class="li" onclick="startZelle()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 H17 L14 5"/><path d="M20 16 H7 L10 19"/></svg></span><div class="li-meta"><b>Zelle</b><span>Send to people you trust</span></div><span class="li-trail">›</span></div>
@@ -468,13 +487,13 @@
 <div class="section-h">Security</div>
 <div class="list">
   <div class="li" onclick="changePasscode()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11 V7 a5 5 0 0 1 10 0 v4"/></svg></span><div class="li-meta"><b>Passcode</b><span id="passcodeMeta">Last changed Apr 22, 2026</span></div><span class="li-trail">›</span></div>
-  <div class="li" onclick="toggleFaceId(this)"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 a10 10 0 0 0 -7.5 16.65 L12 23 l7.5 -5.35 A10 10 0 0 0 12 1 z"/></svg></span><div class="li-meta"><b>Face ID</b><span id="bioLabel">Enabled</span></div><div class="switch on" id="bioSwitch" onclick="event.stopPropagation()"></div></div>
+  <div class="li" onclick="toggleFaceId(this)"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 a10 10 0 0 0 -7.5 16.65 L12 23 l7.5 -5.35 A10 10 0 0 0 12 1 z"/></svg></span><div class="li-meta"><b>Face ID</b><span id="bioLabel">Enabled</span></div><div class="switch on" id="bioSwitch"></div></div>
   <div class="li" onclick="openAutoSignOut()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6 V12 L16 14"/></svg></span><div class="li-meta"><b>Auto sign-out</b><span id="signOutMeta">After 5 minutes</span></div><span class="li-trail">›</span></div>
 </div>
 
 <div class="section-h">Preferences</div>
 <div class="list">
-  <div class="li"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79 A9 9 0 1 1 11.21 3 a7 7 0 0 0 9.79 9.79 z"/></svg></span><div class="li-meta"><b>Dark mode</b><span id="darkLabel">Off</span></div><div class="switch" id="darkSwitch" onclick="toggleTheme(); this.classList.toggle('on')"></div></div>
+  <div class="li"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79 A9 9 0 1 1 11.21 3 a7 7 0 0 0 9.79 9.79 z"/></svg></span><div class="li-meta"><b>Dark mode</b><span id="darkLabel">Off</span></div><div class="switch" id="darkSwitch" onclick="toggleTheme()"></div></div>
   <div class="li" onclick="openNotifPrefs()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0 -12 0c0 7 -3 9 -3 9 h18s-3 -2 -3 -9"/></svg></span><div class="li-meta"><b>Notifications</b><span id="notifPrefSummary">Customize alerts</span></div><span class="li-trail">›</span></div>
   <div class="li" onclick="openLanguage()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12 H22 M12 2 a15 15 0 0 1 0 20 a15 15 0 0 1 0 -20"/></svg></span><div class="li-meta"><b>Language</b><span id="langLabel">English (US)</span></div><span class="li-trail">›</span></div>
 </div>
@@ -483,11 +502,12 @@
 <div class="list">
   <div class="li" onclick="openAbout()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16 V12 M12 8 V8.01"/></svg></span><div class="li-meta"><b>About Meridian</b><span id="aboutSummary">Version, FDIC, legal</span></div><span class="li-trail">›</span></div>
   <div class="li" onclick="toast('Sending feedback…')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 a8.38 8.38 0 0 1 -.9 3.8 a8.5 8.5 0 0 1 -7.6 4.7 a8.38 8.38 0 0 1 -3.8 -.9 L3 21 l1.9 -5.7 a8.38 8.38 0 0 1 -.9 -3.8 a8.5 8.5 0 0 1 4.7 -7.6 a8.38 8.38 0 0 1 3.8 -.9 h.5 a8.48 8.48 0 0 1 8 8 v.5 z"/></svg></span><div class="li-meta"><b>Send feedback</b><span>Tell us how we're doing</span></div><span class="li-trail">›</span></div>
+  <a class="li demo-link" href="../index.html"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg></span><span class="li-meta"><b>Back to the portfolio</b><span>Leave the demo and see other projects</span></span><span class="li-trail">›</span></a>
   <div class="li" onclick="toast('Refer a friend')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21 v-2 a4 4 0 0 1 4 -4 H11 a4 4 0 0 1 4 4 v2"/><path d="M19 8 V14 M16 11 H22"/></svg></span><div class="li-meta"><b>Refer a friend</b><span>You both get $50</span></div><span class="li-trail">›</span></div>
 </div>
 
 <div class="signout"><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div>
-<p class="app-version" id="appVersion">Meridian for Web 5.0.1</p>
+<p class="app-version" id="appVersion">Meridian for Web 5.1.0</p>
 
   </div>
 </section>
@@ -522,7 +542,7 @@
     </header>
     <div class="search-bar" id="searchBar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21 -4.3 -4.3"/></svg>
-      <input id="searchInput" placeholder="Search merchants, amounts, notes…" autocomplete="off" />
+      <input id="searchInput" aria-label="Search transactions" placeholder="Search merchants, amounts, memos…" autocomplete="off" />
       <button class="clear" onclick="clearSearch()" aria-label="Clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 L6 18 M6 6 L18 18"/></svg></button>
     </div>
     <div id="searchResults"></div>
@@ -558,8 +578,9 @@
         <div class="form-label">Amount</div>
         <div class="dep-amount">
           <span class="currency">$</span>
-          <input type="text" inputmode="decimal" id="depAmtInput" placeholder="0.00" autocomplete="off" />
+          <input type="text" inputmode="decimal" id="depAmtInput" placeholder="0.00" autocomplete="off" aria-label="Amount" />
         </div>
+        <div class="amt-hint" id="depHint" role="status"></div>
       </div>
 
       <div class="form-section">
@@ -597,7 +618,7 @@
 
       <div class="form-section">
         <div class="form-label">Memo (optional)</div>
-        <input type="text" class="memo-input" id="depMemo" placeholder="Birthday check, refund, etc." maxlength="40" />
+        <input type="text" class="memo-input" id="depMemo" aria-label="Memo" placeholder="Birthday check, refund, etc." maxlength="40" />
       </div>
 
       <p style="font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:4px 2px">Funds typically available next business day. Daily mobile deposit limit: <b style="color:var(--ink)">$5,000</b>. Endorsement required on the back.</p>
@@ -724,13 +745,15 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 L9 12 L15 6"/></svg>
       </button>
       <h2>Scheduled & recurring</h2>
-      <button class="back-btn" onclick="startTransfer('send');setTimeout(()=>{document.getElementById('xferScheduleToggle')?.click()},300)" aria-label="New">
+      <button class="back-btn" onclick="startBillPay()" aria-label="Schedule a bill payment">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19 M5 12 H19"/></svg>
       </button>
     </header>
     <div style="padding:0 16px"><p style="margin:6px 0 8px;font-size:13.5px;color:var(--muted);font-weight:500">Transfers and bills you've set to run automatically.</p></div>
     <div class="section-h">Upcoming transfers</div>
     <div id="schList"></div>
+    <div class="section-h" id="schPaysHead" hidden>Scheduled payments</div>
+    <div id="schPays"></div>
     <div class="section-h">Recurring bills</div>
     <div id="schBills"></div>
   </div>
@@ -883,8 +906,8 @@
     </header>
 
     <div class="segmented" id="wireTabs" role="tablist">
-      <div class="seg active" data-mode="dom" role="tab">Domestic</div>
-      <div class="seg" data-mode="intl" role="tab">International</div>
+      <div class="seg active" data-mode="dom" role="tab" aria-selected="true" onclick="setWireMode('dom')">Domestic</div>
+      <div class="seg" data-mode="intl" role="tab" aria-selected="false" onclick="setWireMode('intl')">International</div>
     </div>
 
     <div id="wireBody"></div>
@@ -980,9 +1003,9 @@
 
     <div class="about-hero">
       <div class="about-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 34 V15 L24 27 L36 15 V34" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1 class="about-name">Meridian</h1>
+      <h2 class="about-name">Meridian</h2>
       <div class="about-tag">Banking, redrawn.</div>
-      <div class="about-version" id="aboutVersion">Version 5.0.1 · Web</div>
+      <div class="about-version" id="aboutVersion">Version 5.1.0 · Web</div>
     </div>
 
     <div class="fdic-row">
@@ -993,7 +1016,7 @@
       </div>
     </div>
     <div class="fdic-row" style="margin-top:0">
-      <div class="fdic-badge" style="background:#0b3358;font-size:9px;line-height:1.1;padding:4px;text-align:center">EQUAL<br/>HOUSING</div>
+      <div class="fdic-badge" style="background:#0b3358;font-size:7.5px;letter-spacing:.02em;line-height:1.2;padding:3px;text-align:center">EQUAL<br/>HOUSING</div>
       <div class="meta">
         <b>Equal Housing Lender</b>
         <span>We do not discriminate. NMLS ID #487012.</span>
@@ -1011,7 +1034,7 @@
 
     <div class="section-h">Legal</div>
     <div class="list" style="margin:8px 16px 14px">
-      <div class="li" onclick="openArticle('disputes')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2 H6 a2 2 0 0 0 -2 2 v16 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V8 z"/><path d="M14 2 V8 H20"/></svg></span><div class="li-meta"><b>Privacy notice</b><span>Updated Jan 2026</span></div><span class="li-trail">›</span></div>
+      <div class="li" onclick="toast('Opening Privacy notice')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2 H6 a2 2 0 0 0 -2 2 v16 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V8 z"/><path d="M14 2 V8 H20"/></svg></span><div class="li-meta"><b>Privacy notice</b><span>Updated Jan 2026</span></div><span class="li-trail">›</span></div>
       <div class="li" onclick="toast('Opening Terms')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2 H6 a2 2 0 0 0 -2 2 v16 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V8 z"/><path d="M14 2 V8 H20"/></svg></span><div class="li-meta"><b>Deposit account agreement</b><span>Disclosures, fees, account terms</span></div><span class="li-trail">›</span></div>
       <div class="li" onclick="toast('Opening E-Sign consent')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4 H4 V20 H20 V13"/><path d="M18.5 2.5 a2.12 2.12 0 0 1 3 3 L12 15 L8 16 L9 12 z"/></svg></span><div class="li-meta"><b>E-Sign consent</b><span>Electronic communications</span></div><span class="li-trail">›</span></div>
       <div class="li" onclick="toast('Open-source licenses')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18 L22 12 L16 6 M8 6 L2 12 L8 18"/></svg></span><div class="li-meta"><b>Open-source licenses</b><span>Acknowledgments</span></div><span class="li-trail">›</span></div>
@@ -1079,12 +1102,12 @@
 
 <!-- ============ SHEET / SCRIM ============ -->
 
-<div class="scrim" id="scrim" onclick="closeSheet()"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="scrim" id="scrim" onclick="dismissSheet()"></div>
+<div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-handle"></div>
   <div class="sheet-head">
     <h3 id="sheetTitle">Title</h3>
-    <button class="close" onclick="closeSheet()" aria-label="Close">
+    <button class="close" onclick="dismissSheet()" aria-label="Close">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 L6 18 M6 6 L18 18"/></svg>
     </button>
   </div>
@@ -1106,7 +1129,7 @@
 </div>
 </div>
 
-<script src="banking.js?v=5.0.1"></script>
+<script src="banking.js?v=5.1.0"></script>
 
 </body>
 </html>

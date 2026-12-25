@@ -144,7 +144,7 @@ function buildSeed(nowArg){
     if(dom === 5)  add('a1', back, 3, 12, { name:'Capital One Auto', sub:'Auto loan · Autopay', amt:-384.21, cat:'Bills', method:'ACH', logo:'#1e3a8a' });
     if(dom === 6)  add('a1', back, 10, 41, { name:'GEICO', sub:'Auto insurance · Bill pay', amt:-152.50, cat:'Bills', method:'Bill pay', logo:'#1d4ed8' });
     if(dom === 10) add('a1', back, 9, 15, { name:'Verizon Wireless', sub:'Mobile · Bill pay', amt:-78.00, cat:'Bills', method:'Bill pay', logo:'#dc2626' });
-    if(dom === 15) add('a1', back, 4, 30, { name:'Delmarva Power', sub:'Electric · Autopay', amt:-delmarva[d.getMonth()], cat:'Bills', method:'ACH', logo:'#ca8a04' });
+    if(dom === 15) add('a1', back, 4, 30, { name:'Delmarva Power', sub:'Electric · Autopay', amt:-delmarva[d.getMonth()], cat:'Bills', method:'ACH', logo:'#a16207' });
     if(dom === 24) add('a1', back, 2, 0, { name:'Xfinity', sub:'Internet · Autopay', amt:-89.99, cat:'Bills', method:'ACH', logo:'#6d28d9' });
     if(dom === 17) card('a1', back, 5, 0, 'Planet Fitness', 'Membership · Recurring', 24.99, 'Health', '#7e22ce');
     if(dom === 27) card('a1', back, 6, 0, 'Spotify', 'Premium · Recurring', 11.99, 'Entertainment', '#15803d');
@@ -273,7 +273,7 @@ function buildSeed(nowArg){
 
   const payees = [
     { id:'p1', name:'Xfinity',          category:'Internet & cable', account:'•• 8821', logoColor:'#6d28d9', last: 89.99,  autopay:true,  dueDay:24 },
-    { id:'p2', name:'Delmarva Power',   category:'Electric utility', account:'•• 4419', logoColor:'#ca8a04', last: delmarva[(today.getMonth()+11)%12], autopay:true, dueDay:15 },
+    { id:'p2', name:'Delmarva Power',   category:'Electric utility', account:'•• 4419', logoColor:'#a16207', last: delmarva[(today.getMonth()+11)%12], autopay:true, dueDay:15 },
     { id:'p3', name:'Verizon Wireless', category:'Mobile',           account:'•• 7720', logoColor:'#dc2626', last: 78.00,  autopay:false, dueDay:10 },
     { id:'p4', name:'GEICO',            category:'Auto insurance',   account:'•• 0035', logoColor:'#1d4ed8', last:152.50,  autopay:false, dueDay:6 },
     { id:'p5', name:'Capital One Auto', category:'Auto loan',        account:'•• 1199', logoColor:'#1e3a8a', last:384.21,  autopay:true,  dueDay:5 },
@@ -384,6 +384,7 @@ function buildSeed(nowArg){
       history: [751, 754, 758, 757, 761, 764, 762, 768, 766, 771, 774, 770, 782]
     },
     ccPayments: [],
+    queuedPayments: [],    /* future-dated and repeating bill / card payments */
     cardDesign: 'graphite',
     emojiPicks: ['💰','🏦','💳','✈️','🏖️','🏠','🚗','🎓','🎁','💍','🛍️','⛷️','🐶','🌱','💼','👨‍👩‍👧'],
     archivedNotifIds: []
@@ -403,12 +404,18 @@ const CARRY_PREFS = ['pin','bioEnabled','bioCredentialId','theme','hasOnboarded'
 function rebaseDates(s){
   const weeks = Math.floor(daysBetween(new Date(s.seededAt || TODAY), TODAY) / 7);
   if(weeks > 0){
-    const shift = weeks * 7 * DAY_MS;
+    /* only the generated history moves: anything the user did keeps its real date */
+    const shift = ts => +addDays(new Date(ts), weeks * 7);
     for(const list of Object.values(s.txByAccount || {})){
-      for(const t of list){ if(t.ts){ Object.assign(t, txStamp(t.ts + shift)); } }
+      for(const t of list){ if(t.ts && /^t-a\d-/.test(t.id)) Object.assign(t, txStamp(shift(t.ts))); }
+      list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
     }
-    (s.notifications || []).forEach(n => { if(n.ts) n.ts += shift; });
-    s.seededAt = (s.seededAt || +TODAY) + shift;
+    (s.notifications || []).forEach(n => { if(n.ts && /^n\d$/.test(n.id)) n.ts = shift(n.ts); });
+    s.seededAt = shift(s.seededAt || +TODAY);
+  }
+  /* pending rows post after two days */
+  for(const list of Object.values(s.txByAccount || {})){
+    for(const t of list){ if(t.status === 'Pending' && t.ts < +addDays(TODAY, -2)) t.status = 'Posted'; }
   }
   (s.payees || []).forEach(p => { if(p.dueDay) p.next = fmtMD(nextOn(p.dueDay)); });
   (s.scheduledTransfers || []).forEach(x => {
@@ -423,15 +430,26 @@ function rebaseDates(s){
   return s;
 }
 
+/* Saved data is only trusted if the parts every screen relies on are intact. */
+function validState(s, fresh){
+  const okAccounts = Array.isArray(s.accounts) && fresh.accounts.every(f => s.accounts.some(a => a && a.id === f.id && a.kind === f.kind && typeof a.name === 'string' && Number.isFinite(a.balance)));
+  const okTx = okAccounts && !!s.txByAccount && s.accounts.every(a => Array.isArray(s.txByAccount[a.id]) && s.txByAccount[a.id].every(t => t && t.id && typeof t.name === 'string' && Number.isFinite(t.amt)));
+  if(!okTx) return false;
+  for(const k of Object.keys(fresh)) if(k in s && !sameType(s[k], fresh[k])) delete s[k];
+  return true;
+}
+const sameType = (v, ref) => ref === null || (v !== null && typeof v === typeof ref && Array.isArray(v) === Array.isArray(ref));
+const cleanPin = s => { if(!/^\d{6}$/.test(s.pin || '')) s.pin = null; return s; };
+
 function loadState(){
   const fresh = buildSeed();
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
     if(raw){
       const parsed = JSON.parse(raw);
-      if(parsed && parsed.seedVersion === fresh.seedVersion) return rebaseDates({ ...fresh, ...parsed });
+      if(parsed && parsed.seedVersion === fresh.seedVersion && validState(parsed, fresh)) return rebaseDates(cleanPin({ ...fresh, ...parsed }));
       /* older sample data: start fresh but keep the user's own settings */
-      if(parsed) CARRY_PREFS.forEach(p => { if(parsed[p] !== undefined) fresh[p] = parsed[p]; });
+      if(parsed) CARRY_PREFS.forEach(p => { if(parsed[p] !== undefined && sameType(parsed[p], fresh[p])) fresh[p] = parsed[p]; });
     }
     for(const k of LEGACY_KEYS){
       const old = localStorage.getItem(k);
@@ -442,11 +460,16 @@ function loadState(){
       break;
     }
   }catch(e){ /* corrupt or blocked storage — fall back to fresh data */ }
-  return rebaseDates(fresh);
+  return rebaseDates(cleanPin(fresh));
 }
 function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* storage full / private mode */ }
 }
+/* Small side values (dismissed banners). Storage can be blocked or corrupt. */
+function readStore(key, fallback){
+  try{ const v = JSON.parse(localStorage.getItem(key)); return v === null || !sameType(v, fallback) ? fallback : v; }catch(e){ return fallback; }
+}
+function writeStore(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){ /* blocked */ } }
 let state = loadState();
 
 /* ============================================================
@@ -455,7 +478,19 @@ let state = loadState();
 const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMoney = n => (n<0?'-$':'$') + fmt(Math.abs(n));
 const fmtSigned = n => (n>=0?'+':'−') + '$' + fmt(Math.abs(n));
-const APP_VERSION = '5.0.1';
+const APP_VERSION = '5.1.0';
+/* what the user typed → digits with at most two decimals ("1,234.567" → "1234.56") */
+function cleanAmt(raw){
+  const v = String(raw).replace(/[^0-9.]/g, ''), i = v.indexOf('.');
+  return i < 0 ? v.slice(0, 9) : v.slice(0, i).slice(0, 9) + '.' + v.slice(i + 1).replace(/\./g, '').slice(0, 2);
+}
+function readAmt(input){
+  const v = cleanAmt(input.value);
+  if(input.value !== v) input.value = v;
+  return v;
+}
+/* "$842.10 owed" on the card, "$2,910.96 available" everywhere else */
+const balLabel = a => a.kind === 'credit' ? fmtMoney(Math.max(0, -a.balance)) + ' owed' : fmtMoney(a.balance) + ' available';
 /* "$4,862<span class="amt-c">.19</span>" — large amounts with de-emphasised cents */
 function moneyHTML(n){
   const [w, c] = fmt(Math.abs(n)).split('.');
@@ -521,7 +556,8 @@ function go(toId){
     from.classList.remove('active');
     from.classList.add('exit-left');
   });
-  setTimeout(()=>{ from.classList.remove('exit-left'); from.classList.add('enter-right') }, 420);
+  const fromId = current;
+  setTimeout(()=>{ if(current === fromId) return; from.classList.remove('exit-left'); from.classList.add('enter-right') }, 420);
   current = toId;
   const sc = to.querySelector('.scroll'); if(sc){ sc.scrollTop = 0; sc.classList.remove('shadowed'); }
 }
@@ -536,7 +572,7 @@ function back(fromId, toId){
     from.classList.remove('active');
     from.style.transform = 'translateX(100%)';
   });
-  setTimeout(()=>{ from.classList.add('enter-right'); from.style.transform=''; }, 400);
+  setTimeout(()=>{ from.style.transform = ''; if(current !== fromId) from.classList.add('enter-right'); }, 400);
   current = toId;
 }
 
@@ -606,7 +642,7 @@ function renderOnboard(){
   const s = onbSlides[onbIdx];
   document.getElementById('onbStage').innerHTML = `
     <div class="onb-art">${s.art}</div>
-    <h1 class="onb-title">${s.title}</h1>
+    <h2 class="onb-title">${s.title}</h2>
     <p class="onb-desc">${s.desc}</p>
     <div class="onb-dots">
       ${onbSlides.map((_,i)=>`<span class="onb-dot ${i===onbIdx?'active':''}"></span>`).join('')}
@@ -641,9 +677,9 @@ function allTx(){
 }
 /* balance of a set of accounts at the end of `daysAgo` days before today */
 function balanceSeries(accts, days){
-  const ids = new Set(accts.map(a => a.id));
   const now = accts.reduce((s, a) => s + a.balance, 0);
-  const txs = allTx().filter(t => ids.has(t.acct) && t.ts);
+  /* hidden rows still moved money, so they stay in the maths */
+  const txs = accts.flatMap(a => state.txByAccount[a.id] || []).filter(t => t.ts);
   const out = [];
   for(let d = days; d >= 0; d--){
     const end = +addDays(TODAY, 1 - d);
@@ -836,10 +872,11 @@ function renderActions(){
 let activeId = null;
 let activeFilter = 'All';
 let TX_LIMIT = 40;
+let showHidden = false;
 function openAccount(id){
   const a = accountById(id); if(!a) return;
   if(activeId !== id){ PREV_BAL.detail = null; }
-  activeId = id; activeFilter = 'All'; TX_LIMIT = 40;
+  activeId = id; activeFilter = 'All'; TX_LIMIT = 40; showHidden = false;
   paintDetailHeader(a);
   const cats = ['All', ...new Set((state.txByAccount[id]||[]).map(t=>effectiveCat(t)))];
   const fr = document.getElementById('filterRow');
@@ -856,10 +893,13 @@ function openAccount(id){
   go('detail');
   setTimeout(()=> renderTransactions(id), 280);
 }
-/* repaint header numbers without resetting filters (after money moves) */
+/* repaint the whole account screen without resetting filters (after money moves) */
 function openAccountRefresh(){
   const a = accountById(activeId); if(!a) return;
   paintDetailHeader(a);
+  renderGoalSlot(activeId);
+  renderCcPaySlot(activeId);
+  renderRoundUpRow();
   renderTransactions(activeId);
 }
 function paintDetailHeader(a){
@@ -871,7 +911,7 @@ function paintDetailHeader(a){
   animateDetailBalance(a);
   const hide = state.hideBalances;
   const m = v => hide ? hiddenAmt() : fmtMoney(v);
-  const txs = (state.txByAccount[a.id] || []).filter(t => !isHidden(t));
+  const txs = state.txByAccount[a.id] || [];
   const pendingOut = -txs.filter(t => t.status === 'Pending' && t.amt < 0).reduce((s, t) => s + t.amt, 0);
   const since = +addDays(TODAY, -29);
   const moneyIn = txs.filter(t => t.ts >= since && t.amt > 0).reduce((s, t) => s + t.amt, 0);
@@ -914,13 +954,16 @@ function renderCcPaySlot(id){
   if(!a || a.kind !== 'credit'){ slot.innerHTML = ''; return; }
   const days = daysUntil(a.due);
   const cls = days <= 2 ? 'urgent' : '';
+  const owed = Math.max(0, -a.balance), hide = state.hideBalances;
+  const line = a.statementBalance > 0 ? `Statement balance ${hide ? hiddenAmt() : fmtMoney(a.statementBalance)} · due ${escapeHtml(a.due)} (${days <= 0 ? 'today' : days === 1 ? 'tomorrow' : days + ' days'})`
+             : owed > 0 ? `Statement paid · ${hide ? hiddenAmt() : fmtMoney(owed)} in new activity` : 'You’re all paid up';
   slot.innerHTML = `
     <div class="bill-reminders standalone">
       <div class="bill-banner ${cls}" onclick="startCcPay()">
         <div class="bb-logo" style="background:#181321">${escapeHtml(a.name.charAt(0))}</div>
         <div class="bb-meta">
           <b>Make a payment</b>
-          <span>Statement balance $${fmt(a.statementBalance || Math.abs(a.balance))} · due ${escapeHtml(a.due)} (${days<=0?'today':days+' days'})</span>
+          <span>${line}</span>
         </div>
         <span class="pill brand">Pay</span>
       </div>
@@ -938,10 +981,10 @@ function txRowHTML(t, acctId, opts = {}){
   const owed = accountById(acctId)?.kind === 'credit';
   const balLine = (typeof bal === 'number' && !isPend && !state.hideBalances) ? `<span class="tx-bal">${fmtMoney(owed ? -bal : bal)}</span>` : '';
   const row = `
-        <div class="tx" data-tx="${t.id}" data-acct="${acctId}" role="button" tabindex="0" aria-label="${escapeHtml(t.name)}, ${fmtSigned(t.amt)}${isPend ? ', pending' : ''}">
+        <div class="tx${ov.hidden ? ' is-hidden' : ''}" data-tx="${t.id}" data-acct="${acctId}" role="button" tabindex="0" aria-label="${escapeHtml(t.name)}, ${fmtSigned(t.amt)}${isPend ? ', pending' : ''}">
           ${txAvatar(t)}
           <div class="tx-meta">
-            <div class="tx-name">${escapeHtml(ov.note ? t.name : t.name)}</div>
+            <div class="tx-name">${escapeHtml(t.name)}</div>
             <div class="tx-sub">${escapeHtml(sub)}</div>
           </div>
           <div>
@@ -971,9 +1014,12 @@ function txRowHTML(t, acctId, opts = {}){
 }
 function renderTransactions(id){
   const list = document.getElementById('txList');
-  let txs = (state.txByAccount[id] || []).filter(t => !isHidden(t));
+  const all = state.txByAccount[id] || [];
+  const hiddenCount = all.filter(isHidden).length;
+  let txs = showHidden ? all : all.filter(t => !isHidden(t));
   if(activeFilter !== 'All') txs = txs.filter(t => effectiveCat(t) === activeFilter);
-  if(!txs.length){ list.innerHTML = '<div class="empty">No transactions to show.</div>'; return; }
+  const hiddenBtn = hiddenCount ? `<button class="tx-more" onclick="showHidden = !showHidden; renderTransactions('${id}')">${showHidden ? 'Stop showing' : 'Show'} ${hiddenCount} hidden transaction${hiddenCount === 1 ? '' : 's'}</button>` : '';
+  if(!txs.length){ list.innerHTML = '<div class="empty">No transactions to show.</div>' + hiddenBtn; return; }
 
   const balances = computeRunningBalances(id);
   const pending = txs.filter(t => t.status === 'Pending');
@@ -998,7 +1044,7 @@ function renderTransactions(id){
     html += `<div class="empty" style="font-size:12.5px">That’s everything from the last 120 days. Older activity is in your statements.</div>`;
   }
 
-  list.innerHTML = html;
+  list.innerHTML = html + hiddenBtn;
   list.querySelectorAll('.tx-wrap .tx').forEach(el => {
     const open = (e)=>{
       const wrap = el.closest('.tx-wrap');
@@ -1028,11 +1074,15 @@ function escapeHtml(s){
    ============================================================ */
 let xfer = { from:null, to:null, amount:'', memo:'' };
 function startTransfer(mode){
-  // default from = first checking, to = first savings
-  const from = state.accounts.find(a => a.kind==='checking') || state.accounts[0];
-  const to = state.accounts.find(a => a.id !== from.id) || state.accounts[1];
+  /* start from the account on screen; otherwise checking → savings */
+  const cash = cashAccounts();
+  const here = current === 'detail' ? cash.find(a => a.id === activeId) : null;
+  const checking = cash.find(a => a.kind === 'checking') || cash[0];
+  let from = checking, to = cash.find(a => a.id !== from.id);
+  if(here && mode === 'request'){ to = here; if(from.id === to.id) from = cash.find(a => a.id !== to.id); }
+  else if(here){ from = here; if(from.id !== checking.id) to = checking; }
   xfer = { from: from.id, to: to.id, amount:'', memo:'' };
-  document.getElementById('transferTitle').textContent = mode==='request' ? 'Request money' : 'Transfer money';
+  document.getElementById('transferTitle').textContent = mode==='request' ? 'Add money' : 'Transfer money';
   renderTransferForm();
   document.getElementById('amountInput').value = '';
   document.getElementById('memoInput').value = '';
@@ -1043,10 +1093,10 @@ function renderTransferForm(){
   const to = accountById(xfer.to);
   document.getElementById('fromName').textContent = from.name;
   document.getElementById('fromMask').textContent = from.mask;
-  document.getElementById('fromBal').textContent = fmtMoney(from.balance) + ' available';
+  document.getElementById('fromBal').textContent = balLabel(from);
   document.getElementById('toName').textContent = to.name;
   document.getElementById('toMask').textContent = to.mask;
-  document.getElementById('toBal').textContent = fmtMoney(to.balance) + ' available';
+  document.getElementById('toBal').textContent = balLabel(to);
   // swatches
   document.querySelector('#fromPick .swatch').className = 'swatch ' + pickCls(from);
   document.querySelector('#toPick .swatch').className = 'swatch ' + pickCls(to);
@@ -1060,13 +1110,13 @@ function pickAccount(side){
   const sheetBody = document.getElementById('sheetBody');
   document.getElementById('sheetTitle').textContent = side==='from' ? 'Transfer from' : 'Transfer to';
   const otherId = side==='from' ? xfer.to : xfer.from;
-  sheetBody.innerHTML = state.accounts.filter(a => a.id !== otherId).map(a => `
+  sheetBody.innerHTML = cashAccounts().filter(a => a.id !== otherId).map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" data-id="${a.id}">
       <div class="swatch"></div>
       <div class="info">
-        <b>${a.name}</b>
-        <span>${a.mask}</span>
-        <span class="bal">${fmtMoney(a.balance)} available</span>
+        <b>${escapeHtml(a.name)}</b>
+        <span>${escapeHtml(a.mask)}</span>
+        <span class="bal">${balLabel(a)}</span>
       </div>
     </div>
   `).join('');
@@ -1086,12 +1136,7 @@ function setAmtMax(){
 }
 document.addEventListener('input', e => {
   if(e.target.id === 'amountInput'){
-    let v = e.target.value.replace(/[^0-9.]/g,'');
-    const parts = v.split('.');
-    if(parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
-    if(parts[1] && parts[1].length > 2) v = parts[0] + '.' + parts[1].slice(0,2);
-    e.target.value = v;
-    xfer.amount = v;
+    xfer.amount = readAmt(e.target);
     validateTransfer();
   }
   if(e.target.id === 'memoInput'){ xfer.memo = e.target.value; }
@@ -1101,7 +1146,10 @@ function validateTransfer(){
   const from = accountById(xfer.from);
   const ok = v > 0 && v <= (from?.balance || 0) && xfer.from !== xfer.to;
   document.getElementById('reviewBtn').disabled = !ok;
+  amtHint('xferHint', v > (from?.balance || 0) ? `That’s more than the ${fmtMoney(from.balance)} available` : '');
 }
+/* one line under an amount field that says why the button is disabled */
+function amtHint(id, msg){ const el = document.getElementById(id); if(el && el.textContent !== msg) el.textContent = msg; }
 function reviewTransfer(){
   const from = accountById(xfer.from);
   const to = accountById(xfer.to);
@@ -1110,10 +1158,10 @@ function reviewTransfer(){
   document.getElementById('sheetTitle').textContent = 'Review transfer';
   sheetBody.innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(v)}</div>
-    <div class="review-row"><span class="lbl">From</span><span class="val">${from.name}<span class="sub">${from.mask}</span></span></div>
-    <div class="review-row"><span class="lbl">To</span><span class="val">${to.name}<span class="sub">${to.mask}</span></span></div>
+    <div class="review-row"><span class="lbl">From</span><span class="val">${escapeHtml(from.name)}<span class="sub">${escapeHtml(from.mask)}</span></span></div>
+    <div class="review-row"><span class="lbl">To</span><span class="val">${escapeHtml(to.name)}<span class="sub">${escapeHtml(to.mask)}</span></span></div>
     <div class="review-row"><span class="lbl">When</span><span class="val">Today<span class="sub">Arrives instantly</span></span></div>
-    <div class="review-row"><span class="lbl">Memo</span><span class="val">${xfer.memo || '—'}</span></div>
+    <div class="review-row"><span class="lbl">Memo</span><span class="val">${escapeHtml(xfer.memo || '—')}</span></div>
     <div class="review-row"><span class="lbl">Fee</span><span class="val" style="color:var(--pos)">$0.00</span></div>
     <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="confirmTransfer()">Confirm transfer</button>
@@ -1146,8 +1194,8 @@ function doConfirmTransfer(){
   if(to.kind !== 'credit') to.spendable = +(to.spendable + v).toFixed(2);
   // log transactions
   const ts = Date.now();
-  state.txByAccount[from.id] = [{ id:'t-tr-'+ts+'-o', ...txStamp(), cat:'Transfer', name:`Transfer to ${to.name.split(' ')[0]}`, sub:to.mask, amt:-v, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
-  state.txByAccount[to.id]   = [{ id:'t-tr-'+ts+'-i', ...txStamp(), cat:'Transfer', name:`Transfer from ${from.name.split(' ')[0]}`, sub:from.mask, amt:v, c:4, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
+  state.txByAccount[from.id] = [{ id:'t-tr-'+ts+'-o', ...txStamp(), cat:'Transfer', name:`Transfer to ${displayName(to)}`, sub:to.mask, memo:xfer.memo.trim(), amt:-v, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
+  state.txByAccount[to.id]   = [{ id:'t-tr-'+ts+'-i', ...txStamp(), cat:'Transfer', name:`Transfer from ${displayName(from)}`, sub:from.mask, memo:xfer.memo.trim(), amt:v, c:4, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
   // notification
   state.notifications.unshift({ id:'tx-'+Date.now(), unread:true, title:'Transfer complete', body:`${fmtMoney(v)} from ${from.name} to ${to.name}.`, ts:Date.now() });
   saveState();
@@ -1160,7 +1208,7 @@ function doConfirmTransfer(){
       </div>
       <div class="success-title">Transfer sent</div>
       <div class="success-amt">${fmtMoney(v)}</div>
-      <div class="success-meta">${from.name} → ${to.name}<br/>Confirmation #MRD-${Math.floor(Math.random()*900000+100000)}</div>
+      <div class="success-meta">${escapeHtml(from.name)} → ${escapeHtml(to.name)}<br/>Confirmation #MRD-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-primary" onclick="closeSheet(); back('transfer','home')">Done</button>
         <button class="btn btn-ghost" onclick="closeSheet(); startTransfer('send')">Make another transfer</button>
@@ -1170,20 +1218,37 @@ function doConfirmTransfer(){
   openSheetRaw();
   // re-render home + detail in background
   renderHome();
-  if(activeId) renderTransactions(activeId);
+  if(activeId) openAccountRefresh();
 }
 
 /* ============================================================
    SHEETS
    ============================================================ */
+let sheetOpener = null;
+const sheetOpen = () => document.getElementById('sheet').classList.contains('show');
 function openSheetRaw(){
+  const sheet = document.getElementById('sheet');
+  if(!sheetOpen()) sheetOpener = document.activeElement;
   document.getElementById('scrim').classList.add('show');
-  document.getElementById('sheet').classList.add('show');
+  sheet.classList.add('show');
+  document.getElementById('sheetBody').scrollTop = 0;
+  /* everything behind the dialog is out of reach until it closes */
+  setBehindInert(true);
+  if(!sheet.contains(document.activeElement)) sheet.focus({ preventScroll:true });
 }
 function closeSheet(){
+  if(!sheetOpen()) return;
   document.getElementById('scrim').classList.remove('show');
   document.getElementById('sheet').classList.remove('show');
+  setBehindInert(false);
+  if(sheetOpener && sheetOpener.isConnected) sheetOpener.focus({ preventScroll:true });
+  sheetOpener = null;
 }
+function setBehindInert(on){
+  document.querySelectorAll('.screen, #tabbar').forEach(el => { el.inert = on; });
+}
+/* the user closed the sheet themselves (✕, backdrop, Escape, Back, drag) */
+function dismissSheet(){ if(STEP.cb) stepupCancel(); else closeSheet(); }
 function openSheet(kind){
   const body = document.getElementById('sheetBody');
   const title = document.getElementById('sheetTitle');
@@ -1266,6 +1331,9 @@ function openSheet(kind){
    CARDS / FREEZE
    ============================================================ */
 function toggleFreeze(){
+  /* a card reported lost or stolen can't be switched back on */
+  const gone = state.cardReplacements.find(x => x.reason === 'lost' || x.reason === 'stolen');
+  if(state.freezeOn && gone){ toast(`This card was reported ${gone.reason}. Activate your replacement instead.`); return; }
   state.freezeOn = !state.freezeOn; saveState();
   syncFreezeUI();
   toast(state.freezeOn ? 'Card locked — new purchases will be declined' : 'Card unlocked');
@@ -1303,7 +1371,7 @@ function renderCardsScreen(){
   const nm = document.getElementById('ccName'); if(nm) nm.textContent = state.profile.legalName;
   const cc = state.accounts.find(a => a.kind === 'credit');
   const sum = document.getElementById('ccCardSummary');
-  if(sum && cc) sum.textContent = `Balance ${fmtMoney(-cc.balance)} · payment due ${cc.due}`;
+  if(sum && cc) sum.textContent = `Balance ${state.hideBalances ? hiddenAmt() : fmtMoney(Math.max(0, -cc.balance))} · payment due ${cc.due}`;
   syncFreezeUI();
 }
 
@@ -1350,6 +1418,8 @@ const LOCK = {
   buffer: '',
   firstPin: '',
   attempts: 0,
+  lockedUntil: 0,     /* five wrong tries pause the keypad */
+  cancel: null,       /* set while an existing passcode is being replaced */
   onSuccess: null,    /* callback after verify */
 };
 
@@ -1367,12 +1437,13 @@ function lockShowDots(){
   const dots = document.querySelectorAll('#pinDots i');
   dots.forEach((d,i) => d.classList.toggle('filled', i < LOCK.buffer.length));
 }
+let lockErrTimer = null;
 function lockShake(msg){
   const dots = document.getElementById('pinDots');
   const err = document.getElementById('pinError');
   dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake');
   if(msg){ err.textContent = msg; err.classList.add('show'); }
-  setTimeout(()=> err.classList.remove('show'), 1800);
+  clearTimeout(lockErrTimer); lockErrTimer = setTimeout(()=> err.classList.remove('show'), 2600);
   if(navigator.vibrate) navigator.vibrate([30, 60, 30]);
 }
 function lockReset(){ LOCK.buffer = ''; lockShowDots(); }
@@ -1396,20 +1467,23 @@ function lockSetMode(mode, opts){
     bio.style.visibility = bioReady ? 'visible' : 'hidden';
     notYou.style.display = 'block';
     forgot.style.display = '';
+    forgot.textContent = 'Forgot passcode?';
   } else if(mode === 'setup'){
     step.textContent = 'Step 1 of 2';
     name.textContent  = 'Set a passcode';
     greet.textContent = 'You’ll use this 6-digit passcode to sign in';
     bio.style.visibility = 'hidden';
     notYou.style.display = 'none';
-    forgot.style.display = 'none';
+    forgot.style.display = LOCK.cancel ? '' : 'none';
+    forgot.textContent = 'Cancel';
   } else if(mode === 'confirm'){
     step.textContent = 'Step 2 of 2';
     name.textContent  = 'Confirm passcode';
     greet.textContent = 'Re-enter the same 6 digits';
     bio.style.visibility = 'hidden';
     notYou.style.display = 'none';
-    forgot.style.display = 'none';
+    forgot.style.display = LOCK.cancel ? '' : 'none';
+    forgot.textContent = 'Cancel';
   }
   lockShowDots();
 }
@@ -1417,6 +1491,8 @@ function lockSetMode(mode, opts){
 function pinPress(k){
   const err = document.getElementById('pinError');
   err.classList.remove('show');
+  const wait = LOCK.mode === 'verify' ? Math.ceil((LOCK.lockedUntil - Date.now()) / 1000) : 0;
+  if(wait > 0){ lockShake(`Too many attempts. Try again in ${wait}s.`); return; }
   if(k === 'bio'){
     if(LOCK.mode !== 'verify' || !state.bioEnabled) return;
     return faceIdMock();
@@ -1434,6 +1510,7 @@ function pinPress(k){
 }
 
 function pinSubmit(){
+  if(LOCK.buffer.length !== 6) return;
   if(LOCK.mode === 'verify'){
     if(LOCK.buffer === state.pin){
       LOCK.attempts = 0;
@@ -1441,7 +1518,8 @@ function pinSubmit(){
     } else {
       LOCK.attempts++;
       const left = Math.max(0, 5 - LOCK.attempts);
-      lockShake(left > 0 ? `Incorrect passcode. ${left} attempt${left===1?'':'s'} remaining.` : 'Account locked. Contact support.');
+      if(!left){ LOCK.attempts = 0; LOCK.lockedUntil = Date.now() + 30000; }
+      lockShake(left > 0 ? `Incorrect passcode. ${left} attempt${left===1?'':'s'} remaining.` : 'Too many attempts. Wait 30 seconds or reset your passcode.');
       LOCK.buffer = ''; lockShowDots();
     }
   } else if(LOCK.mode === 'setup'){
@@ -1450,13 +1528,19 @@ function pinSubmit(){
     LOCK.firstPin = first;
   } else if(LOCK.mode === 'confirm'){
     if(LOCK.buffer === LOCK.firstPin){
+      if(state.pin){
+        state.passcodeChangedAt = fmtMDY(new Date());
+        document.getElementById('passcodeMeta').textContent = 'Last changed ' + state.passcodeChangedAt;
+        toast('Passcode updated');
+      }
       state.pin = LOCK.buffer;
       state.signedIn = true;
+      LOCK.cancel = null; LOCK.lockedUntil = 0; LOCK.attempts = 0;
       saveState();
       pinUnlocked();
     } else {
-      lockShake('Passcodes don’t match. Start over.');
       lockSetMode('setup');
+      lockShake('Passcodes don’t match. Start over.');
     }
   }
 }
@@ -1469,6 +1553,7 @@ const DEEP_LINKS = {
   deposit: () => startDeposit(),
   cards: () => setTab('cards'),
   notifications: () => go('notifications'),
+  insights: () => openSheet('insights'),
 };
 let PENDING_LINK = null;
 function pinUnlocked(){
@@ -1602,7 +1687,13 @@ async function faceIdMock(){
 function lockShow(opts){
   opts = opts || {};
   LOCK.onSuccess = opts.onSuccess || null;
-  if(!state.pin){
+  LOCK.cancel = opts.cancel || null;
+  /* nothing private stays on screen behind the lock */
+  STEP.cb = STEP.fail = null;
+  closeSheet();
+  hideCardDetails();
+  if(acctDetailsReveal){ acctDetailsReveal = false; renderAcctDetails(); }
+  if(!state.pin || LOCK.cancel){
     lockSetMode('setup');
   } else {
     lockSetMode('verify');
@@ -1629,16 +1720,16 @@ function signOutHard(){
 
 function forgotPin(){
   if(!confirm('Reset your passcode? For this demo, we’ll let you choose a new one.')) return;
-  state.pin = null; saveState();
-  lockSetMode('setup');
+  lockShow({ cancel: () => lockShow() });          /* the old one works until the new one is set */
 }
 
 /* keyboard support on lock screen */
 document.addEventListener('keydown', e => {
-  if(current !== 'lock') return;
-  if(/^[0-9]$/.test(e.key)) pinPress(e.key);
-  else if(e.key === 'Backspace') pinPress('del');
-  else if(e.key === 'Enter' && LOCK.buffer.length === 6) pinSubmit();
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const press = current === 'lock' ? pinPress : sheetOpen() && document.getElementById('suPin')?.classList.contains('show') ? stepupPress : null;
+  if(!press) return;
+  if(/^[0-9]$/.test(e.key)) press(e.key);
+  else if(e.key === 'Backspace') press('del');
 });
 
 /* delegated taps */
@@ -1649,7 +1740,7 @@ document.addEventListener('click', e => {
 
 /* forgot link */
 document.addEventListener('click', e => {
-  if(e.target.id === 'lockForgot') forgotPin();
+  if(e.target.id === 'lockForgot'){ if(LOCK.cancel) LOCK.cancel(); else forgotPin(); }
 });
 
 /* ============================================================
@@ -1659,7 +1750,7 @@ let toastTimer=null;
 function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.classList.remove('show'), 1500);
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.classList.remove('show'), Math.max(1800, String(msg).length * 55));
 }
 
 /* ============================================================
@@ -1689,7 +1780,7 @@ function openTxDetail(acctId, txId){
   const acct = accountById(acctId);
   const ov = state.txOverrides[t.id] || {};
   const cat = ov.cat || t.cat;
-  const note = ov.note || '';
+  const note = ov.note || t.memo || '';
   const isPos = t.amt >= 0;
   const isPending = t.status === 'Pending';
   const hasMap = t.loc && t.loc.lat && t.loc.lng;
@@ -1733,7 +1824,7 @@ function openTxDetail(acctId, txId){
       <div class="kv-row"><span class="lbl">Description</span><span class="val">${escapeHtml(t.sub || '—')}</span></div>
       <div class="kv-row"><span class="lbl">Method</span><span class="val">${escapeHtml(t.method || '—')}${t.method === 'Card' ? ` · ${acct.kind === 'credit' ? '•• 9045' : '•• 4827'}` : ''}</span></div>
       <div class="kv-row"><span class="lbl">Reference</span><span class="val">${ref}<button class="copy" onclick="copyText('${ref}')" aria-label="Copy reference">${COPY_SVG}</button></span></div>
-      ${note ? `<div class="kv-row"><span class="lbl">Note</span><span class="val">${escapeHtml(note)}</span></div>` : ''}
+      ${note ? `<div class="kv-row"><span class="lbl">Memo</span><span class="val">${escapeHtml(note)}</span></div>` : ''}
     </div>
 
     <div style="display:flex;gap:10px;margin:14px 0 6px">
@@ -1758,7 +1849,8 @@ function setCat(acctId, txId, cat){
   saveState();
   toast('Category updated');
   openTxDetail(acctId, txId);
-  if(activeId) renderTransactions(activeId);
+  renderHome();
+  if(activeId) openAccountRefresh();
 }
 function splitTx(acctId, txId){
   const t = findTx(acctId, txId); if(!t) return;
@@ -1767,7 +1859,7 @@ function splitTx(acctId, txId){
   document.getElementById('sheetBody').innerHTML = `
     <p style="font-size:13px;color:var(--muted);font-weight:500;margin:0 0 12px">Send a Zelle® request for half of <b style="color:var(--ink)">$${fmt(Math.abs(t.amt))}</b> ($${fmt(half)} each).</p>
     <div id="splitContacts"></div>
-    <button class="btn btn-primary" style="margin-top:14px" onclick="closeSheet();go('zelle');toast('Pick a contact to request from')">Request via Zelle®</button>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="closeSheet();startZelle('request', ${half.toFixed(2)});toast('Pick a contact to request from')">Request via Zelle®</button>
   `;
   document.getElementById('splitContacts').innerHTML = state.zelleContacts.slice(0,3).map(c => `
     <div class="contact-row" onclick="closeSheet();zelleFlow('${c.id}','request',${half.toFixed(2)})">
@@ -1828,9 +1920,10 @@ function hideTx(acctId, txId){
   ov.hidden = !ov.hidden;
   state.txOverrides[txId] = ov;
   saveState();
-  toast(ov.hidden ? 'Hidden from feed' : 'Restored');
+  toast(ov.hidden ? 'Hidden. Find it at the end of the account’s list.' : 'Restored');
   closeSheet();
-  if(activeId) renderTransactions(activeId);
+  renderHome();
+  if(activeId) openAccountRefresh();
 }
 function searchSimilar(acctId, txId){
   const t = findTx(acctId, txId); if(!t) return;
@@ -1864,14 +1957,14 @@ function revealAcctNumbers(){
 function renderAcctDetails(){
   const a = accountById(acctDetailsId); if(!a) return;
   const isCredit = a.kind === 'credit';
-  const mask = (s) => acctDetailsReveal ? s : (s ? s.replace(/[0-9](?=[0-9]{4})/g,'•').replace(/(.{4})/g,'$1 ').trim() : '—');
+  const mask = (s) => acctDetailsReveal ? s : (s ? '•••• ' + s.slice(-4) : '—');
   const body = document.getElementById('acctDetailsBody');
   body.innerHTML = `
     <div class="acct-card-hero ${a.color}">
       <div class="ah-type">${escapeHtml(a.type)}</div>
       <div class="ah-name">${escapeHtml(a.name)}</div>
       <div class="ah-mask">${escapeHtml(a.mask)}</div>
-      <div style="position:relative;z-index:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em">${fmtMoney(a.balance)}<span style="font-family:var(--sans);font-size:10.5px;font-weight:600;opacity:.8;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${isCredit?'Current balance':'Available'}</span></div>
+      <div style="position:relative;z-index:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em">${fmtMoney(isCredit ? Math.max(0, -a.balance) : a.balance)}<span style="font-family:var(--sans);font-size:10.5px;font-weight:600;opacity:.8;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${isCredit?'Current balance':'Available'}</span></div>
     </div>
 
     <div class="detail-banner">
@@ -1886,7 +1979,7 @@ function renderAcctDetails(){
     ${isCredit ? `
       <div class="detail-section-h">Card</div>
       <div class="list">
-        <div class="kv-row" style="padding:14px 16px"><span class="lbl">Card number</span><span class="val">${mask(a.number.replace(/\s/g,''))}<button class="copy" onclick="copyText('${a.number.replace(/\s/g,'')}')" aria-label="Copy">${COPY_SVG}</button></span></div>
+        <div class="kv-row" style="padding:14px 16px"><span class="lbl">Card number</span><span class="val">${mask(a.number.replace(/\s/g,''))}<button class="copy" onclick="copyFull('number')" aria-label="Copy">${COPY_SVG}</button></span></div>
         <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Credit limit</span><span class="val">$${fmt(a.limit||0)}</span></div>
         <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">APR</span><span class="val">${a.apr||0}%</span></div>
         <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Next payment due</span><span class="val">${a.due||'—'}</span></div>
@@ -1894,12 +1987,12 @@ function renderAcctDetails(){
     ` : `
       <div class="detail-section-h">Account numbers</div>
       <div class="list">
-        <div class="kv-row" style="padding:14px 16px"><span class="lbl">Account number</span><span class="val">${mask(a.number)}<button class="copy" onclick="copyText('${a.number}')" aria-label="Copy">${COPY_SVG}</button></span></div>
-        <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Routing (ACH)</span><span class="val">${mask(a.routing)}<button class="copy" onclick="copyText('${a.routing}')" aria-label="Copy">${COPY_SVG}</button></span></div>
+        <div class="kv-row" style="padding:14px 16px"><span class="lbl">Account number</span><span class="val">${mask(a.number)}<button class="copy" onclick="copyFull('number')" aria-label="Copy">${COPY_SVG}</button></span></div>
+        <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Routing (ACH)</span><span class="val">${mask(a.routing)}<button class="copy" onclick="copyFull('routing')" aria-label="Copy">${COPY_SVG}</button></span></div>
         <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">SWIFT/BIC</span><span class="val">${escapeHtml(a.swift||'—')}<button class="copy" onclick="copyText('${a.swift||''}')" aria-label="Copy">${COPY_SVG}</button></span></div>
-        <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Wire routing</span><span class="val">${mask(a.routing)}<button class="copy" onclick="copyText('${a.routing}')" aria-label="Copy">${COPY_SVG}</button></span></div>
+        <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Wire routing</span><span class="val">${mask(a.routing)}<button class="copy" onclick="copyFull('routing')" aria-label="Copy">${COPY_SVG}</button></span></div>
         ${a.apy ? `<div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">APY</span><span class="val" style="color:var(--pos)">${a.apy}%</span></div>` : ''}
-        ${a.goal ? `<div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Goal</span><span class="val">${fmtMoney(a.aside)} of $${fmt(a.goal)}</span></div>` : ''}
+        ${a.goal ? `<div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Goal</span><span class="val">${fmtMoney(a.balance)} of $${fmt(a.goal)}</span></div>` : ''}
       </div>
 
       <div class="detail-section-h">Bank info</div>
@@ -1916,19 +2009,21 @@ function renderAcctDetails(){
     </div>
   `;
 }
+/* full numbers leave the screen only once they've been revealed, or after a step-up */
+function withFullNumbers(fn){
+  const a = accountById(acctDetailsId); if(!a) return;
+  if(acctDetailsReveal) return fn(a);
+  requireStepUp({ reason:'To copy or share your full account numbers.', onSuccess: () => fn(a) });
+}
+function copyFull(field){ withFullNumbers(a => copyText(a[field].replace(/\s/g, ''))); }
 function shareAccountDetails(){
-  const a = accountById(acctDetailsId); if(!a) return;
-  const text = buildAcctText(a);
-  if(navigator.share){
-    navigator.share({ title: a.name, text }).catch(()=>{});
-  } else {
-    copyText(text);
-  }
+  withFullNumbers(a => {
+    const text = buildAcctText(a);
+    if(navigator.share) navigator.share({ title: a.name, text }).catch(()=>{});
+    else copyText(text);
+  });
 }
-function copyAllAcctInfo(){
-  const a = accountById(acctDetailsId); if(!a) return;
-  copyText(buildAcctText(a));
-}
+function copyAllAcctInfo(){ withFullNumbers(a => copyText(buildAcctText(a))); }
 function buildAcctText(a){
   if(a.kind === 'credit'){
     return `${a.name}\nCard: ${a.number}\nLimit: $${fmt(a.limit||0)}\nAPR: ${a.apr}%`;
@@ -1964,10 +2059,10 @@ function renderSearchResults(q){
         <div class="section-h">Recent searches</div>
         <div class="recent-search">
           ${recent.map(s => `
-            <div class="recent-row" onclick="startSearch('${escapeHtml(s)}')">
+            <div class="recent-row" data-q="${escapeHtml(s)}" onclick="startSearch(this.dataset.q)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15 14"/></svg>
               <b>${escapeHtml(s)}</b>
-              <button class="x" onclick="event.stopPropagation();removeRecent('${escapeHtml(s)}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 L6 18 M6 6 L18 18"/></svg></button>
+              <button class="x" onclick="event.stopPropagation();removeRecent(this.parentNode.dataset.q)" aria-label="Remove from recent searches"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 L6 18 M6 6 L18 18"/></svg></button>
             </div>
           `).join('')}
         </div>
@@ -1984,7 +2079,7 @@ function renderSearchResults(q){
   }
   const num = parseFloat(q.replace(/[^0-9.]/g,''));
   const matches = allTx().filter(t => {
-    const hay = `${t.name} ${t.sub} ${effectiveCat(t)} ${t.method} ${t.loc?.city||''} ${t.loc?.state||''}`.toLowerCase();
+    const hay = `${t.name} ${t.sub} ${t.memo || ''} ${effectiveCat(t)} ${t.method} ${t.loc?.city||''} ${t.loc?.state||''}`.toLowerCase();
     if(hay.includes(q)) return true;
     if(!isNaN(num) && Math.abs(Math.abs(t.amt) - num) < 0.01) return true;
     return false;
@@ -2040,22 +2135,23 @@ document.addEventListener('input', e => {
     renderSearchResults(e.target.value);
   }
   if(e.target.id === 'depAmtInput'){
-    let v = e.target.value.replace(/[^0-9.]/g,'');
-    const parts = v.split('.'); if(parts.length>2) v = parts[0]+'.'+parts.slice(1).join('');
-    if(parts[1] && parts[1].length>2) v = parts[0]+'.'+parts[1].slice(0,2);
-    e.target.value = v;
-    DEP.amount = v;
-    validateDeposit();
+    DEP.amount = readAmt(e.target);
+    renderDeposit();                                 /* the check picture shows the amount */
   }
+  if(e.target.id === 'depMemo') DEP.memo = e.target.value;
 });
 
 /* ============================================================
    DEPOSIT CHECK
    ============================================================ */
-const DEP = { acct:null, amount:'', front:false, back:false, memo:'' };
+const DEP = { acct:null, amount:'', front:false, back:false, memo:'', busy:null };
+const DEP_LIMIT = 5000;
+/* mobile deposits already made today count toward the daily limit */
+const depositedToday = () => allTx().filter(t => t.method === 'Check' && t.ts >= +TODAY).reduce((s, t) => s + t.amt, 0);
 function startDeposit(){
   const a = state.accounts.find(x => x.kind !== 'credit') || state.accounts[0];
   DEP.acct = a.id; DEP.amount = ''; DEP.front = false; DEP.back = false; DEP.memo = '';
+  clearTimeout(DEP.busy); DEP.busy = null;
   document.getElementById('depAmtInput').value = '';
   document.getElementById('depMemo').value = '';
   renderDeposit();
@@ -2082,8 +2178,8 @@ function renderDeposit(){
   setStep('Back',  DEP.back,  !DEP.front);
   // back frame enabled?
   const backFrame = document.getElementById('depBackFrame');
-  if(DEP.front && !DEP.back){ backFrame.style.opacity=''; backFrame.style.pointerEvents=''; backFrame.querySelector('.hint').textContent = 'Tap to take photo of the BACK'; }
-  else if(!DEP.front){ backFrame.style.opacity='.5'; backFrame.style.pointerEvents='none'; backFrame.querySelector('.hint').textContent = 'Capture the front first'; }
+  backFrame.style.opacity = DEP.front ? '' : '.5';
+  backFrame.style.pointerEvents = DEP.front ? '' : 'none';
   validateDeposit();
 }
 function setStep(side, done, locked){
@@ -2095,8 +2191,12 @@ function setStep(side, done, locked){
   status.style.color = done ? 'var(--pos)' : 'var(--muted)';
   // render the captured artwork
   const frame = document.getElementById('dep'+side+'Frame');
-  if(done){
-    frame.classList.add('done');
+  frame.classList.toggle('done', done);
+  if(!done){
+    frame.style.background = '';
+    frame.innerHTML = `<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="hint">${locked ? 'Capture the front first' : `Tap to take photo of the ${side.toUpperCase()}`}</div>`;
+  } else {
     const a = accountById(DEP.acct);
     const amt = parseFloat(DEP.amount||0).toFixed(2);
     frame.innerHTML = side === 'Front' ? `
@@ -2117,15 +2217,12 @@ function setStep(side, done, locked){
   }
 }
 function captureCheck(side){
-  if(side === 'back' && !DEP.front) return;
+  if(DEP.busy || DEP[side] || (side === 'back' && !DEP.front)) return;
   const frame = document.getElementById('dep'+(side==='front'?'Front':'Back')+'Frame');
-  frame.style.background = '#fff';
-  frame.querySelector('.hint') && (frame.querySelector('.hint').textContent = '⏳ Reading micr line…');
-  setTimeout(()=>{
+  const hint = frame.querySelector('.hint'); if(hint) hint.textContent = side === 'front' ? 'Reading the check…' : 'Checking the endorsement…';
+  DEP.busy = setTimeout(()=>{
+    DEP.busy = null;
     DEP[side] = true;
-    if(side === 'front' && !DEP.amount){
-      // auto-fill amount based on a guess if blank
-    }
     renderDeposit();
     if(navigator.vibrate) navigator.vibrate(20);
     toast(side === 'front' ? 'Front captured' : 'Back captured');
@@ -2133,8 +2230,10 @@ function captureCheck(side){
 }
 function validateDeposit(){
   const v = parseFloat(DEP.amount);
-  const ok = v > 0 && v <= 5000 && DEP.front && DEP.back;
+  const left = Math.max(0, DEP_LIMIT - depositedToday());
+  const ok = v > 0 && v <= left && DEP.front && DEP.back;
   document.getElementById('depSubmit').disabled = !ok;
+  amtHint('depHint', v > left ? (left > 0 ? `You can deposit up to ${fmtMoney(left)} more today` : 'You’ve reached today’s $5,000 deposit limit') : '');
 }
 function reviewDeposit(){
   const a = accountById(DEP.acct);
@@ -2163,7 +2262,7 @@ function confirmDeposit(){
   const txId = 't-dep-'+Date.now();
   state.txByAccount[a.id] = [{
     id:txId, ...txStamp(),
-    cat:'Income', name:'Mobile check deposit', sub:DEP.memo || 'Check', amt:+v, c:4,
+    cat:'Income', name:'Mobile check deposit', sub:'Check', memo:DEP.memo.trim(), amt:+v, c:4,
     status:'Pending', loc:{city:'Mobile deposit',state:'',lat:0,lng:0}, method:'Check'
   }, ...(state.txByAccount[a.id]||[])];
   state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Check deposit submitted', body:`${fmtMoney(v)} pending to ${a.name}. First $250 available now.`, ts:Date.now() });
@@ -2186,6 +2285,59 @@ function confirmDeposit(){
 /* ============================================================
    BILL PAY
    ============================================================ */
+/* ---------- payments that go out later ----------
+   Future-dated and repeating payments wait in state.queuedPayments and are
+   sent when their day arrives (checked at start-up). No money moves before. */
+const REPEAT_LABEL = { once:'One-time', monthly:'Every month', biweekly:'Every 2 weeks' };
+const sendDay = (choice, due) => choice === 'tomorrow' ? addDays(TODAY, 1) : choice === 'due' ? (parseMonthDay(due) || TODAY) : TODAY;
+const nextSend = q => q.recur === 'biweekly' ? addDays(new Date(q.sendTs), 14) : nextOn(q.dom, addDays(new Date(q.sendTs), 1));
+function queuePayment(q){
+  state.queuedPayments.push({ id:'qp-' + Date.now() + '-' + state.queuedPayments.length, dom:new Date(q.sendTs).getDate(), ...q });
+  state.queuedPayments.sort((a, b) => a.sendTs - b.sendTs);
+}
+const payeeOf = q => q.kind === 'card' ? state.accounts.find(a => a.kind === 'credit') : state.payees.find(p => p.id === q.payeeId);
+function addTx(acctId, t){
+  state.txByAccount[acctId] = [t, ...(state.txByAccount[acctId] || [])].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+let paySeq = 0;
+/* move the money for one bill or card payment */
+function sendPayment(q, when){
+  const from = accountById(q.fromId), v = q.amount, ts = Date.now() + '-' + (++paySeq);
+  const status = when && when < addDays(TODAY, -2) ? 'Posted' : 'Pending';
+  from.balance = +(from.balance - v).toFixed(2);
+  from.spendable = +(from.spendable - v).toFixed(2);
+  if(q.kind === 'card'){
+    const cc = payeeOf(q);
+    cc.balance = +(cc.balance + v).toFixed(2);
+    cc.statementBalance = +Math.max(0, (cc.statementBalance || 0) - v).toFixed(2);
+    cc.minPayment = +Math.max(0, (cc.minPayment || 0) - v).toFixed(2);
+    cc.lastPayment = { amount:v, date:fmtMD(when || new Date()) };
+    addTx(from.id, { id:'t-cc-'+ts+'-o', ...txStamp(when), cat:'Transfer', name:`Payment to ${cc.name}`, sub:`Card ${cc.mask}`, amt:-v, c:5, status, loc:{city:'Internal payment',state:'',lat:0,lng:0}, method:'Internal' });
+    addTx(cc.id, { id:'t-cc-'+ts+'-i', ...txStamp(when), cat:'Transfer', name:'Payment received', sub:`Thank you · from ${from.name}`, amt:+v, c:4, status:'Posted', loc:{city:'Payment',state:'',lat:0,lng:0}, method:'Internal' });
+    state.ccPayments.unshift({ id:'cc-'+ts, amount:v, date:fmtMD(when || new Date()) });
+    return;
+  }
+  const p = payeeOf(q), id = 't-bp-' + ts;
+  addTx(from.id, { id, ...txStamp(when), cat:'Bills', name:p.name, sub:'Bill payment · '+p.account, memo:q.memo || '', amt:-v, c:5, status, loc:{city:'Online',state:'',lat:0,lng:0}, method:'ACH' });
+  p.last = v;
+  state.billPayments.unshift({ id, payeeId:p.id, payee:p.name, amount:v, date:fmtMD(when || new Date()), ts:+(when || new Date()), recur:q.recur });
+}
+function settleQueue(){
+  let guard = 60, changed = false;
+  while(state.queuedPayments.length && state.queuedPayments[0].sendTs <= +TODAY && guard--){
+    const q = state.queuedPayments.shift(); changed = true;
+    const from = accountById(q.fromId), to = payeeOf(q);
+    if(!from || !to) continue;
+    const when = new Date(q.sendTs); when.setHours(0, 30, 0, 0);
+    const owed = q.kind === 'card' ? Math.max(0, -to.balance) : Infinity;
+    const ok = from.balance >= q.amount && owed > 0;
+    if(ok) sendPayment({ ...q, amount:Math.min(q.amount, owed) }, when);
+    state.notifications.unshift({ id:'n-'+q.id+'-'+q.sendTs, unread:true, title: ok ? 'Scheduled payment sent' : 'Scheduled payment not sent', body: ok ? `${fmtMoney(Math.min(q.amount, owed))} to ${to.name} from ${from.name}.` : owed ? `${fmtMoney(q.amount)} to ${to.name} needed more than ${from.name} had available.` : `Nothing was owed on ${to.name}.`, ts:+when });
+    if(q.recur !== 'once') queuePayment({ ...q, id:q.id, sendTs:+nextSend(q) });
+  }
+  if(changed) saveState();
+}
+
 let BILL = { payeeId:null, fromId:null, amount:'', date:'today', recur:'once', memo:'' };
 function startBillPay(){
   renderPayees();
@@ -2194,26 +2346,28 @@ function startBillPay(){
 function renderPayees(){
   const list = document.getElementById('payeeList');
   list.innerHTML = state.payees.map(p => {
-    const tag = p.autopay ? `<span class="payee-tag">Autopay</span>` : `<span class="payee-tag due">Due ${escapeHtml(p.next)}</span>`;
+    const q = state.queuedPayments.find(x => x.kind === 'bill' && x.payeeId === p.id);
+    const tag = p.autopay ? `<span class="payee-tag">Autopay</span>` : q ? `<span class="payee-tag">Sends ${fmtMD(new Date(q.sendTs))}</span>` : p.dueDay ? `<span class="payee-tag due">Due ${escapeHtml(p.next)}</span>` : '';
     return `
       <div class="payee-row" onclick="openPayeeFlow('${p.id}')">
         <div class="payee-logo" style="background:${p.logoColor}">${escapeHtml(p.name.charAt(0))}</div>
         <div class="payee-meta"><b>${escapeHtml(p.name)}</b><span>${escapeHtml(p.category)} · ${escapeHtml(p.account)}</span></div>
-        <div class="payee-trail"><b>$${fmt(p.last)}</b><span>last paid</span><br/>${tag}</div>
+        <div class="payee-trail">${p.last ? `<b>$${fmt(p.last)}</b><span>last paid</span>` : '<span>No payments yet</span>'}${tag ? '<br/>' + tag : ''}</div>
       </div>
     `;
   }).join('');
 }
-function openPayeeFlow(id){
+function openPayeeFlow(id, q){
   const p = state.payees.find(x => x.id === id); if(!p) return;
-  BILL = { payeeId:id, fromId: state.accounts.find(a=>a.kind==='checking').id, amount:String(p.last.toFixed(2)), date:'today', recur:'once', memo:'' };
-  document.getElementById('sheetTitle').textContent = 'Pay ' + p.name;
+  BILL = { payeeId:id, fromId: state.accounts.find(a=>a.kind==='checking').id, amount:p.last ? p.last.toFixed(2) : '', date:'today', recur:'once', memo:'' };
+  if(q) BILL = { payeeId:id, fromId:q.fromId, amount:q.amount.toFixed(2), date:'custom', customTs:q.sendTs, recur:q.recur, memo:q.memo || '', editId:q.id };
   renderPayeeSheet();
   openSheetRaw();
 }
 function renderPayeeSheet(){
   const p = state.payees.find(x => x.id === BILL.payeeId);
   const from = accountById(BILL.fromId);
+  document.getElementById('sheetTitle').textContent = (BILL.editId ? 'Edit payment to ' : 'Pay ') + p.name;
   document.getElementById('sheetBody').innerHTML = `
     <div class="form-section" style="margin-bottom:14px">
       <div class="form-label">From account</div>
@@ -2228,16 +2382,17 @@ function renderPayeeSheet(){
       <div class="form-label">Amount</div>
       <div class="amount-input">
         <span class="currency">$</span>
-        <input type="text" inputmode="decimal" id="billAmt" value="${escapeHtml(BILL.amount)}" />
+        <input type="text" inputmode="decimal" id="billAmt" placeholder="0.00" aria-label="Amount" value="${escapeHtml(BILL.amount)}" />
       </div>
     </div>
 
     <div class="form-section" style="margin-bottom:14px">
       <div class="form-label">Send on</div>
       <div class="recur-row">
+        ${BILL.customTs ? `<div class="opt ${BILL.date==='custom'?'active':''}" onclick="BILL.date='custom';renderPayeeSheet()">${fmtMD(new Date(BILL.customTs))}</div>` : ''}
         <div class="opt ${BILL.date==='today'?'active':''}" onclick="BILL.date='today';renderPayeeSheet()">Today</div>
         <div class="opt ${BILL.date==='tomorrow'?'active':''}" onclick="BILL.date='tomorrow';renderPayeeSheet()">Tomorrow</div>
-        <div class="opt ${BILL.date==='due'?'active':''}" onclick="BILL.date='due';renderPayeeSheet()">${escapeHtml(p.next)} (due)</div>
+        ${p.dueDay ? `<div class="opt ${BILL.date==='due'?'active':''}" onclick="BILL.date='due';renderPayeeSheet()">${escapeHtml(p.next)} (due)</div>` : ''}
       </div>
     </div>
 
@@ -2258,10 +2413,7 @@ function renderPayeeSheet(){
     <button class="btn btn-primary" id="billReview" onclick="reviewBillPay()">Review payment</button>
   `;
   document.getElementById('billAmt').addEventListener('input', e => {
-    let v = e.target.value.replace(/[^0-9.]/g,'');
-    const parts = v.split('.'); if(parts.length>2) v = parts[0]+'.'+parts.slice(1).join('');
-    if(parts[1] && parts[1].length>2) v = parts[0]+'.'+parts[1].slice(0,2);
-    e.target.value = v; BILL.amount = v;
+    BILL.amount = readAmt(e.target);
   });
   document.getElementById('billMemo').addEventListener('input', e => BILL.memo = e.target.value);
 }
@@ -2278,10 +2430,12 @@ function reviewBillPay(){
   const p = state.payees.find(x => x.id === BILL.payeeId);
   const from = accountById(BILL.fromId);
   const v = parseFloat(BILL.amount);
-  if(!(v>0) || v > from.balance){ toast('Check amount'); return; }
+  if(!(v>0)){ toast('Enter an amount'); return; }
+  if(v > from.balance){ toast(`That’s more than the ${fmtMoney(from.balance)} available`); return; }
   document.getElementById('sheetTitle').textContent = 'Confirm payment';
-  const sendLabel = BILL.date === 'today' ? 'Today' : BILL.date === 'tomorrow' ? 'Tomorrow' : p.next;
-  const recurLabel = BILL.recur === 'once' ? 'One-time' : BILL.recur === 'monthly' ? 'Every month' : 'Every 2 weeks';
+  const day = billDay(p);
+  const sendLabel = +day === +TODAY ? 'Today' : `${WEEKDAY[day.getDay()]}, ${fmtMDY(day)}`;
+  const recurLabel = REPEAT_LABEL[BILL.recur];
   document.getElementById('sheetBody').innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(v)}</div>
     <div class="review-row"><span class="lbl">To</span><span class="val">${escapeHtml(p.name)}<span class="sub">${escapeHtml(p.account)}</span></span></div>
@@ -2296,35 +2450,36 @@ function reviewBillPay(){
     </div>
   `;
 }
+const billDay = p => BILL.date === 'custom' ? startOfDay(BILL.customTs) : sendDay(BILL.date, p.next);
 function confirmBillPay(){
   const p = state.payees.find(x => x.id === BILL.payeeId);
   const from = accountById(BILL.fromId);
   const v = parseFloat(BILL.amount);
-  from.balance = +(from.balance - v).toFixed(2);
-  from.spendable = +(from.spendable - v).toFixed(2);
-  const txId = 't-bp-'+Date.now();
-  state.txByAccount[from.id] = [{
-    id:txId, ...txStamp(),
-    cat:'Bills', name:p.name, sub:'Bill payment · '+p.account, amt:-v, c:5, status:'Pending',
-    loc:{city:'Online',state:'',lat:0,lng:0}, method:'ACH'
-  }, ...(state.txByAccount[from.id]||[])];
-  p.last = v;
-  state.billPayments.unshift({ id:txId, payeeId:p.id, payee:p.name, amount:v, date:fmtMD(new Date()), ts:Date.now(), recur:BILL.recur });
-  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Bill scheduled', body:`${fmtMoney(v)} to ${p.name} from ${from.name}.`, ts:Date.now() });
+  const day = billDay(p), later = day > TODAY;
+  const q = { kind:'bill', payeeId:p.id, fromId:from.id, amount:v, sendTs:+day, recur:BILL.recur, memo:BILL.memo.trim() };
+  if(BILL.editId) state.queuedPayments = state.queuedPayments.filter(x => x.id !== BILL.editId);
+  if(later) queuePayment(q);
+  else {
+    sendPayment(q);
+    if(q.recur !== 'once') queuePayment({ ...q, sendTs:+nextSend({ ...q, dom:day.getDate() }) });
+  }
+  const upcoming = state.queuedPayments.find(x => x.payeeId === p.id);
+  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title: later ? 'Bill payment scheduled' : 'Bill payment sent', body:`${fmtMoney(v)} to ${p.name} from ${from.name}${later ? ` on ${fmtMD(day)}` : ''}.`, ts:Date.now() });
   saveState();
   document.getElementById('sheetBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
-      <div class="success-title">Payment scheduled</div>
+      <div class="success-title">Payment ${later ? 'scheduled' : 'sent'}</div>
       <div class="success-amt">${fmtMoney(v)}</div>
-      <div class="success-meta">${escapeHtml(p.name)}<br/>Confirmation #BP-${Math.floor(Math.random()*900000+100000)}</div>
+      <div class="success-meta">${escapeHtml(p.name)}${later ? ` · sends ${fmtMD(day)}` : q.recur !== 'once' && upcoming ? ` · next ${fmtMD(new Date(upcoming.sendTs))}` : ''}<br/>Confirmation #BP-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-primary" onclick="closeSheet();back('payBill','home')">Done</button>
         <button class="btn btn-ghost" onclick="closeSheet();startBillPay()">Pay another bill</button>
       </div>
     </div>
   `;
-  renderPayees(); renderHome(); renderNotifications();
+  document.getElementById('sheetTitle').textContent = 'All set';
+  renderPayees(); renderHome(); renderNotifications(); renderScheduled();
 }
 function addPayeeFlow(){
   document.getElementById('sheetTitle').textContent = 'Add a payee';
@@ -2343,7 +2498,7 @@ function addPayeeSubmit(){
   if(!name){ toast('Enter a biller name'); return; }
   const id = 'p-'+Date.now();
   const colors = ['#a82420','#1f4570','#0e7c4a','#5e3a8c','#c89b3c'];
-  state.payees.push({ id, name, category:cat, account:'•• '+acct.slice(-4).padStart(4,'X'), logoColor:colors[Math.floor(Math.random()*colors.length)], last:0, autopay:false, next:'Not scheduled' });
+  state.payees.push({ id, name, category:cat, account:'•• '+acct.slice(-4).padStart(4,'X'), logoColor:colors[Math.floor(Math.random()*colors.length)], last:0, autopay:false, next:'' });
   saveState(); renderPayees(); closeSheet(); toast('Payee added');
 }
 
@@ -2351,7 +2506,9 @@ function addPayeeSubmit(){
    ZELLE
    ============================================================ */
 let ZEL = { contactId:null, fromId:null, amount:'', memo:'', mode:'send' };
-function startZelle(){
+const ZPICK = { mode:'send', amt:0 };     /* what tapping a contact starts */
+function startZelle(mode, amt){
+  ZPICK.mode = mode === 'request' ? 'request' : 'send'; ZPICK.amt = amt || 0;
   renderZelle();
   go('zelle');
 }
@@ -2364,14 +2521,14 @@ function renderZelle(){
       <span>New</span>
     </div>
     ${freq.map(c => `
-      <div class="contact-cell" onclick="zelleFlow('${c.id}','send')">
+      <div class="contact-cell" onclick="zelleFlow('${c.id}',ZPICK.mode,ZPICK.amt)">
         <div class="contact-avatar tx-c-${c.color}">${escapeHtml(c.name.charAt(0))}</div>
         <span>${escapeHtml(c.name.split(' ')[0])}</span>
       </div>
     `).join('')}
   `;
   document.getElementById('zelleAll').innerHTML = state.zelleContacts.map(c => `
-    <div class="contact-row" onclick="zelleFlow('${c.id}','send')">
+    <div class="contact-row" onclick="zelleFlow('${c.id}',ZPICK.mode,ZPICK.amt)">
       <div class="avi tx-c-${c.color}">${escapeHtml(c.name.charAt(0))}</div>
       <div class="meta"><b>${escapeHtml(c.name)}</b><span>${escapeHtml(c.handle)}${c.last?` · last $${fmt(c.last)}`:''}</span></div>
       <span style="color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
@@ -2381,13 +2538,13 @@ function renderZelle(){
 function zelleFlow(id, mode, prefillAmt){
   const c = state.zelleContacts.find(x => x.id === id); if(!c) return;
   ZEL = { contactId:id, fromId: state.accounts.find(a=>a.kind==='checking').id, amount: prefillAmt? String(parseFloat(prefillAmt).toFixed(2)) : '', memo:'', mode:mode||'send' };
-  document.getElementById('sheetTitle').textContent = (mode==='request'?'Request from ':'Send to ') + c.name;
   renderZelleSheet();
   openSheetRaw();
 }
 function renderZelleSheet(){
   const c = state.zelleContacts.find(x => x.id === ZEL.contactId);
   const from = accountById(ZEL.fromId);
+  document.getElementById('sheetTitle').textContent = (ZEL.mode==='request'?'Request from ':'Send to ') + c.name;
   document.getElementById('sheetBody').innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;padding:8px 0 14px">
       <div class="avi tx-c-${c.color}" style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-weight:600;font-size:19px">${escapeHtml(c.name.charAt(0))}</div>
@@ -2421,15 +2578,12 @@ function renderZelleSheet(){
     <button class="btn btn-primary" onclick="reviewZelle()">${ZEL.mode==='request'?'Review request':'Review transfer'}</button>
   `;
   document.getElementById('zelAmt').addEventListener('input', e => {
-    let v = e.target.value.replace(/[^0-9.]/g,'');
-    const parts = v.split('.'); if(parts.length>2) v = parts[0]+'.'+parts.slice(1).join('');
-    if(parts[1] && parts[1].length>2) v = parts[0]+'.'+parts[1].slice(0,2);
-    e.target.value = v; ZEL.amount = v;
+    ZEL.amount = readAmt(e.target);
   });
   document.getElementById('zelMemo').addEventListener('input', e => ZEL.memo = e.target.value);
 }
 function pickZelleFrom(){
-  document.getElementById('sheetTitle').textContent = 'Send from';
+  document.getElementById('sheetTitle').textContent = ZEL.mode === 'request' ? 'Deposit to' : 'Send from';
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="ZEL.fromId='${a.id}';renderZelleSheet()">
       <div class="swatch"></div>
@@ -2442,7 +2596,7 @@ function reviewZelle(){
   const from = accountById(ZEL.fromId);
   const v = parseFloat(ZEL.amount);
   if(!(v>0)){ toast('Enter an amount'); return; }
-  if(ZEL.mode==='send' && v > from.balance){ toast('Insufficient funds'); return; }
+  if(ZEL.mode==='send' && v > from.balance){ toast(`That’s more than the ${fmtMoney(from.balance)} available`); return; }
   document.getElementById('sheetTitle').textContent = ZEL.mode==='request' ? 'Confirm request' : 'Confirm transfer';
   document.getElementById('sheetBody').innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(v)}</div>
@@ -2467,7 +2621,7 @@ function confirmZelle(){
     const txId = 't-zl-'+Date.now();
     state.txByAccount[from.id] = [{
       id:txId, ...txStamp(),
-      cat:'Transfer', name:'Zelle to '+c.name, sub:c.handle, amt:-v, c:c.color||5, status:'Posted',
+      cat:'Transfer', name:'Zelle to '+c.name, sub:c.handle, memo:ZEL.memo.trim(), amt:-v, c:c.color||5, status:'Posted',
       loc:{city:'Zelle',state:'',lat:0,lng:0}, method:'Zelle'
     }, ...(state.txByAccount[from.id]||[])];
     c.last = v; c.tag = 'frequent';
@@ -2476,6 +2630,7 @@ function confirmZelle(){
     state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Zelle® request sent', body:`Asked ${c.name} for ${fmtMoney(v)}. We'll notify you when they pay.`, ts:Date.now() });
   }
   saveState();
+  document.getElementById('sheetTitle').textContent = 'All set';
   document.getElementById('sheetBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
@@ -2484,7 +2639,7 @@ function confirmZelle(){
       <div class="success-meta">${ZEL.mode==='request'?'Asked':'To'} ${escapeHtml(c.name)}<br/>Confirmation #ZL-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-primary" onclick="closeSheet();back('zelle','home')">Done</button>
-        <button class="btn btn-ghost" onclick="closeSheet();startZelle()">${ZEL.mode==='request'?'Request from someone else':'Send to someone else'}</button>
+        <button class="btn btn-ghost" onclick="closeSheet();startZelle(ZEL.mode)">${ZEL.mode==='request'?'Request from someone else':'Send to someone else'}</button>
       </div>
     </div>
   `;
@@ -2646,14 +2801,17 @@ function toggleRegion(id, el){
   el.querySelector('.switch').classList.toggle('on', r.allowed);
   saveState(); updateCardSummaries();
 }
+/* <input type="date"> speaks YYYY-MM-DD in local time; new Date('YYYY-MM-DD') would read it as UTC */
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 function travelNoticeFlow(){
   document.getElementById('sheetTitle').textContent = 'File a travel notice';
   document.getElementById('sheetBody').innerHTML = `
     <p style="font-size:13.5px;color:var(--muted);font-weight:500;margin:0 0 14px;line-height:1.5">Tell us where you'll be using your card so legitimate purchases aren't declined.</p>
     <div class="form-section" style="margin-bottom:12px"><div class="form-label">Destination</div><input class="field" id="trvDest" placeholder="Country or region" /></div>
     <div class="field-row" style="margin-bottom:14px">
-      <div class="form-section" style="margin:0"><div class="form-label">Start</div><input class="field" type="date" id="trvStart" /></div>
-      <div class="form-section" style="margin:0"><div class="form-label">End</div><input class="field" type="date" id="trvEnd" /></div>
+      <div class="form-section" style="margin:0"><div class="form-label">Start</div><input class="field" type="date" id="trvStart" aria-label="Start date" min="${isoDay(TODAY)}" value="${isoDay(TODAY)}" /></div>
+      <div class="form-section" style="margin:0"><div class="form-label">End</div><input class="field" type="date" id="trvEnd" aria-label="End date" min="${isoDay(TODAY)}" /></div>
     </div>
     <button class="btn btn-primary" onclick="submitTravelNotice()">Submit notice</button>
   `;
@@ -2662,13 +2820,19 @@ function travelNoticeFlow(){
 function submitTravelNotice(){
   const dest = document.getElementById('trvDest').value.trim();
   if(!dest){ toast('Add a destination'); return; }
-  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Travel notice filed', body:`We'll keep purchases to ${dest} active.`, ts:Date.now() });
+  const start = document.getElementById('trvStart').value, end = document.getElementById('trvEnd').value;
+  if(!start || !end){ toast('Add your travel dates'); return; }
+  if(start < isoDay(TODAY)){ toast('The start date has already passed'); return; }
+  if(end < start){ toast('The end date is before the start date'); return; }
+  const a = fromIso(start), b = fromIso(end);
+  const span = (a.getFullYear() === b.getFullYear() ? fmtMD(a) : fmtMDY(a)) + ' – ' + fmtMDY(b);
+  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Travel notice filed', body:`We'll expect card purchases in ${dest}, ${span}.`, ts:Date.now() });
   saveState();
   document.getElementById('sheetBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
       <div class="success-title">Travel notice on file</div>
-      <div class="success-meta">Bon voyage, ${escapeHtml(state.user.name)}.</div>
+      <div class="success-meta">${escapeHtml(dest)} · ${span}<br/>Bon voyage, ${escapeHtml(state.user.name)}.</div>
       <div style="margin-top:24px"><button class="btn btn-primary" onclick="closeSheet()">Done</button></div>
     </div>
   `;
@@ -2695,7 +2859,7 @@ function renderReportStep1(){
       </div>
       <div class="li" onclick="reportReason='stolen';renderReportStep2()">
         <span class="li-icon" style="color:var(--red);background:rgba(200,50,44,.1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9 V13 M12 17 V17.01"/><path d="M10.29 3.86 L1.82 18 a2 2 0 0 0 1.71 3 H20.47 a2 2 0 0 0 1.71 -3 L13.71 3.86 a2 2 0 0 0 -3.42 0z"/></svg></span>
-        <div class="li-meta"><b style="color:var(--red)">My card was stolen</b><span>Cancel and reissue</span></div>
+        <div class="li-meta"><b style="color:var(--red-2)">My card was stolen</b><span>Cancel and reissue</span></div>
         <span class="li-trail">›</span>
       </div>
       <div class="li" onclick="reportReason='damaged';renderReportStep2()">
@@ -2715,12 +2879,12 @@ function renderReportStep2(){
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11 H22"/></svg>
       </div>
       <h2 style="font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.02em;margin:0;color:var(--ink)">Confirm card report</h2>
-      <p style="font-size:13.5px;color:var(--muted);font-weight:500;margin:8px auto 0;max-width:300px;line-height:1.5">By confirming, we will <b style="color:var(--ink)">${stolen?'cancel':'freeze'}</b> your Meridian Reserve •• 9045 ${reasonText} card and ship a new one to <b style="color:var(--ink)">142 N Greenfield Rd, Newark, DE 19711</b>.</p>
+      <p style="font-size:13.5px;color:var(--muted);font-weight:500;margin:8px auto 0;max-width:300px;line-height:1.5">By confirming, we will <b style="color:var(--ink)">${stolen?'cancel':'freeze'}</b> your ${reasonText} Meridian debit card •• 4827 and ship a new one to <b style="color:var(--ink)">${escapeHtml(state.profile.address)}</b>.</p>
     </div>
 
     <div class="list" style="margin:14px 16px">
       <div class="kv-row" style="padding:14px 16px"><span class="lbl">Reason</span><span class="val">${escapeHtml(reasonText)}</span></div>
-      <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">New card arrives</span><span class="val">${stolen?'Today via courier':'3–5 business days'}</span></div>
+      <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">New card arrives</span><span class="val">${stolen?'In 2 days by courier':'In about 5 days'}</span></div>
       <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Replacement fee</span><span class="val" style="color:var(--pos)">$0.00</span></div>
       <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Recurring charges</span><span class="val">Auto-updated</span></div>
     </div>
@@ -2733,17 +2897,16 @@ function renderReportStep2(){
 }
 function confirmCardReport(){
   state.freezeOn = true;
-  document.getElementById('freezeStatus').textContent = 'Card is frozen — purchases declined';
-  document.getElementById('freezeSwitch').classList.add('on');
+  syncFreezeUI();
   const id = 'rpl-'+Date.now();
-  state.cardReplacements.unshift({ id, reason:reportReason, ordered:new Date().toISOString().slice(0,10) });
+  state.cardReplacements.unshift({ id, reason:reportReason, orderedTs:Date.now(), tracking:'1Z' + String(Math.floor(Math.random()*9e13+1e13)) });
   state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Card replacement ordered', body:`Your new Meridian debit card is on its way.`, ts:Date.now() });
   saveState();
   document.getElementById('reportBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
       <div class="success-title">Card report filed</div>
-      <div class="success-meta">Replacement arrives ${reportReason==='stolen'?'today by courier':'in 3–5 business days'}.<br/>Confirmation #${id.toUpperCase()}</div>
+      <div class="success-meta">Replacement arrives ${reportReason==='stolen'?'in 2 days by courier':'in about 5 days'}.<br/>Confirmation #${id.toUpperCase()}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;padding:0 16px">
         <button class="btn btn-primary" onclick="openCardTracker('${id}')">Track replacement</button>
         <button class="btn btn-ghost" onclick="back('cardReport','cards')">Done</button>
@@ -2773,8 +2936,10 @@ function renderTrackerBannerOnCards(){
 function openStatement(year, month){
   const acct = accountById(activeId) || state.accounts[0];
   const start = +new Date(year, month, 1), end = +new Date(year, month + 1, 1);
-  const txs = (state.txByAccount[acct.id] || []).filter(t => t.ts && t.status !== 'Pending');
-  const balAt = ts => acct.balance - txs.filter(t => t.ts >= ts).reduce((s, t) => s + t.amt, 0);
+  const every = (state.txByAccount[acct.id] || []).filter(t => t.ts);
+  const txs = every.filter(t => t.status !== 'Pending');
+  /* the live balance already includes pending rows, a statement never does */
+  const balAt = ts => +(acct.balance - every.filter(t => t.ts >= ts || t.status === 'Pending').reduce((s, t) => s + t.amt, 0)).toFixed(2);
   const inMonth = txs.filter(t => t.ts >= start && t.ts < end).sort((a, b) => a.ts - b.ts);
   const opening = balAt(start), closing = balAt(end);
   const credits = inMonth.filter(t => t.amt > 0).reduce((s, t) => s + t.amt, 0);
@@ -2844,12 +3009,25 @@ function renderScheduled(){
         <div class="sch-row" onclick="editScheduled('${s.id}')">
           <div class="sch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2 V6 M8 2 V6 M3 10 H21"/></svg></div>
           <div class="sch-meta">
-            <b>${escapeHtml(from.name.split(' ')[0])} → ${escapeHtml(to.name.split(' ')[0])}</b>
+            <b>${escapeHtml(displayName(from))} → ${escapeHtml(displayName(to))}</b>
             <span>${escapeHtml(s.freq[0].toUpperCase()+s.freq.slice(1))} · next ${escapeHtml(s.nextDate)}${s.memo?' · '+escapeHtml(s.memo):''}</span>
           </div>
           <div class="sch-amt">$${fmt(s.amount)}<small>upcoming</small></div>
         </div>
       `;
+    }).join('');
+  }
+  const pays = document.getElementById('schPays');
+  if(pays){
+    document.getElementById('schPaysHead').hidden = !state.queuedPayments.length;
+    pays.innerHTML = state.queuedPayments.map(q => {
+      const to = payeeOf(q); if(!to) return '';
+      return `
+        <div class="sch-row" onclick="openQueued('${q.id}')">
+          <div class="payee-logo" style="background:${q.kind === 'card' ? '#181321' : to.logoColor};width:42px;height:42px;border-radius:50%;font-size:15px">${escapeHtml(displayName(to).charAt(0))}</div>
+          <div class="sch-meta"><b>${escapeHtml(displayName(to))}</b><span>Sends ${fmtMD(new Date(q.sendTs))} · ${REPEAT_LABEL[q.recur]}</span></div>
+          <div class="sch-amt">$${fmt(q.amount)}<small>scheduled</small></div>
+        </div>`;
     }).join('');
   }
   const bills = document.getElementById('schBills');
@@ -2867,6 +3045,33 @@ function renderScheduled(){
     }
   }
 }
+function openQueued(id){
+  const q = state.queuedPayments.find(x => x.id === id), to = q && payeeOf(q); if(!to) return;
+  const from = accountById(q.fromId);
+  document.getElementById('sheetTitle').textContent = 'Scheduled payment';
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="review-amount"><span class="cur">$</span>${fmt(q.amount)}</div>
+    <div class="review-row"><span class="lbl">To</span><span class="val">${escapeHtml(to.name)}<span class="sub">${escapeHtml(to.account || to.mask)}</span></span></div>
+    <div class="review-row"><span class="lbl">From</span><span class="val">${escapeHtml(from.name)}<span class="sub">${escapeHtml(from.mask)}</span></span></div>
+    <div class="review-row"><span class="lbl">Sends</span><span class="val">${WEEKDAY[new Date(q.sendTs).getDay()]}, ${fmtMDY(new Date(q.sendTs))}</span></div>
+    <div class="review-row"><span class="lbl">Repeat</span><span class="val">${REPEAT_LABEL[q.recur]}</span></div>
+    ${q.memo ? `<div class="review-row"><span class="lbl">Memo</span><span class="val">${escapeHtml(q.memo)}</span></div>` : ''}
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+      ${q.kind === 'bill' ? `<button class="btn btn-primary" onclick="editQueued('${id}')">Edit payment</button>` : ''}
+      <button class="btn btn-ghost" onclick="cancelQueued('${id}')" style="color:var(--red-2)">Cancel payment</button>
+    </div>
+  `;
+  openSheetRaw();
+}
+function editQueued(id){
+  const q = state.queuedPayments.find(x => x.id === id);
+  if(q) openPayeeFlow(q.payeeId, q);
+}
+function cancelQueued(id){
+  if(!confirm('Cancel this payment?')) return;
+  state.queuedPayments = state.queuedPayments.filter(q => q.id !== id);
+  saveState(); closeSheet(); toast('Payment canceled'); renderScheduled(); renderHome();
+}
 function editScheduled(id){
   const s = state.scheduledTransfers.find(x => x.id === id); if(!s) return;
   document.getElementById('sheetTitle').textContent = 'Edit scheduled transfer';
@@ -2882,7 +3087,7 @@ function editScheduled(id){
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
       <button class="btn btn-primary" onclick="runScheduledNow('${id}')">Run now</button>
-      <button class="btn btn-ghost" onclick="cancelScheduled('${id}')" style="color:var(--red)">Cancel transfer</button>
+      <button class="btn btn-ghost" onclick="cancelScheduled('${id}')" style="color:var(--red-2)">Cancel transfer</button>
     </div>
   `;
   openSheetRaw();
@@ -2890,14 +3095,17 @@ function editScheduled(id){
 function runScheduledNow(id){
   const s = state.scheduledTransfers.find(x => x.id === id); if(!s) return;
   const from = accountById(s.fromId), to = accountById(s.toId);
+  if(s.amount > from.balance){ toast(`${displayName(from)} has ${fmtMoney(from.balance)} available`); return; }
   from.balance = +(from.balance - s.amount).toFixed(2);
   from.spendable = +(from.spendable - s.amount).toFixed(2);
   to.balance = +(to.balance + s.amount).toFixed(2);
   if(to.kind !== 'credit') to.spendable = +(to.spendable + s.amount).toFixed(2);
   const ts = Date.now();
-  state.txByAccount[from.id] = [{ id:'t-sch-'+ts+'-o', ...txStamp(), cat:'Transfer', name:`Transfer to ${to.name.split(' ')[0]}`, sub:s.memo||to.mask, amt:-s.amount, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
-  state.txByAccount[to.id] = [{ id:'t-sch-'+ts+'-i', ...txStamp(), cat:'Transfer', name:`Transfer from ${from.name.split(' ')[0]}`, sub:s.memo||from.mask, amt:+s.amount, c:4, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
-  toast('Transfer ran'); closeSheet(); renderHome(); renderScheduled();
+  state.txByAccount[from.id] = [{ id:'t-sch-'+ts+'-o', ...txStamp(), cat:'Transfer', name:`Transfer to ${displayName(to)}`, sub:s.memo||to.mask, amt:-s.amount, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
+  state.txByAccount[to.id] = [{ id:'t-sch-'+ts+'-i', ...txStamp(), cat:'Transfer', name:`Transfer from ${displayName(from)}`, sub:s.memo||from.mask, amt:+s.amount, c:4, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
+  state.notifications.unshift({ id:'n-'+ts, unread:true, title:'Transfer complete', body:`${fmtMoney(s.amount)} from ${from.name} to ${to.name}.`, ts });
+  saveState();
+  toast(`Moved ${fmtMoney(s.amount)} to ${displayName(to)}`); closeSheet(); renderHome(); renderScheduled();
 }
 function cancelScheduled(id){
   if(!confirm('Cancel this scheduled transfer?')) return;
@@ -2962,6 +3170,8 @@ function renderProfileHeader(){
   set('appVersion', `Meridian for Web ${APP_VERSION}`);
 }
 function saveProfile(){
+  if(!document.getElementById('pfLegal').value.trim()){ toast('Legal name can’t be empty'); return; }
+  if(!document.getElementById('pfEmail').checkValidity() || !document.getElementById('pfEmail').value.trim()){ toast('Enter a valid email address'); return; }
   state.profile.legalName     = document.getElementById('pfLegal').value.trim();
   state.profile.preferredName = document.getElementById('pfPref').value.trim();
   state.profile.email         = document.getElementById('pfEmail').value.trim();
@@ -2996,7 +3206,7 @@ function renderLinkedList(){
     `;
   }).join('') || '<div class="empty" style="padding:14px 16px">No linked accounts yet.</div>';
   const sum = document.getElementById('linkedSummary');
-  if(sum) sum.textContent = `${state.linkedAccounts.length} external · 1 brokerage`;
+  if(sum) sum.textContent = `${state.linkedAccounts.length} external account${state.linkedAccounts.length===1?'':'s'}`;
 }
 function linkedColor(bank){
   const map = { Chase:'#1f4570', Vanguard:'#a82420', Coinbase:'#0e7c4a', Fidelity:'#5e3a8c', Schwab:'#0e7c4a' };
@@ -3014,7 +3224,7 @@ function manageLinked(id){
     <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="closeSheet();startTransfer('send')">Transfer to/from</button>
       <button class="btn btn-ghost" onclick="closeSheet();toast('Refreshed')">Refresh balance</button>
-      <button class="btn btn-ghost" style="color:var(--red)" onclick="unlinkAccount('${id}')">Unlink account</button>
+      <button class="btn btn-ghost" style="color:var(--red-2)" onclick="unlinkAccount('${id}')">Unlink account</button>
     </div>
   `;
   openSheetRaw();
@@ -3022,26 +3232,38 @@ function manageLinked(id){
 function unlinkAccount(id){
   if(!confirm('Unlink this account?')) return;
   state.linkedAccounts = state.linkedAccounts.filter(x => x.id !== id); saveState();
-  closeSheet(); renderLinkedList(); toast('Account unlinked');
+  closeSheet(); renderLinkedList(); renderHome(); toast('Account unlinked');
 }
 function addLinkedAccount(){
   document.getElementById('sheetTitle').textContent = 'Link an external account';
   document.getElementById('sheetBody').innerHTML = `
     <p style="font-size:13.5px;color:var(--muted);font-weight:500;margin:0 0 12px;line-height:1.5">Search 11,000+ banks. We'll verify with two micro-deposits within 1 business day.</p>
-    <input class="field" id="newBankName" placeholder="Search your bank…" />
-    <div class="list" style="margin:14px 0 0">
+    <input class="field" id="newBankName" placeholder="Search your bank…" aria-label="Search your bank" oninput="filterRows(this.value, '#bankList .li', 'bankNone')" />
+    <div class="list" id="bankList" style="margin:14px 0 0">
       ${['Chase','Bank of America','Wells Fargo','Citibank','Capital One','Ally Bank','Vanguard','Fidelity','Coinbase'].map(b => `
         <div class="li" onclick="confirmAddLinked('${b}')"><span class="li-icon" style="background:${linkedColor(b)};color:#fff">${b.charAt(0)}</span><div class="li-meta"><b>${b}</b></div><span class="li-trail">›</span></div>
       `).join('')}
     </div>
+    <div class="empty" id="bankNone" hidden>No bank matches that name.</div>
   `;
   openSheetRaw();
+}
+/* live filter for short lists: hides rows that don't contain every word */
+function filterRows(q, sel, noneId){
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let shown = 0;
+  document.querySelectorAll(sel).forEach(el => { const hit = words.every(w => el.textContent.toLowerCase().includes(w)); el.hidden = !hit; shown += hit; });
+  document.getElementById(noneId).hidden = shown > 0;
+}
+function filterHelp(q){
+  filterRows(q, '#help .list .li', 'helpNone');
+  document.querySelectorAll('#help .list').forEach(l => { l.hidden = ![...l.children].some(x => !x.hidden); l.previousElementSibling.hidden = l.hidden; });
 }
 function confirmAddLinked(bank){
   const id = 'la-'+Date.now();
   state.linkedAccounts.push({ id, bank, name:'External account', mask:'•• '+Math.floor(Math.random()*9000+1000), balance:0, status:'pending' });
   saveState();
-  closeSheet(); renderLinkedList(); toast(bank + ' linked — verifying');
+  closeSheet(); renderLinkedList(); renderHome(); toast(bank + ' linked — verifying');
 }
 
 /* ============================================================
@@ -3075,17 +3297,26 @@ function editBeneficiary(id){
     <div class="form-section" style="margin-bottom:14px"><div class="form-label">Share (%)</div><input class="field" id="bnShare" type="number" min="0" max="100" value="${b.share}" /></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="saveBeneficiary('${id}')">Save</button>
-      <button class="btn btn-ghost" style="color:var(--red)" onclick="removeBeneficiary('${id}')">Remove</button>
+      <button class="btn btn-ghost" style="color:var(--red-2)" onclick="removeBeneficiary('${id}')">Remove</button>
     </div>
   `;
   openSheetRaw();
 }
+/* returns a whole-number share, or null after telling the user what's wrong */
+function readShare(exceptId){
+  if(!document.getElementById('bnName').value.trim()){ toast('Name required'); return null; }
+  const v = Number(document.getElementById('bnShare').value), others = state.beneficiaries.reduce((s, b) => s + (b.id === exceptId ? 0 : b.share), 0);
+  if(!Number.isInteger(v) || v < 1 || v > 100){ toast('Share must be a whole number from 1 to 100'); return null; }
+  if(others + v > 100) toast(`Shares now add up to ${others + v}%. Adjust the others to reach 100%.`);
+  return v;
+}
 function saveBeneficiary(id){
   const b = state.beneficiaries.find(x => x.id === id); if(!b) return;
+  const share = readShare(id); if(share === null) return;
   b.name = document.getElementById('bnName').value.trim();
   b.relation = document.getElementById('bnRel').value.trim();
-  b.share = +document.getElementById('bnShare').value || 0;
-  saveState(); closeSheet(); renderBeneficiaries(); toast('Beneficiary updated');
+  b.share = share;
+  saveState(); closeSheet(); renderBeneficiaries(); if(state.beneficiaries.reduce((s, x) => s + x.share, 0) <= 100) toast('Beneficiary updated');
 }
 function removeBeneficiary(id){
   if(!confirm('Remove this beneficiary?')) return;
@@ -3105,10 +3336,9 @@ function addBeneficiary(){
 function addBeneficiarySubmit(){
   const name = document.getElementById('bnName').value.trim();
   const rel  = document.getElementById('bnRel').value.trim();
-  const sh   = +document.getElementById('bnShare').value || 0;
-  if(!name){ toast('Name required'); return; }
+  const sh   = readShare(); if(sh === null) return;
   state.beneficiaries.push({ id:'b-'+Date.now(), name, relation:rel||'—', share:sh, ssn:'•• ----' });
-  saveState(); closeSheet(); renderBeneficiaries(); toast('Beneficiary added');
+  saveState(); closeSheet(); renderBeneficiaries(); if(state.beneficiaries.reduce((s, x) => s + x.share, 0) <= 100) toast('Beneficiary added');
 }
 
 /* ============================================================
@@ -3162,7 +3392,7 @@ function renderNotifPrefs(){
 }
 function resetNotifPrefs(){
   state.notifPrefs = { deposits:true, withdrawals:true, lowBalance:true, lowBalanceThreshold:100, cardActivity:true, internationalActivity:true, fraudAlerts:true, statements:true, marketing:false, productUpdates:true, push:true, email:true, sms:false };
-  saveState(); renderNotifPrefs(); toast('Reset to defaults');
+  saveState(); renderNotifPrefs(); updateNotifSummary(); toast('Reset to defaults');
 }
 function updateNotifSummary(){
   const N = state.notifPrefs;
@@ -3193,10 +3423,13 @@ function openLanguage(){
   `).join('');
   go('language');
 }
+function syncLangLabel(){
+  const l = LANGS.find(x => x.id === state.language) || LANGS[0];
+  document.getElementById('langLabel').textContent = `${l.name} (${l.id.split('-')[1]})`;
+}
 function setLanguage(id, name){
   state.language = id; saveState();
-  const el = document.getElementById('langLabel');
-  if(el) el.textContent = name + ' (' + id.split('-')[1] + ')';
+  syncLangLabel();
   toast('Language updated');
   back('language','profile');
 }
@@ -3229,14 +3462,14 @@ function setSignOut(m){
 let idleTimer = null;
 function resetIdleTimer(){
   clearTimeout(idleTimer);
-  if(!state.signedIn || current === 'lock') return;
+  if(!state.signedIn || (current === 'lock' && !LOCK.cancel)) return;
   idleTimer = setTimeout(()=>{
     state.signedIn = false; saveState();
     toast('Signed out for security');
     lockShow();
   }, state.signOutAfter * 60 * 1000);
 }
-['click','touchstart','keydown','scroll'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive:true }));
+['click','touchstart','keydown','scroll'].forEach(ev => document.addEventListener(ev, resetIdleTimer, { passive:true, capture:true }));
 
 /* ============================================================
    FACE ID TOGGLE / PASSCODE CHANGE
@@ -3285,12 +3518,8 @@ async function toggleFaceId(el){
   if(label) label.textContent = 'Disabled';
 }
 function changePasscode(){
-  if(!confirm('Set a new 6-digit passcode?')) return;
-  state.pin = null; state.passcodeChangedAt = new Date().toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'});
-  saveState();
-  const m = document.getElementById('passcodeMeta');
-  if(m) m.textContent = 'Last changed ' + state.passcodeChangedAt;
-  lockShow();
+  /* the current passcode stays in force until the new one is confirmed */
+  lockShow({ cancel: () => { LOCK.cancel = null; go('profile'); } });
 }
 
 /* ============================================================
@@ -3325,7 +3554,7 @@ const ARTICLES = {
     crumb:'Documents',
     read:'3 min read',
     body:`
-      <p>Your monthly statements live in <b>Activity → Statements</b>. We keep 7 years online and can ship paper copies on request.</p>
+      <p>Your monthly statements live in <b>Home → Statements &amp; tax documents</b>. We keep 7 years online and can ship paper copies on request.</p>
       <h3>Tax documents</h3>
       <ul>
         <li><b>1099-INT</b> — interest of $10 or more from your savings account, posted by January 31.</li>
@@ -3345,7 +3574,7 @@ function openArticle(id){
     <div class="article-hero">
       <div class="breadcrumb">${escapeHtml(a.crumb)}</div>
       <h2>${escapeHtml(a.title)}</h2>
-      <div class="meta">${escapeHtml(a.read)} · Updated ${escapeHtml(state.passcodeChangedAt||'recently')}</div>
+      <div class="meta">${escapeHtml(a.read)}</div>
     </div>
     <div class="article-body">${a.body}</div>
     <div style="padding:0 22px 36px;display:flex;gap:10px">
@@ -3376,6 +3605,9 @@ function updateStatusBarTone(){
   frame.classList.toggle('light-bar', LIGHT_BAR_SCREENS.has(current));
   syncTabbar();
   if(current === 'cards') renderCardsScreen();
+  if(current === 'notifications') renderNotifications();
+  if(current === 'payBill') renderPayees();
+  if(current === 'scheduled') renderScheduled();
 }
 
 /* hook into go/back to update tone */
@@ -3520,7 +3752,7 @@ function showSkelTx(){
 function computeRunningBalances(acctId){
   const acct = accountById(acctId);
   if(!acct) return {};
-  const txs = (state.txByAccount[acctId] || []).filter(t => !(state.txOverrides[t.id]?.hidden));
+  const txs = state.txByAccount[acctId] || [];
   /* tx are stored newest-first; we walk newest-first and treat current acct.balance
      as the post-most-recent-posted balance, then subtract back as we go.  */
   const map = {};
@@ -3541,15 +3773,14 @@ function renderGoalSlot(id){
   if(!slot) return;
   const a = accountById(id);
   if(!a || !a.goal){ slot.innerHTML = ''; return; }
-  const cur = a.aside || a.balance;
+  const cur = a.balance, hide = state.hideBalances;
   const pct = Math.max(0, Math.min(100, Math.round((cur / a.goal) * 100)));
   const r = 36, c = 2*Math.PI*r;
   const dash = c, off = c - (pct/100)*c;
-  // ETA estimate based on average of last 3 contributions
-  const ins = (state.txByAccount[id]||[]).filter(t => t.amt > 0).slice(0,3);
-  const avg = ins.length ? ins.reduce((s,t)=>s+t.amt,0)/ins.length : 100;
+  // ETA from the average added per month over the last 90 days
+  const monthly = (state.txByAccount[id]||[]).filter(t => t.amt > 0 && t.ts >= +addDays(TODAY, -90)).reduce((s,t)=>s+t.amt,0) / 3;
   const remaining = Math.max(0, a.goal - cur);
-  const months = avg > 0 ? Math.ceil(remaining / avg) : 0;
+  const months = monthly > 0 ? Math.ceil(remaining / monthly) : 0;
   slot.innerHTML = `
     <div class="goal-card">
       <div class="goal-ring">
@@ -3561,8 +3792,8 @@ function renderGoalSlot(id){
       </div>
       <div class="goal-meta">
         <b>${escapeHtml(a.name)}</b>
-        <div class="sub">${remaining > 0 ? `$${fmt(remaining)} to go` : 'Goal reached 🎉'}${months > 0 ? ` · ETA ~${months} mo` : ''}</div>
-        <div class="nums">$${fmt(cur)} <em>of $${fmt(a.goal)}</em></div>
+        <div class="sub">${remaining > 0 ? `${hide ? hiddenAmt() : '$' + fmt(remaining)} to go` : 'Goal reached 🎉'}${months > 0 ? ` · ETA ~${months} mo` : ''}</div>
+        <div class="nums">${hide ? hiddenAmt() : '$' + fmt(cur)} <em>of $${fmt(a.goal)}</em></div>
         <div class="goal-actions">
           <button class="primary" onclick="contributeGoal('${id}')">Contribute</button>
           <button onclick="editGoal('${id}')">Edit goal</button>
@@ -3576,7 +3807,7 @@ function contributeGoal(id){
   document.getElementById('sheetTitle').textContent = 'Add to ' + a.name;
   document.getElementById('sheetBody').innerHTML = `
     <p style="font-size:13px;color:var(--muted);font-weight:500;margin:0 0 12px">Move money from another account into this goal.</p>
-    <div class="form-section" style="margin-bottom:12px"><div class="form-label">Amount</div><div class="amount-input" style="padding:14px"><span class="currency">$</span><input type="text" inputmode="decimal" id="gAmt" placeholder="0.00" /></div></div>
+    <div class="form-section" style="margin-bottom:12px"><div class="form-label">Amount</div><div class="amount-input" style="padding:14px"><span class="currency">$</span><input type="text" inputmode="decimal" id="gAmt" placeholder="0.00" aria-label="Amount" oninput="readAmt(this)" /></div></div>
     <div class="recur-row" style="margin-bottom:12px">
       <button class="opt" onclick="document.getElementById('gAmt').value='25';">$25</button>
       <button class="opt" onclick="document.getElementById('gAmt').value='50';">$50</button>
@@ -3589,22 +3820,20 @@ function contributeGoal(id){
 }
 function submitGoalContribution(id){
   const a = accountById(id);
-  const v = parseFloat(document.getElementById('gAmt').value || 0);
+  const v = parseFloat(cleanAmt(document.getElementById('gAmt').value) || 0);
   if(!(v > 0)){ toast('Enter an amount'); return; }
   const from = state.accounts.find(x => x.id !== id && x.kind === 'checking');
   if(from.balance < v){ toast('Not enough in '+from.name); return; }
   from.balance = +(from.balance - v).toFixed(2);
   from.spendable = +(from.spendable - v).toFixed(2);
   a.balance = +(a.balance + v).toFixed(2);
-  a.aside = +((a.aside||0) + v).toFixed(2);
   const ts = Date.now();
-  state.txByAccount[from.id] = [{ id:'t-gl-'+ts+'-o', ...txStamp(), cat:'Transfer', name:'Transfer to '+a.name.split(' ')[0], sub:'Goal contribution', amt:-v, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
+  state.txByAccount[from.id] = [{ id:'t-gl-'+ts+'-o', ...txStamp(), cat:'Transfer', name:'Transfer to '+displayName(a), sub:'Goal contribution', amt:-v, c:2, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
   state.txByAccount[id] = [{ id:'t-gl-'+ts+'-i', ...txStamp(), cat:'Transfer', name:'Goal contribution', sub:from.mask, amt:+v, c:4, status:'Posted', loc:{city:'Internal transfer',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[id]||[])];
   saveState();
   closeSheet();
-  renderGoalSlot(id);
   renderHome();
-  if(activeId === id) renderTransactions(id);
+  if(activeId === id) openAccountRefresh();
   toast(`+$${fmt(v)} to ${a.name}`);
 }
 function editGoal(id){
@@ -3615,22 +3844,26 @@ function editGoal(id){
     <div class="form-section" style="margin-bottom:12px"><div class="form-label">Goal name</div><input class="field" id="gName" value="${escapeHtml(a.name)}" /></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="saveGoal('${id}')">Save</button>
-      <button class="btn btn-ghost" style="color:var(--red)" onclick="removeGoal('${id}')">Remove goal</button>
+      <button class="btn btn-ghost" style="color:var(--red-2)" onclick="removeGoal('${id}')">Remove goal</button>
     </div>
   `;
+  openSheetRaw();
 }
 function saveGoal(id){
   const a = accountById(id);
-  a.goal = +document.getElementById('gGoal').value || a.goal;
+  const goal = +document.getElementById('gGoal').value;
+  if(!(goal >= 1)){ toast('Enter a goal amount'); return; }
+  a.goal = +goal.toFixed(2);
   a.name = document.getElementById('gName').value.trim() || a.name;
-  saveState(); closeSheet(); renderGoalSlot(id);
-  if(activeId === id) document.getElementById('detailTitle').textContent = a.name + ' ' + a.mask;
+  saveState(); closeSheet(); renderHome();
+  if(activeId === id) openAccountRefresh();
   toast('Goal updated');
 }
 function removeGoal(id){
   if(!confirm('Remove the goal target on this account?')) return;
   const a = accountById(id); delete a.goal; saveState();
-  closeSheet(); renderGoalSlot(id);
+  closeSheet(); renderHome();
+  if(activeId === id) openAccountRefresh();
 }
 
 /* ============================================================
@@ -3646,7 +3879,7 @@ const SUB_PATTERNS = [
   { match:/verizon/i,            name:'Verizon Wireless',cat:'Mobile',           color:'#cd040b', cycle:'monthly' },
   { match:/geico/i,              name:'GEICO',           cat:'Auto insurance',   color:'#1d4ed8', cycle:'monthly' },
   { match:/capital one auto/i,   name:'Capital One Auto',cat:'Auto loan',        color:'#1e3a8a', cycle:'monthly' },
-  { match:/delmarva/i,           name:'Delmarva Power',  cat:'Electric utility', color:'#ca8a04', cycle:'monthly' },
+  { match:/delmarva/i,           name:'Delmarva Power',  cat:'Electric utility', color:'#a16207', cycle:'monthly' },
 ];
 function computeSubscriptions(){
   const found = {};
@@ -3701,7 +3934,7 @@ function openSubSheet(name, amount, cat, color, lastDay, account){
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
       <button class="btn btn-ghost" onclick="closeSheet();toast('Reminder set for next bill')">Remind me before next bill</button>
-      <button class="btn btn-ghost" style="color:var(--red)" onclick="closeSheet();toast('We can\\'t cancel ${escapeHtml(name)} on your behalf — visit their site')">Cancel subscription</button>
+      <button class="btn btn-ghost" style="color:var(--red-2)" onclick="closeSheet();toast('We can\\'t cancel ${escapeHtml(name)} on your behalf — visit their site')">Cancel subscription</button>
     </div>
   `;
   openSheetRaw();
@@ -3713,7 +3946,7 @@ function estimateNext(day){
   if(idx < 0) return 'next month';
   let last = new Date(TODAY.getFullYear(), idx, +m[2]);
   if(last > TODAY) last = new Date(TODAY.getFullYear() - 1, idx, +m[2]);
-  return fmtMD(new Date(last.getFullYear(), last.getMonth() + 1, last.getDate()));
+  return fmtMD(nextOn(+m[2], addDays(last, 1)));
 }
 
 /* ============================================================
@@ -3767,10 +4000,12 @@ function stepupShowPin(){
 function stepupPress(k){
   if(k === 'del'){ STEP.buffer = STEP.buffer.slice(0,-1); }
   else if(STEP.buffer.length < 6) STEP.buffer += k;
+  else return;
   document.querySelectorAll('#suDots i').forEach((d,i)=> d.classList.toggle('filled', i < STEP.buffer.length));
   if(STEP.buffer.length === 6) setTimeout(stepupSubmit, 140);
 }
 function stepupSubmit(){
+  if(!STEP.cb || STEP.buffer.length !== 6) return;
   if(STEP.buffer === state.pin){ stepupSuccess(); }
   else {
     const dots = document.getElementById('suDots');
@@ -3783,7 +4018,7 @@ function stepupSubmit(){
   }
 }
 async function stepupFaceId(){
-  const ic = document.getElementById('suIcon'); if(!ic) return;
+  const ic = document.getElementById('suIcon'); if(!ic || !STEP.cb) return;
   const stateEl = document.getElementById('suState');
   if(!webAuthnAvailable() || !state.bioCredentialId){
     stepupShowPin();
@@ -3794,7 +4029,7 @@ async function stepupFaceId(){
   try {
     await authenticateBiometric();
     ic.classList.remove('scanning');
-    stepupSuccess();
+    if(STEP.cb) stepupSuccess();                    /* dismissed while scanning → do nothing */
   } catch (err){
     ic.classList.remove('scanning');
     if(!stateEl) return;
@@ -3832,23 +4067,29 @@ let WIRE = { mode:'dom', fromId:null, recipientId:null, name:'', bank:'', accoun
 function startWire(){
   const ch = state.accounts.find(a => a.kind === 'checking');
   WIRE = { ...WIRE, mode:'dom', fromId:ch.id, recipientId:null, name:'', bank:'', accountOrIban:'', routingOrSwift:'', address:'', country:'United States', amount:'', purpose:'', memo:'' };
-  document.querySelectorAll('#wireTabs .seg').forEach(s => s.classList.toggle('active', s.dataset.mode==='dom'));
-  document.querySelectorAll('#wireTabs .seg').forEach(s => s.addEventListener('click', ()=>{
-    WIRE.mode = s.dataset.mode;
-    document.querySelectorAll('#wireTabs .seg').forEach(x => x.classList.toggle('active', x === s));
-    renderWireForm();
-  }));
-  renderWireForm();
+  setWireMode('dom');
   go('wire');
+}
+function setWireMode(mode){
+  /* a saved recipient only fits the kind of wire it was saved for */
+  if(mode !== WIRE.mode) WIRE.recipientId = null;
+  WIRE.mode = mode;
+  document.querySelectorAll('#wireTabs .seg').forEach(s => { s.classList.toggle('active', s.dataset.mode === mode); s.setAttribute('aria-selected', s.dataset.mode === mode); });
+  renderWireForm();
+}
+const WIRE_PURPOSE = { goods:'Payment for goods', services:'Payment for services', family:'Family support', property:'Property purchase', other:'Other' };
+/* fees and total for the wire being filled in */
+function wireCost(){
+  const intl = WIRE.mode === 'intl';
+  const amount = parseFloat(WIRE.amount) || 0, fee = intl ? state.wireFees.intl : state.wireFees.dom;
+  const fx = intl ? +(amount * state.wireFees.fxPct / 100).toFixed(2) : 0;
+  return { amount, fee, fx, total:+(amount + fee + fx).toFixed(2) };
 }
 function renderWireForm(){
   const intl = WIRE.mode === 'intl';
   const from = accountById(WIRE.fromId);
   const recip = WIRE.recipientId ? state.wireRecipients.find(r => r.id === WIRE.recipientId) : null;
-  const fee = intl ? state.wireFees.intl : state.wireFees.dom;
-  const amount = parseFloat(WIRE.amount || 0);
-  const fx = intl ? +(amount * state.wireFees.fxPct/100).toFixed(2) : 0;
-  const total = amount + fee + fx;
+  const { amount, fee, fx, total } = wireCost();
 
   document.getElementById('wireBody').innerHTML = `
     <div class="form" style="padding-top:0">
@@ -3882,8 +4123,9 @@ function renderWireForm(){
         <div class="form-label">Amount</div>
         <div class="amount-input">
           <span class="currency">$</span>
-          <input type="text" inputmode="decimal" id="wireAmt" placeholder="0.00" value="${escapeHtml(WIRE.amount)}" />
+          <input type="text" inputmode="decimal" id="wireAmt" placeholder="0.00" aria-label="Amount" value="${escapeHtml(WIRE.amount)}" />
         </div>
+        <div class="amt-hint" id="wireHint" role="status"></div>
       </div>
 
       ${intl ? `
@@ -3923,23 +4165,17 @@ function renderWireForm(){
   `;
 
   document.getElementById('wireAmt').addEventListener('input', e => {
-    let v = e.target.value.replace(/[^0-9.]/g,'');
-    const parts = v.split('.'); if(parts.length>2) v = parts[0]+'.'+parts.slice(1).join('');
-    if(parts[1] && parts[1].length>2) v = parts[0]+'.'+parts[1].slice(0,2);
-    e.target.value = v; WIRE.amount = v;
+    WIRE.amount = readAmt(e.target);
     renderWireFeeOnly();
     validateWire();
   });
   document.getElementById('wireMemo').addEventListener('input', e => WIRE.memo = e.target.value);
-  if(intl){ document.getElementById('wirePurpose').addEventListener('change', e => WIRE.purpose = e.target.value); }
+  if(intl){ document.getElementById('wirePurpose').addEventListener('change', e => { WIRE.purpose = e.target.value; validateWire(); }); }
   validateWire();
 }
 function renderWireFeeOnly(){
   const intl = WIRE.mode === 'intl';
-  const fee = intl ? state.wireFees.intl : state.wireFees.dom;
-  const amount = parseFloat(WIRE.amount || 0);
-  const fx = intl ? +(amount * state.wireFees.fxPct/100).toFixed(2) : 0;
-  const total = amount + fee + fx;
+  const { amount, fee, fx, total } = wireCost();
   const card = document.querySelector('.wire-fee-card');
   if(!card) return;
   card.querySelectorAll('.row').forEach((r,idx) => {
@@ -3951,19 +4187,18 @@ function renderWireFeeOnly(){
   });
 }
 function validateWire(){
-  const amount = parseFloat(WIRE.amount || 0);
+  const { amount, total } = wireCost();
   const from = accountById(WIRE.fromId);
   const intl = WIRE.mode === 'intl';
-  const fee = intl ? state.wireFees.intl : state.wireFees.dom;
-  const fx = intl ? amount * state.wireFees.fxPct/100 : 0;
-  const total = amount + fee + fx;
   const ok = WIRE.recipientId && amount > 0 && total <= from.balance && (!intl || WIRE.purpose);
   document.getElementById('wireReview').disabled = !ok;
+  amtHint('wireHint', !amount ? '' : total > from.balance ? `With fees that’s ${fmtMoney(total)}. You have ${fmtMoney(from.balance)} available.`
+    : !WIRE.recipientId ? 'Choose a recipient to continue' : intl && !WIRE.purpose ? 'Choose a purpose of payment to continue' : '');
 }
 function pickWireFromAccount(){
   document.getElementById('sheetTitle').textContent = 'Send wire from';
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
-    <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="WIRE.fromId='${a.id}';renderWireForm()">
+    <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="WIRE.fromId='${a.id}';closeSheet();renderWireForm()">
       <div class="swatch"></div>
       <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
     </div>
@@ -4008,6 +4243,8 @@ function newWireRecipient(){
     <button class="btn btn-primary" onclick="saveWireRecipient(${intl})">Save recipient</button>
   `;
 }
+/* ABA routing numbers carry a checksum */
+const validAba = s => /^\d{9}$/.test(s) && [...s].reduce((t, d, i) => t + d * [3, 7, 1][i % 3], 0) % 10 === 0;
 function saveWireRecipient(intl){
   const name = document.getElementById('wrName').value.trim();
   const bank = document.getElementById('wrBank').value.trim();
@@ -4015,10 +4252,17 @@ function saveWireRecipient(intl){
   const route = document.getElementById('wrRouting').value.trim();
   const addr = document.getElementById('wrAddr').value.trim();
   if(!name || !bank || !acct){ toast('Name, bank and account required'); return; }
+  if(intl){
+    if(!/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/i.test(acct.replace(/\s/g, ''))){ toast('That IBAN doesn’t look right'); return; }
+    if(!/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/i.test(route)){ toast('SWIFT codes are 8 or 11 letters and digits'); return; }
+  } else {
+    if(!/^\d{4,17}$/.test(acct.replace(/[\s-]/g, ''))){ toast('Account numbers are 4 to 17 digits'); return; }
+    if(!validAba(route)){ toast('That routing number isn’t valid'); return; }
+  }
   const id = 'wr-'+Date.now();
   const rec = { id, kind: intl?'intl':'dom', name, bank, address:addr };
   if(intl){ rec.iban = acct; rec.swift = route; rec.country = document.getElementById('wrCountry').value.trim() || ''; }
-  else { rec.account = '•• ' + acct.slice(-4); rec.routing = route; }
+  else { rec.account = '•• ' + acct.replace(/\D/g, '').slice(-4); rec.routing = route; }
   state.wireRecipients.push(rec); saveState();
   WIRE.recipientId = id;
   closeSheet(); renderWireForm(); toast('Recipient saved');
@@ -4027,10 +4271,7 @@ function reviewWire(){
   const r = state.wireRecipients.find(x => x.id === WIRE.recipientId); if(!r) return;
   const from = accountById(WIRE.fromId);
   const intl = WIRE.mode === 'intl';
-  const amount = parseFloat(WIRE.amount);
-  const fee = intl ? state.wireFees.intl : state.wireFees.dom;
-  const fx = intl ? +(amount * state.wireFees.fxPct/100).toFixed(2) : 0;
-  const total = amount + fee + fx;
+  const { amount, fee, fx, total } = wireCost();
   document.getElementById('sheetTitle').textContent = 'Review wire';
   document.getElementById('sheetBody').innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(amount)}</div>
@@ -4043,7 +4284,7 @@ function reviewWire(){
     ${intl ? `<div class="review-row"><span class="lbl">FX cost</span><span class="val">$${fmt(fx)}</span></div>` : ''}
     <div class="review-row" style="font-weight:700"><span class="lbl" style="color:var(--ink)">Total debit</span><span class="val">$${fmt(total)}</span></div>
     <div class="review-row"><span class="lbl">Reference</span><span class="val">${escapeHtml(WIRE.memo || '—')}</span></div>
-    ${intl ? `<div class="review-row"><span class="lbl">Purpose</span><span class="val">${escapeHtml(WIRE.purpose||'—')}</span></div>` : ''}
+    ${intl ? `<div class="review-row"><span class="lbl">Purpose</span><span class="val">${escapeHtml(WIRE_PURPOSE[WIRE.purpose]||'—')}</span></div>` : ''}
     <p style="font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:14px 0 6px">Wires are typically <b style="color:var(--ink)">irreversible</b>. Double-check the IBAN/account number — bank names are not validated against the account.</p>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="confirmWireWithStepUp()">Confirm wire</button>
@@ -4066,16 +4307,13 @@ function doConfirmWire(){
   const r = state.wireRecipients.find(x => x.id === WIRE.recipientId); if(!r) return;
   const from = accountById(WIRE.fromId);
   const intl = WIRE.mode === 'intl';
-  const amount = parseFloat(WIRE.amount);
-  const fee = intl ? state.wireFees.intl : state.wireFees.dom;
-  const fx = intl ? +(amount * state.wireFees.fxPct/100).toFixed(2) : 0;
-  const total = amount + fee + fx;
+  const { amount, fee, fx, total } = wireCost();
   from.balance = +(from.balance - total).toFixed(2);
   from.spendable = +(from.spendable - total).toFixed(2);
   const txId = 't-wr-'+Date.now();
   state.txByAccount[from.id] = [{
     id:txId, ...txStamp(),
-    cat:'Transfer', name:`Wire to ${r.name.split(' ')[0]}`, sub:`${intl?'International':'Domestic'} wire · ${r.bank}`,
+    cat:'Transfer', name:`Wire to ${r.name}`, memo:WIRE.memo.trim(), sub:`${intl?'International':'Domestic'} wire · ${r.bank}`,
     amt:-total, c:3, status:'Pending', loc:{ city:intl?(r.country||'International'):'Domestic wire', state:'', lat:0, lng:0 }, method:'Wire'
   }, ...(state.txByAccount[from.id]||[])];
   state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Wire submitted', body:`${fmtMoney(total)} to ${r.name} via ${r.bank}.`, ts:Date.now() });
@@ -4128,12 +4366,13 @@ function renderWalletDevices(){
     <div class="section-h" style="padding-left:0">On this account</div>
     <div class="list" style="margin:0">
       ${enrolled.map(d => `
-        <div class="li"><span class="li-icon" style="background:${d.ico==='apple'?'#000':'#fff'};color:${d.ico==='apple'?'#fff':'#0e1924'};border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16.4 1c-.5 0-1.7.5-2.5 1.4-.7.8-1.3 2-1.1 3.1.6.05 1.7-.5 2.5-1.4.7-.8 1.2-2 1.1-3.1zM21 17.5c-.6 1.4-1 2-1.7 3.2-1 1.6-2.4 3.7-4.2 3.7-1.6 0-2-1-4.2-1-2.1 0-2.6 1-4.2 1-1.7 0-3-1.9-4-3.5-2.7-4.4-3-9.6-1.3-12.4 1.2-1.9 3.1-3.1 4.9-3.1 1.7 0 2.9 1 4.4 1 1.5 0 2.4-1 4.4-1 1.6 0 3.3.9 4.4 2.4-3.9 2-3.3 7.5-2.5 9.7z"/></svg></span><div class="li-meta"><b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.sub)} · added today</span></div><span class="li-trail">›</span></div>
+        <div class="li"><span class="li-icon" style="background:${d.ico==='apple'?'#000':'#fff'};color:${d.ico==='apple'?'#fff':'#0e1924'};border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M16.4 1c-.5 0-1.7.5-2.5 1.4-.7.8-1.3 2-1.1 3.1.6.05 1.7-.5 2.5-1.4.7-.8 1.2-2 1.1-3.1zM21 17.5c-.6 1.4-1 2-1.7 3.2-1 1.6-2.4 3.7-4.2 3.7-1.6 0-2-1-4.2-1-2.1 0-2.6 1-4.2 1-1.7 0-3-1.9-4-3.5-2.7-4.4-3-9.6-1.3-12.4 1.2-1.9 3.1-3.1 4.9-3.1 1.7 0 2.9 1 4.4 1 1.5 0 2.4-1 4.4-1 1.6 0 3.3.9 4.4 2.4-3.9 2-3.3 7.5-2.5 9.7z"/></svg></span><div class="li-meta"><b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.sub)}</span></div><span class="li-trail">›</span></div>
       `).join('')}
     </div>
   `;
 }
 function addToAppleWallet(){
+  if(state.wallet.apple){ toast('Already in Apple Wallet'); return; }
   document.getElementById('walletCard').classList.add('added');
   setTimeout(()=>{
     document.getElementById('walletPass').classList.add('show');
@@ -4142,15 +4381,19 @@ function addToAppleWallet(){
     if(navigator.vibrate) navigator.vibrate([40, 60, 40]);
     saveState();
     toast('Added to Apple Wallet');
+    renderHome();
     setTimeout(renderWalletDevices, 200);
   }, 600);
 }
 function addToGoogleWallet(){
+  if(state.wallet.google){ toast('Already in Google Pay'); return; }
   document.getElementById('walletCard').classList.add('added');
   setTimeout(()=>{
     state.wallet.google = true; saveState();
     state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Added to Google Pay', body:`Meridian Debit •• 4827 is ready to tap.`, ts:Date.now() });
+    saveState();
     toast('Added to Google Pay');
+    renderHome();
     setTimeout(renderWalletDevices, 200);
   }, 600);
 }
@@ -4167,20 +4410,20 @@ function openCardTracker(replacementId){
     go('cardTracker'); return;
   }
   /* progress over time — use ordered ts to advance through 5 steps */
-  const ordered = new Date(r.ordered + 'T09:00:00Z').getTime();
-  const now = Date.now();
-  const hours = (now - ordered) / 36e5;
-  const stepIdx = Math.min(5, Math.max(0, Math.floor(hours / 8)));     /* one step every ~8h */
+  const ordered = r.orderedTs || +fromIso(r.ordered);
+  const express = r.reason === 'stolen';
+  const stepHours = express ? 8 : 24;                                   /* courier: ~2 days, mail: ~5 days */
+  const stepIdx = Math.min(5, Math.max(0, Math.floor((Date.now() - ordered) / 36e5 / stepHours)));
   const steps = [
     { name:'Order received',  sub:'We have your request',                                      icon:'M5 12 L10 17 L19 7' },
     { name:'Card produced',   sub:'Embossed and tested at our secure facility',                icon:'M5 12 L10 17 L19 7' },
-    { name:'Shipped',         sub:'Handed off to USPS Priority',                               icon:'M5 12 L10 17 L19 7' },
+    { name:'Shipped',         sub:express ? 'Handed off to the courier' : 'Handed off to USPS Priority',                               icon:'M5 12 L10 17 L19 7' },
     { name:'In transit',      sub:`En route to Newark, DE`,                                    icon:'M5 12 L10 17 L19 7' },
     { name:'Out for delivery',sub:'On the truck for today',                                    icon:'M5 12 L10 17 L19 7' },
     { name:'Delivered',       sub:'Activate the card to start using it',                       icon:'M5 12 L10 17 L19 7' },
   ];
-  const tracking = ('1Z' + Math.floor(Math.random()*9e10+1e10)).slice(0,16).toUpperCase();
-  const etaDate = addDays(new Date(ordered), r.reason==='stolen' ? 2 : 5);
+  const tracking = r.tracking || '1Z' + r.id.replace(/\D/g, '');
+  const etaDate = addDays(new Date(ordered), express ? 2 : 5);
   const eta = stepIdx >= 5 ? 'Delivered' : `${WEEKDAY[etaDate.getDay()]}, ${fmtMD(etaDate)} by 8 PM`;
   const tlBuilder = steps.map((s, i) => {
     const cls = i < stepIdx ? 'done' : i === stepIdx ? 'current' : 'todo';
@@ -4189,7 +4432,7 @@ function openCardTracker(replacementId){
         <div class="tl-dot">${cls==='done'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg>':cls==='current'?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/></svg>'}</div>
         <div class="tl-meta">
           <b>${escapeHtml(s.name)}</b>
-          <span>${escapeHtml(s.sub)} ${cls!=='todo' ? ' · '+ relTime(stepIdx-i) : ''}</span>
+          <span>${escapeHtml(s.sub)} ${cls!=='todo' ? ' · '+ relTime((stepIdx - i) * stepHours) : ''}</span>
         </div>
       </div>`;
   }).join('');
@@ -4207,21 +4450,18 @@ function openCardTracker(replacementId){
   `;
   go('cardTracker');
 }
-function relTime(stepsAgo){
-  if(stepsAgo === 0) return 'now';
-  if(stepsAgo === 1) return '8h ago';
-  if(stepsAgo === 2) return '16h ago';
-  if(stepsAgo === 3) return '1d ago';
-  if(stepsAgo === 4) return '1d 8h ago';
-  return '2d ago';
+function relTime(h){
+  if(h === 0) return 'now';
+  if(h < 24) return h + 'h ago';
+  return Math.floor(h / 24) + 'd' + (h % 24 ? ` ${h % 24}h` : '') + ' ago';
 }
 function activateNewCard(id){
   state.freezeOn = false;
   state.cardReplacements = state.cardReplacements.filter(x => x.id !== id);
   saveState();
   toast('Card activated');
-  document.getElementById('freezeStatus').textContent = 'Card is active';
-  document.getElementById('freezeSwitch').classList.remove('on');
+  syncFreezeUI();
+  renderTrackerBannerOnCards();
   back('cardTracker','cards');
 }
 
@@ -4232,6 +4472,7 @@ function openAbout(){
   /* fill diagnostics */
   const ua = navigator.userAgent || '';
   const dev = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : 'Web';
+  document.getElementById('aboutVersion').textContent = `Version ${APP_VERSION} · Web`;
   document.getElementById('diagDevice').textContent = dev + ' · ' + (navigator.platform || 'unknown');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   document.getElementById('diagInstall').textContent = isStandalone ? 'Home screen (PWA)' : 'In browser';
@@ -4283,10 +4524,11 @@ function daysUntil(monthDay){
 function renderBillReminders(){
   const slot = document.getElementById('billReminders');
   if(!slot) return;
-  const dismissed = JSON.parse(localStorage.getItem('meridian.dismissedBills') || '[]');
+  const dismissed = readStore('meridian.dismissedBills', []);
+  const queued = (kind, id) => state.queuedPayments.some(q => q.kind === kind && (kind === 'card' || q.payeeId === id));
   const upcoming = (state.payees||[])
     .map(p => ({ ...p, days: daysUntil(p.next) }))
-    .filter(p => !dismissed.includes(p.id))
+    .filter(p => !dismissed.includes(dueKey(p.id, p.next)) && !queued('bill', p.id))
     /* already paid this cycle */
     .filter(p => !(state.billPayments || []).some(b => (b.payeeId === p.id || b.payee === p.name) && b.ts && Date.now() - b.ts < 25 * DAY_MS))
     .filter(p => p.days >= 0 && p.days <= 7)
@@ -4296,10 +4538,10 @@ function renderBillReminders(){
   const cc = state.accounts.find(a => a.kind === 'credit');
   if(cc && cc.due){
     const ccDays = daysUntil(cc.due);
-    if(ccDays >= 0 && ccDays <= 7 && cc.statementBalance > 0 && !dismissed.includes('cc-'+cc.id)){
+    if(ccDays >= 0 && ccDays <= 7 && cc.statementBalance > 0 && !queued('card') && !dismissed.includes(dueKey('cc-'+cc.id, cc.due))){
       upcoming.unshift({
         id:'cc-'+cc.id, name:cc.name, account:cc.mask, logoColor:'#181321',
-        last: cc.statementBalance || Math.abs(cc.balance), autopay:false, next:cc.due, days:ccDays, isCC:true
+        last: cc.statementBalance, autopay:false, next:cc.due, days:ccDays, isCC:true
       });
       if(upcoming.length > 3) upcoming.pop();
     }
@@ -4319,17 +4561,19 @@ function renderBillReminders(){
           <b>${escapeHtml(p.name)}</b>
           <span>${dueIn} · ${escapeHtml(p.next)} <span class="bb-pill">${pillTxt}</span></span>
         </div>
-        <div class="bb-amt">$${fmt(p.last)}</div>
-        <button class="bb-x" onclick="event.stopPropagation();dismissBillReminder('${p.id}')" aria-label="Dismiss">
+        <div class="bb-amt">${state.hideBalances && p.isCC ? hiddenAmt() : '$' + fmt(p.last)}</div>
+        <button class="bb-x" onclick="event.stopPropagation();dismissBillReminder('${dueKey(p.id, p.next)}')" aria-label="Dismiss">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 L6 18 M6 6 L18 18"/></svg>
         </button>
       </div>`;
   }).join('');
 }
-function dismissBillReminder(id){
-  const arr = JSON.parse(localStorage.getItem('meridian.dismissedBills') || '[]');
-  if(!arr.includes(id)) arr.push(id);
-  localStorage.setItem('meridian.dismissedBills', JSON.stringify(arr));
+/* a dismissal covers one due date, so next month's bill still shows up */
+const dueKey = (id, next) => { const d = parseMonthDay(next); return d ? `${id}@${isoDay(d)}` : id; };
+function dismissBillReminder(key){
+  const arr = readStore('meridian.dismissedBills', []).filter(k => String(k).split('@')[1] >= isoDay(TODAY));
+  if(!arr.includes(key)) arr.push(key);
+  writeStore('meridian.dismissedBills', arr);
   renderBillReminders();
 }
 
@@ -4376,9 +4620,14 @@ function openCreditScore(){
   renderCreditScreen();
   go('credit');
 }
+function toggleScoreAlerts(row){
+  state.notifPrefs.scoreAlerts = state.notifPrefs.scoreAlerts === false; saveState();
+  row.querySelector('.switch').classList.toggle('on', state.notifPrefs.scoreAlerts);
+}
 function renderCreditScreen(){
   const c = state.creditScore;
   const minS = 300, maxS = 850;
+  const cc = state.accounts.find(a => a.kind === 'credit');
   const sparkMin = Math.min(...c.history) - 5;
   const sparkMax = Math.max(...c.history) + 5;
   document.getElementById('creditBody').innerHTML = `
@@ -4408,7 +4657,7 @@ function renderCreditScreen(){
       ${c.factors.map(f => `
         <div class="factor-row">
           <span class="factor-impact ${f.impact}">${f.impact}</span>
-          <div class="meta"><b>${escapeHtml(f.label)}</b><span>${escapeHtml(f.detail)}</span></div>
+          <div class="meta"><b>${escapeHtml(f.label)}</b><span>${escapeHtml(f.id === 'utilization' && cc ? `${Math.round(Math.max(0, -cc.balance) / cc.limit * 100)}% of ${fmtMoney(cc.limit).replace('.00', '')} total limit` : f.detail)}</span></div>
           <span class="status ${f.status==='good'?'':f.status}">${f.status==='good'?'Good ✓':f.status==='fair'?'Fair':'Needs work'}</span>
         </div>
       `).join('')}
@@ -4416,8 +4665,8 @@ function renderCreditScreen(){
 
     <div class="section-h">How to improve</div>
     <div class="list" style="margin:8px 16px 14px">
-      <div class="li" onclick="openArticle('disputes')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8 V14 M9 11 L12 8 L15 11"/><circle cx="12" cy="12" r="9"/></svg></span><div class="li-meta"><b>Pay down credit card</b><span>Aim for &lt; 10% utilization</span></div><span class="li-trail">›</span></div>
-      <div class="li" onclick="toast('Setting up alerts')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0 -12 0c0 7 -3 9 -3 9 h18s-3 -2 -3 -9"/></svg></span><div class="li-meta"><b>Score change alerts</b><span>Get notified for changes ≥ 5 pts</span></div><div class="switch on"></div></div>
+      <div class="li" onclick="startCcPay()"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8 V14 M9 11 L12 8 L15 11"/><circle cx="12" cy="12" r="9"/></svg></span><div class="li-meta"><b>Pay down credit card</b><span>Aim for &lt; 10% utilization</span></div><span class="li-trail">›</span></div>
+      <div class="li" onclick="toggleScoreAlerts(this)"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0 -12 0c0 7 -3 9 -3 9 h18s-3 -2 -3 -9"/></svg></span><div class="li-meta"><b>Score change alerts</b><span>Get notified for changes ≥ 5 pts</span></div><div class="switch ${state.notifPrefs.scoreAlerts === false ? '' : 'on'}"></div></div>
       <div class="li" onclick="toast('Identity monitoring')"><span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1 a10 10 0 0 0 -7.5 16.65 L12 23 l7.5 -5.35 A10 10 0 0 0 12 1 z"/></svg></span><div class="li-meta"><b>Identity monitoring</b><span>Free with Meridian Select</span></div><span class="li-trail">›</span></div>
     </div>
 
@@ -4434,16 +4683,20 @@ let CCPAY = { fromId:null, ccId:null, choice:'statement', custom:'', date:'today
 function startCcPay(){
   const cc = state.accounts.find(a => a.kind === 'credit'); if(!cc){ toast('No credit card'); return; }
   const ch = state.accounts.find(a => a.kind === 'checking');
-  CCPAY = { fromId: ch.id, ccId: cc.id, choice:'statement', custom:'', date:'today' };
+  if(cc.balance >= 0){ toast('Nothing to pay. Your card balance is $0.00.'); return; }
+  CCPAY = { fromId: ch.id, ccId: cc.id, choice: ccAmounts(cc).stmt ? 'statement' : 'current', custom:'', date:'today' };
   renderCcPayForm();
   go('ccPay');
+}
+/* what is left to pay: never more than the card owes */
+function ccAmounts(cc){
+  const cur = Math.max(0, -cc.balance);
+  return { cur, stmt:Math.min(cur, cc.statementBalance || 0), min:Math.min(cur, cc.statementBalance || 0, cc.minPayment || 0) };
 }
 function renderCcPayForm(){
   const cc = accountById(CCPAY.ccId);
   const from = accountById(CCPAY.fromId);
-  const stmt = cc.statementBalance || Math.abs(cc.balance);
-  const min = cc.minPayment || 35;
-  const cur = Math.abs(cc.balance);
+  const { cur, stmt, min } = ccAmounts(cc);
   const utilPct = Math.round(cur / cc.limit * 100);
 
   document.getElementById('ccPayBody').innerHTML = `
@@ -4465,16 +4718,16 @@ function renderCcPayForm(){
 
     <div class="section-h">How much</div>
     <div class="pay-opts">
-      <div class="pay-opt ${CCPAY.choice==='min'?'active':''}" data-c="min">
+      ${min ? `<div class="pay-opt ${CCPAY.choice==='min'?'active':''}" data-c="min">
         <span class="radio"></span>
         <div class="meta"><b>Minimum due</b><span>Avoids late fee</span></div>
-        <div class="amt">$${fmt(min)}<small>$${fmt(min)} min</small></div>
-      </div>
-      <div class="pay-opt ${CCPAY.choice==='statement'?'active recommended':CCPAY.choice==='statement'?'active':''}${CCPAY.choice==='statement'?'':' recommended'}" data-c="statement">
+        <div class="amt">$${fmt(min)}<small>by ${escapeHtml(cc.due)}</small></div>
+      </div>` : ''}
+      ${stmt ? `<div class="pay-opt recommended ${CCPAY.choice==='statement'?'active':''}" data-c="statement">
         <span class="radio"></span>
         <div class="meta"><b>Statement balance</b><span>Avoids interest</span></div>
         <div class="amt">$${fmt(stmt)}<small>last close</small></div>
-      </div>
+      </div>` : ''}
       <div class="pay-opt ${CCPAY.choice==='current'?'active':''}" data-c="current">
         <span class="radio"></span>
         <div class="meta"><b>Current balance</b><span>Pay everything you owe</span></div>
@@ -4484,9 +4737,10 @@ function renderCcPayForm(){
         <span class="radio"></span>
         <div class="meta">
           <b>Other amount</b>
-          ${CCPAY.choice==='custom' ? `<input class="field" id="ccCustomAmt" inputmode="decimal" placeholder="0.00" value="${escapeHtml(CCPAY.custom)}" style="margin-top:8px;font-family:var(--mono);font-weight:700" />` : `<span>Choose any amount up to current</span>`}
+          ${CCPAY.choice==='custom' ? `<input class="field" id="ccCustomAmt" aria-label="Other amount" inputmode="decimal" placeholder="0.00" value="${escapeHtml(CCPAY.custom)}" style="margin-top:8px;font-family:var(--mono);font-weight:700" />` : `<span>Choose any amount up to current</span>`}
         </div>
       </div>
+      <div class="amt-hint" id="ccHint" role="status"></div>
     </div>
 
     <div class="section-h">From</div>
@@ -4516,27 +4770,21 @@ function renderCcPayForm(){
   const ci = document.getElementById('ccCustomAmt');
   if(ci){
     ci.addEventListener('input', e => {
-      let v = e.target.value.replace(/[^0-9.]/g,'');
-      const parts = v.split('.'); if(parts.length>2) v = parts[0]+'.'+parts.slice(1).join('');
-      if(parts[1] && parts[1].length>2) v = parts[0]+'.'+parts[1].slice(0,2);
-      e.target.value = v; CCPAY.custom = v; validateCcPay();
+      CCPAY.custom = readAmt(e.target); validateCcPay();
     });
     ci.addEventListener('click', e => e.stopPropagation());
   }
   validateCcPay();
 }
 function ccPayAmount(){
-  const cc = accountById(CCPAY.ccId);
-  if(CCPAY.choice === 'min')       return cc.minPayment || 35;
-  if(CCPAY.choice === 'statement') return cc.statementBalance || Math.abs(cc.balance);
-  if(CCPAY.choice === 'current')   return Math.abs(cc.balance);
-  return parseFloat(CCPAY.custom || 0);
+  const { cur, stmt, min } = ccAmounts(accountById(CCPAY.ccId));
+  return CCPAY.choice === 'min' ? min : CCPAY.choice === 'statement' ? stmt : CCPAY.choice === 'current' ? cur : parseFloat(CCPAY.custom) || 0;
 }
 function validateCcPay(){
   const v = ccPayAmount();
-  const from = accountById(CCPAY.fromId);
-  const ok = v > 0 && v <= from.balance;
-  document.getElementById('ccPayReview').disabled = !ok;
+  const from = accountById(CCPAY.fromId), { cur } = ccAmounts(accountById(CCPAY.ccId));
+  document.getElementById('ccPayReview').disabled = !(v > 0 && v <= from.balance && v <= cur);
+  amtHint('ccHint', v > cur ? `You owe ${fmtMoney(cur)} right now` : v > from.balance ? `That’s more than the ${fmtMoney(from.balance)} available` : '');
 }
 function pickCcFromAccount(){
   document.getElementById('sheetTitle').textContent = 'Pay from';
@@ -4552,7 +4800,8 @@ function reviewCcPay(){
   const cc = accountById(CCPAY.ccId);
   const from = accountById(CCPAY.fromId);
   const v = ccPayAmount();
-  const dateLbl = CCPAY.date === 'today' ? 'Today' : CCPAY.date === 'tomorrow' ? 'Tomorrow' : cc.due;
+  const day = sendDay(CCPAY.date, cc.due);
+  const dateLbl = +day === +TODAY ? 'Today' : `${WEEKDAY[day.getDay()]}, ${fmtMDY(day)}`;
   const choiceLbl = CCPAY.choice === 'min' ? 'Minimum due' : CCPAY.choice === 'statement' ? 'Statement balance' : CCPAY.choice === 'current' ? 'Current balance' : 'Custom amount';
   document.getElementById('sheetTitle').textContent = 'Review payment';
   document.getElementById('sheetBody').innerHTML = `
@@ -4562,7 +4811,7 @@ function reviewCcPay(){
     <div class="review-row"><span class="lbl">Pay option</span><span class="val">${escapeHtml(choiceLbl)}</span></div>
     <div class="review-row"><span class="lbl">Send</span><span class="val">${escapeHtml(dateLbl)}</span></div>
     <div class="review-row"><span class="lbl">Fee</span><span class="val" style="color:var(--pos)">$0.00</span></div>
-    ${ CCPAY.choice === 'min' ? `<p style="font-size:11.5px;color:var(--red-2);font-weight:600;margin:12px 0 4px;line-height:1.5">⚠ Paying only the minimum will accrue interest at ${cc.apr}% APR on the remaining $${fmt(Math.abs(cc.balance) - (cc.minPayment||35))}.</p>` : '' }
+    ${ CCPAY.choice === 'min' ? `<p style="font-size:11.5px;color:var(--red-2);font-weight:600;margin:12px 0 4px;line-height:1.5">⚠ Paying only the minimum will accrue interest at ${cc.apr}% APR on the remaining $${fmt(Math.max(0, -cc.balance - v))}.</p>` : '' }
     <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
       <button class="btn btn-primary" onclick="confirmCcPayWithStepUp()">Confirm payment</button>
       <button class="btn btn-ghost" onclick="closeSheet()">Edit</button>
@@ -4586,38 +4835,27 @@ function doConfirmCcPay(){
   const cc = accountById(CCPAY.ccId);
   const from = accountById(CCPAY.fromId);
   const v = ccPayAmount();
-  /* debit checking */
-  from.balance = +(from.balance - v).toFixed(2);
-  from.spendable = +(from.spendable - v).toFixed(2);
-  /* reduce CC balance (CC balance is negative when amount owed; payment moves toward 0) */
-  cc.balance = +(cc.balance + v).toFixed(2);
-  cc.statementBalance = Math.max(0, (cc.statementBalance || 0) - v);
-  cc.lastPayment = { amount: v, date: new Date().toLocaleDateString('en-US',{month:'short', day:'2-digit'}) };
-  const ts = Date.now();
-  state.txByAccount[from.id] = [{ id:'t-cc-'+ts+'-o', ...txStamp(), cat:'Bills', name:`Payment to ${cc.name}`, sub:`Card ${cc.mask}`, amt:-v, c:5, status:'Pending', loc:{city:'Internal payment',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
-  state.txByAccount[cc.id] = [{ id:'t-cc-'+ts+'-i', ...txStamp(), cat:'Income', name:'Payment received', sub:`Thank you · from ${from.name}`, amt:+v, c:4, status:'Posted', loc:{city:'Payment',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[cc.id]||[])];
-  state.ccPayments.unshift({ id:'cc-'+ts, amount:v, date:fmtMD(new Date()) });
-  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Card payment scheduled', body:`${fmtMoney(v)} to ${cc.name} from ${from.name}.`, ts:Date.now() });
-  /* dismiss the cc bill banner since we just paid */
-  const arr = JSON.parse(localStorage.getItem('meridian.dismissedBills') || '[]');
-  if(!arr.includes('cc-'+cc.id)){ arr.push('cc-'+cc.id); localStorage.setItem('meridian.dismissedBills', JSON.stringify(arr)); }
+  const day = sendDay(CCPAY.date, cc.due), later = day > TODAY;
+  const q = { kind:'card', fromId:from.id, amount:v, sendTs:+day, recur:'once' };
+  if(later) queuePayment(q); else sendPayment(q);
+  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title: later ? 'Card payment scheduled' : 'Card payment sent', body:`${fmtMoney(v)} to ${cc.name} from ${from.name}${later ? ` on ${fmtMD(day)}` : ''}.`, ts:Date.now() });
   saveState();
   document.getElementById('sheetTitle').textContent = 'All set';
   document.getElementById('sheetBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
-      <div class="success-title">Payment scheduled</div>
+      <div class="success-title">Payment ${later ? 'scheduled' : 'sent'}</div>
       <div class="success-amt">${fmtMoney(v)}</div>
-      <div class="success-meta">${escapeHtml(cc.name)}<br/>Confirmation #CC-${Math.floor(Math.random()*900000+100000)}</div>
+      <div class="success-meta">${escapeHtml(cc.name)}${later ? ` · sends ${fmtMD(day)}` : ''}<br/>Confirmation #CC-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-primary" onclick="closeSheet();back('ccPay','detail')">Done</button>
-        <button class="btn btn-ghost" onclick="closeSheet();renderCcPayForm()">Make another payment</button>
+        <button class="btn btn-ghost" onclick="closeSheet();startCcPay()">Make another payment</button>
       </div>
     </div>
   `;
   openSheetRaw();
   renderHome(); renderNotifications();
-  if(activeId) renderTransactions(activeId);
+  if(activeId) openAccountRefresh();
 }
 
 /* ============================================================
@@ -4634,8 +4872,11 @@ function computeRoundUps(){
       if(up > 0 && up < 1) total += up;
     }
   }
-  return +total.toFixed(2);
+  /* minus what "Sweep now" already moved this month */
+  const swept = state.roundUps.swept;
+  return +Math.max(0, total - (swept && swept.month === monthKey() ? swept.amount : 0)).toFixed(2);
 }
+const monthKey = () => TODAY.getFullYear() + '-' + (TODAY.getMonth() + 1);
 function renderRoundUpRow(){
   const slot = document.getElementById('roundupSlot');
   if(!slot) return;
@@ -4669,11 +4910,11 @@ function openRoundUpSettings(){
   const dest = accountById(r.destAccountId) || state.accounts[1];
   document.getElementById('sheetTitle').textContent = 'Round-up to savings';
   document.getElementById('sheetBody').innerHTML = `
-    <p style="font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:0 0 12px">Round every purchase up to the next dollar and sweep the change weekly to a savings account.</p>
+    <p style="font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:0 0 12px">Round every purchase up to the next dollar and sweep the change into savings on the 1st of each month.</p>
     <div class="list" style="margin:0">
       <div class="li">
         <span class="li-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span>
-        <div class="li-meta"><b>Enabled</b><span>${r.enabled?'Sweeping weekly on Mondays':'Off'}</span></div>
+        <div class="li-meta"><b>Enabled</b><span>${r.enabled?'Sweeping on the 1st of each month':'Off'}</span></div>
         <div class="switch ${r.enabled?'on':''}" onclick="toggleRoundUp(this);openRoundUpSettings()"></div>
       </div>
       <div class="li" onclick="pickRoundUpDest()">
@@ -4712,17 +4953,17 @@ function sweepNow(){
   from.spendable = +(from.spendable - total).toFixed(2);
   to.balance = +(to.balance + total).toFixed(2);
   if(to.kind !== 'credit') to.spendable = +(to.spendable + total).toFixed(2);
-  if(to.aside !== undefined) to.aside = +((to.aside||0) + total).toFixed(2);
   state.roundUps.lifetimeSwept = +(state.roundUps.lifetimeSwept + total).toFixed(2);
-  state.roundUps.lastSweep = new Date().toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'});
-  state.roundUps.monthAccumulated = 0;
+  state.roundUps.lastSweep = fmtMDY(new Date());
+  const already = r.swept && r.swept.month === monthKey() ? r.swept.amount : 0;
+  r.swept = { month:monthKey(), amount:+(already + total).toFixed(2) };
   /* mark a sweep tx (small amount) */
   const ts = Date.now();
   state.txByAccount[from.id] = [{ id:'t-rs-'+ts+'-o', ...txStamp(), cat:'Transfer', name:'Round-up sweep', sub:`To ${to.name}`, amt:-total, c:2, status:'Posted', loc:{city:'Round-up',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[from.id]||[])];
-  state.txByAccount[to.id]   = [{ id:'t-rs-'+ts+'-i', ...txStamp(), cat:'Income', name:'Round-up deposit', sub:`From ${from.name}`, amt:+total, c:4, status:'Posted', loc:{city:'Round-up',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
+  state.txByAccount[to.id]   = [{ id:'t-rs-'+ts+'-i', ...txStamp(), cat:'Transfer', name:'Round-up deposit', sub:`From ${from.name}`, amt:+total, c:4, status:'Posted', loc:{city:'Round-up',state:'',lat:0,lng:0}, method:'Internal' }, ...(state.txByAccount[to.id]||[])];
   saveState();
   closeSheet(); renderHome();
-  if(activeId) renderTransactions(activeId);
+  if(activeId) openAccountRefresh();
   toast('Swept $'+fmt(total)+' to '+to.name);
 }
 
@@ -4735,6 +4976,7 @@ function tickNumber(el, from, to, opts){
   const dur = opts.dur || 650;
   const formatter = opts.fmt || (n => '$' + fmt(n));
   const paint = v => { if(opts.html) el.innerHTML = formatter(v); else el.textContent = formatter(v); };
+  cancelAnimationFrame(el.__tick);
   if(state.hideBalances){ el.textContent = opts.hidden || '$••••••'; return; }
   if(Math.abs(to - from) < 0.005 || matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(to); return; }
   const start = performance.now();
@@ -4744,13 +4986,13 @@ function tickNumber(el, from, to, opts){
     paint(from + (to - from) * ease(t));
     if(t < 1) el.__tick = requestAnimationFrame(step);
   }
-  cancelAnimationFrame(el.__tick);
   el.__tick = requestAnimationFrame(step);
 }
 const PREV_BAL = { home:null, detail:null, spendable:null };
 function animateHomeTotal(newTotal){
   const el = document.getElementById('totalAmt');
   if(PREV_BAL.home === null || state.hideBalances){
+    cancelAnimationFrame(el.__tick);
     if(state.hideBalances) el.textContent = '$••••••'; else el.innerHTML = moneyHTML(newTotal);
   } else {
     tickNumber(el, PREV_BAL.home, newTotal, { fmt: moneyHTML, html:true });
@@ -4761,6 +5003,7 @@ function animateDetailBalance(acct){
   const el = document.getElementById('detailAmt');
   const shown = acct.kind === 'credit' ? Math.max(0, -acct.balance) : acct.balance;
   if(PREV_BAL.detail === null || state.hideBalances){
+    cancelAnimationFrame(el.__tick);
     if(state.hideBalances) el.textContent = '$••••••'; else el.innerHTML = moneyHTML(shown);
   } else {
     tickNumber(el, PREV_BAL.detail, shown, { fmt: moneyHTML, html:true });
@@ -4803,7 +5046,7 @@ function attachSheetDrag(){
     const velocity = dy / Math.max(1, elapsed);
     if(dy > 130 || velocity > 0.5){
       sheet.style.transform = '';
-      closeSheet();
+      dismissSheet();
     } else {
       sheet.style.transform = '';
     }
@@ -4824,6 +5067,12 @@ function attachSheetDrag(){
 /* ============================================================
    SWIPE-TO-REVEAL ON TX ROWS
    ============================================================ */
+/* a mouse drag ends in a click; don't let it undo the swipe */
+function swallowClick(){
+  const stop = e => { e.stopPropagation(); e.preventDefault(); };
+  window.addEventListener('click', stop, { capture:true, once:true });
+  setTimeout(()=> window.removeEventListener('click', stop, true), 60);
+}
 let __txSwipeAttached = false;
 function attachTxSwipe(root){
   if(!root) root = document.getElementById('txList');
@@ -4870,6 +5119,7 @@ function attachTxSwipe(root){
       const startedRevealed = active.classList.contains('revealed');
       const shouldReveal = startedRevealed ? dx < -THRESH : dx < -THRESH;
       active.classList.toggle('revealed', shouldReveal);
+      swallowClick();
     }
     active = null;
   };
@@ -4931,9 +5181,8 @@ function saveRenameAccount(id){
   saveState();
   closeSheet();
   /* refresh visible places */
-  if(activeId === id) document.getElementById('detailTitle').textContent = a.name + ' ' + a.mask;
   renderHome();
-  if(activeId) renderTransactions(activeId);
+  if(activeId) openAccountRefresh();
   toast('Account renamed');
 }
 
@@ -4955,13 +5204,23 @@ function notifGroup(time){
 const NOTIF_GROUP_LABEL = { 'today':'Today','yesterday':'Yesterday','this-week':'This week','older':'Older' };
 function notifDeepLink(n){
   const text = (n.title + ' ' + (n.body||'')).toLowerCase();
+  const card = /^Card purchase at (.+)$/.exec(n.title);
+  if(card){
+    const t = allTx().find(x => x.name === card[1] && (n.body || '').includes('$' + fmt(-x.amt)));
+    return ()=> { openAccount(t ? t.acct : 'a1'); if(t) setTimeout(()=> openTxDetail(t.acct, t.id), 450); };
+  }
+  if(/credit score/.test(text)) return ()=> openCreditScore();
+  if(/^card payment|scheduled payment/.test(text) && /visa/.test(text)) return ()=> openAccount('a3');
+  if(/scheduled/.test(text) && state.queuedPayments.length) return ()=> go('scheduled');
+  if(/travel notice/.test(text)) return ()=> openCardInternational();
+  if(/sign-in/.test(text)) return ()=> setTab('profile');
   if(/statement/.test(text)) return ()=> go('statements');
   if(/dispute|case/.test(text)) return ()=> openArticle('disputes');
   if(/wire/.test(text)) return ()=> startWire();
   if(/zelle/.test(text)) return ()=> startZelle();
   if(/bill|payment/.test(text)) return ()=> { go('payBill'); renderPayees(); };
   if(/replacement/.test(text)) return ()=> { const r = state.cardReplacements[0]; if(r) openCardTracker(r.id); };
-  if(/wallet|apple pay|google pay/.test(text)) return ()=> { go('cards'); setTab('cards'); };
+  if(/wallet|apple pay|google pay/.test(text)) return ()=> startAddToWallet();
   if(/transfer|deposit|interest/.test(text)){
     const a = state.accounts.find(x => new RegExp(x.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(text));
     return ()=> { if(a) openAccount(a.id); else go('home'); };
@@ -5073,7 +5332,7 @@ function attachNotifSwipe(){
     dragging = false;
     active.classList.remove('dragging');
     active.querySelector('.notif').style.transform = '';
-    if(axis === 'x') active.classList.toggle('revealed', dx < -THRESH);
+    if(axis === 'x'){ active.classList.toggle('revealed', dx < -THRESH); swallowClick(); }
     active = null;
   };
   root.addEventListener('touchstart', onStart, { passive:true });
@@ -5128,10 +5387,74 @@ function openCardArt(){
 }
 
 /* ============================================================
+   KEYBOARD + SCREEN READER SUPPORT
+   Rows and switches are plain divs with click handlers; give them a role, a
+   tab stop and Enter/Space, wherever a render puts them.
+   ============================================================ */
+const CONTROL_SEL = '[onclick], [role="button"], .pay-opt, .seg, .emoji-cell, .li[data-key]';
+function labelControls(root){
+  const els = [...root.querySelectorAll(CONTROL_SEL)];
+  if(root.matches?.(CONTROL_SEL)) els.push(root);
+  for(const el of els){
+    if(el.dataset.kb || el.matches('button, input, select, #scrim, [onkeydown]') || (el.tagName === 'A' && el.hasAttribute('href'))) continue;
+    el.dataset.kb = '1';
+    if(!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    const sw = el.matches('.switch') ? el : el.querySelector('.switch:not([onclick])');
+    if(!el.hasAttribute('role')) el.setAttribute('role', sw ? 'switch' : 'button');
+    if(el.matches('.switch') && !el.hasAttribute('aria-label')){
+      const name = el.parentElement.querySelector('b'); if(name) el.setAttribute('aria-label', name.textContent);
+    }
+    if(sw) syncSwitch(sw);
+  }
+}
+function syncSwitch(sw){
+  const host = sw.closest('[role="switch"]'), on = String(sw.classList.contains('on'));
+  if(host && host.getAttribute('aria-checked') !== on) host.setAttribute('aria-checked', on);
+}
+function watchControls(){
+  const frame = document.getElementById('frame');
+  labelControls(frame);
+  new MutationObserver(list => list.forEach(m => {
+    if(m.type === 'attributes'){ if(m.target.classList.contains('switch')) syncSwitch(m.target); return; }
+    m.addedNodes.forEach(n => { if(n.nodeType === 1) labelControls(n); });
+  })).observe(frame, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
+}
+document.addEventListener('keydown', e => {
+  if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = e.target;
+  if((e.key === 'Enter' || e.key === ' ') && el.dataset?.kb){ e.preventDefault(); el.click(); return; }
+  /* Enter in a one-line field presses the screen's main button */
+  if(e.key === 'Enter' && el.tagName === 'INPUT'){
+    const btn = document.querySelector(sheetOpen() ? '#sheetBody .btn-primary' : '.screen.active .btn-foot .btn-primary');
+    if(btn && !btn.disabled){ e.preventDefault(); btn.click(); }
+    return;
+  }
+  if(e.key === 'Escape'){
+    if(sheetOpen()){ dismissSheet(); return; }
+    document.querySelector('.screen.active .back-btn[aria-label="Back"]')?.click();
+  }
+});
+
+/* Desktop side panel: jump straight to a part of the demo */
+function tryDemo(key){
+  if(current === 'lock' || current === 'onboarding' || current === 'splash'){
+    PENDING_LINK = key;
+    toast(state.pin ? 'Enter your passcode to continue' : 'Set any 6-digit passcode to continue');
+    if(current === 'onboarding') finishOnboard();
+    return;
+  }
+  if(sheetOpen()) dismissSheet();
+  DEEP_LINKS[key]();
+}
+
+/* ============================================================
    BOOT
    ============================================================ */
 function boot(){
+  settleQueue();
   applyTheme();
+  syncLangLabel();
+  watchControls();
   renderOnboard();
   paintStatusBar();
   showSkelAccounts();
@@ -5148,8 +5471,8 @@ function boot(){
   // pull-to-refresh
   attachPTR('homeScroll',  'ptrHome',  ()=>{ lastUpdated = Date.now(); renderHome(); });
   attachPTRMouse('homeScroll', 'ptrHome', ()=>{ lastUpdated = Date.now(); renderHome(); });
-  attachPTR('detailScroll','ptrDetail',()=>{ if(activeId) renderTransactions(activeId); });
-  attachPTRMouse('detailScroll','ptrDetail',()=>{ if(activeId) renderTransactions(activeId); });
+  attachPTR('detailScroll','ptrDetail',()=>{ if(activeId) openAccountRefresh(); });
+  attachPTRMouse('detailScroll','ptrDetail',()=>{ if(activeId) openAccountRefresh(); });
   // sync bio switch — reconcile saved state against real WebAuthn support
   const bioSw = document.getElementById('bioSwitch');
   const bioLb = document.getElementById('bioLabel');
@@ -5191,6 +5514,7 @@ setTimeout(()=>{
   document.getElementById('splash').classList.add('fade-out');
   setTimeout(()=>{
     document.getElementById('splash').style.display='none';
+    document.getElementById('splash').classList.remove('active');
     let next;
     if(!state.hasOnboarded){ next = 'onboarding'; }
     else { next = 'lock'; }
@@ -5235,9 +5559,9 @@ setTimeout(()=>{
   /* --- A2HS banner (only on iOS Safari, only outside standalone, dismissable) --- */
   function maybeShowInstall(){
     if(isStandalone) return;
-    const dismissed = localStorage.getItem('meridian.installDismissed');
+    const dismissed = readStore('meridian.installDismissed', 0);
     if(dismissed){
-      const ago = Date.now() - parseInt(dismissed, 10);
+      const ago = Date.now() - dismissed;
       if(ago < 7*24*60*60*1000) return;            /* show again after 7 days */
     }
     if(!isIOS || !isSafari) return;
@@ -5249,7 +5573,7 @@ setTimeout(()=>{
   window.dismissInstall = function(){
     const el = document.getElementById('iosInstall');
     if(el) el.classList.remove('show');
-    localStorage.setItem('meridian.installDismissed', String(Date.now()));
+    writeStore('meridian.installDismissed', Date.now());
   };
 
   /* Chrome / Edge install prompt */
@@ -5260,12 +5584,12 @@ setTimeout(()=>{
     /* repurpose the iOS banner with native prompt on tap */
     const el = document.getElementById('iosInstall');
     if(!el) return;
-    if(localStorage.getItem('meridian.installDismissed')) return;
+    if(readStore('meridian.installDismissed', 0)) return;
     el.querySelector('.meta b').textContent = 'Install Meridian';
     el.querySelector('.meta span').textContent = 'Tap to install on your home screen';
     el.style.cursor = 'pointer';
-    el.onclick = async () => {
-      if(!deferredPrompt) return;
+    el.onclick = async ev => {
+      if(!deferredPrompt || ev.target.closest('.x')) return;
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       if(outcome === 'accepted') toast('Installing…');
@@ -5282,7 +5606,6 @@ setTimeout(()=>{
 
   /* --- History-API based screen stack so iOS edge-swipe goes back --- */
   const screenStack = [];
-  const ROOT_SCREENS = new Set(['lock','splash','onboarding','home']);
   const _go4 = window.go;
   const _back4 = window.back;
   /* where a back button should return to: the screen we actually came from */
@@ -5291,43 +5614,50 @@ setTimeout(()=>{
   /* screens we never want to leave on the back stack */
   const NO_STACK = new Set(['splash','lock','onboarding']);
   window.go = function(toId){
-    if(toId !== current && toId !== 'splash' && !NO_STACK.has(current)){
+    if(toId === 'lock') screenStack.length = 0;       /* nothing to go back to from the lock screen */
+    else if(toId !== current && !NO_STACK.has(current)){
       screenStack.push(current);
       try { history.pushState({ screen: toId, depth: screenStack.length }, '', '#'+toId); } catch(e){}
     }
     _go4(toId);
   };
   window.back = function(fromId, toId){
-    /* Pop our stack to keep it in sync with the browser stack */
-    if(screenStack.length && screenStack[screenStack.length-1] === toId) screenStack.pop();
-    _back4(fromId, toId);
+    /* Unwind our stack to where we land; the browser's own entries are skipped in popstate */
+    const at = screenStack.lastIndexOf(toId);
+    screenStack.length = at >= 0 ? at : 0;
+    if(toId === current) return;
+    _back4(current, toId);
+    if(toId === 'detail') openAccountRefresh();
   };
 
-  window.addEventListener('popstate', e => {
-    const st = e.state || {};
-    /* never escape lock or splash via back */
-    if(current === 'lock' || current === 'splash'){
-      try { history.pushState({ screen: current, root:true }, '', '#'+current); } catch(_){}
+  window.addEventListener('popstate', () => {
+    if(sheetOpen()){
+      /* Back closes an open sheet and stays on the screen underneath */
+      dismissSheet();
+      try { history.pushState({ screen: current, depth: screenStack.length }, '', '#'+current); } catch(_){}
       return;
     }
-    if(screenStack.length){
-      const prev = screenStack.pop();
-      _back4(current, prev);
-      updateStatusBarTone && updateStatusBarTone();
-    } else if(!ROOT_SCREENS.has(current)){
-      _back4(current, 'home');
-    } else {
-      /* at root — re-pin ourselves so the user can't pop out of the PWA */
-      try { history.pushState({ screen: current, root:true }, '', '#'+current); } catch(_){}
+    if(!NO_STACK.has(current)){
+      const prev = screenStack.pop() || (current === 'home' ? null : 'home');
+      if(prev && prev !== current){ _back4(current, prev); if(prev === 'detail') openAccountRefresh(); return; }
+      if(prev) return;
     }
+    /* Home, lock and onboarding are the first screen: keep going so Back leaves the app */
+    history.back();
   });
 
   /* --- Service worker registration --- */
   if('serviceWorker' in navigator){
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('banking-sw.js', { scope: './' }).then(reg => {
+      /* Earlier versions registered for the whole pages/ folder and served stale files to
+         the other projects there. Remove that one and claim only this page. */
+      navigator.serviceWorker.getRegistrations?.().then(all => all.forEach(r => {
+        const sw = r.active || r.waiting || r.installing;
+        if(sw && /\/banking-sw\.js$/.test(sw.scriptURL) && !r.scope.endsWith('/banking.html')) r.unregister();
+      })).catch(()=>{});
+      navigator.serviceWorker.register('banking-sw.js', { scope: './banking.html', updateViaCache: 'none' }).then(reg => {
         /* poll for updates while running */
-        reg.update?.();
+        reg.update?.().catch(()=>{});     /* offline */
         reg.addEventListener?.('updatefound', () => {
           const sw = reg.installing;
           sw && sw.addEventListener('statechange', () => {
@@ -5341,24 +5671,17 @@ setTimeout(()=>{
     });
   }
 
-  /* --- iOS double-tap zoom block (the meta covers most cases, but on
-       very old iOS this catches the rest) --- */
-  let lastTouch = 0;
-  document.addEventListener('touchend', e => {
-    const now = Date.now();
-    if(now - lastTouch < 300){ e.preventDefault(); }
-    lastTouch = now;
-  }, { passive:false });
-
   /* --- visibility hooks: re-lock the app when backgrounded for a while --- */
   let backgroundedAt = null;
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){
       backgroundedAt = Date.now();
+    } else if(+startOfDay(new Date()) !== +TODAY){
+      location.reload();                              /* a new day: re-anchor every date */
     } else if(backgroundedAt && state.pin && state.signedIn){
       const ms = Date.now() - backgroundedAt;
       backgroundedAt = null;
-      if(ms > 60_000 && current !== 'lock'){
+      if(ms > 60_000 && (current !== 'lock' || LOCK.cancel)){
         state.signedIn = false; saveState();
         if(typeof lockShow === 'function') lockShow();
       }

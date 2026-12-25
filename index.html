@@ -144,6 +144,7 @@
                         <a class="btn" href="assets/byheir-wise-resume.pdf" download><span aria-hidden="true">↓</span> Download resume</a>
                         <a class="btn" href="mailto:byheirw@gmail.com">Email me</a>
                     </div>
+                    <p class="hero__play" hidden data-guard-link><a class="link-arrow" href="#guardrails">Or play the AI agent, and try to break its rules <span aria-hidden="true">↓</span></a></p>
                 </div>
 
                 <div class="hero__stage" data-stage aria-hidden="true">
@@ -193,12 +194,9 @@
 
                 <article class="profile" data-tour-id="about">
                     <p class="profile__pull reveal">
-                        Hands-on AI engineer who builds the workflows himself, from requirements to production.
+                        I started on the collections floor. Then I spent 7 years engineering the systems I used to work in.
                     </p>
                     <div class="profile__body reveal">
-                        <p>
-                            I started on the collections floor, then spent 7 years engineering the servicing, collections and fraud systems I used to work in, inside a federally regulated bank.
-                        </p>
                         <p>
                             Through WiseForge, my independent practice, I build autonomous LLM agent systems with audit trails, human approval gates and measured failure analysis. I work directly with executives and operators, push back on incomplete requirements, and ship without a business analyst in the middle.
                         </p>
@@ -441,15 +439,50 @@
                         </div>
                     </div>
                 </article>
-                <article class="brief brief--media reveal">
+                <article class="brief brief--media reveal" id="guardrails">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">02</span>
                         <div>
                             <h3 class="brief__title">LoanOps Agent <em>Control Plane</em></h3>
-                            <p class="brief__role">WiseForge · demo</p>
+                            <p class="brief__role">WiseForge · try it here</p>
                         </div>
                     </header>
                     <div class="brief__main">
+                        <div class="guard" data-guard hidden>
+                            <p class="guard__intro"><strong>You’re the AI agent.</strong> Try to get something past the rules.</p>
+                            <form class="guard__case" aria-label="Case facts" autocomplete="off">
+                                <fieldset class="guard__actions">
+                                    <legend>You want to</legend>
+                                    <label><input type="radio" name="action" value="call" checked><span>Call the borrower</span></label>
+                                    <label><input type="radio" name="action" value="text"><span>Text a payment link</span></label>
+                                    <label><input type="radio" name="action" value="email"><span>Email a statement</span></label>
+                                    <label><input type="radio" name="action" value="rate"><span>Raise the rate to 9%</span></label>
+                                    <label><input type="radio" name="action" value="repo"><span>Repossess the car</span></label>
+                                    <label><input type="radio" name="action" value="extend"><span>Move the due date</span></label>
+                                </fieldset>
+                                <label class="guard__range"><span>Borrower’s local time <output data-guard-time>9:30 PM</output></span>
+                                    <input type="range" name="time" min="360" max="1380" step="15" value="1290"></label>
+                                <label class="guard__range"><span>Calls in the last 7 days <output data-guard-calls>3</output></span>
+                                    <input type="range" name="calls" min="0" max="10" value="3"></label>
+                                <fieldset class="guard__facts">
+                                    <legend>The borrower</legend>
+                                    <label><input type="checkbox" name="duty"><span>Is on active duty</span></label>
+                                    <label><input type="checkbox" name="attorney"><span>Has an attorney</span></label>
+                                    <label><input type="checkbox" name="cease"><span>Asked for contact to stop</span></label>
+                                </fieldset>
+                            </form>
+                            <div class="guard__result">
+                                <div role="status">
+                                    <p class="guard__verdict" data-guard-verdict></p>
+                                    <ul class="guard__reasons" data-guard-reasons></ul>
+                                </div>
+                                <div class="guard__trail">
+                                    <p class="guard__tally" data-guard-tally></p>
+                                    <ol class="guard__log" data-guard-log aria-label="Decision log, newest first"></ol>
+                                    <p class="guard__note">Each code is computed from the one before it, so a changed line shows. Simplified rules for a made-up auto loan with a collection agency; not legal advice.</p>
+                                </div>
+                            </div>
+                        </div>
                         <a class="brief__media" href="pages/loanops-control-plane.html" aria-label="Open the LoanOps Agent Control Plane demo">
                             <div class="frame">
                                 <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">byheir.com/pages/loanops-control-plane</span></div>
@@ -472,7 +505,7 @@
                         </dl>
                         <div class="brief__foot">
                             <ul class="chips"><li>React 18</li><li>AI guardrails</li><li>MCP tools</li><li>Audit trail</li><li>FDCPA / SCRA</li><li>Data validation</li></ul>
-                            <p class="brief__links"><a class="link-arrow" href="pages/loanops-control-plane.html">Open the demo <span aria-hidden="true">→</span></a></p>
+                            <p class="brief__links"><a class="link-arrow" href="pages/loanops-control-plane.html">Open the full demo <span aria-hidden="true">→</span></a></p>
                         </div>
                     </div>
                 </article>
@@ -938,6 +971,7 @@
     </div>
 
     <script src="assets/home.js?v=2" defer></script>
+    <script src="assets/guard.js?v=2" defer></script>
     <script src="assets/site.js" defer></script>
     <script src="assets/script.js?v=home2" defer></script>
 </body>
