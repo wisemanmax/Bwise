@@ -281,3 +281,8 @@
 @media print {
     .site-next { display: none; }
 }
+
+/* React demos draw into #root after load; hold their place so nothing jumps */
+body > #root {
+    min-height: 100vh;
+}

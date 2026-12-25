@@ -144,7 +144,7 @@
   .pill.active .count { color: var(--green); opacity: 0.7; }
 
   /* CHALLENGES */
-  .challenges { padding: 14px 28px 8px; position: relative; z-index: 5; }
+  .challenges { min-height: 60vh; align-content: start; padding: 14px 28px 8px; position: relative; z-index: 5; }
   .challenge-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 12px;
@@ -882,7 +882,7 @@
     .pill { padding: 7px 12px; }
     .progress { margin-left: 0; width: 100%; }
     .progress-track { flex: 1; }
-    .challenges { padding: 12px 0 8px; }
+    .challenges { min-height: 60vh; align-content: start; padding: 12px 0 8px; }
     .workspace { padding: 12px 16px 32px; }
     /* One swipeable row, so the editor is not 21 cards down the page */
     .challenge-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(78vw, 280px); overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 16px 10px; }
