@@ -103,6 +103,7 @@ APP SHELL
 .app {
 display: grid;
 grid-template-rows: var(--header-h) 1fr var(--status-h);
+grid-template-columns: minmax(0, 1fr);
 height: 100vh;
 height: 100dvh; /* mobile: respects iOS Safari address bar */
 }
@@ -246,7 +247,7 @@ transition: transform 120ms;
 /* ===== Main grid ===== */
 .main {
 display: grid;
-grid-template-columns: var(--sidebar-w) 1fr;
+grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
 overflow: hidden;
 min-height: 0;
 }
@@ -360,6 +361,7 @@ margin-right: 4px;
 color: var(--text-2);
 }
 .tree-row .icon svg { width: 13px; height: 13px; }
+.tree-row .col-type { font: 600 9px 'JetBrains Mono', monospace; }
 .tree-row .label {
 flex: 1;
 overflow: hidden;
@@ -479,6 +481,7 @@ gap: 6px;
 .workspace {
 display: grid;
 grid-template-rows: var(--tabs-h) auto 1fr;
+grid-template-columns: minmax(0, 1fr);
 background: var(--bg-0);
 min-width: 0;
 overflow: hidden;
@@ -494,6 +497,14 @@ overflow-x: auto;
 overflow-y: hidden;
 }
 .tabs-bar::-webkit-scrollbar { height: 0; }
+.row-open {
+display: flex;
+align-items: center;
+gap: inherit;
+flex: 1;
+min-width: 0;
+align-self: stretch;
+}
 .tab {
 display: flex;
 align-items: center;
@@ -530,6 +541,7 @@ top: 0; left: 0; right: 0;
 height: 2px;
 background: var(--sf-blue);
 }
+.tab .icon, .ws-item .icon { display: inline-flex; }
 .tab .icon svg { width: 12px; height: 12px; color: var(--text-3); }
 .tab .name {
 overflow: hidden;
@@ -538,7 +550,9 @@ flex: 1;
 font-weight: 500;
 }
 .tab .close {
-width: 16px; height: 16px;
+width: 24px; height: 24px;
+margin-right: -6px;
+flex-shrink: 0;
 border-radius: 3px;
 display: inline-flex;
 align-items: center;
@@ -575,7 +589,10 @@ padding: 0 12px;
 gap: 8px;
 background: var(--bg-0);
 border-bottom: 1px solid var(--border-1);
+overflow-x: auto;
+scrollbar-width: none;
 }
+.toolbar .btn { flex-shrink: 0; white-space: nowrap; }
 .btn {
 display: inline-flex;
 align-items: center;
@@ -633,6 +650,9 @@ gap: 8px;
 color: var(--text-3);
 font-size: 11.5px;
 }
+.toolbar-meta, .toolbar-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toolbar-meta .sep { flex-shrink: 0; }
+@media (max-width: 1150px) { .toolbar-meta { display: none; } }
 .toolbar-meta .sep { width: 1px; height: 14px; background: var(--border-2); }
 
 /* ===== Editor + results split ===== */
@@ -1491,7 +1511,7 @@ padding: 7px 10px;
 border-bottom: 1px solid var(--border-2);
 }
 table.result-table th .col-meta {
-color: var(--text-4);
+color: var(--text-2);
 font-size: 9.5px;
 margin-left: 6px;
 font-weight: 400;
@@ -2279,6 +2299,7 @@ background-clip: content-box;
 
 /* Utility */
 .hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--sf-blue); outline-offset: -2px; }
 
 /* ============================================================
@@ -2287,6 +2308,17 @@ background-clip: content-box;
 .mobile-menu-btn { display: none; }
 .scrim { display: none; }
 
+@media (max-width: 1199px) {
+  .pill .label { display: none; }
+  .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 769px) and (max-width: 1040px) {
+  /* The header takes two rows once the section tabs and the context pills no longer fit side by side */
+  :root { --header-h: 88px; }
+  .topbar { flex-wrap: wrap; align-content: flex-start; row-gap: 0; }
+  .topbar > :not(.nav-tabs) { margin-top: 7px; margin-bottom: 7px; }
+  .nav-tabs { order: 9; flex: 0 0 calc(100% + 24px); height: 43px; margin: 0 -12px; border-top: 1px solid var(--border-1); }
+}
 @media (max-width: 768px) {
   .mobile-menu-btn {
     display: inline-flex;
@@ -2298,7 +2330,8 @@ background-clip: content-box;
   /* Second header row for the section tabs, which have no other home here */
   :root { --header-h: 88px; }
   .topbar { flex-wrap: wrap; align-content: flex-start; padding: 0 8px; }
-  .brand { display: none; }
+  /* Out of sight, but still the page's heading */
+  .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nav-tabs { order: 9; flex: 0 0 calc(100% + 16px); height: 44px; margin: 0 -8px; padding: 0 4px; overflow-x: auto; border-top: 1px solid var(--border-1); }
   .nav-tab { padding: 0 6px; font-size: 12px; gap: 5px; flex: 1 0 auto; justify-content: center; }
   .topbar-home { height: 36px; }
@@ -2313,8 +2346,6 @@ background-clip: content-box;
 
   /* Single-column main; sidebar becomes a fixed left drawer */
   .main { grid-template-columns: minmax(0, 1fr); }
-  .toolbar { overflow-x: auto; scrollbar-width: none; }
-  .toolbar .btn { flex-shrink: 0; white-space: nowrap; }
   .toolbar-meta, .kbd { display: none; }
   .statusbar { white-space: nowrap; overflow: hidden; }
   .statusbar .item { flex-shrink: 0; }
@@ -2622,7 +2653,7 @@ background-clip: content-box;
 
 </main>
 
-<section class="dashboard-view" id="dashboardView" hidden>
+<section class="dashboard-view" role="main" id="dashboardView" hidden>
   <div class="dash-header">
     <div>
       <div class="dash-breadcrumb">My Dashboards</div>
@@ -2637,7 +2668,7 @@ background-clip: content-box;
   <div class="dash-grid" id="dashGrid"></div>
 </section>
 
-<section class="notebook-view" id="notebookView" hidden>
+<section class="notebook-view" role="main" id="notebookView" hidden>
   <div class="nb-toolbar">
     <h2 id="nbTitle">Notebook</h2>
     <span class="nb-meta" id="nbMeta"></span>
@@ -2649,7 +2680,7 @@ background-clip: content-box;
   <div class="nb-cells" id="nbCells"></div>
 </section>
 
-<section class="admin-view" id="adminView" hidden>
+<section class="admin-view" role="main" id="adminView" hidden>
   <div class="admin-header">
     <div>
       <div class="admin-breadcrumb" id="adminBreadcrumb">Account · BYHEIR_DEMO</div>
@@ -2682,7 +2713,7 @@ background-clip: content-box;
   </div>
 </section>
 
-<section class="detail-view" id="tableDetailView" hidden>
+<section class="detail-view" role="main" id="tableDetailView" hidden>
   <div class="detail-header">
     <button class="btn detail-back" id="tableDetailBack">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2721,7 +2752,7 @@ background-clip: content-box;
   </div>
 </section>
 
-<section class="history-view" id="historyView" hidden>
+<section class="history-view" role="main" id="historyView" hidden>
   <div class="history-header">
     <h2>Query History</h2>
     <p class="history-sub">Every query you've run in this browser, plus what came back. Stored locally — last 100 entries.</p>
@@ -2751,7 +2782,7 @@ background-clip: content-box;
       <table class="history-table">
         <thead>
           <tr>
-            <th class="hcol-status"></th>
+            <th class="hcol-status"><span class="sr-only">Status</span></th>
             <th class="hcol-sql">Query</th>
             <th class="hcol-num">Rows</th>
             <th class="hcol-num">Duration</th>
@@ -4047,11 +4078,13 @@ function findStatementAtCursor(sql, cursorIdx) {
 // ---------- App state ----------
 const state = {
   engine: null,
-  worksheets: {},
+  // Keyed by ids that can come from storage, imported files and drops, so an id
+  // such as "__proto__" has to be an ordinary missing key
+  worksheets: Object.create(null),
   worksheetOrder: [],
   activeWsId: null,
   history: [],
-  folders: {},
+  folders: Object.create(null),
   folderOrder: [],
   dashTiles: [],
   context: {
@@ -4104,7 +4137,7 @@ function cleanWorksheet(ws, id) {
   const now = Date.now();
   const out = {
     id, name: String(ws.name || 'Untitled'), mode: ws.mode === 'notebook' ? 'notebook' : 'sql',
-    folderId: ws.folderId || null, createdAt: +ws.createdAt || now, updatedAt: +ws.updatedAt || now
+    folderId: typeof ws.folderId === 'string' && ws.folderId ? ws.folderId : null, createdAt: +ws.createdAt || now, updatedAt: +ws.updatedAt || now
   };
   if (out.mode === 'sql') { out.sql = String(ws.sql ?? ''); return out; }
   out.cells = (Array.isArray(ws.cells) ? ws.cells : []).filter(c => c && typeof c === 'object').map(c => ({
@@ -4129,7 +4162,10 @@ function loadState() {
   state.dashTiles = readStored(STORAGE.DASH_TILES, []).filter(isTile);
   try { state.activeWsId = localStorage.getItem(STORAGE.ACTIVE) || null; } catch (_) {}
   if (state.activeWsId && !state.worksheets[state.activeWsId]) state.activeWsId = state.worksheetOrder[0] || null;
-  // Drop dangling folderId references on worksheets (deleted folders, etc.)
+  dropDanglingFolderIds();
+}
+// A worksheet pointing at a folder that is gone would not be listed anywhere
+function dropDanglingFolderIds() {
   for (const ws of Object.values(state.worksheets)) {
     if (ws.folderId && !state.folders[ws.folderId]) ws.folderId = null;
   }
@@ -4430,14 +4466,16 @@ function el(tag, attrs, ...children) {
       const v = attrs[k];
       if (v == null || v === false) continue;
       if (k === 'class') node.className = v;
-      else if (k === 'html') node.innerHTML = v;
-      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+      // The only markup el() accepts is a drawing from ICON, picked by name
+      else if (k === 'icon') { if (Object.hasOwn(ICON, v)) node.innerHTML = ICON[v]; }
+      else if (k.startsWith('on')) { if (typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v); }
       else node.setAttribute(k, v);
     }
   }
   for (const c of (children || [])) {
     if (c == null || c === false) continue;
-    node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    // append() turns a string into text, never into markup
+    node.append(c instanceof Node ? c : String(c));
   }
   return node;
 }
@@ -4449,7 +4487,28 @@ const ICON = {
   view:     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8s2.5-4 6-4 6 4 6 4-2.5 4-6 4-6-4-6-4z"/><circle cx="8" cy="8" r="2"/></svg>',
   worksheet:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2h7l3 3v9H3V2z"/><path d="M10 2v3h3M5 8h6M5 11h4"/></svg>',
   notebook: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M5 2.5v11M5 6h8M5 10h8" stroke-linecap="round"/></svg>',
-  caret:    '<svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 2l4 3-4 3V2z"/></svg>'
+  caret:    '<svg viewBox="0 0 10 10" fill="currentColor"><path d="M3 2l4 3-4 3V2z"/></svg>',
+  open: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3L5 11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10l4-4 4 4" stroke-linecap="round"/></svg>',
+  down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4" stroke-linecap="round"/></svg>',
+  copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h2"/></svg>',
+  trash: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 9h4l1-9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  refresh: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8a5 5 0 018-3.5M13 8a5 5 0 01-8 3.5"/><path d="M11 2v3h-3M5 14v-3h3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  file: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4a1 1 0 011-1h7l3 3v7a1 1 0 01-1 1H3a1 1 0 01-1-1V4z"/><path d="M10 3v3h3"/></svg>',
+  pencil: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-7 7H4v-3l7-7z"/></svg>',
+  monitor: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8a6 6 0 1112 0M5 11l3-3 3 3" stroke-linecap="round"/></svg>',
+  close: '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l6 6M8 2l-6 6" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>',
+  chevron: '<svg viewBox="0 0 10 10" fill="currentColor" style="width:8px;height:8px;"><path d="M3 1l4 4-4 4z"/></svg>',
+  folder: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5A1.5 1.5 0 013.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0114 6v5.5A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5v-7z"/></svg>',
+  alert: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v4M8 11v.01" stroke-linecap="round"/></svg>',
+  cross: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>',
+  toastSuccess: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg>',
+  toastError: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11v.01"/></svg>',
+  toastWarn: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L1.5 13h13L8 2zM8 6.5v3M8 11v.01"/></svg>',
+  toastInfo: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6.5"/><path d="M8 11V7M8 5v.01"/></svg>',
+  runOk: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-status-icon ok"><path d="M3 8l3.5 3.5L13 5"/></svg>',
+  runFailed: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-status-icon err"><circle cx="8" cy="8" r="6"/><path d="M5 5l6 6M11 5l-6 6"/></svg>'
 };
 function colTypeAbbr(t) {
   if (!t) return '';
@@ -4463,14 +4522,7 @@ function colTypeAbbr(t) {
 // ---------- Toast ----------
 function toast(msg, kind = 'info') {
   const t = el('div', { class: 'toast ' + kind },
-    el('span', { html: kind === 'success'
-      ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg>'
-      : kind === 'error'
-        ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11v.01"/></svg>'
-        : kind === 'warn'
-          ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L1.5 13h13L8 2zM8 6.5v3M8 11v.01"/></svg>'
-          : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6.5"/><path d="M8 11V7M8 5v.01"/></svg>'
-    }),
+    el('span', { icon: { success: 'toastSuccess', error: 'toastError', warn: 'toastWarn' }[kind] || 'toastInfo' }),
     el('span', {}, msg)
   );
   $('#toasts').appendChild(t);
@@ -4516,8 +4568,8 @@ function renderTree() {
         role: 'button', tabindex: '0', 'aria-expanded': String(dbExpanded), 'data-node': 'db:' + db.name,
         onclick: () => toggleNode('db:' + db.name)
       },
-      el('span', { class: 'twisty', html: ICON.caret }),
-      el('span', { class: 'icon', html: ICON.database }),
+      el('span', { class: 'twisty', icon: 'caret' }),
+      el('span', { class: 'icon', icon: 'database' }),
       el('span', { class: 'label' }, db.name)
     ));
     const dbChildren = el('div', { class: 'tree-children' });
@@ -4530,8 +4582,8 @@ function renderTree() {
           role: 'button', tabindex: '0', 'aria-expanded': String(schExpanded), 'data-node': schKey,
           onclick: (e) => { e.stopPropagation(); toggleNode(schKey); }
         },
-        el('span', { class: 'twisty', html: ICON.caret }),
-        el('span', { class: 'icon', html: ICON.schema }),
+        el('span', { class: 'twisty', icon: 'caret' }),
+        el('span', { class: 'icon', icon: 'schema' }),
         el('span', { class: 'label' }, sch.name)
       ));
       const schChildren = el('div', { class: 'tree-children' });
@@ -4544,18 +4596,19 @@ function renderTree() {
         const rowCount = ROW_COUNTS[`${db.name}.${sch.name}.${tbl.name}`];
         tblNode.appendChild(el('div', {
             class: `tree-row ${cls}` + (tblExpanded ? ' expanded' : ''),
-            role: 'button', tabindex: '0', 'aria-expanded': String(tblExpanded), 'data-node': tblKey,
             onclick: (e) => { e.stopPropagation(); toggleNode(tblKey); },
             ondblclick: (e) => { e.stopPropagation(); openTableDetail(db.name, sch.name, tbl.name); }
           },
-          el('span', { class: 'twisty', html: ICON.caret }),
-          el('span', { class: 'icon', html: tbl.type === 'VIEW' ? ICON.view : ICON.table }),
-          el('span', { class: 'label' }, tbl.name),
-          rowCount ? el('span', { class: 'badge' }, formatNum(rowCount)) : null,
+          el('span', { class: 'row-open', role: 'button', tabindex: '0', 'aria-expanded': String(tblExpanded), 'data-node': tblKey },
+            el('span', { class: 'twisty', icon: 'caret' }),
+            el('span', { class: 'icon', icon: tbl.type === 'VIEW' ? 'view' : 'table' }),
+            el('span', { class: 'label' }, tbl.name),
+            rowCount ? el('span', { class: 'badge' }, formatNum(rowCount)) : null
+          ),
           el('button', {
             class: 'icon-btn', title: `Open ${tbl.name} details`, 'aria-label': `Open ${tbl.name} details`,
             onclick: (e) => { e.stopPropagation(); openTableDetail(db.name, sch.name, tbl.name); },
-            html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3L5 11" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            icon: 'open'
           })
         ));
         const colChildren = el('div', { class: 'tree-children' });
@@ -4565,7 +4618,7 @@ function renderTree() {
               onclick: (e) => { e.stopPropagation(); insertAtCursor(cname); }
             },
             el('span', { class: 'twisty' }),
-            el('span', { class: 'icon', html: `<span style="font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;">${colTypeAbbr(ctype)}</span>` }),
+            el('span', { class: 'icon col-type' }, colTypeAbbr(ctype)),
             el('span', { class: 'label' }, cname),
             el('span', { class: 'badge' }, ctype)
           ));
@@ -4728,19 +4781,19 @@ function buildNbCell(cell, idx) {
   const actions = el('span', { class: 'actions' });
   actions.appendChild(el('button', { class: 'icon-btn', title: 'Move up',
     onclick: () => nbMoveCell(cell.id, -1),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10l4-4 4 4" stroke-linecap="round"/></svg>'
+    icon: 'up'
   }));
   actions.appendChild(el('button', { class: 'icon-btn', title: 'Move down',
     onclick: () => nbMoveCell(cell.id, 1),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4" stroke-linecap="round"/></svg>'
+    icon: 'down'
   }));
   actions.appendChild(el('button', { class: 'icon-btn', title: 'Duplicate',
     onclick: () => nbDuplicateCell(cell.id),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h2"/></svg>'
+    icon: 'copy'
   }));
   actions.appendChild(el('button', { class: 'icon-btn', title: 'Delete cell',
     onclick: () => nbDeleteCell(cell.id),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 9h4l1-9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    icon: 'trash'
   }));
   head.appendChild(actions);
   wrap.appendChild(head);
@@ -4921,24 +4974,24 @@ function buildDashTile(tile) {
   actions.appendChild(el('button', {
     class: 'icon-btn', title: 'Refresh',
     onclick: () => refreshTile(tile.id),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8a5 5 0 018-3.5M13 8a5 5 0 01-8 3.5"/><path d="M11 2v3h-3M5 14v-3h3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    icon: 'refresh'
   }));
   actions.appendChild(el('button', {
     class: 'icon-btn', title: 'Open in worksheet',
     onclick: () => {
       newWorksheet(tile.title, tile.sql);
     },
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4a1 1 0 011-1h7l3 3v7a1 1 0 01-1 1H3a1 1 0 01-1-1V4z"/><path d="M10 3v3h3"/></svg>'
+    icon: 'file'
   }));
   actions.appendChild(el('button', {
     class: 'icon-btn', title: 'Rename',
     onclick: () => renameTile(tile.id),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-7 7H4v-3l7-7z"/></svg>'
+    icon: 'pencil'
   }));
   actions.appendChild(el('button', {
     class: 'icon-btn', title: 'Remove',
     onclick: () => removeTile(tile.id),
-    html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 9h4l1-9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    icon: 'trash'
   }));
   head.appendChild(actions);
   wrap.appendChild(head);
@@ -5181,7 +5234,7 @@ function renderMonitorsPane() {
   const pane = $('#adminPane-monitors');
   pane.innerHTML = '';
   const empty = el('div', { class: 'admin-empty' },
-    el('div', { html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8a6 6 0 1112 0M5 11l3-3 3 3" stroke-linecap="round"/></svg>' }),
+    el('div', { icon: 'monitor' }),
     el('div', { class: 'title' }, 'No resource monitors configured'),
     el('div', { class: 'sub' }, 'Resource monitors track credit usage and trigger notifications or auto-suspend at thresholds.'),
     el('button', {
@@ -5480,22 +5533,24 @@ function renderTabs() {
     bar.appendChild(el('div', {
         class: 'tab' + (id === state.activeWsId ? ' active' : ''),
         onclick: () => setActiveWorksheet(id),
-        role: 'button', tabindex: '0', title: `${ws.name} (double-click to rename)`,
+        title: `${ws.name} (double-click to rename)`,
         ondblclick: (e) => { e.stopPropagation(); renameWorksheet(id); }
       },
-      el('span', { class: 'icon', html: ws.mode === 'notebook' ? ICON.notebook : ICON.worksheet }),
-      el('span', { class: 'name' }, ws.name),
-      el('span', {
-          class: 'close', title: 'Close tab', role: 'button', tabindex: '0', 'aria-label': `Close ${ws.name}`,
+      el('span', { class: 'row-open', role: 'button', tabindex: '0', 'aria-current': id === state.activeWsId ? 'true' : null },
+        el('span', { class: 'icon', icon: ws.mode === 'notebook' ? 'notebook' : 'worksheet' }),
+        el('span', { class: 'name' }, ws.name)
+      ),
+      el('button', {
+          class: 'close', title: 'Close tab', 'aria-label': `Close ${ws.name}`,
           onclick: (e) => { e.stopPropagation(); closeWorksheetTab(id); },
-          html: '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l6 6M8 2l-6 6" stroke-linecap="round"/></svg>'
+          icon: 'close'
         })
     ));
   }
   bar.appendChild(el('button', {
       class: 'tab-add', title: 'New worksheet', 'aria-label': 'New worksheet',
       onclick: () => newWorksheet(),
-      html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>'
+      icon: 'plus'
     }));
 }
 // ---------- Worksheet folders (Phase 2.1) ----------
@@ -5540,7 +5595,9 @@ function toggleFolder(id) {
   if (!f) return;
   f.expanded = !f.expanded;
   saveState();
+  const focused = document.activeElement.dataset.folder === id;
   renderWorksheetList();
+  if (focused) $$('#worksheetList [data-folder]').find(n => n.dataset.folder === id).focus();
 }
 function moveWorksheetToFolder(wsId, folderId) {
   const ws = state.worksheets[wsId];
@@ -5557,22 +5614,24 @@ function buildWorksheetItem(ws) {
   const node = el('div', {
       class: 'ws-item' + (ws.id === state.activeWsId ? ' active' : ''),
       title: ws.name,
-      draggable: 'true', role: 'button', tabindex: '0',
+      draggable: 'true',
       onclick: () => setActiveWorksheet(ws.id)
     },
-    el('span', { class: 'icon', html: ws.mode === 'notebook' ? ICON.notebook : ICON.worksheet }),
-    el('span', { class: 'label' }, ws.name),
-    el('span', { class: 'meta' }, formatRelTime(ws.updatedAt)),
+    el('span', { class: 'row-open', role: 'button', tabindex: '0', 'aria-current': ws.id === state.activeWsId ? 'true' : null },
+      el('span', { class: 'icon', icon: ws.mode === 'notebook' ? 'notebook' : 'worksheet' }),
+      el('span', { class: 'label' }, ws.name),
+      el('span', { class: 'meta' }, formatRelTime(ws.updatedAt))
+    ),
     el('span', { class: 'actions' },
       el('button', {
         class: 'icon-btn', title: 'Rename', 'aria-label': `Rename ${ws.name}`,
         onclick: e => { e.stopPropagation(); renameWorksheet(ws.id); },
-        html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-7 7H4v-3l7-7z"/></svg>'
+        icon: 'pencil'
       }),
       el('button', {
         class: 'icon-btn', title: 'Delete', 'aria-label': `Delete ${ws.name}`,
         onclick: e => { e.stopPropagation(); deleteWorksheet(ws.id); },
-        html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 9h4l1-9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        icon: 'trash'
       })
     )
   );
@@ -5627,31 +5686,27 @@ function renderWorksheetList() {
     const folderEl = el('div', { class: 'ws-folder' + (f.expanded ? ' expanded' : '') });
 
     const header = el('div', {
-      class: 'ws-folder-header', role: 'button', tabindex: '0', 'aria-expanded': String(!!f.expanded),
+      class: 'ws-folder-header',
       title: f.name,
       ondblclick: e => { e.stopPropagation(); renameFolder(fid); },
       onclick: () => toggleFolder(fid)
     });
-    header.appendChild(el('span', {
-      class: 'twisty',
-      html: '<svg viewBox="0 0 10 10" fill="currentColor" style="width:8px;height:8px;"><path d="M3 1l4 4-4 4z"/></svg>'
-    }));
-    header.appendChild(el('span', {
-      class: 'icon',
-      html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5A1.5 1.5 0 013.5 3h3l1.5 1.5h4.5A1.5 1.5 0 0114 6v5.5A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5v-7z"/></svg>'
-    }));
-    header.appendChild(el('span', { class: 'label' }, f.name));
-    header.appendChild(el('span', { class: 'count' }, String(inFolder.length)));
+    header.appendChild(el('span', { class: 'row-open', role: 'button', tabindex: '0', 'aria-expanded': String(!!f.expanded), 'data-folder': fid },
+      el('span', { class: 'twisty', icon: 'chevron' }),
+      el('span', { class: 'icon', icon: 'folder' }),
+      el('span', { class: 'label' }, f.name),
+      el('span', { class: 'count' }, String(inFolder.length))
+    ));
     const actions = el('span', { class: 'actions' });
     actions.appendChild(el('button', {
-      class: 'icon-btn', title: 'Rename folder',
+      class: 'icon-btn', title: 'Rename folder', 'aria-label': `Rename folder ${f.name}`,
       onclick: e => { e.stopPropagation(); renameFolder(fid); },
-      html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-7 7H4v-3l7-7z"/></svg>'
+      icon: 'pencil'
     }));
     actions.appendChild(el('button', {
-      class: 'icon-btn', title: 'Delete folder',
+      class: 'icon-btn', title: 'Delete folder', 'aria-label': `Delete folder ${f.name}`,
       onclick: e => { e.stopPropagation(); deleteFolder(fid); },
-      html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 9h4l1-9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      icon: 'trash'
     }));
     header.appendChild(actions);
     makeFolderDropTarget(header, fid);
@@ -5713,10 +5768,12 @@ function initEditor() {
       'Ctrl-Shift-Enter': () => runQuery(true),
       'Cmd-/':            'toggleComment',
       'Ctrl-/':           'toggleComment',
-      'Ctrl-Space':       'autocomplete'
+      'Ctrl-Space':       'autocomplete',
+      // Tab indents here, so the keyboard needs another way out of the editor
+      'Esc':              cm => cm.getInputField().blur()
     }
   });
-  editor.getInputField().setAttribute('aria-label', 'SQL editor');
+  editor.getInputField().setAttribute('aria-label', 'SQL editor. Press Escape, then Tab, to move on.');
   // Live autocomplete: pop hints as the user types a word character or `.`
   // — but stay quiet inside string literals and comments.
   editor.on('inputRead', (cm, change) => {
@@ -6026,7 +6083,7 @@ function renderResults() {
   } else {
     tablePane.innerHTML = '';
     tablePane.appendChild(buildResultsToolbar());
-    const wrap = el('div', { class: 'result-table-wrap' });
+    const wrap = el('div', { class: 'result-table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Query results' });
     wrap.appendChild(buildResultsTable());
     tablePane.appendChild(wrap);
     tablePane.appendChild(buildResultsFooter());
@@ -6213,7 +6270,7 @@ function showError(msg) {
   pane.innerHTML = '';
   pane.appendChild(el('div', { class: 'result-error' },
     el('div', { class: 'err-head' },
-      el('span', { html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v4M8 11v.01" stroke-linecap="round"/></svg>' }),
+      el('span', { icon: 'alert' }),
       'SQL execution error'
     ),
     el('div', { class: 'err-body' }, body),
@@ -6737,17 +6794,18 @@ function renderHistoryPage() {
 }
 
 function buildHistoryRow(h) {
-  const okIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-status-icon ok"><path d="M3 8l3.5 3.5L13 5"/></svg>';
-  const errIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="h-status-icon err"><circle cx="8" cy="8" r="6"/><path d="M5 5l6 6M11 5l-6 6"/></svg>';
   const tr = el('tr', {
     class: h.qid === _histExpandedQid ? 'expanded' : '',
     onclick: () => {
+      const row = [...tr.parentNode.querySelectorAll('.cell-sql [role]')].indexOf(document.activeElement);
       _histExpandedQid = (_histExpandedQid === h.qid) ? null : h.qid;
       renderHistoryPage();
+      if (row >= 0) $$('#histTbody .cell-sql [role]')[row].focus();
     }
   });
-  tr.appendChild(el('td', { class: 'cell-status', html: h.ok ? okIcon : errIcon }));
-  tr.appendChild(el('td', { class: 'cell-sql', title: h.sql }, (h.sql || '').replace(/\s+/g, ' ').slice(0, 200)));
+  tr.appendChild(el('td', { class: 'cell-status', icon: h.ok ? 'runOk' : 'runFailed' }));
+  tr.appendChild(el('td', { class: 'cell-sql', title: h.sql },
+    el('span', { role: 'button', tabindex: '0', 'aria-expanded': String(h.qid === _histExpandedQid) }, h.sql.replace(/\s+/g, ' ').slice(0, 200))));
   tr.appendChild(el('td', { class: 'cell-num' }, h.ok ? formatNum(h.rows) : '—'));
   tr.appendChild(el('td', { class: 'cell-num' }, formatDuration(h.duration)));
   tr.appendChild(el('td', { class: 'cell-num' }, h.bytesScanned ? formatBytes(h.bytesScanned) : '—'));
@@ -6898,7 +6956,6 @@ function openMenu(menuEl, btnEl, items) {
       class: 'menu-item' + (it.active ? ' active' : ''),
       onclick: () => { it.onClick(); closeAllMenus(); }
     },
-      it.icon ? el('span', { html: it.icon }) : null,
       el('span', {}, it.label),
       it.right ? el('span', { class: 'right' }, it.right) : null
     ));
@@ -7039,11 +7096,15 @@ function normalizeDuckValue(v, type) {
   return typeof v === 'object' ? String(v) : v;
 }
 
+const ENGINE_KINDS = ['sqljs', 'duckdb'];
+function requestedEngine() {
+  try { return new URLSearchParams(window.location.search).get('engine') || 'sqljs'; }
+  catch (_) { return 'sqljs'; }
+}
+// Always one of ENGINE_KINDS: the text in the address bar never goes further
 function selectedEngineKind() {
-  try {
-    const v = new URLSearchParams(window.location.search).get('engine');
-    return v || 'sqljs';
-  } catch (_) { return 'sqljs'; }
+  const asked = requestedEngine();
+  return ENGINE_KINDS.find(kind => kind === asked) || 'sqljs';
 }
 
 // ---------- Parquet dataset (Phase 0e) + OPFS cache (PF2) ----------
@@ -7169,16 +7230,17 @@ async function boot() {
   setBootText('Resuming COMPUTE_WH (X-Small)...', 8);
   await new Promise(r => setTimeout(r, 200));
 
-  let engineKind = selectedEngineKind(), engineNotice = '';
+  let engineKind = selectedEngineKind();
+  let engineNotice = ENGINE_KINDS.includes(requestedEngine()) ? '' : 'The link asks for an engine this page does not have. Running on SQLite instead.';
   setBootText(`Loading SQL execution engine (${engineKind})...`, 18);
   try {
     state.engine = createEngine(engineKind);
     await state.engine.init();
   } catch (err) {
     if (engineKind === 'sqljs') throw err;
-    // An unknown name, no network or a blocked download: the page still works on SQLite
-    console.warn(`Engine ${engineKind} failed, using sqljs:`, err);
-    engineNotice = `${engineKind === 'duckdb' ? 'DuckDB' : `Engine "${engineKind}"`} could not start. Running on SQLite instead.`;
+    // No network or a blocked download: the page still works on SQLite
+    console.warn('DuckDB failed to start, using sqljs:', err);
+    engineNotice = 'DuckDB could not start. Running on SQLite instead.';
     engineKind = 'sqljs';
     setBootText('Falling back to SQLite...', 24);
     state.engine = createEngine(engineKind);
@@ -7568,6 +7630,7 @@ function importWorkspaceJson(file) {
           if (!state.folderOrder.includes(id)) state.folderOrder.push(id);
         }
       }
+      dropDanglingFolderIds();
       if (Array.isArray(data.dashTiles)) {
         const have = new Set(state.dashTiles.map(t => t.id));
         for (const tile of data.dashTiles) {
@@ -7660,7 +7723,7 @@ function renderStageList() {
           class: 'icon-btn remove',
           title: 'Remove from stage',
           onclick: () => removeStagedFile(f.tableName),
-          html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg>'
+          icon: 'cross'
         })
     );
     list.appendChild(row);

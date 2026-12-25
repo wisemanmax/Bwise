@@ -592,10 +592,11 @@
   .ide-tab { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); padding: 7px 8px 6px 12px; border-radius: 6px 6px 0 0; cursor: pointer; transition: all 0.15s; white-space: nowrap; max-width: 240px; border-top: 2px solid transparent; }
   .ide-tab:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
   .ide-tab.active { color: var(--ink); background: rgba(255,255,255,0.05); border-top-color: var(--green); }
+  .ide-tab .tab-open { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .ide-tab .tab-title { overflow: hidden; text-overflow: ellipsis; }
   .ide-tab .dirty-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex: none; opacity: 0; transition: opacity .15s; box-shadow: 0 0 6px var(--gold); }
   .ide-tab.dirty .dirty-dot { opacity: 1; }
-  .ide-tab .close-x { color: var(--ink-faint); font-size: 14px; line-height: 1; padding: 2px 5px; opacity: 0.5; transition: all .15s; border-radius: 3px; }
+  .ide-tab .close-x { background: none; border: 0; cursor: pointer; font-family: inherit; color: var(--ink-faint); font-size: 14px; line-height: 1; min-width: 24px; min-height: 24px; margin: -4px 0; padding: 0; opacity: 0.5; transition: all .15s; border-radius: 3px; }
   .ide-tab .close-x:hover { background: rgba(255,255,255,0.08); color: var(--red); opacity: 1; }
   .ide-tab-add { font-family: 'JetBrains Mono', monospace; background: transparent; border: none; color: var(--ink-faint); cursor: pointer; padding: 4px 10px; font-size: 16px; line-height: 1; align-self: center; border-radius: 4px; transition: all .15s; }
   .ide-tab-add:hover { color: var(--green); background: rgba(0, 245, 160, 0.06); }
@@ -642,6 +643,7 @@
   .cmd-row .cmd-icon { width: 18px; color: var(--ink-faint); font-size: 13px; text-align: center; flex: none; }
   .cmd-row.sel .cmd-icon { color: var(--green); }
   .cmd-row .cmd-cat { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--ink-faint); letter-spacing: 0.16em; text-transform: uppercase; flex: none; }
+  .cmd-row.sel .cmd-cat { color: var(--ink); }
   .cmd-row .cmd-key { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); padding: 2px 5px; border-radius: 3px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); flex: none; }
   .cmd-empty { padding: 30px; text-align: center; color: var(--ink-faint); font: 12px 'JetBrains Mono', monospace; }
   .cmd-hint { padding: 6px 18px; border-top: 1px solid var(--border); font: 10px 'JetBrains Mono', monospace; color: var(--ink-faint); display: flex; gap: 14px; background: rgba(0,0,0,0.25); }
@@ -895,9 +897,14 @@
     .ai-fab { bottom: 60px; padding: 9px 13px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* Under the loading screen the page is still filling in: keep it from being painted, focused or read out */
+  .booting body > :not(.loader):not(.demo-back) { visibility: hidden; }
+  .no-js { margin: 0; padding: 20px 28px 0; }
 </style>
+<script>document.documentElement.classList.add('booting');</script>
 </head>
 <body>
+<noscript><style>.loader { display: none; }</style></noscript>
 
 <div class="demo-back" role="navigation" aria-label="Site navigation">
   <a href="../index.html#work">
@@ -906,8 +913,9 @@
   </a>
   <span class="demo-back__sub">byheir.com · SQL Playground</span>
 </div>
+<noscript><p class="no-js">The playground runs a SQL engine in your browser, so it needs JavaScript. Turn it on and reload to write and run queries.</p></noscript>
 
-<div class="loader" id="loader">
+<div class="loader" id="loader" role="status">
   <div class="loader-inner">
     <div class="loader-mark" id="loader-mark">SQL</div>
     <div class="loader-text" id="loader-text-wrap">
@@ -917,7 +925,7 @@
   </div>
 </div>
 
-<div class="header">
+<header class="header">
   <div class="brand">
     <div class="brand-mark">SQ</div>
     <div>
@@ -936,8 +944,9 @@
     </div>
     <span><span class="status-dot" id="db-status"></span><span id="db-status-text">Schema loaded</span></span>
   </div>
-</div>
+</header>
 
+<main>
 <div class="hero-strip">
   <div class="hero-eyebrow">// portfolio · sql proof-of-craft</div>
   <h2 class="hero-title">A real SQL workbench against a synthetic <em>lending portfolio</em>. Pick a prompt, write the query, ship the answer.</h2>
@@ -1058,7 +1067,7 @@
           <button class="btn btn-ghost" id="btn-export" disabled style="font-size:11px; padding:5px 10px">Export CSV</button>
         </div>
       </div>
-      <div class="results-body empty" id="results-body">
+      <div class="results-body empty" id="results-body" tabindex="0" role="region" aria-label="Query results">
         <div>Press <span style="color:var(--green)">▶ Run</span><span class="key-hint"> or hit <span class="kbd">⌘ ↵</span></span> to execute the query.</div>
       </div>
       <div class="chart-view" id="chart-view">
@@ -1073,10 +1082,11 @@
     </div>
   </div>
 </div>
+</main>
 
-<div class="foot">
+<footer class="foot">
   built with sql.js · codemirror · vanilla js · synthetic data deterministically seeded · ~1,400 loans, ~32k payments
-</div>
+</footer>
 
 <div class="history-overlay" id="history-overlay"></div>
 <div class="history-panel" id="history-panel" role="dialog" aria-label="Query history">
@@ -1092,9 +1102,9 @@
 </div>
 
 <div class="cmd-overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
-  <div class="cmd-palette" role="combobox" aria-expanded="true">
-    <input class="cmd-input" id="cmd-input" aria-label="Search commands" type="text" placeholder="Type a command — run, format, save, switch tab, open template…" autocomplete="off" spellcheck="false" />
-    <div class="cmd-list" id="cmd-list"></div>
+  <div class="cmd-palette">
+    <input class="cmd-input" id="cmd-input" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Search commands" type="text" placeholder="Type a command — run, format, save, switch tab, open template…" autocomplete="off" spellcheck="false" />
+    <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands" tabindex="-1"></div>
     <div class="cmd-hint">
       <span>↑↓ navigate</span><span>↵ run</span><span>esc close</span>
     </div>
@@ -2393,6 +2403,9 @@ async function boot() {
   window.addEventListener('hashchange', openFromHash);
   window.addEventListener('pagehide', persistTabs);
 
+  // Reveal with the web fonts in place, but never wait long for them
+  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1000))]);
+  document.documentElement.classList.remove('booting');
   el('loader').classList.add('gone');
 }
 
@@ -2523,13 +2536,16 @@ function updateFilterCounts() {
     counts[c.category] = (counts[c.category] || 0) + 1;
     counts[c.difficulty] = (counts[c.difficulty] || 0) + 1;
   }
-  document.querySelectorAll('[data-filter-cat]').forEach(p => {
-    const k = p.dataset.filterCat;
-    if (counts[k] !== undefined) p.innerHTML = p.textContent.trim() + ` <span class="count">${counts[k]}</span>`;
-  });
-  document.querySelectorAll('[data-filter-diff]').forEach(p => {
-    const k = p.dataset.filterDiff;
-    if (counts[k] !== undefined) p.innerHTML = p.textContent.trim() + ` <span class="count">${counts[k]}</span>`;
+  document.querySelectorAll('[data-filter-cat], [data-filter-diff]').forEach(p => {
+    const n = counts[p.dataset.filterCat || p.dataset.filterDiff];
+    if (n === undefined) return;
+    let count = p.querySelector('.count');
+    if (!count) {
+      count = document.createElement('span');
+      count.className = 'count';
+      p.append(' ', count);
+    }
+    count.textContent = n;
   });
 }
 
@@ -2596,15 +2612,34 @@ function toggleSolution() {
   renderChallengeUI();
 }
 
-// Same values in any order. Rates may be rounded less or more than ours, or be fractions of 1.
+// The same values row by row. Rates may be rounded less or more than ours, or be fractions of 1.
 function columnMatches(want, got, isPct) {
   if (got.some(v => typeof v !== 'number')) return false;
   const near = want.every(Number.isInteger) && !isPct ? 0.501 : 0.051;
-  const asc = (a, b) => a - b;
-  const w = want.slice().sort(asc);
-  const g = got.slice().sort(asc);
-  const same = (scale) => w.every((v, i) => Math.abs(v - g[i] * scale) <= near);
+  const same = (scale) => want.every((v, i) => Math.abs(v - got[i] * scale) <= near);
   return same(1) || (isPct && same(100));
+}
+
+// Puts the visitor's rows in the order of ours, by the text columns both share (state,
+// channel…). Returns null when those are missing or don't tell every row apart: then only
+// the values can be compared, because a visitor may label rows in their own way.
+function lineUp(want, rows) {
+  const column = (list, i) => list.map(r => String(r[i]));
+  const bag = (list, i) => JSON.stringify(column(list, i).sort());
+  const ours = [], theirs = [];
+  const text = want.columns.map((_, i) => i).filter(i => want.values.some(r => typeof r[i] === 'string'));
+  const bags = text.map(i => bag(want.values, i));
+  text.forEach((i, n) => {
+    const hits = rows[0].map((_, j) => j).filter(j => bag(rows, j) === bags[n]);
+    if (hits.length !== 1 || bags.indexOf(bags[n]) !== bags.lastIndexOf(bags[n])) return;
+    ours.push(i);
+    theirs.push(hits[0]);
+  });
+  const key = (row, cols) => JSON.stringify(cols.map(i => String(row[i])));
+  const byKey = new Map(rows.map(r => [key(r, theirs), r]));
+  if (!ours.length || byKey.size !== rows.length) return null;
+  const lined = want.values.map(r => byKey.get(key(r, ours)));
+  return lined.every(Boolean) ? lined : null;
 }
 
 function gradeResult(c, result) {
@@ -2613,11 +2648,18 @@ function gradeResult(c, result) {
   if (rows.length !== want.values.length) {
     return { ok: false, why: `your result has ${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'}, the expected one has ${want.values.length}.` };
   }
-  const missing = c.check.filter(name => {
+  const asc = (a, b) => a - b;
+  const lined = rows.length ? lineUp(want, rows) : null;
+  const absent = [], misplaced = [];
+  c.check.forEach(name => {
     const w = want.values.map(r => r[want.columns.indexOf(name)]);
-    return !result.columns.some((_, i) => columnMatches(w, rows.map(r => r[i]), /PCT/.test(name)));
+    const isPct = /PCT/.test(name);
+    const held = result.columns.map((_, i) => i).filter(i => columnMatches(w.slice().sort(asc), rows.map(r => r[i]).sort(asc), isPct));
+    if (!held.length) absent.push(name);
+    else if (lined && !held.some(i => columnMatches(w, lined.map(r => r[i]), isPct))) misplaced.push(name);
   });
-  if (missing.length) return { ok: false, why: `the row count is right, but no column holds the expected values for ${missing.join(', ')}.` };
+  if (absent.length) return { ok: false, why: `the row count is right, but no column holds the expected values for ${absent.join(', ')}.` };
+  if (misplaced.length) return { ok: false, why: `the values for ${misplaced.join(', ')} are right, but some sit beside the wrong row.` };
   return { ok: true };
 }
 
@@ -2671,11 +2713,13 @@ function buildEditor() {
     extraKeys: {
       'Cmd-Enter': () => runQuery(), 'Ctrl-Enter': () => runQuery(),
       'Cmd-S': saveActiveTab, 'Ctrl-S': saveActiveTab,
-      'Ctrl-Space': 'autocomplete'
+      'Ctrl-Space': 'autocomplete',
+      // Tab indents here, so the keyboard needs another way out of the editor
+      'Esc': cm => cm.getInputField().blur()
     },
     hintOptions: { tables }
   });
-  editor.getInputField().setAttribute('aria-label', 'SQL editor');
+  editor.getInputField().setAttribute('aria-label', 'SQL editor. Press Escape, then Tab, to move on.');
 
   el('btn-run').addEventListener('click', () => runQuery());
   el('btn-clear').addEventListener('click', () => { editor.setValue(''); editor.focus(); });
@@ -2729,7 +2773,12 @@ function showToast(text) {
 function loadHistoryFromStorage() {
   historyList = readStored(HISTORY_KEY, Array.isArray, [])
     .filter(h => h && typeof h.sql === 'string' && h.sql.trim() && Number.isFinite(h.ts))
-    .slice(0, HISTORY_MAX);
+    .slice(0, HISTORY_MAX)
+    .map(h => ({
+      ts: h.ts, sql: h.sql,
+      ms: Number.isFinite(h.ms) ? h.ms : null, rowCount: Number.isFinite(h.rowCount) ? h.rowCount : null,
+      error: h.error ? String(h.error) : undefined
+    }));
 }
 function saveHistoryToStorage() { writeStored(HISTORY_KEY, historyList); }
 
@@ -3131,7 +3180,9 @@ function runQuery(overrideSQL) {
   const status = el('results-status');
   const body = el('results-body');
   const challenge = typeof overrideSQL === 'string' ? null : activeChallenge();
-  if (challenge) expectedFor(challenge); // before the query can change any table
+  // The answer keys come from the sample data as shipped, so take them before a query can change it
+  const writes = /\b(INSERT|UPDATE|DELETE|REPLACE\s+INTO|DROP|ALTER|CREATE)\b/i.test(bareSQL(sql));
+  if (writes) CHALLENGES.forEach(expectedFor);
   status.innerHTML = '<span style="color:var(--amber)">running…</span>';
   el('btn-export').disabled = true;
   if (currentView !== 'table') switchView('table');
@@ -3156,7 +3207,7 @@ function runQuery(overrideSQL) {
         el('btn-export').disabled = false;
       } else {
         body.className = 'results-body empty';
-        body.innerHTML = `<div>Query executed — no rows returned.<br/><span style="color:var(--ink-faint)">(${ms} ms)</span></div>`;
+        body.innerHTML = `<div>Query executed — no rows returned.${writes ? ' It ran against this page\'s copy of the data; reload the page to start again from the original.' : ''}<br/><span style="color:var(--ink-faint)">(${ms} ms)</span></div>`;
       }
       status.innerHTML = `<span class="ok">✓ ok</span> · ${ms} ms · ${rows.toLocaleString()} row${rows === 1 ? '' : 's'}`;
       renderStatsStrip({ rows, ms, sql });
@@ -3462,10 +3513,12 @@ function renderTabs() {
   if (!wrap) return;
   const active = IDE.activeTabId;
   wrap.innerHTML = IDE.tabs.map(t => `
-    <div role="button" tabindex="0" class="ide-tab ${t.id === active ? 'active' : ''} ${t.dirty ? 'dirty' : ''}" data-tab="${t.id}">
-      <span class="dirty-dot"></span>
-      <span class="tab-title">${escapeHTML(t.title || 'Untitled')}</span>
-      <span class="close-x" role="button" tabindex="0" aria-label="Close ${escapeHTML(t.title || 'Untitled')}" data-close="${t.id}" title="Close">×</span>
+    <div class="ide-tab ${t.id === active ? 'active' : ''} ${t.dirty ? 'dirty' : ''}" data-tab="${t.id}">
+      <span class="tab-open" role="button" tabindex="0"${t.id === active ? ' aria-current="true"' : ''}>
+        <span class="dirty-dot"></span>
+        <span class="tab-title">${escapeHTML(t.title || 'Untitled')}</span>
+      </span>
+      <button class="close-x" type="button" aria-label="Close ${escapeHTML(t.title || 'Untitled')}" data-close="${t.id}" title="Close">×</button>
     </div>`).join('') + '<button class="ide-tab-add" id="ide-tab-add" type="button" title="New tab" aria-label="New tab">+</button>';
   const on = wrap.querySelector('.ide-tab.active');
   if (on) wrap.scrollLeft = Math.max(0, on.offsetLeft - wrap.offsetLeft - 60);
@@ -3479,7 +3532,9 @@ function persistTabs() {
   clearTimeout(persistTimer);
   writeStored(TABS_KEY, {
     active: IDE.tabs.findIndex(t => t.id === IDE.activeTabId),
-    tabs: IDE.tabs.map(t => ({ title: t.title, sql: t.doc.getValue(), savedSQL: t.savedSQL, tags: t.tags, challenge: t.challenge, editedAt: t.editedAt }))
+    tabs: IDE.tabs.map(t => ({ title: t.title, sql: t.doc.getValue(), savedSQL: t.savedSQL, tags: t.tags, challenge: t.challenge, editedAt: t.editedAt,
+      // The reader's own attempt, while the solution is on screen in its place
+      draft: t.showSolution ? t.draft : undefined }))
   });
 }
 function restoreTabs() {
@@ -3493,8 +3548,9 @@ function restoreTabs() {
     });
     if (typeof t.savedSQL === 'string') { tab.savedSQL = t.savedSQL; tab.dirty = t.sql !== t.savedSQL; }
     if (Number.isFinite(t.editedAt)) tab.editedAt = t.editedAt;
+    if (tab.challenge && typeof t.draft === 'string') { tab.draft = t.draft; tab.showSolution = true; }
   });
-  if (ok.length) switchTab((IDE.tabs[s.active] || IDE.tabs[0]).id);
+  if (ok.length) switchTab(((Number.isInteger(s.active) && IDE.tabs[s.active]) || IDE.tabs[0]).id);
   return ok.length > 0;
 }
 
@@ -3896,16 +3952,18 @@ function renderCmdList(query) {
   if (matches.length === 0) {
     list.innerHTML = '<div class="cmd-empty">No commands match.</div>';
     IDE.cmd.sel = 0;
+    el('cmd-input').removeAttribute('aria-activedescendant');
     return;
   }
   IDE.cmd.sel = Math.min(IDE.cmd.sel, matches.length - 1);
   list.innerHTML = matches.map((m, i) => `
-    <div class="cmd-row ${i === IDE.cmd.sel ? 'sel' : ''}" data-cmd-idx="${i}">
+    <div class="cmd-row ${i === IDE.cmd.sel ? 'sel' : ''}" role="option" id="cmd-opt-${i}" aria-selected="${i === IDE.cmd.sel}" data-cmd-idx="${i}">
       <span class="cmd-icon">${m.c.icon || '•'}</span>
       <span>${escapeHTML(m.c.label)}</span>
       ${m.c.key ? `<span class="cmd-key">${m.c.key}</span>` : ''}
       <span class="cmd-cat">${m.c.cat}</span>
     </div>`).join('');
+  el('cmd-input').setAttribute('aria-activedescendant', 'cmd-opt-' + IDE.cmd.sel);
   const selEl = list.querySelector('.cmd-row.sel');
   if (selEl) selEl.scrollIntoView({ block: 'nearest' });
 }
@@ -4114,10 +4172,10 @@ function renderPivot() {
   const aggOpts = ['SUM','AVG','COUNT','MIN','MAX'].map(a => `<option ${a === cfg.agg ? 'selected' : ''}>${a}</option>`).join('');
   const controls = `
     <div class="pivot-controls">
-      <span class="pivot-control"><label>Rows</label><select id="pivot-row">${opt(0, cfg.row)}</select></span>
-      <span class="pivot-control"><label>Cols</label><select id="pivot-col"><option ${!cfg.col ? 'selected' : ''}>(none)</option>${opt(1, cfg.col)}</select></span>
-      <span class="pivot-control"><label>Values</label><select id="pivot-val">${opt(2, cfg.val)}</select></span>
-      <span class="pivot-control"><label>Agg</label><select id="pivot-agg">${aggOpts}</select></span>
+      <span class="pivot-control"><label for="pivot-row">Rows</label><select id="pivot-row">${opt(0, cfg.row)}</select></span>
+      <span class="pivot-control"><label for="pivot-col">Cols</label><select id="pivot-col"><option ${!cfg.col ? 'selected' : ''}>(none)</option>${opt(1, cfg.col)}</select></span>
+      <span class="pivot-control"><label for="pivot-val">Values</label><select id="pivot-val">${opt(2, cfg.val)}</select></span>
+      <span class="pivot-control"><label for="pivot-agg">Agg</label><select id="pivot-agg">${aggOpts}</select></span>
     </div>`;
 
   // Build pivot
@@ -4126,20 +4184,21 @@ function renderPivot() {
   const valIdx = cols.indexOf(cfg.val);
   const rowKeys = []; const rowSet = new Set();
   const colKeys = []; const colSet = new Set();
-  const map = {}; // map[rowKey][colKey] = [aggregator state]
+  const map = Object.create(null); // map[rowKey][colKey] = aggregator state; keys are query results
   for (const r of rows) {
     const rk = String(r[rowIdx] === null ? '∅' : r[rowIdx]);
     const ck = colIdx >= 0 ? String(r[colIdx] === null ? '∅' : r[colIdx]) : 'Total';
     if (!rowSet.has(rk)) { rowSet.add(rk); rowKeys.push(rk); }
     if (!colSet.has(ck)) { colSet.add(ck); colKeys.push(ck); }
     const v = r[valIdx];
-    map[rk] = map[rk] || {};
-    const cur = map[rk][ck] || { sum: 0, count: 0, min: Infinity, max: -Infinity };
+    map[rk] = map[rk] || Object.create(null);
+    const cur = map[rk][ck] || { sum: 0, count: 0, numbers: 0, min: Infinity, max: -Infinity };
+    // NULLs are left out, as SQL's own aggregates do
     if (typeof v === 'number') {
-      cur.sum += v; cur.count += 1;
+      cur.sum += v; cur.count += 1; cur.numbers += 1;
       if (v < cur.min) cur.min = v;
       if (v > cur.max) cur.max = v;
-    } else {
+    } else if (v !== null) {
       cur.count += 1;
     }
     map[rk][ck] = cur;
@@ -4159,9 +4218,9 @@ function renderPivot() {
   function aggregate(cell) {
     if (!cell) return null;
     if (cfg.agg === 'COUNT') return cell.count;
-    if (cell.count === 0) return null;
+    if (cell.numbers === 0) return null;
     if (cfg.agg === 'SUM') return cell.sum;
-    if (cfg.agg === 'AVG') return cell.sum / cell.count;
+    if (cfg.agg === 'AVG') return cell.sum / cell.numbers;
     if (cfg.agg === 'MIN') return cell.min === Infinity ? null : cell.min;
     if (cfg.agg === 'MAX') return cell.max === -Infinity ? null : cell.max;
     return null;

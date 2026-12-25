@@ -405,19 +405,21 @@ function rebaseDates(s){
   const weeks = Math.floor(daysBetween(new Date(s.seededAt || TODAY), TODAY) / 7);
   if(weeks > 0){
     /* only the generated history moves: anything the user did keeps its real date */
-    const shift = ts => +addDays(new Date(ts), weeks * 7);
+    const shift = ts => Math.min(+addDays(new Date(ts), weeks * 7), Date.now());
     for(const list of Object.values(s.txByAccount || {})){
       for(const t of list){ if(t.ts && /^t-a\d-/.test(t.id)) Object.assign(t, txStamp(shift(t.ts))); }
       list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
     }
     (s.notifications || []).forEach(n => { if(n.ts && /^n\d$/.test(n.id)) n.ts = shift(n.ts); });
-    s.seededAt = shift(s.seededAt || +TODAY);
+    s.seededAt = +addDays(new Date(s.seededAt || TODAY), weeks * 7);
   }
   /* pending rows post after two days */
   for(const list of Object.values(s.txByAccount || {})){
     for(const t of list){ if(t.status === 'Pending' && t.ts < +addDays(TODAY, -2)) t.status = 'Posted'; }
   }
-  (s.payees || []).forEach(p => { if(p.dueDay) p.next = fmtMD(nextOn(p.dueDay)); });
+  /* a bill already paid today is next due a month from now */
+  const paidToday = p => Object.values(s.txByAccount || {}).some(l => l.some(t => t.name === p.name && t.amt < 0 && t.ts >= +TODAY));
+  (s.payees || []).forEach(p => { if(p.dueDay) p.next = fmtMD(nextOn(p.dueDay, paidToday(p) ? addDays(TODAY, 1) : TODAY)); });
   (s.scheduledTransfers || []).forEach(x => {
     if(x.freq === 'monthly' && x.dueDay) x.nextDate = fmtMD(nextOn(x.dueDay, addDays(TODAY, 1)));
     if(x.freq === 'biweekly' && x.anchorTs){
@@ -435,7 +437,12 @@ function validState(s, fresh){
   const okAccounts = Array.isArray(s.accounts) && fresh.accounts.every(f => s.accounts.some(a => a && a.id === f.id && a.kind === f.kind && typeof a.name === 'string' && Number.isFinite(a.balance)));
   const okTx = okAccounts && !!s.txByAccount && s.accounts.every(a => Array.isArray(s.txByAccount[a.id]) && s.txByAccount[a.id].every(t => t && t.id && typeof t.name === 'string' && Number.isFinite(t.amt)));
   if(!okTx) return false;
-  for(const k of Object.keys(fresh)) if(k in s && !sameType(s[k], fresh[k])) delete s[k];
+  for(const k of Object.keys(fresh)){
+    if(!(k in s)) continue;
+    if(!sameType(s[k], fresh[k])) delete s[k];
+    /* settings saved before a field existed still get its default */
+    else if(k !== 'txByAccount' && fresh[k] && typeof fresh[k] === 'object' && !Array.isArray(fresh[k])) s[k] = { ...fresh[k], ...s[k] };
+  }
   return true;
 }
 const sameType = (v, ref) => ref === null || (v !== null && typeof v === typeof ref && Array.isArray(v) === Array.isArray(ref));
@@ -478,7 +485,7 @@ let state = loadState();
 const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMoney = n => (n<0?'-$':'$') + fmt(Math.abs(n));
 const fmtSigned = n => (n>=0?'+':'−') + '$' + fmt(Math.abs(n));
-const APP_VERSION = '5.1.0';
+const APP_VERSION = '5.2.0';
 /* what the user typed → digits with at most two decimals ("1,234.567" → "1234.56") */
 function cleanAmt(raw){
   const v = String(raw).replace(/[^0-9.]/g, ''), i = v.indexOf('.');
@@ -489,8 +496,15 @@ function readAmt(input){
   if(input.value !== v) input.value = v;
   return v;
 }
+/* Of the checks deposited today, the first $250 per account can be spent at once and the rest tomorrow.
+   Worked out from the deposits themselves, so a hold lifts by itself when the day changes. */
+const CHECK_NOW = 250;
+const checksToday = id => (state.txByAccount[id] || []).filter(t => t.method === 'Check' && t.ts >= +TODAY).reduce((s, t) => s + t.amt, 0);
+const onHold = a => +Math.min(Math.max(0, a.balance), Math.max(0, checksToday(a.id) - CHECK_NOW)).toFixed(2);
+/* what can be moved or spent right now */
+const avail = a => +(a.balance - onHold(a)).toFixed(2);
 /* "$842.10 owed" on the card, "$2,910.96 available" everywhere else */
-const balLabel = a => a.kind === 'credit' ? fmtMoney(Math.max(0, -a.balance)) + ' owed' : fmtMoney(a.balance) + ' available';
+const balLabel = a => a.kind === 'credit' ? fmtMoney(Math.max(0, -a.balance)) + ' owed' : fmtMoney(avail(a)) + ' available';
 /* "$4,862<span class="amt-c">.19</span>" — large amounts with de-emphasised cents */
 function moneyHTML(n){
   const [w, c] = fmt(Math.abs(n)).split('.');
@@ -782,7 +796,8 @@ function renderHome(){
       meter = `<div class="meter goal" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></div>`;
     } else {
       if(a.apy) sub = `${a.apy.toFixed(2)}% APY · ${a.mask}`;
-      right = `<b>${hide ? hiddenAmt() : fmtMoney(a.balance)}</b><span>Available</span>`;
+      const held = onHold(a);
+      right = `<b>${hide ? hiddenAmt() : fmtMoney(a.balance)}</b><span>${held && !hide ? fmtMoney(held) + ' on hold' : 'Available'}</span>`;
     }
     return `
       <button class="acct-row" data-id="${a.id}" aria-label="${escapeHtml(displayName(a))}">
@@ -912,7 +927,7 @@ function paintDetailHeader(a){
   const hide = state.hideBalances;
   const m = v => hide ? hiddenAmt() : fmtMoney(v);
   const txs = state.txByAccount[a.id] || [];
-  const pendingOut = -txs.filter(t => t.status === 'Pending' && t.amt < 0).reduce((s, t) => s + t.amt, 0);
+  const pending = txs.filter(t => t.status === 'Pending').reduce((s, t) => s + t.amt, 0), held = onHold(a);
   const since = +addDays(TODAY, -29);
   const moneyIn = txs.filter(t => t.ts >= since && t.amt > 0).reduce((s, t) => s + t.amt, 0);
   let stats;
@@ -925,8 +940,10 @@ function paintDetailHeader(a){
     const lastInt = txs.find(t => t.method === 'Interest');
     stats = [['APY', (a.apy || 0).toFixed(2) + '%'], ['Last interest', lastInt ? m(lastInt.amt) : '—'], ['In · 30 days', m(moneyIn)]];
   } else {
-    stats = [['Present balance', m(a.balance + pendingOut)], ['Pending', pendingOut ? '−' + m(pendingOut).replace('-', '') : m(0)], ['In · 30 days', m(moneyIn)]];
+    /* posted balance + pending − hold = the available balance above */
+    stats = [['Present', m(a.balance - pending)], ['Pending', hide ? hiddenAmt() : Math.abs(pending) < .005 ? '$0.00' : fmtSigned(pending)], ['In · 30 days', m(moneyIn)]];
   }
+  if(held) stats[2] = ['On hold', m(held)];
   document.getElementById('detailStats').innerHTML = stats.map(([l, v]) => `<div class="hero-stat"><span>${l}</span><b>${v}</b></div>`).join('');
   const series = balanceSeries([a], 30).map(v => a.kind === 'credit' ? -v : v);
   document.getElementById('detailChart').innerHTML = hide ? '' : sparkSVG(series, 340, 70, 'dc');
@@ -1130,7 +1147,7 @@ function pickAccount(side){
 function setAmt(n){ document.getElementById('amountInput').value = n.toFixed(2); xfer.amount = n.toFixed(2); validateTransfer(); }
 function setAmtMax(){
   const from = accountById(xfer.from);
-  const m = Math.max(0, from.balance);
+  const m = Math.max(0, avail(from));
   document.getElementById('amountInput').value = m.toFixed(2);
   xfer.amount = m.toFixed(2); validateTransfer();
 }
@@ -1144,9 +1161,9 @@ document.addEventListener('input', e => {
 function validateTransfer(){
   const v = parseFloat(xfer.amount);
   const from = accountById(xfer.from);
-  const ok = v > 0 && v <= (from?.balance || 0) && xfer.from !== xfer.to;
+  const ok = v > 0 && v <= avail(from) && xfer.from !== xfer.to;
   document.getElementById('reviewBtn').disabled = !ok;
-  amtHint('xferHint', v > (from?.balance || 0) ? `That’s more than the ${fmtMoney(from.balance)} available` : '');
+  amtHint('xferHint', v > avail(from) ? `That’s more than the ${fmtMoney(avail(from))} available` : '');
 }
 /* one line under an amount field that says why the button is disabled */
 function amtHint(id, msg){ const el = document.getElementById(id); if(el && el.textContent !== msg) el.textContent = msg; }
@@ -1231,7 +1248,13 @@ function openSheetRaw(){
   if(!sheetOpen()) sheetOpener = document.activeElement;
   document.getElementById('scrim').classList.add('show');
   sheet.classList.add('show');
-  document.getElementById('sheetBody').scrollTop = 0;
+  sheet.inert = false;
+  /* Back should close the sheet, not leave the app, even on the very first screen */
+  if(history.state?.root) try{ history.pushState({ screen: current, depth: 0 }, '', '#' + current); }catch(e){}
+  const body = document.getElementById('sheetBody');
+  body.scrollTop = 0;
+  /* a sheet with nothing to press still has to scroll from the keyboard */
+  body.tabIndex = body.querySelector('button, input, [onclick], [tabindex]') ? -1 : 0;
   /* everything behind the dialog is out of reach until it closes */
   setBehindInert(true);
   if(!sheet.contains(document.activeElement)) sheet.focus({ preventScroll:true });
@@ -1240,6 +1263,7 @@ function closeSheet(){
   if(!sheetOpen()) return;
   document.getElementById('scrim').classList.remove('show');
   document.getElementById('sheet').classList.remove('show');
+  document.getElementById('sheet').inert = true;     /* a second tap must not land while it slides away */
   setBehindInert(false);
   if(sheetOpener && sheetOpener.isConnected) sheetOpener.focus({ preventScroll:true });
   sheetOpener = null;
@@ -1431,7 +1455,8 @@ function lockClock(){
   const el = document.getElementById('lockTime');
   if(el) el.textContent = `${h12}:${mm}`;
 }
-setInterval(lockClock, 30000);
+/* a tab left open overnight sits on the lock screen: start the new day there */
+setInterval(() => { if(current === 'lock' && !LOCK.cancel && !LOCK.buffer && +startOfDay(new Date()) !== +TODAY) location.reload(); else lockClock(); }, 30000);
 
 function lockShowDots(){
   const dots = document.querySelectorAll('#pinDots i');
@@ -1863,7 +1888,7 @@ function splitTx(acctId, txId){
   `;
   document.getElementById('splitContacts').innerHTML = state.zelleContacts.slice(0,3).map(c => `
     <div class="contact-row" onclick="closeSheet();zelleFlow('${c.id}','request',${half.toFixed(2)})">
-      <div class="avi tx-c-${c.color}">${c.name.charAt(0)}</div>
+      <div class="avi tx-c-${c.color}">${escapeHtml(c.name.charAt(0))}</div>
       <div class="meta"><b>${escapeHtml(c.name)}</b><span>Request $${fmt(half)}</span></div>
       <span style="color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
     </div>
@@ -1964,7 +1989,7 @@ function renderAcctDetails(){
       <div class="ah-type">${escapeHtml(a.type)}</div>
       <div class="ah-name">${escapeHtml(a.name)}</div>
       <div class="ah-mask">${escapeHtml(a.mask)}</div>
-      <div style="position:relative;z-index:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em">${fmtMoney(isCredit ? Math.max(0, -a.balance) : a.balance)}<span style="font-family:var(--sans);font-size:10.5px;font-weight:600;opacity:.8;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${isCredit?'Current balance':'Available'}</span></div>
+      <div style="position:relative;z-index:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em">${fmtMoney(isCredit ? Math.max(0, -a.balance) : avail(a))}<span style="font-family:var(--sans);font-size:10.5px;font-weight:600;opacity:.8;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${isCredit?'Current balance':'Available'}</span></div>
     </div>
 
     <div class="detail-banner">
@@ -2147,7 +2172,7 @@ document.addEventListener('input', e => {
 const DEP = { acct:null, amount:'', front:false, back:false, memo:'', busy:null };
 const DEP_LIMIT = 5000;
 /* mobile deposits already made today count toward the daily limit */
-const depositedToday = () => allTx().filter(t => t.method === 'Check' && t.ts >= +TODAY).reduce((s, t) => s + t.amt, 0);
+const depositedToday = () => Object.keys(state.txByAccount).reduce((s, id) => s + checksToday(id), 0);
 function startDeposit(){
   const a = state.accounts.find(x => x.kind !== 'credit') || state.accounts[0];
   DEP.acct = a.id; DEP.amount = ''; DEP.front = false; DEP.back = false; DEP.memo = '';
@@ -2162,7 +2187,7 @@ function depPickAccount(){
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="DEP.acct='${a.id}';renderDeposit();closeSheet()">
       <div class="swatch"></div>
-      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
+      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${balLabel(a)}</span></div>
     </div>
   `).join('');
   openSheetRaw();
@@ -2171,14 +2196,14 @@ function renderDeposit(){
   const a = accountById(DEP.acct);
   document.getElementById('depAcctName').textContent = a.name;
   document.getElementById('depAcctMask').textContent = a.mask;
-  document.getElementById('depAcctBal').textContent = fmtMoney(a.balance) + ' available';
+  document.getElementById('depAcctBal').textContent = balLabel(a);
   document.querySelector('#depAcctPick .swatch').className = 'swatch ' + pickCls(a);
   // step states
   setStep('Front', DEP.front, false);
   setStep('Back',  DEP.back,  !DEP.front);
   // back frame enabled?
   const backFrame = document.getElementById('depBackFrame');
-  backFrame.style.opacity = DEP.front ? '' : '.5';
+  backFrame.style.opacity = DEP.front ? '' : '.8';
   backFrame.style.pointerEvents = DEP.front ? '' : 'none';
   validateDeposit();
 }
@@ -2235,14 +2260,17 @@ function validateDeposit(){
   document.getElementById('depSubmit').disabled = !ok;
   amtHint('depHint', v > left ? (left > 0 ? `You can deposit up to ${fmtMoney(left)} more today` : 'You’ve reached today’s $5,000 deposit limit') : '');
 }
+/* the part of a new deposit that is not held overnight */
+const usableToday = (a, v) => Math.min(v, Math.max(0, CHECK_NOW - checksToday(a.id)));
 function reviewDeposit(){
   const a = accountById(DEP.acct);
   const v = parseFloat(DEP.amount);
+  const now = usableToday(a, v);
   document.getElementById('sheetTitle').textContent = 'Confirm deposit';
   document.getElementById('sheetBody').innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(v)}</div>
     <div class="review-row"><span class="lbl">To</span><span class="val">${escapeHtml(a.name)}<span class="sub">${escapeHtml(a.mask)}</span></span></div>
-    <div class="review-row"><span class="lbl">Available</span><span class="val">Tomorrow by 9 AM<span class="sub">First $250 today</span></span></div>
+    <div class="review-row"><span class="lbl">Available</span><span class="val">${now >= v ? 'Today' : now > 0 ? `${fmtMoney(now)} today<span class="sub">The other ${fmtMoney(v - now)} tomorrow</span>` : 'Tomorrow'}</span></div>
     <div class="review-row"><span class="lbl">Memo</span><span class="val">${escapeHtml(DEP.memo || '—')}</span></div>
     <div class="review-row"><span class="lbl">Fee</span><span class="val" style="color:var(--pos)">$0.00</span></div>
     <p style="margin:14px 0 4px;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5">By confirming, you agree to retain the original check for 14 days, then destroy it. Don't redeposit.</p>
@@ -2256,23 +2284,24 @@ function reviewDeposit(){
 function confirmDeposit(){
   const a = accountById(DEP.acct);
   const v = parseFloat(DEP.amount);
-  // 1st $250 immediate, rest next day — for the demo we just credit it all but mark $250 as today.
+  const now = usableToday(a, v);
   a.balance = +(a.balance + v).toFixed(2);
-  if(a.kind !== 'credit') a.spendable = +(a.spendable + Math.min(v, 250)).toFixed(2);
+  if(a.kind !== 'credit') a.spendable = +(a.spendable + v).toFixed(2);
   const txId = 't-dep-'+Date.now();
   state.txByAccount[a.id] = [{
     id:txId, ...txStamp(),
     cat:'Income', name:'Mobile check deposit', sub:'Check', memo:DEP.memo.trim(), amt:+v, c:4,
     status:'Pending', loc:{city:'Mobile deposit',state:'',lat:0,lng:0}, method:'Check'
   }, ...(state.txByAccount[a.id]||[])];
-  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Check deposit submitted', body:`${fmtMoney(v)} pending to ${a.name}. First $250 available now.`, ts:Date.now() });
+  state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title:'Check deposit submitted', body:`${fmtMoney(v)} to ${a.name}. ${now >= v ? 'You can use it now' : now > 0 ? `${fmtMoney(now)} is available now and the rest tomorrow` : 'It’s available tomorrow'}.`, ts:Date.now() });
   saveState();
+  document.getElementById('sheetTitle').textContent = 'All set';
   document.getElementById('sheetBody').innerHTML = `
     <div class="success-stage">
       <div class="success-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 L10 17 L19 7"/></svg></div>
       <div class="success-title">Deposit submitted</div>
       <div class="success-amt">${fmtMoney(v)}</div>
-      <div class="success-meta">Pending to ${escapeHtml(a.name)}<br/>Confirmation #MRD-${Math.floor(Math.random()*900000+100000)}</div>
+      <div class="success-meta">${escapeHtml(a.name)}${now >= v ? '' : ` · ${now > 0 ? fmtMoney(now) + ' today, the rest tomorrow' : 'available tomorrow'}`}<br/>Confirmation #MRD-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-primary" onclick="closeSheet();back('deposit','home')">Done</button>
         <button class="btn btn-ghost" onclick="closeSheet();startDeposit()">Deposit another</button>
@@ -2280,6 +2309,7 @@ function confirmDeposit(){
     </div>
   `;
   renderHome(); renderNotifications();
+  if(activeId) openAccountRefresh();
 }
 
 /* ============================================================
@@ -2330,7 +2360,7 @@ function settleQueue(){
     if(!from || !to) continue;
     const when = new Date(q.sendTs); when.setHours(0, 30, 0, 0);
     const owed = q.kind === 'card' ? Math.max(0, -to.balance) : Infinity;
-    const ok = from.balance >= q.amount && owed > 0;
+    const ok = avail(from) >= Math.min(q.amount, owed) && owed > 0;
     if(ok) sendPayment({ ...q, amount:Math.min(q.amount, owed) }, when);
     state.notifications.unshift({ id:'n-'+q.id+'-'+q.sendTs, unread:true, title: ok ? 'Scheduled payment sent' : 'Scheduled payment not sent', body: ok ? `${fmtMoney(Math.min(q.amount, owed))} to ${to.name} from ${from.name}.` : owed ? `${fmtMoney(q.amount)} to ${to.name} needed more than ${from.name} had available.` : `Nothing was owed on ${to.name}.`, ts:+when });
     if(q.recur !== 'once') queuePayment({ ...q, id:q.id, sendTs:+nextSend(q) });
@@ -2360,7 +2390,7 @@ function renderPayees(){
 function openPayeeFlow(id, q){
   const p = state.payees.find(x => x.id === id); if(!p) return;
   BILL = { payeeId:id, fromId: state.accounts.find(a=>a.kind==='checking').id, amount:p.last ? p.last.toFixed(2) : '', date:'today', recur:'once', memo:'' };
-  if(q) BILL = { payeeId:id, fromId:q.fromId, amount:q.amount.toFixed(2), date:'custom', customTs:q.sendTs, recur:q.recur, memo:q.memo || '', editId:q.id };
+  if(q) BILL = { payeeId:id, fromId:q.fromId, amount:q.amount.toFixed(2), date:'custom', customTs:q.sendTs, recur:q.recur, memo:q.memo || '', editId:q.id, dom:q.dom };
   renderPayeeSheet();
   openSheetRaw();
 }
@@ -2373,7 +2403,7 @@ function renderPayeeSheet(){
       <div class="form-label">From account</div>
       <div class="acct-pick ${pickCls(from)}" onclick="pickPayFromAccount()">
         <div class="swatch"></div>
-        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${fmtMoney(from.balance)} available</span></div>
+        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${balLabel(from)}</span></div>
         <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
       </div>
     </div>
@@ -2422,7 +2452,7 @@ function pickPayFromAccount(){
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="BILL.fromId='${a.id}';renderPayeeSheet()">
       <div class="swatch"></div>
-      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
+      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${balLabel(a)}</span></div>
     </div>
   `).join('');
 }
@@ -2431,7 +2461,7 @@ function reviewBillPay(){
   const from = accountById(BILL.fromId);
   const v = parseFloat(BILL.amount);
   if(!(v>0)){ toast('Enter an amount'); return; }
-  if(v > from.balance){ toast(`That’s more than the ${fmtMoney(from.balance)} available`); return; }
+  if(v > avail(from)){ toast(`That’s more than the ${fmtMoney(avail(from))} available`); return; }
   document.getElementById('sheetTitle').textContent = 'Confirm payment';
   const day = billDay(p);
   const sendLabel = +day === +TODAY ? 'Today' : `${WEEKDAY[day.getDay()]}, ${fmtMDY(day)}`;
@@ -2458,10 +2488,13 @@ function confirmBillPay(){
   const day = billDay(p), later = day > TODAY;
   const q = { kind:'bill', payeeId:p.id, fromId:from.id, amount:v, sendTs:+day, recur:BILL.recur, memo:BILL.memo.trim() };
   if(BILL.editId) state.queuedPayments = state.queuedPayments.filter(x => x.id !== BILL.editId);
+  /* a monthly payment keeps its day: the 31st becomes Feb 28, then Mar 31 again */
+  const before = BILL.editId && BILL.date === 'custom' ? BILL.dom : 0;
+  q.dom = before || day.getDate();
   if(later) queuePayment(q);
   else {
     sendPayment(q);
-    if(q.recur !== 'once') queuePayment({ ...q, sendTs:+nextSend({ ...q, dom:day.getDate() }) });
+    if(q.recur !== 'once') queuePayment({ ...q, sendTs:+nextSend(q) });
   }
   const upcoming = state.queuedPayments.find(x => x.payeeId === p.id);
   state.notifications.unshift({ id:'n-'+Date.now(), unread:true, title: later ? 'Bill payment scheduled' : 'Bill payment sent', body:`${fmtMoney(v)} to ${p.name} from ${from.name}${later ? ` on ${fmtMD(day)}` : ''}.`, ts:Date.now() });
@@ -2563,7 +2596,7 @@ function renderZelleSheet(){
       <div class="form-label">${ZEL.mode==='request'?'Request to':'Send from'}</div>
       <div class="acct-pick ${pickCls(from)}" onclick="pickZelleFrom()">
         <div class="swatch"></div>
-        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${fmtMoney(from.balance)} available</span></div>
+        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${balLabel(from)}</span></div>
         <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
       </div>
     </div>
@@ -2587,7 +2620,7 @@ function pickZelleFrom(){
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="ZEL.fromId='${a.id}';renderZelleSheet()">
       <div class="swatch"></div>
-      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
+      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${balLabel(a)}</span></div>
     </div>
   `).join('');
 }
@@ -2596,7 +2629,7 @@ function reviewZelle(){
   const from = accountById(ZEL.fromId);
   const v = parseFloat(ZEL.amount);
   if(!(v>0)){ toast('Enter an amount'); return; }
-  if(ZEL.mode==='send' && v > from.balance){ toast(`That’s more than the ${fmtMoney(from.balance)} available`); return; }
+  if(ZEL.mode==='send' && v > avail(from)){ toast(`That’s more than the ${fmtMoney(avail(from))} available`); return; }
   document.getElementById('sheetTitle').textContent = ZEL.mode==='request' ? 'Confirm request' : 'Confirm transfer';
   document.getElementById('sheetBody').innerHTML = `
     <div class="review-amount"><span class="cur">$</span>${fmt(v)}</div>
@@ -2948,7 +2981,8 @@ function openStatement(year, month){
   const last = new Date(year, month + 1, 0).getDate();
   const label = `${MONTH_LONG[month]} ${year}`;
   const isCC = acct.kind === 'credit';
-  const covered = inMonth.length > 0;
+  /* the sample history is about four months long; older statements have nothing to add up */
+  const covered = every.some(t => t.ts < end);
   document.getElementById('sheetTitle').textContent = `${label} statement`;
   document.getElementById('sheetBody').innerHTML = `
     <div class="stmt-preview">
@@ -2963,7 +2997,7 @@ function openStatement(year, month){
           ${MON[month]} 1 – ${MON[month]} ${last}, ${year}
         </div>
       </div>
-      <h4>Summary</h4>
+      ${covered ? `<h4>Summary</h4>
       <div class="summary">
         <div><span>${isCC ? 'Previous balance' : 'Opening balance'}</span><b>${fmtMoney(isCC ? -opening : opening)}</b></div>
         <div><span>${isCC ? 'New balance' : 'Closing balance'}</span><b>${fmtMoney(isCC ? -closing : closing)}</b></div>
@@ -2973,7 +3007,7 @@ function openStatement(year, month){
         <div><span>${isCC ? 'Interest charged' : 'Interest earned'}</span><b class="${isCC ? '' : 'pos'}">${isCC ? '$0.00' : '+ $' + fmt(interest)}</b></div>
       </div>
       <h4>Activity</h4>
-      ${covered ? `<table>
+      ${inMonth.length ? `<table>
         <tr><th>Date</th><th>Description</th><th style="text-align:right">Amount</th></tr>
         ${inMonth.slice(0, 14).map(t => `<tr>
           <td>${escapeHtml(t.day)}</td>
@@ -2982,13 +3016,13 @@ function openStatement(year, month){
         </tr>`).join('')}
       </table>
       ${inMonth.length > 14 ? `<div style="font-size:10.5px;color:#6b7280;margin-top:6px">+ ${inMonth.length - 14} more transactions in the full PDF</div>` : ''}` :
-      `<div style="font-size:11.5px;color:#6b7280;padding:6px 0 2px">Itemized activity for this period is included in the PDF.</div>`}
-      <div class="tot"><span>Net change</span><span style="color:${closing - opening >= 0 ? '#0e9f6e' : '#ce2c31'}">${closing - opening >= 0 ? '+ ' : '– '}$${fmt(Math.abs(closing - opening))}</span></div>
+      `<div style="font-size:11.5px;color:#6b7280;padding:6px 0 2px">No activity this month.</div>`}
+      <div class="tot"><span>Net change</span><span style="color:${closing - opening >= 0 ? '#0a7c56' : '#ce2c31'}">${closing - opening >= 0 ? '+ ' : '– '}$${fmt(Math.abs(closing - opening))}</span></div>` : '<p style="font-size:12px;line-height:1.55;color:#5f6673;margin:4px 0 2px">This demo keeps about four months of sample history, so there is nothing to show for this statement.</p>'}
     </div>
-    <div style="display:flex;gap:10px">
+    ${covered ? `<div style="display:flex;gap:10px">
       <button class="btn btn-primary" onclick="closeSheet();toast('${label} statement downloaded')">Download PDF</button>
       <button class="btn btn-ghost" onclick="closeSheet();toast('Statement shared')">Share</button>
-    </div>
+    </div>` : `<button class="btn btn-ghost" onclick="closeSheet()">Close</button>`}
   `;
   openSheetRaw();
 }
@@ -3095,7 +3129,7 @@ function editScheduled(id){
 function runScheduledNow(id){
   const s = state.scheduledTransfers.find(x => x.id === id); if(!s) return;
   const from = accountById(s.fromId), to = accountById(s.toId);
-  if(s.amount > from.balance){ toast(`${displayName(from)} has ${fmtMoney(from.balance)} available`); return; }
+  if(s.amount > avail(from)){ toast(`${displayName(from)} has ${fmtMoney(avail(from))} available`); return; }
   from.balance = +(from.balance - s.amount).toFixed(2);
   from.spendable = +(from.spendable - s.amount).toFixed(2);
   to.balance = +(to.balance + s.amount).toFixed(2);
@@ -3823,7 +3857,7 @@ function submitGoalContribution(id){
   const v = parseFloat(cleanAmt(document.getElementById('gAmt').value) || 0);
   if(!(v > 0)){ toast('Enter an amount'); return; }
   const from = state.accounts.find(x => x.id !== id && x.kind === 'checking');
-  if(from.balance < v){ toast('Not enough in '+from.name); return; }
+  if(avail(from) < v){ toast(`${displayName(from)} has ${fmtMoney(avail(from))} available`); return; }
   from.balance = +(from.balance - v).toFixed(2);
   from.spendable = +(from.spendable - v).toFixed(2);
   a.balance = +(a.balance + v).toFixed(2);
@@ -3853,7 +3887,7 @@ function saveGoal(id){
   const a = accountById(id);
   const goal = +document.getElementById('gGoal').value;
   if(!(goal >= 1)){ toast('Enter a goal amount'); return; }
-  a.goal = +goal.toFixed(2);
+  a.goal = Math.min(9999999, +goal.toFixed(2));
   a.name = document.getElementById('gName').value.trim() || a.name;
   saveState(); closeSheet(); renderHome();
   if(activeId === id) openAccountRefresh();
@@ -3861,7 +3895,7 @@ function saveGoal(id){
 }
 function removeGoal(id){
   if(!confirm('Remove the goal target on this account?')) return;
-  const a = accountById(id); delete a.goal; saveState();
+  const a = accountById(id); delete a.goal; a.type = 'Savings'; saveState();
   closeSheet(); renderHome();
   if(activeId === id) openAccountRefresh();
 }
@@ -4097,7 +4131,7 @@ function renderWireForm(){
         <div class="form-label">From account</div>
         <div class="acct-pick ${pickCls(from)}" onclick="pickWireFromAccount()">
           <div class="swatch"></div>
-          <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${fmtMoney(from.balance)} available</span></div>
+          <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${balLabel(from)}</span></div>
           <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
         </div>
       </div>
@@ -4190,9 +4224,9 @@ function validateWire(){
   const { amount, total } = wireCost();
   const from = accountById(WIRE.fromId);
   const intl = WIRE.mode === 'intl';
-  const ok = WIRE.recipientId && amount > 0 && total <= from.balance && (!intl || WIRE.purpose);
+  const ok = WIRE.recipientId && amount > 0 && total <= avail(from) && (!intl || WIRE.purpose);
   document.getElementById('wireReview').disabled = !ok;
-  amtHint('wireHint', !amount ? '' : total > from.balance ? `With fees that’s ${fmtMoney(total)}. You have ${fmtMoney(from.balance)} available.`
+  amtHint('wireHint', !amount ? '' : total > avail(from) ? `With fees that’s ${fmtMoney(total)}. You have ${fmtMoney(avail(from))} available.`
     : !WIRE.recipientId ? 'Choose a recipient to continue' : intl && !WIRE.purpose ? 'Choose a purpose of payment to continue' : '');
 }
 function pickWireFromAccount(){
@@ -4200,7 +4234,7 @@ function pickWireFromAccount(){
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="WIRE.fromId='${a.id}';closeSheet();renderWireForm()">
       <div class="swatch"></div>
-      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
+      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${balLabel(a)}</span></div>
     </div>
   `).join('');
   openSheetRaw();
@@ -4747,7 +4781,7 @@ function renderCcPayForm(){
     <div style="margin:0 18px 14px">
       <div class="acct-pick ${pickCls(from)}" onclick="pickCcFromAccount()">
         <div class="swatch"></div>
-        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${fmtMoney(from.balance)} available</span></div>
+        <div class="info"><b>${escapeHtml(from.name)}</b><span>${escapeHtml(from.mask)}</span><span class="bal">${balLabel(from)}</span></div>
         <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18 L15 12 L9 6"/></svg></span>
       </div>
     </div>
@@ -4783,15 +4817,15 @@ function ccPayAmount(){
 function validateCcPay(){
   const v = ccPayAmount();
   const from = accountById(CCPAY.fromId), { cur } = ccAmounts(accountById(CCPAY.ccId));
-  document.getElementById('ccPayReview').disabled = !(v > 0 && v <= from.balance && v <= cur);
-  amtHint('ccHint', v > cur ? `You owe ${fmtMoney(cur)} right now` : v > from.balance ? `That’s more than the ${fmtMoney(from.balance)} available` : '');
+  document.getElementById('ccPayReview').disabled = !(v > 0 && v <= avail(from) && v <= cur);
+  amtHint('ccHint', v > cur ? `You owe ${fmtMoney(cur)} right now` : v > avail(from) ? `That’s more than the ${fmtMoney(avail(from))} available` : '');
 }
 function pickCcFromAccount(){
   document.getElementById('sheetTitle').textContent = 'Pay from';
   document.getElementById('sheetBody').innerHTML = state.accounts.filter(a => a.kind !== 'credit').map(a => `
     <div class="acct-pick ${pickCls(a)}" style="margin-bottom:10px" onclick="CCPAY.fromId='${a.id}';renderCcPayForm();closeSheet()">
       <div class="swatch"></div>
-      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${fmtMoney(a.balance)} available</span></div>
+      <div class="info"><b>${escapeHtml(a.name)}</b><span>${escapeHtml(a.mask)}</span><span class="bal">${balLabel(a)}</span></div>
     </div>
   `).join('');
   openSheetRaw();
@@ -4848,7 +4882,7 @@ function doConfirmCcPay(){
       <div class="success-amt">${fmtMoney(v)}</div>
       <div class="success-meta">${escapeHtml(cc.name)}${later ? ` · sends ${fmtMD(day)}` : ''}<br/>Confirmation #CC-${Math.floor(Math.random()*900000+100000)}</div>
       <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
-        <button class="btn btn-primary" onclick="closeSheet();back('ccPay','detail')">Done</button>
+        <button class="btn btn-primary" onclick="closeSheet();back('ccPay', prevScreen('home'))">Done</button>
         <button class="btn btn-ghost" onclick="closeSheet();startCcPay()">Make another payment</button>
       </div>
     </div>
@@ -4885,7 +4919,8 @@ function renderRoundUpRow(){
   const dest = accountById(r.destAccountId);
   const accumulated = r.enabled ? computeRoundUps() : 0;
   slot.innerHTML = `
-    <div class="roundup-card" onclick="openRoundUpSettings()">
+    <div class="roundup-card">
+      <div class="ru-open" onclick="openRoundUpSettings()">
       <div class="ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8 V12 L15 14"/><path d="M5 5 L7 7 M19 5 L17 7"/></svg>
       </div>
@@ -4894,7 +4929,8 @@ function renderRoundUpRow(){
         <span>${r.enabled ? `Active · sweeping to ${escapeHtml(dest?.name || 'savings')}` : 'Off · save the change on every purchase'}</span>
         ${r.enabled ? `<div class="accum">$${fmt(accumulated)} <em>this month · $${fmt(r.lifetimeSwept)} swept all-time</em></div>` : ''}
       </div>
-      <div class="switch ${r.enabled?'on':''}" onclick="event.stopPropagation();toggleRoundUp(this)"></div>
+      </div>
+      <div class="switch ${r.enabled?'on':''}" aria-label="Round-ups to savings" onclick="toggleRoundUp(this)"></div>
     </div>
   `;
 }
@@ -4925,7 +4961,7 @@ function openRoundUpSettings(){
     </div>
     <div class="section-h">This month so far</div>
     <div class="list" style="margin:0">
-      <div class="kv-row" style="padding:14px 16px"><span class="lbl">Round-ups</span><span class="val" style="color:var(--gold);font-family:var(--mono)">$${fmt(computeRoundUps())}</span></div>
+      <div class="kv-row" style="padding:14px 16px"><span class="lbl">Round-ups</span><span class="val" style="color:var(--ink);font-family:var(--mono)">$${fmt(computeRoundUps())}</span></div>
       <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">Next sweep</span><span class="val">${(d => WEEKDAY[d.getDay()] + ', ' + fmtMD(d))(nextOn(1, addDays(TODAY, 1)))}</span></div>
       <div class="kv-row" style="padding:14px 16px;border-top:1px solid var(--line-2)"><span class="lbl">All-time saved</span><span class="val">$${fmt(state.roundUps.lifetimeSwept)}</span></div>
     </div>
@@ -4949,6 +4985,7 @@ function sweepNow(){
   const from = state.accounts[0];
   const to = accountById(r.destAccountId);
   if(!to){ toast('Pick a destination first'); return; }
+  if(total > avail(from)){ toast(`${displayName(from)} has ${fmtMoney(avail(from))} available`); return; }
   from.balance = +(from.balance - total).toFixed(2);
   from.spendable = +(from.spendable - total).toFixed(2);
   to.balance = +(to.balance + total).toFixed(2);
@@ -5001,7 +5038,7 @@ function animateHomeTotal(newTotal){
 }
 function animateDetailBalance(acct){
   const el = document.getElementById('detailAmt');
-  const shown = acct.kind === 'credit' ? Math.max(0, -acct.balance) : acct.balance;
+  const shown = acct.kind === 'credit' ? Math.max(0, -acct.balance) : avail(acct);
   if(PREV_BAL.detail === null || state.hideBalances){
     cancelAnimationFrame(el.__tick);
     if(state.hideBalances) el.textContent = '$••••••'; else el.innerHTML = moneyHTML(shown);
@@ -5391,8 +5428,19 @@ function openCardArt(){
    Rows and switches are plain divs with click handlers; give them a role, a
    tab stop and Enter/Space, wherever a render puts them.
    ============================================================ */
+/* fields take their name from the visible label of the row they sit in */
+function labelFields(root){
+  const els = [...root.querySelectorAll('input, select, textarea')];
+  if(root.matches?.('input, select, textarea')) els.push(root);
+  for(const el of els){
+    if(el.hasAttribute('aria-label') || el.labels?.length) continue;
+    const name = el.closest('.form-section, .field-group, .limit-card')?.querySelector('.form-label, label, b');
+    if(name) el.setAttribute('aria-label', name.textContent.trim());
+  }
+}
 const CONTROL_SEL = '[onclick], [role="button"], .pay-opt, .seg, .emoji-cell, .li[data-key]';
 function labelControls(root){
+  labelFields(root);
   const els = [...root.querySelectorAll(CONTROL_SEL)];
   if(root.matches?.(CONTROL_SEL)) els.push(root);
   for(const el of els){
@@ -5530,7 +5578,7 @@ setTimeout(()=>{
     try { history.replaceState({ screen: current, root: true }, ''); } catch(e){}
     // PWA shortcut deep links are honoured only after the user unlocks
     const hash = (location.hash || '').slice(1);
-    if(DEEP_LINKS[hash]) PENDING_LINK = hash;
+    if(Object.hasOwn(DEEP_LINKS, hash)) PENDING_LINK = hash;
   }, 320);
 }, 1500);
 
@@ -5635,6 +5683,11 @@ setTimeout(()=>{
       /* Back closes an open sheet and stays on the screen underneath */
       dismissSheet();
       try { history.pushState({ screen: current, depth: screenStack.length }, '', '#'+current); } catch(_){}
+      return;
+    }
+    if(current === 'lock' && LOCK.cancel){
+      LOCK.cancel();                                  /* Back while changing the passcode keeps the old one */
+      try { history.pushState({ screen: current, depth: 0 }, '', '#'+current); } catch(_){}
       return;
     }
     if(!NO_STACK.has(current)){

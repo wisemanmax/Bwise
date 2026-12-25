@@ -29,17 +29,13 @@
 <meta name="description" content="Meridian — checking, high-yield savings and credit in one secure app. Demo with sample data." />
 
 <link rel="icon" href="banking-icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" sizes="180x180" href="banking-icon.svg" />
-<link rel="apple-touch-icon" sizes="167x167" href="banking-icon.svg" />
-<link rel="apple-touch-icon" sizes="152x152" href="banking-icon.svg" />
-<link rel="apple-touch-icon" sizes="120x120" href="banking-icon.svg" />
-<link rel="apple-touch-icon" href="banking-icon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="banking-icon-180.png" />
 <link rel="mask-icon" href="banking-icon.svg" color="#3d5afe" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="banking.css?v=5.1.0" />
+<link rel="stylesheet" href="banking.css?v=5.2.0" />
 <script>try{var t=JSON.parse(localStorage.getItem('meridian.v5')||'{}').theme;document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
 </head>
 <body>
@@ -507,7 +503,7 @@
 </div>
 
 <div class="signout"><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div>
-<p class="app-version" id="appVersion">Meridian for Web 5.1.0</p>
+<p class="app-version" id="appVersion">Meridian for Web 5.2.0</p>
 
   </div>
 </section>
@@ -609,7 +605,7 @@
             </div>
             <div class="status" id="depBackStatus">Locked</div>
           </div>
-          <div class="capture-frame" id="depBackFrame" onclick="captureCheck('back')" style="opacity:.5;pointer-events:none">
+          <div class="capture-frame" id="depBackFrame" onclick="captureCheck('back')" style="opacity:.8;pointer-events:none">
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
             <div class="hint">Capture the front first</div>
           </div>
@@ -621,7 +617,7 @@
         <input type="text" class="memo-input" id="depMemo" aria-label="Memo" placeholder="Birthday check, refund, etc." maxlength="40" />
       </div>
 
-      <p style="font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:4px 2px">Funds typically available next business day. Daily mobile deposit limit: <b style="color:var(--ink)">$5,000</b>. Endorsement required on the back.</p>
+      <p style="font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin:4px 2px">The first $250 is available today, the rest tomorrow. Daily mobile deposit limit: <b style="color:var(--ink)">$5,000</b>. Endorsement required on the back.</p>
     </div>
   </div>
 
@@ -1005,7 +1001,7 @@
       <div class="about-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 34 V15 L24 27 L36 15 V34" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h2 class="about-name">Meridian</h2>
       <div class="about-tag">Banking, redrawn.</div>
-      <div class="about-version" id="aboutVersion">Version 5.1.0 · Web</div>
+      <div class="about-version" id="aboutVersion">Version 5.2.0 · Web</div>
     </div>
 
     <div class="fdic-row">
@@ -1129,7 +1125,7 @@
 </div>
 </div>
 
-<script src="banking.js?v=5.1.0"></script>
+<script src="banking.js?v=5.2.0"></script>
 
 </body>
 </html>

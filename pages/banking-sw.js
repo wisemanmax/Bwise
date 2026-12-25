@@ -6,7 +6,7 @@
 /* Keep VERSION in sync with the ?v= query on banking.css / banking.js in
  * banking.html — the versioned URLs are what get precached, so a release
  * that bumps both can never serve new HTML against stale CSS/JS. */
-const VERSION = '5.1.0';
+const VERSION = '5.2.0';
 const PREFIX = 'meridian-app-';
 const CACHE = PREFIX + VERSION;
 const abs = u => new URL(u, self.location).href;

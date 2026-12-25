@@ -306,7 +306,10 @@ function normalizeDuck(v) {
     check(sql, got, expected);
   }
   for (const [text, expected] of CURSOR) {
-    check(`cursor: ${text}`, findStatementAtCursor(text.replace('|', ''), text.indexOf('|')).sql.trim(), expected);
+    // Each text holds one "|" that marks where the cursor sits
+    const cursor = text.indexOf('|');
+    const sql = text.slice(0, cursor) + text.slice(cursor + 1);
+    check(`cursor: ${text}`, findStatementAtCursor(sql, cursor).sql.trim(), expected);
   }
   check('comment-only tail is not a statement', splitStatements("SELECT ';'; -- a; b\n/* c; */").length, 1);
   console.log(`\n${dialectPass} dialect checks pass`);
