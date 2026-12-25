@@ -386,7 +386,7 @@
     <div class="header__title">Account Segmentation</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="collections-toolkit.html">Tool Hub</a>
-      <a class="btn btn-primary" href="collections-toolkit-new-case.html"><i class="fas fa-plus"></i> New Strategy</a>
+      <a class="btn btn-primary" href="collections-toolkit-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -398,7 +398,7 @@
       </p>
       <div class="hero__meta">
         <div class="hero__meta-item">
-          <i class="fas fa-layer-group"></i> Active segments: 18
+          <i class="fas fa-layer-group"></i> Active segments: 10
         </div>
         <div class="hero__meta-item">
           <i class="fas fa-brain"></i> Model refresh: 6 hours ago
@@ -407,7 +407,7 @@
           <i class="fas fa-chart-pie"></i> Coverage: 99.2%
         </div>
         <div class="hero__meta-item">
-          <i class="fas fa-database"></i> 14,827 accounts analyzed
+          <i class="fas fa-database"></i> 9,365 accounts scored
         </div>
       </div>
     </section>
@@ -462,37 +462,37 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">High Propensity to Pay</div>
-        <div class="kpi-value">3,568</div>
+        <div class="kpi-value">4,568</div>
         <div class="kpi-meta">
-          <i class="fas fa-arrow-up"></i> 24.1% of portfolio | +3.2% MoM
+          <i class="fas fa-arrow-up"></i> 49% of portfolio | +3.2% MoM
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Total Segmented Balance</div>
-        <div class="kpi-value">$18.4M</div>
+        <div class="kpi-value">$18.7M</div>
         <div class="kpi-meta">
-          <i class="fas fa-dollar-sign"></i> 14,827 accounts | 99.2% coverage
+          <i class="fas fa-dollar-sign"></i> 9,365 accounts | 99.2% coverage
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Digital-First Preference</div>
-        <div class="kpi-value">6,820</div>
+        <div class="kpi-value">5,772</div>
         <div class="kpi-meta">
-          <i class="fas fa-mobile-alt"></i> 46% of portfolio | SMS/Email ready
+          <i class="fas fa-mobile-alt"></i> 62% of portfolio | Text, email or portal
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Escalation Watch List</div>
-        <div class="kpi-value">1,186</div>
+        <div class="kpi-value">778</div>
         <div class="kpi-meta">
           <i class="fas fa-exclamation-triangle"></i> 8% of portfolio | Needs review
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Predicted Recovery Rate</div>
-        <div class="kpi-value">64.3%</div>
+        <div class="kpi-value">63.4%</div>
         <div class="kpi-meta">
-          <i class="fas fa-chart-line"></i> Weighted avg | +5.7% vs baseline
+          <i class="fas fa-chart-line"></i> Weighted by accounts | +5.7% vs baseline
         </div>
       </div>
       <div class="kpi-card">
@@ -555,7 +555,7 @@
           </div>
           <div class="segment-stat">
             <div class="segment-stat__label">Avg DPD</div>
-            <div class="segment-stat__value">48 days</div>
+            <div class="segment-stat__value">38 days</div>
           </div>
           <div class="segment-stat">
             <div class="segment-stat__label">Recovery %</div>
@@ -708,7 +708,7 @@
     <div class="segment-detail-grid">
       <div class="chart-card">
         <div class="chart-title">Segment Distribution by Balance</div>
-        <canvas id="segmentChart" height="280"></canvas>
+        <div class="chart-canvas"><canvas id="segmentChart" role="img" aria-label="Bar chart of balance by segment. B1 is largest at $3.21 million, C3 smallest at $0.92 million."></canvas></div>
       </div>
 
       <div class="chart-card">
@@ -871,7 +871,7 @@
     <h2 class="section-title" style="margin-top: 40px;">Treatment <strong>Recommendations</strong></h2>
     <section class="grid">
       <div class="card">
-        <div class="card-title">Recommended Actions by Segment</div>
+        <div id="treatments" class="card-title">Recommended Actions by Segment</div>
         <div class="card-subtitle">Next best action playbooks</div>
         <ul class="list">
           <li class="list-item">
@@ -977,35 +977,22 @@
             label: 'Balance ($M)',
             data: [2.81, 2.10, 1.68, 3.21, 1.81, 1.74, 1.41, 1.81, 0.92, 1.18],
             backgroundColor: [
-              'rgba(39,174,96,0.8)',
-              'rgba(39,174,96,0.8)',
-              'rgba(39,174,96,0.8)',
-              'rgba(230,126,34,0.8)',
-              'rgba(230,126,34,0.8)',
-              'rgba(230,126,34,0.8)',
-              'rgba(231,76,60,0.8)',
-              'rgba(231,76,60,0.8)',
-              'rgba(231,76,60,0.8)',
-              'rgba(231,76,60,0.8)'
-            ],
-            borderColor: [
-              '#27ae60',
-              '#27ae60',
-              '#27ae60',
-              '#e67e22',
-              '#e67e22',
-              '#e67e22',
-              '#e74c3c',
-              '#e74c3c',
-              '#e74c3c',
-              '#e74c3c'
-            ],
-            borderWidth: 2
+              '#3f4bd8',
+              '#3f4bd8',
+              '#3f4bd8',
+              '#8f97ee',
+              '#8f97ee',
+              '#8f97ee',
+              '#c98a45',
+              '#c98a45',
+              '#c98a45',
+              '#c98a45'
+            ]
           }]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: true,
+          maintainAspectRatio: false,
           plugins: {
             legend: {
               display: false

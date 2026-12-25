@@ -6,8 +6,14 @@
    <script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 
    Load it before suite.js, which reads the tables. A date without a year means
-   the one closest to data-as-of. Add data-fixed-date to an element to leave it
-   alone. With JavaScript off, the original dates show.
+   the one closest to data-as-of. Whole months and quarters keep their distance
+   from the as-of month instead, so "last month" stays last month. Add
+   data-fixed-date to an element to leave it alone. With JavaScript off, the
+   original dates show.
+
+   Rounding down to whole weeks leaves the page's "today" up to six days behind
+   the real one. So data-as-of must not be earlier than any date the page calls
+   done, or a finished item could land in the future.
    ============================================================================ */
 
 (function () {
@@ -36,6 +42,21 @@
     return { y: date.getUTCFullYear(), m: date.getUTCMonth(), d: date.getUTCDate() };
   }
 
+  // The moved month (or quarter: span 3), as { y, m }, counted from the as-of month
+  function movedSpan(y, m, span) {
+    var from = new Date(asOf);
+    var to = new Date(asOf + shift);
+    var count = function (year, month) { return year * 12 / span + Math.floor(month / span); };
+    var n = count(+y, m) - count(from.getUTCFullYear(), from.getUTCMonth()) + count(to.getUTCFullYear(), to.getUTCMonth());
+    return { y: Math.floor(n * span / 12), m: (n * span) % 12 };
+  }
+
+  function range(name, from, to, year) {
+    var p = moved(year, MONTHS.indexOf(name), from);
+    var q = moved(year, MONTHS.indexOf(name), to);
+    return MONTHS[p.m] + ' ' + p.d + (p.m === q.m ? '–' : ' – ' + MONTHS[q.m] + ' ') + q.d + (year ? ', ' + q.y : '');
+  }
+
   function like(day, sample) { return sample.charAt(0) === '0' ? pad(day) : String(day); }
 
   var M = '(' + MONTHS.join('|') + ')';
@@ -52,11 +73,9 @@
       return pad(p.d) + ' ' + MONTHS[p.m] + ' ' + p.y;
     }],
     // Dec 11-15, 2025
-    [M + ' (\\d{1,2})-(\\d{1,2}), (20\\d\\d)', function (g) {
-      var p = moved(g[3], MONTHS.indexOf(g[0]), g[1]);
-      var q = moved(g[3], MONTHS.indexOf(g[0]), g[2]);
-      return MONTHS[p.m] + ' ' + p.d + (p.m === q.m ? '–' : ' – ' + MONTHS[q.m] + ' ') + q.d + ', ' + q.y;
-    }],
+    [M + ' (\\d{1,2})[-–](\\d{1,2}), (20\\d\\d)', function (g) { return range(g[0], g[1], g[2], g[3]); }],
+    // Dec 11-15
+    [M + ' (\\d{1,2})[-–](\\d{1,2})', function (g) { return range(g[0], g[1], g[2]); }],
     // Dec 19, 2025
     [M + ' (\\d{1,2}), (20\\d\\d)', function (g) {
       var p = moved(g[2], MONTHS.indexOf(g[0]), g[1]);
@@ -69,13 +88,13 @@
     }],
     // December 2025
     ['(' + FULL.join('|') + ') (20\\d\\d)', function (g) {
-      var p = moved(g[1], FULL.indexOf(g[0]), 15);
+      var p = movedSpan(g[1], FULL.indexOf(g[0]), 1);
       return FULL[p.m] + ' ' + p.y;
     }],
     // Q2 2026
     ['Q([1-4]) (20\\d\\d)', function (g) {
-      var p = moved(g[1], g[0] * 3 - 2, 15);
-      return 'Q' + (Math.floor(p.m / 3) + 1) + ' ' + p.y;
+      var p = movedSpan(g[1], (g[0] - 1) * 3, 3);
+      return 'Q' + (p.m / 3 + 1) + ' ' + p.y;
     }]
   ];
   // One pass over all of them, so a moved date is never moved twice

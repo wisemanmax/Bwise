@@ -331,6 +331,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<style>
+/* One 24-hour track per time zone: the shaded part is 8 AM to 9 PM local */
+.zones { display: grid; margin: 0 0 20px; padding: 0; list-style: none; }
+.zones li { display: grid; grid-template-columns: 82px 74px minmax(60px, 1fr) 176px; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--s-line); color: var(--s-ink-2); font-size: 14px; }
+.zones li:last-child { border-bottom: 1px solid var(--s-line); }
+.zones__time { color: var(--s-ink); font: 500 13px/1.4 var(--s-mono); }
+.zones__track { position: relative; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #e4e0d6 33.33%, #b9d6c5 33.33% 87.5%, #e4e0d6 87.5%); }
+.zones__track i { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: #136a3d; box-shadow: 0 0 0 2px var(--s-surface); }
+.zones .is-held .zones__track i { background: #b42318; }
+.zones__say { font-size: 13px; }
+.zones .is-held .zones__say { color: #b42318; }
+.zones li:not(.is-held) .zones__say { color: #136a3d; }
+@media (max-width: 560px) {
+  .zones li { grid-template-columns: 68px 72px 1fr; gap: 8px 6px; }
+  .zones__track { order: 1; grid-column: 1 / -1; margin: 2px 0 4px; }
+  .zones__say { text-align: right; }
+}
+</style>
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -350,7 +368,7 @@
     <div class="header__title">Communication Hub</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="collections-toolkit.html">Tool Hub</a>
-      <a class="btn btn-primary" href="collections-toolkit-new-case.html"><i class="fas fa-paper-plane"></i> New Campaign</a>
+      <a class="btn btn-primary" href="#contactCheck">Check a Send</a>
     </div>
   </header>
 
@@ -365,10 +383,10 @@
           <i class="fas fa-paper-plane"></i> Messages sent today: 8,642
         </div>
         <div class="hero__meta-item">
-          <i class="fas fa-eye"></i> Open rate: 72.8%
+          <i class="fas fa-eye"></i> Email open rate: 68.4%
         </div>
         <div class="hero__meta-item">
-          <i class="fas fa-check-circle"></i> Delivery score: 97.2%
+          <i class="fas fa-check-circle"></i> Text delivery rate: 84.2%
         </div>
         <div class="hero__meta-item">
           <i class="fas fa-bullhorn"></i> Active campaigns: 14
@@ -428,14 +446,14 @@
         <div class="kpi-label">Messages Sent Today</div>
         <div class="kpi-value">8,642</div>
         <div class="kpi-meta">
-          <i class="fas fa-arrow-up"></i> +12.4% vs yesterday
+          <i class="fas fa-arrow-up"></i> +5.1% vs yesterday
         </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Overall Open Rate</div>
-        <div class="kpi-value">72.8%</div>
+        <div class="kpi-label">Email Open Rate</div>
+        <div class="kpi-value">68.4%</div>
         <div class="kpi-meta">
-          <i class="fas fa-envelope-open"></i> 6,292 opens
+          <i class="fas fa-envelope-open"></i> 2,045 opens
         </div>
       </div>
       <div class="kpi-card">
@@ -449,14 +467,14 @@
         <div class="kpi-label">Active Campaigns</div>
         <div class="kpi-value">14</div>
         <div class="kpi-meta">
-          <i class="fas fa-bullhorn"></i> 8 SMS | 4 Email | 2 Mail
+          <i class="fas fa-bullhorn"></i> 7 SMS | 4 Email | 2 Mail | 1 Voice
         </div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Opt-Out Rate</div>
         <div class="kpi-value">0.8%</div>
         <div class="kpi-meta">
-          <i class="fas fa-ban"></i> 69 requests this week
+          <i class="fas fa-ban"></i> 69 requests today
         </div>
       </div>
       <div class="kpi-card">
@@ -470,8 +488,8 @@
 
     <div class="chart-grid">
       <div class="chart-card">
-        <div class="chart-title">Message Volume by Channel (Last 7 Days)</div>
-        <canvas id="channelChart" height="250"></canvas>
+        <div class="chart-title">Messages sent by channel, last 7 days</div>
+        <div class="chart-canvas"><canvas id="channelChart" role="img" aria-label="Stacked bars of messages sent each day by channel. Today: 4,165 texts, 2,990 emails, 1,106 letters and 381 voice drops."></canvas></div>
       </div>
       
       <div class="chart-card">
@@ -480,24 +498,92 @@
           <div style="padding: 15px; background: var(--bg-light); border-radius: 8px;">
             <div style="font-size: 12px; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">SMS Performance</div>
             <div style="font-size: 24px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--dark);">84.2%</div>
-            <div style="font-size: 13px; color: var(--success); margin-top: 4px;"><i class="fas fa-arrow-up"></i> Delivery rate</div>
+            <div style="font-size: 13px; color: var(--success); margin-top: 4px;">Delivery rate</div>
           </div>
           <div style="padding: 15px; background: var(--bg-light); border-radius: 8px;">
             <div style="font-size: 12px; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">Email Performance</div>
             <div style="font-size: 24px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--dark);">68.4%</div>
-            <div style="font-size: 13px; color: var(--success); margin-top: 4px;"><i class="fas fa-arrow-up"></i> Open rate</div>
+            <div style="font-size: 13px; color: var(--success); margin-top: 4px;">Open rate</div>
           </div>
           <div style="padding: 15px; background: var(--bg-light); border-radius: 8px;">
             <div style="font-size: 12px; color: var(--text-light); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;">Direct Mail</div>
             <div style="font-size: 24px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--dark);">96.8%</div>
-            <div style="font-size: 13px; color: var(--success); margin-top: 4px;"><i class="fas fa-arrow-up"></i> Delivery rate</div>
+            <div style="font-size: 13px; color: var(--success); margin-top: 4px;">Delivery rate</div>
           </div>
         </div>
       </div>
     </div>
 
+    <section class="card lab" id="contactCheck" data-fixed-date aria-labelledby="contactTitle" hidden>
+      <h2 class="card-title" id="contactTitle">Check a send before it goes</h2>
+      <p class="lab__intro">
+        One send time in New York is seven different times across the country. Pick a campaign from this page, or set your
+        own time, to see which time zones can receive it and whether one account can be contacted at all.
+      </p>
+      <div class="lab__body">
+        <div class="lab__controls">
+          <div class="lab__field">
+            <label for="ccCampaign">Campaign</label>
+            <select id="ccCampaign"><option value="">My own time and channel</option></select>
+          </div>
+          <div class="lab__pair">
+            <div class="lab__field">
+              <label for="ccChannel">Channel</label>
+              <select id="ccChannel">
+                <option value="sms">Text (SMS)</option>
+                <option value="email">Email</option>
+                <option value="call">Phone call</option>
+                <option value="drop">Voice drop</option>
+                <option value="mail">Letter</option>
+              </select>
+            </div>
+            <div class="lab__field">
+              <label for="ccTime">Send time (ET)</label>
+              <input type="time" id="ccTime" value="09:15">
+            </div>
+          </div>
+          <div class="lab__pair" id="ccCalls">
+            <div class="lab__field">
+              <label for="ccCount">Calls, past 7 days</label>
+              <input type="number" id="ccCount" min="0" max="50" value="3" inputmode="numeric">
+            </div>
+            <div class="lab__field">
+              <label for="ccSpoke">Last spoke</label>
+              <select id="ccSpoke">
+                <option value="">Over a week ago</option>
+                <option value="0">Today</option>
+                <option value="1">Yesterday</option>
+                <option value="2">2 days ago</option>
+                <option value="3">3 days ago</option>
+                <option value="4">4 days ago</option>
+                <option value="5">5 days ago</option>
+                <option value="6">6 days ago</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="lab__field">
+            <legend>On this account</legend>
+            <label class="lab__check"><input type="checkbox" id="ccConsent" checked> Consent to texts and recorded calls is on file</label>
+            <label class="lab__check"><input type="checkbox" id="ccOptout"> Asked us not to use this channel</label>
+            <label class="lab__check"><input type="checkbox" id="ccStop"> Asked in writing for contact to stop</label>
+            <label class="lab__check"><input type="checkbox" id="ccLawyer"> Represented by an attorney</label>
+          </fieldset>
+        </div>
+        <div class="lab__result">
+          <p class="lab__verdict" id="ccVerdict" role="status"></p>
+          <ul class="zones" id="ccZones" aria-label="Local time in each time zone"></ul>
+          <ul class="lab__list" id="ccChecks"></ul>
+        </div>
+      </div>
+      <p class="lab__note">
+        Federal baseline only; some states allow less. The FDCPA and Regulation F bind third-party collectors, and many
+        lenders hold their own teams to the same limits. A demonstration, not legal advice.
+      </p>
+    </section>
+    <script>document.getElementById('contactCheck').hidden = false;</script>
+
     <h2 class="section-title">Live <strong>Campaigns</strong></h2>
-    <div class="grid" style="grid-template-columns: 1fr;">
+    <div class="grid" style="grid-template-columns: minmax(0, 1fr);">
       <div>
         <div class="campaign-card" style="border-left-color: #27ae60;">
           <div class="campaign-card__header">
@@ -607,7 +693,7 @@
           <div class="campaign-card__metrics">
             <div class="campaign-metric">
               <div class="campaign-metric__value">1,486</div>
-              <div class="campaign-metric__label">Sent Today</div>
+              <div class="campaign-metric__label">Sent Yesterday</div>
             </div>
             <div class="campaign-metric">
               <div class="campaign-metric__value">76.8%</div>
@@ -628,7 +714,7 @@
 
     <h2 class="section-title" style="margin-top: 40px;">Campaign <strong>Details</strong></h2>
     <section class="table-container">
-      <table class="table">
+      <table class="table" id="campaigns">
         <thead>
           <tr>
             <th>Campaign Name</th>
@@ -715,7 +801,7 @@
           <tr>
             <td><strong>Charge-Off Prevention</strong></td>
             <td>Voice Drop</td>
-            <td>486</td>
+            <td>381</td>
             <td>Today 2:00 PM</td>
             <td>92.4%</td>
             <td>--</td>
@@ -749,24 +835,24 @@
     <h2 class="section-title" style="margin-top: 40px;">Template <strong>Library</strong> & Channel Mix</h2>
     <section class="grid">
       <div class="card">
-        <div class="card-title">Most-Used Templates</div>
+        <div id="templates" class="card-title">Most-Used Templates</div>
         <div class="card-subtitle">By send volume</div>
         <ul class="list">
-          <li class="list-item">
-            <span>Payment Plan Enrollment Invite</span>
-            <span class="pill">1,486 sends</span>
-          </li>
           <li class="list-item">
             <span>Early Stage Payment Reminder</span>
             <span class="pill">2,842 sends</span>
           </li>
           <li class="list-item">
-            <span>Promise-to-Pay 48hr Reminder</span>
-            <span class="pill">1,204 sends</span>
-          </li>
-          <li class="list-item">
             <span>Self-Serve Portal Invitation</span>
             <span class="pill">1,924 sends</span>
+          </li>
+          <li class="list-item">
+            <span>Payment Plan Enrollment Invite</span>
+            <span class="pill">1,486 sends</span>
+          </li>
+          <li class="list-item">
+            <span>Promise-to-Pay 48hr Reminder</span>
+            <span class="pill">1,204 sends</span>
           </li>
           <li class="list-item">
             <span>Dispute Acknowledgment</span>
@@ -793,11 +879,11 @@
           </li>
           <li class="list-item">
             <span>Direct Mail</span>
-            <span class="badge warning">12.8%</span>
+            <span class="badge success">12.8%</span>
           </li>
           <li class="list-item">
             <span>Voice Drop</span>
-            <span class="badge warning">4.4%</span>
+            <span class="badge success">4.4%</span>
           </li>
         </ul>
       </div>
@@ -838,36 +924,28 @@
       new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          labels: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Today'],
           datasets: [{
             label: 'SMS',
-            data: [3200, 3400, 3600, 3800, 4100, 2800, 2400],
-            backgroundColor: 'rgba(39,174,96,0.8)',
-            borderColor: '#27ae60',
-            borderWidth: 2
+            data: [2800, 2400, 3200, 3400, 3600, 3800, 4165],
+            backgroundColor: '#3f4bd8'
           }, {
             label: 'Email',
-            data: [2400, 2600, 2800, 2900, 3100, 2200, 1800],
-            backgroundColor: 'rgba(27,186,225,0.8)',
-            borderColor: '#1bbae1',
-            borderWidth: 2
+            data: [2200, 1800, 2400, 2600, 2800, 2900, 2990],
+            backgroundColor: '#8f97ee'
           }, {
             label: 'Direct Mail',
-            data: [800, 900, 1000, 1100, 1200, 600, 400],
-            backgroundColor: 'rgba(155,89,182,0.8)',
-            borderColor: '#9b59b6',
-            borderWidth: 2
+            data: [600, 400, 800, 900, 1000, 1100, 1106],
+            backgroundColor: '#c98a45'
           }, {
             label: 'Voice',
-            data: [300, 350, 400, 420, 450, 280, 200],
-            backgroundColor: 'rgba(230,126,34,0.8)',
-            borderColor: '#e67e22',
-            borderWidth: 2
+            data: [280, 200, 300, 350, 400, 420, 381],
+            backgroundColor: '#8a8780'
           }]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: true,
+          maintainAspectRatio: false,
           plugins: {
             legend: { 
               display: true, 
@@ -880,9 +958,11 @@
           },
           scales: {
             x: {
-              stacked: false
+              stacked: true,
+              grid: { display: false }
             },
             y: { 
+              stacked: true,
               beginAtZero: true,
               ticks: {
                 callback: function(value) {
@@ -894,6 +974,120 @@
         }
       });
     }
+  </script>
+<script>
+  (function () {
+    var ZONES = [
+      ['Eastern', 'America/New_York'], ['Central', 'America/Chicago'], ['Mountain', 'America/Denver'],
+      ['Arizona', 'America/Phoenix'], ['Pacific', 'America/Los_Angeles'], ['Alaska', 'America/Anchorage'], ['Hawaii', 'Pacific/Honolulu']
+    ];
+    var OPENS = 8 * 60, CLOSES = 21 * 60; // 8 AM to 9 PM where the consumer is
+    var CHANNELS = { 'SMS': 'sms', 'Email': 'email', 'Direct Mail': 'mail', 'Voice Drop': 'drop' };
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    // Minutes since midnight in a zone, at the moment this page is open
+    function minutesIn(zone, when) {
+      var part = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', hour: 'numeric', minute: 'numeric' })
+        .formatToParts(when).forEach(function (p) { part[p.type] = +p.value; });
+      return part.hour * 60 + part.minute;
+    }
+
+    // How far each zone runs behind Eastern today; Arizona and Hawaii change with the season
+    var noon = new Date(new Date().setHours(12, 0, 0, 0));
+    var eastern = minutesIn(ZONES[0][1], noon);
+    var behind = ZONES.map(function (z) { return (eastern - minutesIn(z[1], noon) + 1440) % 1440; });
+
+    function clock(min) {
+      min = (min + 1440) % 1440;
+      var h = Math.floor(min / 60);
+      return (h % 12 || 12) + ':' + ('0' + min % 60).slice(-2) + (h < 12 ? ' AM' : ' PM');
+    }
+
+    // Campaigns come from the table further down this page
+    Array.prototype.forEach.call(document.querySelectorAll('#campaigns tbody tr'), function (row) {
+      var t = row.cells[3].textContent.match(/(\d+):(\d\d) (AM|PM)/);
+      if (!t) return;
+      var channel = CHANNELS[row.cells[1].textContent.split(' + ')[0].trim()];
+      var option = new Option(row.cells[0].textContent.trim() + ' · ' + t[0]);
+      option.value = ('0' + (t[1] % 12 + (t[3] === 'PM' ? 12 : 0))).slice(-2) + ':' + t[2] + '|' + channel;
+      $('ccCampaign').add(option);
+    });
+
+    function render() {
+      var channel = $('ccChannel').value;
+      var hm = $('ccTime').value.split(':');
+      var time = hm.length > 1 ? hm[0] * 60 + +hm[1] : null;
+      var call = channel === 'call' || channel === 'drop';
+      var checks = [];
+      var add = function (state, text) { checks.push([state, text]); };
+      $('ccCalls').hidden = !call;
+      $('ccCalls').style.display = call ? '' : 'none';
+
+      // One account
+      if ($('ccStop').checked) add('bad', 'A written request to stop ends contact, apart from a notice that confirms it or names a specific legal step. FDCPA §805(c)');
+      if ($('ccLawyer').checked) add('bad', 'Write to the attorney, not the consumer. FDCPA §805(a)(2)');
+      if ($('ccOptout').checked) add('bad', 'The consumer asked not to be reached this way. Use another channel. Reg F §1006.14(h)');
+      if (call) {
+        var count = Math.max(0, Math.floor(+$('ccCount').value || 0));
+        if (count >= 7) add('bad', 'This would be call ' + (count + 1) + ' in seven days. More than seven about one debt is presumed to be harassment. Reg F §1006.14(b)(2)');
+        else add('good', 'This would be call ' + (count + 1) + ' of the 7 allowed in seven days for this debt. Reg F §1006.14(b)(2)');
+        if ($('ccSpoke').value !== '') {
+          var wait = 7 - $('ccSpoke').value;
+          add('bad', 'After a phone conversation, wait seven days, counting the day you spoke. ' + wait + (wait === 1 ? ' day' : ' days') + ' to go. Reg F §1006.14(b)(2)');
+        }
+      }
+      if (channel === 'drop' && !$('ccConsent').checked) add('bad', 'A voice drop is a recorded call. To a cell phone it needs prior consent. TCPA, 47 CFR §64.1200(a)(1)');
+      if (channel === 'sms' && !$('ccConsent').checked) add('watch', 'A text sent with an autodialer needs prior consent. Most lenders ask for it before any text. TCPA, 47 CFR §64.1200(a)(1)');
+      if (channel === 'sms' || channel === 'email') add('good', 'The message must say how to opt out. Texts and emails are not counted as calls. Reg F §1006.6(e)');
+      var blocked = checks.some(function (c) { return c[0] === 'bad'; });
+
+      // Every zone
+      var open = 0;
+      $('ccZones').hidden = channel === 'mail' || time === null;
+      $('ccZones').style.display = $('ccZones').hidden ? 'none' : '';
+      if (time !== null) $('ccZones').innerHTML = ZONES.map(function (z, i) {
+        var local = (time - behind[i] + 1440) % 1440;
+        var ok = local >= OPENS && local <= CLOSES;
+        if (ok) open++;
+        return '<li' + (ok ? '' : ' class="is-held"') + '><span>' + z[0] + '</span><span class="zones__time">' + clock(local) +
+          '</span><span class="zones__track" aria-hidden="true"><i style="left:' + (local / 14.4).toFixed(1) + '%"></i></span>' +
+          '<span class="zones__say">' + (ok ? 'OK to send' : 'Hold until ' + clock(OPENS + behind[i]).replace(':00', '') + ' ET') + '</span></li>';
+      }).join('');
+      if (channel === 'mail') add('good', 'A letter has no send window. It still cannot show on the envelope that it is about a debt. Reg F §1006.22(f)(2)');
+      else if (time !== null) checks.unshift([open === ZONES.length ? 'good' : 'watch',
+        (channel === 'call' ? 'Calls' : 'Messages') + ' belong between 8 AM and 9 PM where the consumer is' +
+        (channel === 'call' || channel === 'drop' ? '' : ', going by when you send, not when they read it') + '. FDCPA §805(a)(1), Reg F §1006.6(b)(1)']);
+
+      var bad = 'is-bad', say;
+      if (blocked) say = 'Do not contact this account' + (channel === 'mail' ? '.' : ' with this send.');
+      else if (channel === 'mail') { say = 'Clear to mail.'; bad = 'is-good'; }
+      else if (time === null) { say = 'Enter a send time.'; bad = 'is-watch'; }
+      else if (open === ZONES.length) { say = 'Clear to send in every time zone.'; bad = 'is-good'; }
+      else if (!open) say = 'Hold: it is outside 8 AM to 9 PM in every time zone.';
+      else { say = 'Send to ' + open + ' of ' + ZONES.length + ' time zones now. Hold the rest.'; bad = 'is-watch'; }
+      $('ccVerdict').textContent = say;
+      $('ccVerdict').className = 'lab__verdict ' + bad;
+      $('ccChecks').innerHTML = checks.map(function (c) {
+        return '<li class="is-' + c[0] + '"><b>' + { good: 'OK', watch: 'Check', bad: 'Stop' }[c[0]] + '</b><span>' + c[1] + '</span></li>';
+      }).join('');
+    }
+
+    $('ccCampaign').addEventListener('change', function () {
+      var v = this.value.split('|');
+      if (v.length < 2) return;
+      $('ccTime').value = v[0];
+      $('ccChannel').value = v[1];
+      render();
+    });
+    ['ccTime', 'ccChannel'].forEach(function (id) {
+      $(id).addEventListener('input', function () { $('ccCampaign').selectedIndex = 0; });
+    });
+    $('contactCheck').addEventListener('input', render);
+    $('ccCampaign').selectedIndex = 1;
+    render();
+  })();
   </script>
 <script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>

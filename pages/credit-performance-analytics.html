@@ -52,7 +52,7 @@
     <div class="header__title">Performance Analytics</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="credit-underwriting.html">Tool Hub</a>
-      <a class="btn btn-primary" href="credit-underwriting-new-application.html">Create Report</a>
+      <a class="btn btn-primary" href="credit-underwriting-new-application.html">New Application</a>
     </div>
   </header>
 
@@ -73,18 +73,18 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Approval Rate</div>
-        <div class="kpi-value">76%</div>
-        <div class="kpi-meta"><i class="fas fa-arrow-up"></i> +2.1% MTD</div>
+        <div class="kpi-value">73%</div>
+        <div class="kpi-meta"><i class="fas fa-arrow-up"></i> +2.3% vs last week</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Loss Rate</div>
-        <div class="kpi-value">1.8%</div>
+        <div class="kpi-value">1.2%</div>
         <div class="kpi-meta"><i class="fas fa-chart-line"></i> Stable</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Vintage 90+</div>
-        <div class="kpi-value">2.4%</div>
-        <div class="kpi-meta"><i class="fas fa-calendar"></i> Q4 cohort</div>
+        <div class="kpi-value">2.2%</div>
+        <div class="kpi-meta"><i class="fas fa-calendar"></i> 12 months on book</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">CL Utilization</div>
@@ -96,6 +96,7 @@
     <section class="grid">
       <div class="card">
         <div class="card-title">Top Dashboards</div>
+        <p class="card-subtitle">How often they refresh</p>
         <ul class="list">
           <li class="list-item">
             <span>Approval funnel</span>
@@ -163,7 +164,7 @@
 
     <section class="card" style="margin-top: 24px;">
       <div class="card-title">Portfolio Summary</div>
-      <table class="table">
+      <table class="table" id="tiers">
         <thead>
           <tr>
             <th>Tier</th>
@@ -175,32 +176,32 @@
         </thead>
         <tbody>
           <tr>
-            <td>Prime</td>
-            <td>4,120</td>
-            <td>88%</td>
-            <td>0.9%</td>
+            <td>Prime (720+)</td>
+            <td>4,234</td>
+            <td>93%</td>
+            <td>1.2%</td>
             <td><span class="badge success">Strong</span></td>
           </tr>
           <tr>
             <td>Near Prime</td>
-            <td>3,210</td>
-            <td>72%</td>
-            <td>2.1%</td>
+            <td>3,876</td>
+            <td>78%</td>
+            <td>3.2%</td>
             <td><span class="badge warning">Watch</span></td>
           </tr>
           <tr>
-            <td>Sub Prime</td>
+            <td>Subprime</td>
             <td>1,487</td>
-            <td>48%</td>
-            <td>4.4%</td>
+            <td>17%</td>
+            <td>5.8%</td>
             <td><span class="badge warning">Elevated</span></td>
           </tr>
           <tr>
-            <td>Thin File</td>
-            <td>1,024</td>
-            <td>63%</td>
-            <td>1.6%</td>
-            <td><span class="badge success">Stable</span></td>
+            <td>Deep Subprime</td>
+            <td>405</td>
+            <td>7%</td>
+            <td>12.4%</td>
+            <td><span class="badge danger">High Risk</span></td>
           </tr>
         </tbody>
       </table>

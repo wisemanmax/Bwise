@@ -34,6 +34,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<style>
+.plan-table { max-height: 320px; margin-bottom: 20px; overflow-y: auto; border: 1px solid var(--s-line); border-radius: 10px; }
+html[data-suite] .plan-table .table { display: table; }
+html[data-suite] .plan-table .table :is(th, td) { padding: 9px 14px; }
+.plan-table th { position: sticky; top: 0; }
+.plan-table td:nth-child(n+3) { font-family: var(--s-mono); font-size: 13px; }
+@media (max-width: 480px) {
+  html[data-suite] .plan-table .table { white-space: normal; }
+  html[data-suite] .plan-table .table :is(th, td) { padding: 9px 6px; }
+  .plan-table td:nth-child(n+2) { font-size: 12.5px; }
+  .plan-table .weekday { display: none; }
+}
+</style>
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -52,7 +65,7 @@
     <div class="header__title">Payment Processing</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="collections-toolkit.html">Tool Hub</a>
-      <a class="btn btn-primary" href="collections-toolkit-new-case.html">Post Payment</a>
+      <a class="btn btn-primary" href="#plan">Build a Plan</a>
     </div>
   </header>
 
@@ -64,7 +77,7 @@
         visibility across channels, plans, and regulatory disclosures.
       </p>
       <div class="hero__meta">
-        <div class="hero__meta-item"><i class="fas fa-dollar-sign"></i> Collected today: $318.4K</div>
+        <div class="hero__meta-item"><i class="fas fa-dollar-sign"></i> Collected today: $72.9K</div>
         <div class="hero__meta-item"><i class="fas fa-file-contract"></i> Active payment plans: 482</div>
         <div class="hero__meta-item"><i class="fas fa-shield-alt"></i> Compliance confirmations: 99.2%</div>
         <div class="hero__meta-item"><i class="fas fa-clock"></i> Next settlement batch: 2:00 PM ET</div>
@@ -105,10 +118,81 @@
       </div>
     </section>
 
+    <section class="card lab" id="plan" data-fixed-date aria-labelledby="planTitle" hidden>
+      <h2 class="card-title" id="planTitle">Build a payment plan</h2>
+      <p class="lab__intro">
+        Work out a schedule the way it would be read back to a customer: exact dates, amounts that add up to the cent,
+        and what has to be in place before the first draft.
+      </p>
+      <div class="lab__body">
+        <div class="lab__controls">
+          <div class="lab__pair">
+            <div class="lab__field">
+              <label for="ppBalance">Balance owed ($)</label>
+              <input type="number" id="ppBalance" min="50" max="100000" step="0.01" value="1860" inputmode="decimal">
+            </div>
+            <div class="lab__field">
+              <label for="ppOff">Settle for</label>
+              <select id="ppOff">
+                <option value="0">Full balance</option>
+                <option value="10">10% off</option>
+                <option value="20">20% off</option>
+                <option value="30">30% off</option>
+                <option value="40">40% off</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab__field">
+            <label for="ppCount">Payments <output id="ppCountOut" for="ppCount">6</output></label>
+            <input type="range" id="ppCount" min="2" max="12" value="6">
+          </div>
+          <div class="lab__pair">
+            <div class="lab__field">
+              <label for="ppEvery">How often</label>
+              <select id="ppEvery">
+                <option value="month">Monthly</option>
+                <option value="14">Every two weeks</option>
+                <option value="7">Weekly</option>
+              </select>
+            </div>
+            <div class="lab__field">
+              <label for="ppMethod">Paid by</label>
+              <select id="ppMethod">
+                <option value="ach">Bank debit (ACH)</option>
+                <option value="card">Debit card</option>
+                <option value="self">Customer sends it</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab__field">
+            <label for="ppStart">First payment</label>
+            <input type="date" id="ppStart">
+          </div>
+        </div>
+        <div class="lab__result">
+          <p class="lab__verdict" id="ppVerdict" role="status"></p>
+          <dl class="lab__facts" id="ppFacts"></dl>
+          <div class="plan-table" tabindex="0" role="region" aria-label="Payment schedule">
+            <table class="table" data-static>
+              <thead><tr><th>Payment</th><th>Date</th><th>Amount</th><th>Left after</th></tr></thead>
+              <tbody id="ppRows"></tbody>
+            </table>
+          </div>
+          <ul class="lab__list" id="ppChecks"></ul>
+        </div>
+      </div>
+      <p class="lab__note">
+        No interest or fees are added. The on-time estimate is this page's 86.1% on-time rate times the number of
+        payments. A demonstration, not legal or tax advice.
+      </p>
+    </section>
+    <script>document.getElementById('plan').hidden = false;</script>
+
     <h2 class="section-title">Operations & <strong>Controls</strong></h2>
     <section class="grid">
       <div class="card">
         <div class="card-title">Settlement Queue</div>
+        <p class="card-subtitle">Before cut-off</p>
         <ul class="list">
           <li class="list-item">
             <span>ACH Batch</span>
@@ -299,32 +383,32 @@
           <tr>
             <td>ACH-2403</td>
             <td>ACH</td>
-            <td>189</td>
-            <td>$92,140</td>
+            <td>171</td>
+            <td>$29,180</td>
             <td><span class="badge success">Balanced</span></td>
             <td>2:00 PM ET</td>
           </tr>
           <tr>
             <td>CRD-2403</td>
             <td>Card</td>
-            <td>141</td>
-            <td>$61,820</td>
+            <td>118</td>
+            <td>$21,520</td>
             <td><span class="badge warning">Reconciling</span></td>
             <td>3:15 PM ET</td>
           </tr>
           <tr>
             <td>PLN-2403</td>
             <td>Plans</td>
-            <td>82</td>
-            <td>$38,410</td>
+            <td>79</td>
+            <td>$12,400</td>
             <td><span class="badge success">Ready</span></td>
             <td>4:00 PM ET</td>
           </tr>
           <tr>
             <td>IVR-2403</td>
             <td>IVR</td>
-            <td>56</td>
-            <td>$12,090</td>
+            <td>44</td>
+            <td>$9,800</td>
             <td><span class="badge danger">Exception</span></td>
             <td>4:30 PM ET</td>
           </tr>
@@ -378,7 +462,7 @@
     </section>
     <section class="card" style="margin-top: 24px;">
       <div class="card-title">Enterprise Payment Ledger</div>
-      <p class="card-subtitle">Deep-dive ledgers, exception narratives, funding schedules, and multi-rail reconciliation across every payment event.</p>
+      <p class="lab__intro">Deep-dive ledgers, exception narratives, funding schedules, and multi-rail reconciliation across every payment event.</p>
       <table class="table">
         <thead>
           <tr>
@@ -403,7 +487,7 @@
             <td>$120.79</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2402</td>
@@ -414,7 +498,7 @@
             <td>$123.73</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2403</td>
@@ -425,7 +509,7 @@
             <td>$126.68</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2404</td>
@@ -436,7 +520,7 @@
             <td>$129.62</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2405</td>
@@ -447,7 +531,7 @@
             <td>$132.57</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2406</td>
@@ -458,7 +542,7 @@
             <td>$135.52</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2407</td>
@@ -469,7 +553,7 @@
             <td>$138.46</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2408</td>
@@ -480,7 +564,7 @@
             <td>$141.41</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2409</td>
@@ -491,7 +575,7 @@
             <td>$144.35</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2410</td>
@@ -502,7 +586,7 @@
             <td>$147.30</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2411</td>
@@ -513,7 +597,7 @@
             <td>$150.25</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2412</td>
@@ -524,7 +608,7 @@
             <td>$153.19</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2413</td>
@@ -535,7 +619,7 @@
             <td>$156.14</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2414</td>
@@ -546,7 +630,7 @@
             <td>$159.08</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2415</td>
@@ -557,7 +641,7 @@
             <td>$162.03</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2416</td>
@@ -568,7 +652,7 @@
             <td>$164.98</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2417</td>
@@ -579,7 +663,7 @@
             <td>$167.92</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 1</td>
           </tr>
           <tr>
             <td>LED-2418</td>
@@ -590,7 +674,7 @@
             <td>$170.87</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2419</td>
@@ -601,7 +685,7 @@
             <td>$173.81</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2420</td>
@@ -612,7 +696,7 @@
             <td>$176.76</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2421</td>
@@ -623,7 +707,7 @@
             <td>$179.71</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2422</td>
@@ -634,7 +718,7 @@
             <td>$182.65</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2423</td>
@@ -645,7 +729,7 @@
             <td>$185.60</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2424</td>
@@ -656,7 +740,7 @@
             <td>$188.54</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2425</td>
@@ -667,7 +751,7 @@
             <td>$191.49</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2426</td>
@@ -678,7 +762,7 @@
             <td>$194.44</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2427</td>
@@ -689,7 +773,7 @@
             <td>$197.38</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2428</td>
@@ -700,7 +784,7 @@
             <td>$200.33</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2429</td>
@@ -711,7 +795,7 @@
             <td>$203.27</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2430</td>
@@ -722,7 +806,7 @@
             <td>$206.22</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2431</td>
@@ -733,7 +817,7 @@
             <td>$209.17</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2432</td>
@@ -744,7 +828,7 @@
             <td>$212.11</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2433</td>
@@ -755,7 +839,7 @@
             <td>$215.06</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2434</td>
@@ -766,7 +850,7 @@
             <td>$218.00</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 2</td>
           </tr>
           <tr>
             <td>LED-2435</td>
@@ -777,7 +861,7 @@
             <td>$220.95</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2436</td>
@@ -788,7 +872,7 @@
             <td>$223.90</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2437</td>
@@ -799,7 +883,7 @@
             <td>$226.84</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2438</td>
@@ -810,7 +894,7 @@
             <td>$229.79</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2439</td>
@@ -821,7 +905,7 @@
             <td>$232.73</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2440</td>
@@ -832,7 +916,7 @@
             <td>$235.68</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2441</td>
@@ -843,7 +927,7 @@
             <td>$238.63</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2442</td>
@@ -854,7 +938,7 @@
             <td>$241.57</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2443</td>
@@ -865,7 +949,7 @@
             <td>$244.52</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2444</td>
@@ -876,7 +960,7 @@
             <td>$247.46</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2445</td>
@@ -887,7 +971,7 @@
             <td>$250.41</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2446</td>
@@ -898,7 +982,7 @@
             <td>$253.36</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2447</td>
@@ -909,7 +993,7 @@
             <td>$256.30</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2448</td>
@@ -920,7 +1004,7 @@
             <td>$259.25</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2449</td>
@@ -931,7 +1015,7 @@
             <td>$262.19</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2450</td>
@@ -942,7 +1026,7 @@
             <td>$265.14</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 3</td>
           </tr>
           <tr>
             <td>LED-2451</td>
@@ -953,7 +1037,7 @@
             <td>$268.09</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2452</td>
@@ -964,7 +1048,7 @@
             <td>$271.03</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2453</td>
@@ -975,7 +1059,7 @@
             <td>$273.98</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2454</td>
@@ -986,7 +1070,7 @@
             <td>$276.92</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2455</td>
@@ -997,7 +1081,7 @@
             <td>$279.87</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2456</td>
@@ -1008,7 +1092,7 @@
             <td>$282.82</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2457</td>
@@ -1019,7 +1103,7 @@
             <td>$285.76</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2458</td>
@@ -1030,7 +1114,7 @@
             <td>$288.71</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2459</td>
@@ -1041,7 +1125,7 @@
             <td>$291.65</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2460</td>
@@ -1052,7 +1136,7 @@
             <td>$294.60</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2461</td>
@@ -1063,7 +1147,7 @@
             <td>$297.55</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2462</td>
@@ -1074,7 +1158,7 @@
             <td>$300.49</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2463</td>
@@ -1085,7 +1169,7 @@
             <td>$303.44</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2464</td>
@@ -1096,7 +1180,7 @@
             <td>$306.38</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2465</td>
@@ -1107,7 +1191,7 @@
             <td>$309.33</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2466</td>
@@ -1118,7 +1202,7 @@
             <td>$312.28</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2467</td>
@@ -1129,7 +1213,7 @@
             <td>$315.22</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 4</td>
           </tr>
           <tr>
             <td>LED-2468</td>
@@ -1140,7 +1224,7 @@
             <td>$318.17</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2469</td>
@@ -1151,7 +1235,7 @@
             <td>$321.11</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2470</td>
@@ -1162,7 +1246,7 @@
             <td>$324.06</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2471</td>
@@ -1173,7 +1257,7 @@
             <td>$327.01</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2472</td>
@@ -1184,7 +1268,7 @@
             <td>$329.95</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2473</td>
@@ -1195,7 +1279,7 @@
             <td>$332.90</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2474</td>
@@ -1206,7 +1290,7 @@
             <td>$335.84</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2475</td>
@@ -1217,7 +1301,7 @@
             <td>$338.79</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2476</td>
@@ -1228,7 +1312,7 @@
             <td>$341.74</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2477</td>
@@ -1239,7 +1323,7 @@
             <td>$344.68</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2478</td>
@@ -1250,7 +1334,7 @@
             <td>$347.63</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2479</td>
@@ -1261,7 +1345,7 @@
             <td>$350.57</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2480</td>
@@ -1272,7 +1356,7 @@
             <td>$353.52</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2481</td>
@@ -1283,7 +1367,7 @@
             <td>$356.47</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2482</td>
@@ -1294,7 +1378,7 @@
             <td>$359.41</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2483</td>
@@ -1305,7 +1389,7 @@
             <td>$362.36</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2484</td>
@@ -1316,7 +1400,7 @@
             <td>$365.30</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 5</td>
           </tr>
           <tr>
             <td>LED-2485</td>
@@ -1327,7 +1411,7 @@
             <td>$368.25</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2486</td>
@@ -1338,7 +1422,7 @@
             <td>$371.20</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2487</td>
@@ -1349,7 +1433,7 @@
             <td>$374.14</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2488</td>
@@ -1360,7 +1444,7 @@
             <td>$377.09</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2489</td>
@@ -1371,7 +1455,7 @@
             <td>$380.03</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2490</td>
@@ -1382,7 +1466,7 @@
             <td>$382.98</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2491</td>
@@ -1393,7 +1477,7 @@
             <td>$385.93</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2492</td>
@@ -1404,7 +1488,7 @@
             <td>$388.87</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2493</td>
@@ -1415,7 +1499,7 @@
             <td>$391.82</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2494</td>
@@ -1426,7 +1510,7 @@
             <td>$394.76</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2495</td>
@@ -1437,7 +1521,7 @@
             <td>$397.71</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2496</td>
@@ -1448,7 +1532,7 @@
             <td>$400.66</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2497</td>
@@ -1459,7 +1543,7 @@
             <td>$403.60</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2498</td>
@@ -1470,7 +1554,7 @@
             <td>$406.55</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2499</td>
@@ -1481,7 +1565,7 @@
             <td>$409.49</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2500</td>
@@ -1492,7 +1576,7 @@
             <td>$412.44</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 8</td>
           </tr>
           <tr>
             <td>LED-2501</td>
@@ -1503,7 +1587,7 @@
             <td>$415.39</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2502</td>
@@ -1514,7 +1598,7 @@
             <td>$418.33</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2503</td>
@@ -1525,7 +1609,7 @@
             <td>$421.28</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2504</td>
@@ -1536,7 +1620,7 @@
             <td>$424.22</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2505</td>
@@ -1547,7 +1631,7 @@
             <td>$427.17</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2506</td>
@@ -1558,7 +1642,7 @@
             <td>$430.12</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2507</td>
@@ -1569,7 +1653,7 @@
             <td>$433.06</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2508</td>
@@ -1580,7 +1664,7 @@
             <td>$436.01</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2509</td>
@@ -1591,7 +1675,7 @@
             <td>$438.95</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2510</td>
@@ -1602,7 +1686,7 @@
             <td>$441.90</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2511</td>
@@ -1613,7 +1697,7 @@
             <td>$444.85</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2512</td>
@@ -1624,7 +1708,7 @@
             <td>$447.79</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2513</td>
@@ -1635,7 +1719,7 @@
             <td>$450.74</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2514</td>
@@ -1646,7 +1730,7 @@
             <td>$453.68</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2515</td>
@@ -1657,7 +1741,7 @@
             <td>$456.63</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2516</td>
@@ -1668,7 +1752,7 @@
             <td>$459.58</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2517</td>
@@ -1679,7 +1763,7 @@
             <td>$462.52</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 9</td>
           </tr>
           <tr>
             <td>LED-2518</td>
@@ -1690,7 +1774,7 @@
             <td>$465.47</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2519</td>
@@ -1701,7 +1785,7 @@
             <td>$468.41</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2520</td>
@@ -1712,7 +1796,7 @@
             <td>$471.36</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2521</td>
@@ -1723,7 +1807,7 @@
             <td>$474.31</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2522</td>
@@ -1734,7 +1818,7 @@
             <td>$477.25</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2523</td>
@@ -1745,7 +1829,7 @@
             <td>$480.20</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2524</td>
@@ -1756,7 +1840,7 @@
             <td>$483.14</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2525</td>
@@ -1767,7 +1851,7 @@
             <td>$486.09</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2526</td>
@@ -1789,7 +1873,7 @@
             <td>$491.98</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2528</td>
@@ -1800,7 +1884,7 @@
             <td>$494.93</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2529</td>
@@ -1811,7 +1895,7 @@
             <td>$497.87</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2530</td>
@@ -1822,7 +1906,7 @@
             <td>$500.82</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2531</td>
@@ -1833,7 +1917,7 @@
             <td>$503.77</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2532</td>
@@ -1844,7 +1928,7 @@
             <td>$506.71</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2533</td>
@@ -1855,7 +1939,7 @@
             <td>$509.66</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2534</td>
@@ -1866,7 +1950,7 @@
             <td>$512.60</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 10</td>
           </tr>
           <tr>
             <td>LED-2535</td>
@@ -1877,7 +1961,7 @@
             <td>$515.55</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2536</td>
@@ -1888,7 +1972,7 @@
             <td>$518.50</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2537</td>
@@ -1899,7 +1983,7 @@
             <td>$521.44</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2538</td>
@@ -1910,7 +1994,7 @@
             <td>$524.39</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2539</td>
@@ -1921,7 +2005,7 @@
             <td>$527.33</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2540</td>
@@ -1932,7 +2016,7 @@
             <td>$530.28</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2541</td>
@@ -1943,7 +2027,7 @@
             <td>$533.23</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2542</td>
@@ -1954,7 +2038,7 @@
             <td>$536.17</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2543</td>
@@ -1965,7 +2049,7 @@
             <td>$539.12</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2544</td>
@@ -1976,7 +2060,7 @@
             <td>$542.06</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2545</td>
@@ -1998,7 +2082,7 @@
             <td>$547.96</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2547</td>
@@ -2009,7 +2093,7 @@
             <td>$550.90</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2548</td>
@@ -2020,7 +2104,7 @@
             <td>$553.85</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2549</td>
@@ -2031,7 +2115,7 @@
             <td>$556.79</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2550</td>
@@ -2042,7 +2126,7 @@
             <td>$559.74</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 11</td>
           </tr>
           <tr>
             <td>LED-2551</td>
@@ -2053,7 +2137,7 @@
             <td>$562.69</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2552</td>
@@ -2064,7 +2148,7 @@
             <td>$565.63</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2553</td>
@@ -2075,7 +2159,7 @@
             <td>$568.58</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2554</td>
@@ -2086,7 +2170,7 @@
             <td>$571.52</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2555</td>
@@ -2097,7 +2181,7 @@
             <td>$574.47</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2556</td>
@@ -2108,7 +2192,7 @@
             <td>$577.42</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2557</td>
@@ -2119,7 +2203,7 @@
             <td>$580.36</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2558</td>
@@ -2130,7 +2214,7 @@
             <td>$583.31</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2559</td>
@@ -2141,7 +2225,7 @@
             <td>$586.25</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2560</td>
@@ -2152,7 +2236,7 @@
             <td>$589.20</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2561</td>
@@ -2163,7 +2247,7 @@
             <td>$592.15</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2562</td>
@@ -2174,7 +2258,7 @@
             <td>$595.09</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2563</td>
@@ -2185,7 +2269,7 @@
             <td>$598.04</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2564</td>
@@ -2207,7 +2291,7 @@
             <td>$603.93</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2566</td>
@@ -2218,7 +2302,7 @@
             <td>$606.88</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2567</td>
@@ -2229,7 +2313,7 @@
             <td>$609.82</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 12</td>
           </tr>
           <tr>
             <td>LED-2568</td>
@@ -2240,7 +2324,7 @@
             <td>$612.77</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2569</td>
@@ -2251,7 +2335,7 @@
             <td>$615.71</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2570</td>
@@ -2262,7 +2346,7 @@
             <td>$618.66</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2571</td>
@@ -2273,7 +2357,7 @@
             <td>$621.61</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2572</td>
@@ -2284,7 +2368,7 @@
             <td>$624.55</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2573</td>
@@ -2295,7 +2379,7 @@
             <td>$627.50</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2574</td>
@@ -2306,7 +2390,7 @@
             <td>$630.44</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2575</td>
@@ -2317,7 +2401,7 @@
             <td>$633.39</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2576</td>
@@ -2328,7 +2412,7 @@
             <td>$636.34</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2577</td>
@@ -2339,7 +2423,7 @@
             <td>$639.28</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2578</td>
@@ -2350,7 +2434,7 @@
             <td>$642.23</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2579</td>
@@ -2361,7 +2445,7 @@
             <td>$645.17</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2580</td>
@@ -2372,7 +2456,7 @@
             <td>$648.12</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2581</td>
@@ -2383,7 +2467,7 @@
             <td>$651.07</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2582</td>
@@ -2394,7 +2478,7 @@
             <td>$654.01</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2583</td>
@@ -2405,7 +2489,7 @@
             <td>$656.96</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2584</td>
@@ -2416,7 +2500,7 @@
             <td>$659.90</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 15</td>
           </tr>
           <tr>
             <td>LED-2585</td>
@@ -2427,7 +2511,7 @@
             <td>$662.85</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2586</td>
@@ -2449,7 +2533,7 @@
             <td>$668.74</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2588</td>
@@ -2460,7 +2544,7 @@
             <td>$671.69</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 18</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2589</td>
@@ -2471,7 +2555,7 @@
             <td>$674.63</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2590</td>
@@ -2482,7 +2566,7 @@
             <td>$677.58</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2591</td>
@@ -2493,7 +2577,7 @@
             <td>$680.53</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2592</td>
@@ -2504,7 +2588,7 @@
             <td>$683.47</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2593</td>
@@ -2515,7 +2599,7 @@
             <td>$686.42</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2594</td>
@@ -2526,7 +2610,7 @@
             <td>$689.36</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2595</td>
@@ -2537,7 +2621,7 @@
             <td>$692.31</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2596</td>
@@ -2548,7 +2632,7 @@
             <td>$695.26</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2597</td>
@@ -2559,7 +2643,7 @@
             <td>$698.20</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2598</td>
@@ -2570,7 +2654,7 @@
             <td>$701.15</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2599</td>
@@ -2581,7 +2665,7 @@
             <td>$704.09</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2600</td>
@@ -2592,7 +2676,7 @@
             <td>$707.04</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 16</td>
           </tr>
           <tr>
             <td>LED-2601</td>
@@ -2603,7 +2687,7 @@
             <td>$709.99</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2602</td>
@@ -2614,7 +2698,7 @@
             <td>$712.93</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2603</td>
@@ -2625,7 +2709,7 @@
             <td>$715.88</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2604</td>
@@ -2636,7 +2720,7 @@
             <td>$718.82</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2605</td>
@@ -2658,7 +2742,7 @@
             <td>$724.72</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2607</td>
@@ -2669,7 +2753,7 @@
             <td>$727.66</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 19</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2608</td>
@@ -2680,7 +2764,7 @@
             <td>$730.61</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2609</td>
@@ -2691,7 +2775,7 @@
             <td>$733.55</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2610</td>
@@ -2702,7 +2786,7 @@
             <td>$736.50</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2611</td>
@@ -2713,7 +2797,7 @@
             <td>$739.45</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2612</td>
@@ -2724,7 +2808,7 @@
             <td>$742.39</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2613</td>
@@ -2735,7 +2819,7 @@
             <td>$745.34</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2614</td>
@@ -2746,7 +2830,7 @@
             <td>$748.28</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2615</td>
@@ -2757,7 +2841,7 @@
             <td>$751.23</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 27</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2616</td>
@@ -2768,7 +2852,7 @@
             <td>$754.18</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 10</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2617</td>
@@ -2779,7 +2863,7 @@
             <td>$757.12</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 11</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td>LED-2618</td>
@@ -2790,7 +2874,7 @@
             <td>$760.07</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 12</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2619</td>
@@ -2801,7 +2885,7 @@
             <td>$763.01</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 13</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2620</td>
@@ -2812,7 +2896,7 @@
             <td>$765.96</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 14</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2621</td>
@@ -2823,7 +2907,7 @@
             <td>$768.91</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 15</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2622</td>
@@ -2834,7 +2918,7 @@
             <td>$771.85</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 16</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2623</td>
@@ -2845,7 +2929,7 @@
             <td>$774.80</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 17</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2624</td>
@@ -2867,7 +2951,7 @@
             <td>$780.69</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 19</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2626</td>
@@ -2878,7 +2962,7 @@
             <td>$783.64</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 20</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2627</td>
@@ -2889,7 +2973,7 @@
             <td>$786.58</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 21</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2628</td>
@@ -2900,7 +2984,7 @@
             <td>$789.53</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 22</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2629</td>
@@ -2911,7 +2995,7 @@
             <td>$792.47</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 23</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2630</td>
@@ -2922,7 +3006,7 @@
             <td>$795.42</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 24</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2631</td>
@@ -2933,7 +3017,7 @@
             <td>$798.37</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 25</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2632</td>
@@ -2944,7 +3028,7 @@
             <td>$801.31</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 26</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2633</td>
@@ -2955,7 +3039,7 @@
             <td>$804.26</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 27</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2634</td>
@@ -2966,7 +3050,7 @@
             <td>$807.20</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 10</td>
+            <td>Dec 18</td>
           </tr>
           <tr>
             <td>LED-2635</td>
@@ -2977,7 +3061,7 @@
             <td>$810.15</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 11</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2636</td>
@@ -2988,7 +3072,7 @@
             <td>$813.10</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 12</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2637</td>
@@ -2999,7 +3083,7 @@
             <td>$816.04</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 13</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2638</td>
@@ -3010,7 +3094,7 @@
             <td>$818.99</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 14</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2639</td>
@@ -3021,7 +3105,7 @@
             <td>$821.93</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 15</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2640</td>
@@ -3032,7 +3116,7 @@
             <td>$824.88</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 16</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2641</td>
@@ -3043,7 +3127,7 @@
             <td>$827.83</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 17</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2642</td>
@@ -3054,7 +3138,7 @@
             <td>$830.77</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 18</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2643</td>
@@ -3076,7 +3160,7 @@
             <td>$836.66</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 20</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2645</td>
@@ -3087,7 +3171,7 @@
             <td>$839.61</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 21</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2646</td>
@@ -3098,7 +3182,7 @@
             <td>$842.56</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 22</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2647</td>
@@ -3109,7 +3193,7 @@
             <td>$845.50</td>
             <td><span class="badge success">Reconciled</span></td>
             <td>Risk</td>
-            <td>Dec 23</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2648</td>
@@ -3120,7 +3204,7 @@
             <td>$848.45</td>
             <td><span class="badge success">Posted</span></td>
             <td>Ops East</td>
-            <td>Dec 24</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2649</td>
@@ -3131,7 +3215,7 @@
             <td>$851.39</td>
             <td><span class="badge warning">Pending</span></td>
             <td>Ops West</td>
-            <td>Dec 25</td>
+            <td>Dec 19</td>
           </tr>
           <tr>
             <td>LED-2650</td>
@@ -3142,13 +3226,105 @@
             <td>$854.34</td>
             <td><span class="badge danger">Exception</span></td>
             <td>Treasury</td>
-            <td>Dec 26</td>
+            <td>Dec 19</td>
           </tr>
         </tbody>
       </table>
     </section>
 
   </main>
+<script>
+(function () {
+  var ON_TIME = 0.861; // Plan Performance, above
+  var MINIMUM = 2500;  // smallest payment worth taking, in cents (sample policy)
+
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (cents) { return (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }); };
+  var iso = function (d) { return [d.getFullYear(), ('0' + (d.getMonth() + 1)).slice(-2), ('0' + d.getDate()).slice(-2)].join('-'); };
+  var day = function (d) {
+    return '<span class="weekday">' + d.toLocaleDateString('en-US', { weekday: 'short' }) + ', </span>' +
+      d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  // Federal Reserve holidays: ACH does not settle on them, or on weekends
+  function closed(d) {
+    var m = d.getMonth() + 1, n = d.getDate(), w = d.getDay(), week = Math.ceil(n / 7);
+    if (w % 6 === 0) return true;
+    var fixed = function (day) { return ['1/1', '6/19', '7/4', '11/11', '12/25'].indexOf(m + '/' + day) !== -1; };
+    if (fixed(n) || (w === 1 && fixed(n - 1))) return true; // a Sunday holiday is kept on Monday
+    if (w === 1) return (week === 3 && (m === 1 || m === 2)) || (m === 5 && n > 24) || (m === 9 && week === 1) || (m === 10 && week === 2);
+    return w === 4 && m === 11 && week === 4;
+  }
+
+  // The 31st becomes the last day of a shorter month, and goes back to the 31st after it
+  function dateOf(start, i, every) {
+    if (every !== 'month') return new Date(start.getFullYear(), start.getMonth(), start.getDate() + i * every);
+    var last = new Date(start.getFullYear(), start.getMonth() + i + 1, 0);
+    return new Date(last.getFullYear(), last.getMonth(), Math.min(start.getDate(), last.getDate()));
+  }
+
+  function render() {
+    var n = +$('ppCount').value;
+    $('ppCountOut').value = n;
+    var balance = Math.round(+$('ppBalance').value * 100);
+    var ymd = $('ppStart').value.split('-');
+    var valid = balance >= 5000 && balance <= 1e7 && ymd.length === 3;
+    $('ppFacts').hidden = $('ppRows').parentNode.parentNode.hidden = $('ppChecks').hidden = !valid;
+    if (!valid) {
+      $('ppVerdict').textContent = ymd.length === 3 ? 'Enter a balance from $50 to $100,000.' : 'Pick a date for the first payment.';
+      $('ppVerdict').className = 'lab__verdict is-watch';
+      return;
+    }
+
+    // Whole cents throughout; the last payment takes the remainder
+    var total = Math.round(balance * (100 - $('ppOff').value) / 100);
+    var forgiven = balance - total;
+    var each = Math.floor(total / n);
+    var final = total - each * (n - 1);
+    var start = new Date(+ymd[0], ymd[1] - 1, +ymd[2]);
+    var dates = [];
+    for (var i = 0; i < n; i++) dates.push(dateOf(start, i, $('ppEvery').value));
+
+    var left = total;
+    $('ppRows').innerHTML = dates.map(function (d, i) {
+      var pay = i === n - 1 ? final : each;
+      left -= pay;
+      return '<tr><td>' + (i + 1) + '</td><td>' + day(d) + '</td><td>' + money(pay) + '</td><td>' + money(left) + '</td></tr>';
+    }).join('');
+
+    var end = dates[n - 1].toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    var small = each < MINIMUM;
+    $('ppVerdict').textContent = (final === each ? n + ' payments of ' + money(each) : (n - 1) + (n === 2 ? ' payment of ' : ' payments of ') + money(each) + ', then ' + money(final)) + '. Paid off ' + end + '.';
+    $('ppVerdict').className = 'lab__verdict ' + (small ? 'is-watch' : 'is-good');
+
+    var fact = function (label, value, small) { return '<div><dt>' + label + '</dt><dd>' + value + '<small>' + small + '</small></dd></div>'; };
+    $('ppFacts').innerHTML = fact('Total to pay', money(total), forgiven ? money(forgiven) + ' forgiven' : 'the full balance') +
+      fact('Likely on time', (n * ON_TIME).toFixed(1) + ' of ' + n, 'at 86.1% per payment');
+
+    var checks = [];
+    var auto = $('ppMethod').value !== 'self';
+    var shut = dates.filter(closed).length;
+    if (small) checks.push(['watch', 'Each payment is under the sample $25 minimum. Use fewer payments.']);
+    if (auto) checks.push(['watch', 'Repeat debits need the customer\'s signed or similarly confirmed authorization, with a copy given to them. Regulation E §1005.10(b)']);
+    if ($('ppMethod').value === 'ach') {
+      if (shut) checks.push(['watch', shut + (shut === 1 ? ' date falls' : ' dates fall') + ' on a weekend or bank holiday. ACH settles the next business day, so tell the customer.']);
+      checks.push(['good', 'If a debit comes back for insufficient funds, Nacha rules allow two more tries at the same amount.']);
+    }
+    if ($('ppMethod').value === 'card') checks.push(['watch', 'No card convenience fee unless the loan agreement expressly allows it or the law permits it. Reg F §1006.22(b)']);
+    if (forgiven >= 60000) checks.push(['watch', 'Forgiving $600 or more may mean filing Form 1099-C, and the customer may owe tax on it.']);
+    checks.push(['good', 'The payments add up to ' + money(total) + ' exactly.']);
+    $('ppChecks').innerHTML = checks.map(function (c) {
+      return '<li class="is-' + c[0] + '"><b>' + { good: 'OK', watch: 'Check' }[c[0]] + '</b><span>' + c[1] + '</span></li>';
+    }).join('');
+  }
+
+  var today = new Date();
+  $('ppStart').value = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7));
+  $('ppStart').min = iso(today);
+  $('plan').addEventListener('input', render);
+  render();
+})();
+</script>
 <script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>

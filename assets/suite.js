@@ -47,13 +47,21 @@
   // --------------------------------------------------------------------------
   // Tables
   // --------------------------------------------------------------------------
-  var RANK = { critical: 4, high: 3, medium: 2, moderate: 2, low: 1 };
+  var RANK = { critical: 4, high: 3, medium: 2, moderate: 2, standard: 1, low: 1 };
+  var AGO = { min: 1, hour: 60, day: 1440 };
 
-  // "$1,824,600" → 1824600, "3m 52s" → 232, "High" → 3; anything else is text
+  // "$1,824,600" → 1824600, "3m 52s" → 232, "High" → 3, "2 days ago" → a moment
+  // two days back; anything else is text
   function sortKey(value) {
     var v = value.trim();
     var rank = RANK[v.toLowerCase()];
     if (rank) return rank;
+    // A- sits between A and B+
+    if (/^[A-F][+-]?$/.test(v)) return v.charCodeAt(0) * 3 + ({ '+': -1, '-': 1 }[v.charAt(1)] || 0);
+    var ago = v.match(/^(\d+) (min|hour|day)s? ago$/);
+    if (ago) return Date.now() - ago[1] * AGO[ago[2]] * 6e4;
+    var clocked = v.match(/^(Today|Yesterday|[A-Z][a-z]{2} \d{1,2},?)(?: (\d{1,2}):(\d\d)(?: (AM|PM))?)?$/);
+    if (clocked) return moment(clocked);
     var time = v.match(/^(?:(\d+)h\s*)?(\d+)m(?:\s*(\d+)s)?$/);
     if (time) return (+time[1] || 0) * 3600 + +time[2] * 60 + (+time[3] || 0);
     var num = v.match(/^[-+]?\$?([\d,]*\.?\d+)\s*([KMB])?\b(?![-\/:])/i);
@@ -63,6 +71,14 @@
     }
     var date = /^(\d{1,2} )?[A-Z][a-z]{2}( \d{1,2})?(,? \d{4})?$/.test(v) && (/\d{4}/.test(v) ? Date.parse(v) : nearestDate(v));
     return date || v.toLowerCase();
+  }
+
+  // "Today 9:15 AM", "Yesterday", "Dec 23 9:00 AM"
+  function moment(m) {
+    var today = new Date().setHours(0, 0, 0, 0);
+    var day = m[1] === 'Today' ? today : m[1] === 'Yesterday' ? today - 864e5 : nearestDate(m[1].replace(',', ''));
+    var hour = m[4] ? m[2] % 12 + (m[4] === 'PM' ? 12 : 0) : +m[2] || 0;
+    return day + (hour * 60 + (+m[3] || 0)) * 6e4;
   }
 
   // "Jan 3" beside "Dec 30": without a year, the closest one to today is meant
