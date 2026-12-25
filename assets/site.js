@@ -21,7 +21,6 @@
     'index.html#contact|Contact|Portfolio|email hire linkedin',
     'assets/byheir-wise-resume.pdf|Resume (PDF)|Portfolio|cv download',
     'pages/for-hiring-managers.html|For hiring managers|Portfolio|resume evidence proof impact numbers',
-    'pages/lendkey-90-day-plan.html|LendKey 90-day plan|Portfolio|sigma databricks migration roadmap',
 
     'pages/case-study.html|Operations Command Center|Case studies|kpi alerts workflow',
     'pages/cowork.html|Cowork|Case studies|autonomous agents pipeline orchestration',

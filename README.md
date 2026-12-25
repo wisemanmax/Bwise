@@ -21,7 +21,7 @@ Hands-on AI engineer who builds the workflows himself, from requirements to prod
 
 <br>
 
-This is the source for my portfolio. Every interface in it — 76 pages across case studies, live demos, and five domain suites — was designed and coded by me. Static HTML, CSS, and vanilla JavaScript on GitHub Pages. No framework, no build step.
+This is the source for my portfolio. Every interface in it — 75 pages across case studies, live demos, and five domain suites — was designed and coded by me. Static HTML, CSS, and vanilla JavaScript on GitHub Pages. No framework, no build step.
 
 > **Reviewing for a role?** Start with [`pages/for-hiring-managers.html`](https://www.byheir.com/pages/for-hiring-managers.html). Every resume bullet is mapped to the page or live site that proves it, plus impact numbers with methodology.
 
@@ -126,7 +126,7 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 ```
 .
 ├── index.html              # Homepage — hero, work gallery, projects, approach, experience, skills, contact
-├── pages/                  # 75 sub-pages: case studies, live demos, domain suites
+├── pages/                  # 74 sub-pages: case studies, live demos, domain suites
 ├── assets/
 │   ├── home.css            # Homepage design system (tokens, both themes, components)
 │   ├── home.js             # Homepage interactions (theme, filters, reveals) — progressive enhancement
@@ -165,7 +165,7 @@ Where to look when you want proof of a specific claim.
 ### Case studies (decisions + tradeoffs, not just screenshots)
 | Project | What it shows | File |
 |---|---|---|
-| Cowork (autonomous software pipeline) | 16 specialized agents · 5 parallel lanes · auto-gate · self-healing · live dashboard | `pages/cowork.html` |
+| Cowork (autonomous software pipeline) | 16 specialized agents · 5 parallel lanes · auto-gate · self-healing · control dashboard · currently offline | `pages/cowork.html` |
 | Operations Command Center | Cross-functional ops platform — KPI design, alert/workflow architecture | `pages/case-study.html` |
 | The Builder | Chat-to-deploy app builder — 14-step pipeline, second-model audit, scoped fix passes, approval gate, build records | `pages/the-builder.html` · [source](https://github.com/wisemanmax/Builder) |
 | SQL Playground · Lending KPIs | In-browser SQLite (WASM), Snowflake-shaped lending schema, 21 challenges | `pages/sql-playground-case-study.html` |
@@ -192,7 +192,6 @@ Where to look when you want proof of a specific claim.
 ### External projects (live in production, separate repos)
 | Project | Stack | Live | Evidence in this repo |
 |---|---|---|---|
-| Cowork Dashboard | Node.js, Express, vanilla JS, Tailwind, Cloudflare Tunnel, launchd | [automation.byheir.com](https://automation.byheir.com) | `pages/cowork.html` |
 | IronLog | React 18, Vite, Supabase, Vercel, Cloudflare R2, PWA | [ironlog.space](https://ironlog.space) | `pages/ironlog.html` |
 | PartnerPulse | React 18, Vite, Recharts, Cloudflare Workers, Claude Sonnet | [partnerpulse.byheir.com](https://partnerpulse.byheir.com) | — |
 
@@ -216,7 +215,7 @@ Where to look when you want proof of a specific claim.
 
 | Resume claim | Where to verify |
 |---|---|
-| 24/7 pipeline of 16 LLM agents across 5 lanes; 3-reviewer unanimous gate, daily cap, emergency stop | `pages/cowork.html` · [automation.byheir.com](https://automation.byheir.com) |
+| 24/7 pipeline of 16 LLM agents across 5 lanes; 3-reviewer unanimous gate, daily cap, emergency stop | `pages/cowork.html` · [source](https://github.com/wisemanmax/echobound) (currently offline) |
 | 0% of auto-approved changes reverted; productive capacity 9.2% → 30%+ after 8 fixes | `pages/cowork.html` (methodology and what is not claimed) |
 | LoanOps Agent Control Plane — guardrails, policy citations, human approval, tamper-evident audit | `pages/loanops-control-plane.html` |
 | Simplicity — production AI product shipped solo | [wiseforge.dev](https://www.wiseforge.dev) |

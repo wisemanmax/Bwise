@@ -13,7 +13,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const errors = [];
 
 const pages = fs.readdirSync(path.join(root, 'pages')).filter((f) => f.endsWith('.html')).map((f) => 'pages/' + f);
-const all = ['index.html', '404.html', 'GBD.html', ...pages];
+const all = ['index.html', '404.html', ...pages];
 const siteJs = read('assets/site.js');
 const sitemap = read('sitemap.xml');
 

@@ -1271,9 +1271,9 @@ class SiteTour {
           detailHref: '/pages/collections-toolkit.html', detailLabel: "Open Collections Toolkit" },
         { page: '/', id: 'projects-cowork',
           title: "Cowork — autonomous multi-agent pipeline",
-          body: "A 24/7 pipeline of 16 role-specialized LLM agents across 5 parallel lanes, on Claude Code and the OpenAI API.",
+          body: "A pipeline of 16 role-specialized LLM agents across 5 parallel lanes, built to run 24/7 on Claude Code and the OpenAI API.",
           details: [
-            "3 reviewer agents vote; a change ships only with unanimous approval",
+            "3 reviewer agents voted; a change shipped only with unanimous approval",
             "0% of auto-approved changes reverted during the controlled ramp",
             "8 fixes lifted productive capacity from 9.2% to 30%+"
           ],
@@ -1310,16 +1310,15 @@ class SiteTour {
           body: "A relationship-analytics PWA on a zero-infrastructure serverless stack: GitHub Pages + Cloudflare Workers.",
           details: [
             "One shared view of partner health and engagement",
-            "Edge functions for auth and data sync",
-            "Live for paying users today"
+            "Portfolio health scoring and KPI dashboards",
+            "Cloudflare Workers handle secure API proxying"
           ],
           detailHref: 'https://partnerpulse.byheir.com', detailLabel: "Visit PartnerPulse", detailExternal: true },
         { page: '/', id: 'work-external',
-          title: "Four live apps in production",
+          title: "Three live apps in production",
           body: "Each opens in a new tab so you don't lose your place in the tour.",
           details: [
             "Simplicity by WiseForge — production AI product",
-            "Cowork Dashboard — autonomous pipeline, live 24/7",
             "IronLog — fitness and health tracking platform",
             "PartnerPulse — partner relationship analytics"
           ] },
@@ -1369,7 +1368,7 @@ class SiteTour {
           ] },
         { page: '/', id: 'projects-cowork',
           title: "Autonomous agents, with controls",
-          body: "A 24/7 pipeline of 16 LLM agents that ships code on its own — behind review votes, a daily cap and an emergency stop.",
+          body: "A pipeline of 16 LLM agents that shipped code on its own — behind review votes, a daily cap and an emergency stop.",
           details: [
             "0% of auto-approved changes reverted in the controlled ramp",
             "Productive capacity lifted from 9.2% to 30%+",
