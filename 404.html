@@ -11,13 +11,16 @@
     <script>
     try {
         var theme = localStorage.getItem('byheir-theme');
-        if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (theme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.querySelector('meta[name="theme-color"]').content = '#f4f1ea';
+        }
     } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="/assets/home.css?v=3">
+    <link rel="stylesheet" href="/assets/home.css?v=4">
     <link rel="stylesheet" href="/assets/site.css">
     <style>
         .lost { display: grid; align-content: center; min-height: 100vh; padding: var(--s-8) var(--gutter); background: var(--glow); }
@@ -36,6 +39,7 @@
             <p>The link may be old, or the address may have a typo. Search every page on the site, or start from the homepage.</p>
             <div class="lost__links">
                 <a class="btn" href="/">Go to the homepage</a>
+                <a class="btn" href="/#work">See the work</a>
                 <button class="site-search-trigger" type="button" data-site-search hidden>Search the site</button>
             </div>
         </div>

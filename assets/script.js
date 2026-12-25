@@ -1,4 +1,4 @@
-// Improved script.js with error handling, performance optimizations, and accessibility
+// Shared page behaviour: mobile navigation, demo widgets, scroll reveals and the guided tour
 
 document.documentElement.classList.add('js-enabled');
 
@@ -437,6 +437,11 @@ class ScrollAnimations {
       this.options
     );
 
+    // Anything not scrolled to yet would print as a blank gap
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('[data-awaiting-reveal]').forEach(el => this.reveal(el));
+    });
+
     // Observe all animatable elements. The hero .stat-box entrance is handled
     // by the CSS rise-in cascade, so it is not observed here.
     const selectors = [
@@ -458,6 +463,7 @@ class ScrollAnimations {
         el.style.transform = 'translateY(28px)';
         el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
         el.style.transitionDelay = `${Math.min(Math.max(index, 0), 6) * 70}ms`;
+        el.setAttribute('data-awaiting-reveal', '');
         this.observer.observe(el);
       });
     });
@@ -471,16 +477,20 @@ class ScrollAnimations {
         el.style.transform = 'translateY(0)';
         this.observer.unobserve(el);
         // Clear inline styles once revealed so stylesheet hover transforms
-        // (card lifts, tilt) are not overridden by the inline transform.
-        el.addEventListener('transitionend', function clear() {
-          el.removeEventListener('transitionend', clear);
-          el.style.opacity = '';
-          el.style.transform = '';
-          el.style.transition = '';
-          el.style.transitionDelay = '';
+        // are not overridden by the inline transform. A child's transition
+        // bubbles up here too, and must not cut the reveal short.
+        el.addEventListener('transitionend', (e) => {
+          if (e.target === el) this.reveal(el);
         });
       }
     });
+  }
+
+  reveal(el) {
+    if (!el.hasAttribute('data-awaiting-reveal')) return;
+    el.removeAttribute('data-awaiting-reveal');
+    this.observer.unobserve(el);
+    ['opacity', 'transform', 'transition', 'transition-delay'].forEach(name => el.style.removeProperty(name));
   }
 }
 
@@ -1223,7 +1233,7 @@ class SiteTour {
           body: "Hands-on AI engineer who builds the workflows himself, from requirements to production — after 7 years engineering servicing, collections and fraud systems inside a federally regulated bank. The status badge is live: I'm available for opportunities.",
           details: [
             "Use Next / Back, or arrow keys, to navigate",
-            "Skip anytime — resume from the tour chip",
+            "Skip anytime — the tour button in the menu starts it again",
             "Every project, demo, and live app — start to finish"
           ] },
         { page: '/', id: 'about',
@@ -1501,12 +1511,24 @@ class SiteTour {
       chip.hidden = false;
       chip.addEventListener('click', () => {
         if (this.tourSets[direct] && !this.loadState()) this.start(direct);
-        else this.openPrompt();
+        else this.openPrompt({ focus: true });
       });
       this.elements.chip = chip;
       this.chipLabel = safeQuery('[data-tour-chip-label]', chip)?.textContent.trim() || 'Take the tour';
     }
     this.updateChipText();
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !this.active && this.promptOpen) this.dismissPrompt();
+    });
+
+    // Back/forward can bring this page back exactly as it was left, with the
+    // tour already pointed at a step on the page the visitor came back from
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      this.updateChipText();
+      if (this.active) this.recoverAfterBack();
+    });
 
     // ?tour=recruiter|full|dashboardDeepDive (optionally &step=N) overrides the
     // prompt — useful for sharing direct links into a specific step.
@@ -1553,8 +1575,7 @@ class SiteTour {
     const guard = safeQuery('[data-guard]');
     if (guard) {
       guard.addEventListener('input', () => {
-        const { prompt } = this.elements;
-        if (prompt && prompt.classList.contains('is-visible')) this.dismissPrompt();
+        if (this.promptOpen) this.dismissPrompt();
       });
     }
   }
@@ -1781,8 +1802,9 @@ class SiteTour {
     }
   }
 
-  openPrompt() {
+  openPrompt({ focus = false } = {}) {
     if (this.active) return;
+    this.promptOpen = true;
     clearTimeout(this._hidePrompt);
     const state = this.loadState();
     if (state && this.tourSets[state.mode]) {
@@ -1792,13 +1814,20 @@ class SiteTour {
     }
     this.elements.prompt.hidden = false;
     requestAnimationFrame(() => {
+      if (!this.promptOpen) return;
       this.elements.prompt.classList.add('is-visible');
+      // The card sits at the end of the page. Someone who asked for it is taken
+      // there; when it offers itself, focus stays where it was.
+      if (focus) this.elements.prompt.querySelector('.tour-prompt__btn').focus();
     });
+    if (!focus) announceToScreenReader('A guided tour is available. The tour button in the navigation opens it.');
     this.logEvent('tour_prompt_show');
   }
 
   dismissPrompt() {
     if (!this.elements.prompt) return;
+    this.promptOpen = false;
+    if (!this.active && this.elements.prompt.contains(document.activeElement)) this.focusTourButton();
     this.elements.prompt.classList.remove('is-visible');
     clearTimeout(this._hidePrompt);
     this._hidePrompt = setTimeout(() => {
@@ -1808,6 +1837,14 @@ class SiteTour {
     this.updateChipText();
     this.pulseChip();
     this.logEvent('tour_prompt_dismiss');
+  }
+
+  // The tour button, or the menu button it is folded into on small screens
+  focusTourButton() {
+    [this.elements.chip, safeQuery('.nav-toggle')].some(el => {
+      if (el) el.focus({ preventScroll: true });
+      return el && document.activeElement === el;
+    });
   }
 
   pulseChip() {
@@ -1930,7 +1967,8 @@ class SiteTour {
     document.body.classList.add('tour-active');
     document.addEventListener('keydown', this.handleKeydown);
     window.addEventListener('resize', this.reposition);
-    window.addEventListener('scroll', this.reposition, { passive: true });
+    // Capture: the phone gallery scrolls sideways inside the page
+    window.addEventListener('scroll', this.reposition, { passive: true, capture: true });
     this.logEvent('tour_start', { mode });
     const requested = typeof startIndex === 'number' ? startIndex : 0;
     const idx = Math.max(0, Math.min(requested, this.steps.length - 1));
@@ -1988,7 +2026,7 @@ class SiteTour {
 
     document.removeEventListener('keydown', this.handleKeydown);
     window.removeEventListener('resize', this.reposition);
-    window.removeEventListener('scroll', this.reposition);
+    window.removeEventListener('scroll', this.reposition, { capture: true });
     document.body.classList.remove('tour-active');
 
     const { overlay, spotlight, tooltip } = this.elements;
@@ -1997,14 +2035,27 @@ class SiteTour {
     });
     setTimeout(() => { if (!this.active) this._teardownOverlay(false); }, 260);
 
-    if (this.lastFocus && typeof this.lastFocus.focus === 'function') {
-      try { this.lastFocus.focus(); } catch (e) {}
-    }
+    // Back to where the visitor was, without scrolling away from the step they
+    // ended on. A button in the closed prompt card can't take focus any more.
+    const back = this.lastFocus;
+    if (back && back !== document.body && !this.elements.prompt.contains(back)) back.focus({ preventScroll: true });
+    if (!back || document.activeElement !== back || back === document.body) this.focusTourButton();
 
     this.updateChipText();
     if (completed) this.pulseChip();
     this.logEvent(completed ? 'tour_complete' : 'tour_skip');
     announceToScreenReader(completed ? 'Tour complete' : 'Tour ended');
+  }
+
+  recoverAfterBack() {
+    const saved = this.getParent() || this.loadState();
+    const step = saved && this.tourSets[saved.mode] && this.tourSets[saved.mode][saved.index];
+    if (step && this.pageMatches(step.page)) {
+      this.clearState();
+      this.start(saved.mode, saved.index);
+    } else {
+      this.end(false);
+    }
   }
 
   _teardownOverlay(immediate) {
@@ -2268,7 +2319,11 @@ class SiteTour {
     }
 
     this.scrollTargetIntoView(target);
-    this.waitForScrollIdle(target, () => this.placeAroundTarget(target));
+    const index = this.currentIndex;
+    this.waitForScrollIdle(target, () => {
+      // Next pressed again before the scroll settled: that step places itself
+      if (index === this.currentIndex) this.placeAroundTarget(target);
+    });
   }
 
   // Scroll the highlighted element into a sensible viewport slot.
@@ -2283,36 +2338,43 @@ class SiteTour {
 
     let offset;
     if (isMobile) {
-      // Park top of target at ~18% of viewport, leaving room for the
-      // bottom-pinned tooltip card.
-      offset = Math.max(72, Math.round(vh * 0.18));
+      // Park the target just under the header: the bottom-pinned tooltip card
+      // needs the rest.
+      offset = 88;
     } else {
       // Centered when it fits; otherwise leave a healthy top margin.
       offset = Math.max(80, Math.round((vh - rect.height) / 2));
     }
 
     window.scrollTo({ top: Math.max(0, targetAbsTop - offset), behavior });
+
+    // On small screens the gallery is a sideways rail; bring its card in too
+    const rail = target.parentElement;
+    if (rail && rail.scrollWidth > rail.clientWidth && /auto|scroll/.test(getComputedStyle(rail).overflowX)) {
+      const middle = rect.left + rect.width / 2 - rail.getBoundingClientRect().left;
+      rail.scrollBy({ left: middle - rail.clientWidth / 2, behavior });
+    }
   }
 
   // Wait until the target's rect has been stable for two consecutive frames
   // before placing the tooltip — replaces the old fixed 380ms timeout.
   waitForScrollIdle(target, callback) {
     if (this.reduceMotion) { callback(); return; }
-    let lastTop = null;
+    let last = null;
     let stable = 0;
     let frames = 0;
     const maxFrames = 60; // ~1s safety cap @ 60fps
     const tick = () => {
       if (!this.active) return;
       frames++;
-      const top = target.getBoundingClientRect().top;
-      if (lastTop !== null && Math.abs(top - lastTop) < 0.5) {
+      const { top, left } = target.getBoundingClientRect();
+      if (last && Math.abs(top - last.top) + Math.abs(left - last.left) < 0.5) {
         stable++;
         if (stable >= 2) { callback(); return; }
       } else {
         stable = 0;
       }
-      lastTop = top;
+      last = { top, left };
       if (frames >= maxFrames) { callback(); return; }
       requestAnimationFrame(tick);
     };
@@ -2456,17 +2518,4 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
-}
-
-// ============================================================================
-// EXPORT FOR TESTING (if using modules)
-// ============================================================================
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    MobileNavigation,
-    DashboardManager,
-    ScrollAnimations,
-    debounce
-  };
 }

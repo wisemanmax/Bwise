@@ -144,16 +144,23 @@
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   var MAX = 9;
 
-  var dialog, input, list, results = [], cursor = 0;
+  var dialog, input, list, none, results = [], cursor = 0;
 
   // --------------------------------------------------------------------------
   // Pages seen lately, newest first, for the search box before you type
   // --------------------------------------------------------------------------
   var RECENT = 'byheir-recent';
-  var here = PAGES.filter(function (p) { return location.href.split(/[?#]/)[0] === root + p.url; })[0];
-  var recent = [];
-  try { recent = JSON.parse(localStorage.getItem(RECENT)) || []; } catch (e) {}
-  if (!Array.isArray(recent)) recent = [];
+  // The host also serves pages without ".html"
+  var path = location.href.split(/[?#]/)[0];
+  var here = PAGES.filter(function (p) { return path === root + p.url || path + '.html' === root + p.url; })[0];
+  var isHome = path === root || path === root + 'index.html';
+  var recent;
+  function readRecent() {
+    recent = [];
+    try { recent = JSON.parse(localStorage.getItem(RECENT)) || []; } catch (e) {}
+    if (!Array.isArray(recent)) recent = [];
+  }
+  readRecent();
   if (here) {
     recent = [here.url].concat(recent.filter(function (u) { return u !== here.url; })).slice(0, 6);
     try { localStorage.setItem(RECENT, JSON.stringify(recent)); } catch (e) {}
@@ -245,7 +252,8 @@
       var a = document.createElement('a');
       a.id = 'site-search-' + i;
       a.className = 'site-search__item';
-      a.href = root + p.url;
+      // On the homepage its own sections are a jump, not a reload
+      a.href = isHome ? p.url.replace(/^index\.html(?=#)/, '') : root + p.url;
       a.tabIndex = -1;
       a.setAttribute('role', 'option');
       var t = document.createElement('span');
@@ -258,12 +266,9 @@
       a.addEventListener('click', close);
       list.appendChild(a);
     });
-    if (!results.length) {
-      var none = document.createElement('p');
-      none.className = 'site-search__none';
-      none.textContent = 'No pages match “' + input.value.trim() + '”.';
-      list.appendChild(none);
-    }
+    list.hidden = !results.length;
+    input.setAttribute('aria-expanded', String(!!results.length));
+    none.textContent = results.length ? '' : 'No pages match “' + input.value.trim() + '”.';
     mark(0);
   }
 
@@ -285,15 +290,18 @@
       '<input class="site-search__input" type="text" role="combobox" aria-expanded="true" aria-controls="site-search-list" ' +
         'aria-autocomplete="list" aria-label="Search pages" placeholder="Search pages, demos and tools" autocomplete="off" spellcheck="false">' +
       '<div class="site-search__list" id="site-search-list" role="listbox" aria-label="Pages"></div>' +
+      '<p class="site-search__none" role="status"></p>' +
       '<p class="site-search__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p>';
     document.body.appendChild(dialog);
     input = dialog.querySelector('input');
     list = dialog.querySelector('.site-search__list');
+    none = dialog.querySelector('.site-search__none');
 
     input.addEventListener('input', render);
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
     dialog.addEventListener('keydown', function (e) {
       e.stopPropagation();
+      if (!e.key || e.isComposing) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return close(); }
       if (!results.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); mark((cursor + 1) % results.length); }
@@ -306,6 +314,7 @@
     if (!dialog) build();
     if (dialog.open) return;
     input.value = '';
+    readRecent(); // other pages may have been opened since this one loaded
     render();
     dialog.showModal();
     input.focus();
@@ -316,6 +325,7 @@
   if (!window.HTMLDialogElement) return;
 
   document.addEventListener('keydown', function (e) {
+    if (!e.key) return; // browser autofill sends key events without one
     var typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
     var combo = (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k';
     var slash = e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey;

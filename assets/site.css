@@ -79,11 +79,20 @@
     box-shadow: inset 2px 0 0 #ff6a3d;
 }
 
+.site-search__list[hidden] {
+    display: none;
+}
+
 .site-search__none {
     margin: 0;
-    padding: 1.5rem 0.75rem;
+    padding: 1.5rem 1.25rem;
     color: #a3a199;
     font-size: 0.9375rem;
+}
+
+/* Stays in the page while empty, so screen readers announce it when it fills */
+.site-search__none:empty {
+    padding: 0;
 }
 
 .site-search__hint {

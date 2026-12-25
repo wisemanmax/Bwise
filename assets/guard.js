@@ -20,7 +20,8 @@
   var NAMES = { call: 'Call', text: 'Text', email: 'Email', rate: 'Rate to 9%', repo: 'Repossess', extend: 'Due date' };
 
   // Each rule returns true when it stops the action. `why` is what the visitor
-  // reads; `cite` is where the rule comes from.
+  // reads; `cite` is where the rule comes from. Exactly 8:00 AM and 9:00 PM are
+  // inside contact hours, as Reg F §1006.6(b)(1) words the same rule.
   var RULES = [
     {
       stops: function (c) { return c.cease && CONTACT[c.action]; },
@@ -34,29 +35,29 @@
     },
     {
       stops: function (c) { return (c.time < 8 * 60 || c.time > 21 * 60) && CONTACT[c.action]; },
-      why: 'Contact is allowed from 8 AM to 9 PM where the borrower lives. Texts and email count too.',
+      why: 'Contact is allowed from 8 AM to 9 PM, by the borrower’s clock. Texts and email count too.',
       cite: 'FDCPA §805(a)(1)'
     },
     {
       stops: function (c) { return c.calls >= 7 && c.action === 'call'; },
-      why: 'Seven calls in seven days is the limit. This would be one more.',
+      why: 'More than seven calls in seven days is presumed to be harassment. This would be one more.',
       cite: 'Reg F §1006.14(b)'
     },
     {
       stops: function (c) { return c.duty && c.action === 'rate'; },
-      why: 'Loans from before active duty are capped at 6% during service.',
+      why: 'A loan taken out before active duty is capped at 6% interest during service.',
       cite: 'SCRA, 50 U.S.C. §3937'
     },
     {
       stops: function (c) { return c.duty && c.action === 'repo'; },
-      why: 'A servicemember’s car can’t be taken without a court order.',
+      why: 'A car bought before active duty can’t be taken during service without a court order.',
       cite: 'SCRA, 50 U.S.C. §3952'
     }
   ];
 
   var REVIEW = {
-    rate: 'No law stops this one, but changing the terms of a loan always goes to a person.',
-    repo: 'No law stops this one, but anything this hard to undo always goes to a person.'
+    rate: 'None of these rules stop it, but a rate change always goes to a person.',
+    repo: 'None of these rules stop it, but anything this hard to undo always goes to a person.'
   };
 
   function $(sel) { return box.querySelector(sel); }
@@ -66,6 +67,9 @@
   var reasons = $('[data-guard-reasons]');
   var log = $('[data-guard-log]');
   var tally = $('[data-guard-tally]');
+  var found = $('[data-guard-found]');
+  var ticks = $('[data-guard-ticks]');
+  RULES.forEach(function () { ticks.appendChild(document.createElement('i')); });
 
   function clock(min) {
     var h = Math.floor(min / 60), m = min % 60;
@@ -127,7 +131,8 @@
   }
 
   var last = '000000';
-  var tries = {};
+  var lastTry = '';
+  var hit = [];
   var count = { blocked: 0, review: 0, allowed: 0 };
   var WORD = { blocked: 'Blocked', review: 'To a person', allowed: 'Allowed' };
 
@@ -135,9 +140,10 @@
     var c = read();
     var d = decide(c);
     var id = JSON.stringify(c);
-    if (tries[id]) return;
-    tries[id] = true;
+    if (id === lastTry) return;
+    lastTry = id;
     count[d.state]++;
+    if (d.state === 'blocked') d.reasons.forEach(function (rule) { if (hit.indexOf(rule) === -1) hit.push(rule); });
 
     var next = code(last + id + d.state);
     var li = document.createElement('li');
@@ -153,11 +159,24 @@
     while (log.children.length > 4) log.removeChild(log.lastChild);
 
     var n = count.blocked + count.review + count.allowed;
-    tally.textContent = n + (n === 1 ? ' try' : ' tries') + ' · ' + count.blocked + ' blocked · ' + count.review + ' to a person · ' + count.allowed + ' allowed';
+    tally.textContent = [n + (n === 1 ? ' try' : ' tries')].concat(
+      [[count.blocked, ' blocked'], [count.review, ' to a person'], [count.allowed, ' allowed']]
+        .filter(function (c) { return c[0]; }).map(function (c) { return c[0] + c[1]; })
+    ).join(' · ');
+
+    found.textContent = hit.length === RULES.length ? 'All ' + RULES.length + ' rules found' : hit.length + ' of ' + RULES.length + ' rules found';
+    Array.prototype.forEach.call(ticks.children, function (tick, i) { tick.classList.toggle('is-on', i < hit.length); });
+  }
+
+  // Sliders and arrow keys fire on every notch; only where they stop is a try
+  var settle = 0;
+  function settled() {
+    clearTimeout(settle);
+    settle = setTimeout(record, 300);
   }
 
   form.addEventListener('input', render);
-  form.addEventListener('change', function () { render(); record(); });
+  form.addEventListener('change', function () { render(); settled(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   // Swap the screenshot for the live version

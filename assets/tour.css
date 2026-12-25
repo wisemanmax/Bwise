@@ -273,6 +273,20 @@
     .tour-spotlight.is-visible { animation: none; }
 }
 
+/* Hover and focus share a fill above; keyboard focus also gets a ring */
+.nav-tour-chip:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.tour-prompt__close:focus-visible,
+.tour-prompt__btn:focus-visible,
+.tour-tooltip a:focus-visible,
+.tour-tooltip button:focus-visible {
+    outline: 2px solid #ffb59b;
+    outline-offset: 2px;
+}
+
 /* Fix: HTML `hidden` attribute on tour-tooltip children was being overridden
    by explicit display rules below (display:flex / inline-block).
    Without this, recap buttons + detail link leak into every step. */
