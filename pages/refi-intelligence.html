@@ -16,13 +16,13 @@
 <meta name="description" content="Refi Intelligence — cohort heatmaps, funnel drop-off, and savings distribution across 5,000 synthetic refinance applications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Fonts and scripts must not hold back the first paint -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/vendor/react/react-18.2.0.min.js"></script>
-<script src="../assets/vendor/react/react-dom-18.2.0.min.js"></script>
-<script src="../assets/vendor/react/prop-types-15.8.1.min.js"></script>
-<script src="../assets/vendor/react/babel-standalone-7.23.5.min.js"></script>
-<script src="../assets/vendor/react/recharts-2.10.3.min.js"></script>
+<script src="../assets/vendor/react/react-18.2.0.min.js" defer></script>
+<script src="../assets/vendor/react/react-dom-18.2.0.min.js" defer></script>
+<script src="../assets/vendor/react/babel-standalone-7.23.5.min.js" defer></script>
 <style>
   :root {
     --bg-0: #08080d;
@@ -572,9 +572,9 @@
   }
   .time-btn {
     background: transparent; border: none;
-    padding: 6px 12px; cursor: pointer;
+    min-height: 32px; padding: 6px 13px; cursor: pointer;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.1em;
+    font-size: 12px; letter-spacing: 0.06em;
     color: var(--ink-2); text-transform: uppercase;
     border-radius: 4px;
     transition: all 0.15s;
@@ -781,11 +781,11 @@
   .icon-btn {
     background: transparent;
     border: 1px solid var(--line-strong);
-    color: var(--ink-2);
-    padding: 6px 12px;
-    border-radius: 4px;
+    color: var(--ink-1);
+    min-height: 36px; padding: 6px 13px;
+    border-radius: 6px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; letter-spacing: 0.12em;
+    font-size: 11.5px; letter-spacing: 0.04em;
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.15s;
@@ -1237,28 +1237,6 @@
   }
   .fade-in { animation: fadeUp 0.5s ease-out backwards; }
 
-  /* ===== SKELETON LOADER ===== */
-  @keyframes shimmer {
-    0% { background-position: -400px 0; }
-    100% { background-position: 400px 0; }
-  }
-  .skel {
-    background: linear-gradient(90deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-1) 80%);
-    background-size: 800px 100%;
-    animation: shimmer 1.4s linear infinite;
-    border-radius: 6px;
-    display: block;
-  }
-  .skel-h { height: 28px; margin-bottom: 12px; }
-  .skel-line { height: 12px; margin-bottom: 8px; }
-  .skel-card {
-    background: var(--bg-1);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 22px 24px;
-    min-height: 110px;
-  }
-
   /* ===== EXPORT + COMPARE BUTTONS in header ===== */
   .header-actions .icon-btn.compare-on {
     color: var(--amber); border-color: var(--amber); background: var(--amber-dim);
@@ -1475,7 +1453,7 @@
   }
   .sim-results-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(max(130px, 22%), 1fr));
     gap: 1px;
     background: var(--line);
     border-radius: 6px; overflow: hidden;
@@ -1938,6 +1916,17 @@
     .demo-tag { color: #aa6800 !important; }
     .ai-badge, .anomaly-strip { display: none !important; }
   }
+
+  /* ===== WHILE THE PAGE COMPILES ===== */
+  .boot-bar { position:relative; height:2px; margin:0 0 18px; background:var(--line-strong); overflow:hidden; }
+  .boot-bar::after { content:''; position:absolute; inset:0 auto 0 0; width:28%; background:var(--cyan); animation:boot 1.3s ease-in-out infinite; }
+  @keyframes boot { from { transform:translateX(-100%); } to { transform:translateX(360%); } }
+  .boot-msg { max-width:560px; font-size:14px; color:var(--ink-2); }
+  .boot-msg strong { display:block; margin-bottom:4px; font-size:16px; font-weight:500; color:var(--ink-0); }
+  .boot-acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .boot-acts > * { padding:9px 16px; border:1px solid var(--line-strong); border-radius:8px; background:var(--bg-3); color:var(--ink-0); font:500 14px 'Outfit',sans-serif; text-decoration:none; cursor:pointer; }
+  .boot-acts > *:hover { border-color:var(--cyan); }
+  @media (prefers-reduced-motion:reduce){ .boot-bar::after { animation:none; width:100%; opacity:.5; } }
 </style>
 </head>
 <body>
@@ -1945,11 +1934,62 @@
   <a href="../index.html#work"><span class="demo-back__chev" aria-hidden="true">←</span> Portfolio</a>
   <span class="demo-back__sub">byheir.com · Refi Intelligence</span>
 </div>
-<div id="root"></div>
+<div id="root">
+  <div class="app">
+    <!-- Same heading the app draws, so it is on screen while the rest compiles -->
+    <div class="header">
+      <div>
+        <div class="brand-mark"><span class="brand-dot"></span><span>WISE / REFI INTELLIGENCE</span></div>
+        <h1 class="header-title">Refi Portfolio <em>Intelligence</em></h1>
+        <div class="header-sub">Cohort, funnel, and savings analytics across 5,000 synthetic refi
+          applications. Built as a portfolio demo by Byheir Wise.</div>
+      </div>
+    </div>
+    <div id="boot">
+      <div class="boot-bar" aria-hidden="true"></div>
+      <div class="boot-msg" role="status"><strong>Loading the demo</strong>The page compiles itself in your browser, so the first visit takes a few seconds.</div>
+      <noscript><style>.boot-bar, .boot-msg { display:none; }</style>
+        <p>This demo runs in your browser and needs JavaScript. Turn it on and reload, or go <a href="../index.html#work">back to the portfolio</a>.</p></noscript>
+    </div>
+  </div>
+</div>
+<script>
+/* Runs before the big scripts. If one of them is blocked, or the app throws and
+   React clears the page, say so and offer a way on. A later successful render
+   replaces whatever is in #root, so a false alarm fixes itself. */
+(function () {
+  var root = document.getElementById('root'), home = '../index.html#work';
+  function missing() { return !(window.React && window.ReactDOM && window.Babel); }
+  function say(title, text) {
+    var box = document.createElement('div'), msg = document.createElement('div'), acts = document.createElement('div');
+    var strong = document.createElement('strong'), again = document.createElement('button'), back = document.createElement('a');
+    msg.className = 'boot-msg'; msg.setAttribute('role', 'alert');
+    strong.textContent = title; msg.append(strong, text);
+    again.type = 'button'; again.textContent = 'Reload the page'; again.onclick = function () { location.reload(); };
+    back.href = home; back.textContent = 'Back to the portfolio';
+    acts.className = 'boot-acts'; acts.append(again, back);
+    box.id = 'boot'; box.append(msg, acts);
+    var old = document.getElementById('boot');
+    if (old) old.replaceWith(box);
+    else { var app = document.createElement('div'); app.className = 'app'; app.append(box); root.replaceChildren(app); }
+  }
+  window.addEventListener('error', function (e) {
+    if (e.target !== window || missing()) return; // a failed file is reported below; a failed font is not the app
+    setTimeout(function () {
+      if (document.getElementById('boot') || !root.firstChild) say('The demo stopped working', 'An error in the page ended it. Reloading starts it again from the beginning.');
+    }, 0);
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (missing()) say('The demo did not load', 'One of its files could not be fetched. The connection may have dropped, or something blocked it.');
+  });
+  setTimeout(function () {
+    if (document.querySelector('#boot .boot-bar')) document.querySelector('#boot .boot-msg').lastChild.textContent = 'Still loading. The connection looks slow: about 1 MB has to arrive first.';
+  }, 9000);
+})();
+</script>
 
-<script type="text/babel">
+<script type="text/babel" data-presets="react">
 const { useState, useMemo, useEffect, useRef } = React;
-const { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } = Recharts;
 
 // ============================================================
 // SYNTHETIC DATA GENERATION
@@ -1987,9 +2027,16 @@ const DEGREES = ['Bachelor\u2019s', 'Master\u2019s', 'MBA', 'JD', 'MD', 'PhD'];
 const STAGES = ['Applied', 'Soft Pull', 'Underwriting', 'Approved', 'Funded'];
 const CHANNELS = ['Direct', 'Referral', 'Partner A', 'Partner B', 'Partner C'];
 
+const AS_OF = Date.parse('2026-04-30');
+const dateBack = (days) => new Date(AS_OF - days * 864e5).toISOString().slice(0, 10);
+
+// Time windows are counted from the application date. 12M holds every loan.
+const WINDOWS = { '7D': 7, '30D': 30, '90D': 90, '6M': 182, '12M': 365 };
+const DEFAULT_WINDOW = '12M';
+
 function generateLoans(n = 5000) {
   const loans = [];
-  const now = new Date('2026-04-30');
+  const serviceRand = mulberry32(210); // repayment draws its own numbers
   for (let i = 0; i < n; i++) {
     const fico = pick(FICO_BANDS, [0.18, 0.32, 0.30, 0.20]);
     const degree = pick(DEGREES, [0.45, 0.25, 0.10, 0.07, 0.08, 0.05]);
@@ -2023,18 +2070,7 @@ function generateLoans(n = 5000) {
     const monthlySavings = Math.max(0, monthlyOrig - monthlyRefi);
     const lifetimeSavings = monthlySavings * term;
 
-    let delinq = '—'; // only a funded loan can be current or late
-    if (stage === 'Funded') {
-      delinq = 'Current';
-      const delqProb = channel === 'Partner C' ? 0.12 : 0.04;
-      const r = rand();
-      if (r < delqProb * 0.3) delinq = '90+ DPD';
-      else if (r < delqProb * 0.6) delinq = '60+ DPD';
-      else if (r < delqProb) delinq = '30+ DPD';
-    }
-
-    const daysAgo = Math.floor(Math.pow(rand(), 1.05) * 90);
-    const appDate = new Date(now); appDate.setDate(appDate.getDate() - daysAgo);
+    const daysAgo = Math.floor(Math.pow(rand(), 1.05) * WINDOWS['12M']);
 
     loans.push({
       id: 'L' + (100000 + i),
@@ -2042,10 +2078,36 @@ function generateLoans(n = 5000) {
       origRate, refiRate, balance: balanceClamped, term,
       monthlySavings: Math.round(monthlySavings),
       lifetimeSavings: Math.round(lifetimeSavings),
-      delinq, appDate, daysAgo,
+      daysAgo, appDate: dateBack(daysAgo),
+      ...(stage === 'Funded' ? repay(serviceRand, channel, ficoIdx, daysAgo) : NOT_FUNDED),
     });
   }
   return loans;
+}
+
+// Only a funded loan has an age and can be current or late
+const NOT_FUNDED = { fundDate: null, loanAge: null, unpaidSince: null, month60: null, delinq: '—' };
+
+// Walk a funded loan forward one due date at a time. The first payment is due
+// 30 days after funding, and days past due are counted from the oldest unpaid
+// due date, so a loan can never be later than its age allows. There are no
+// charge-offs here: 90+ DPD has no upper end.
+function repay(rnd, channel, ficoIdx, daysAgo) {
+  const loanAge = daysAgo - Math.min(daysAgo, 2 + Math.floor(rnd() * 12)); // up to two weeks to fund
+  const missRate = (channel === 'Partner C' ? 0.045 : 0.011) * [1.7, 1.2, 0.8, 0.5][ficoIdx];
+  let missedAt = null;
+  for (let due = 30; due <= loanAge && missedAt === null; due += 30) {
+    if (rnd() >= missRate) continue;
+    const caughtUp = loanAge - due >= 60 && rnd() < 0.45; // almost half pay up before day 60
+    if (!caughtUp) missedAt = due;
+  }
+  const dpd = missedAt === null ? 0 : loanAge - missedAt;
+  return {
+    fundDate: dateBack(loanAge), loanAge,
+    unpaidSince: missedAt === null ? null : dateBack(dpd),
+    month60: dpd >= 60 ? (missedAt + 60) / 30 : null, // month on book when it reached 60 DPD
+    delinq: dpd >= 90 ? '90+ DPD' : dpd >= 60 ? '60+ DPD' : dpd >= 30 ? '30+ DPD' : 'Current',
+  };
 }
 
 function pmt(r, n, pv) {
@@ -2081,7 +2143,11 @@ function weekSplit(loans) {
 
 const isFunded = l => l.stage === 'Funded';
 const isBad    = l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD';
-const badRate  = (funded) => funded.length ? (funded.filter(isBad).length / funded.length) * 100 : null;
+// A missed first payment (day 30) plus 60 days: no loan gets to 60+ DPD sooner
+const MIN_AGE_60 = 90;
+const canBe60  = l => l.loanAge >= MIN_AGE_60;
+// Share of funded loans at 60+ DPD. Null, not zero, when none is old enough to be there.
+const badRate  = (funded) => funded.some(canBe60) ? (funded.filter(isBad).length / funded.length) * 100 : null;
 
 function pctDelta(curr, prev) {
   return prev === 0 ? null : ((curr - prev) / prev) * 100;
@@ -2110,8 +2176,10 @@ const onEnter = (fn) => (e) => {
 function useDialogFocus(open, ref) {
   useEffect(() => {
     if (!open) return;
+    // Fields marked data-first take focus here, not with autoFocus, which would run
+    // before the opener could be noted
     const opener = document.activeElement;
-    if (ref.current && !ref.current.contains(opener)) ref.current.focus();
+    if (ref.current) (ref.current.querySelector('[data-first]') || ref.current).focus();
     const trap = (e) => {
       if (e.key !== 'Tab' || !ref.current) return;
       const items = [...ref.current.querySelectorAll('button:not([disabled]), input, a[href], [tabindex="0"]')];
@@ -2123,7 +2191,8 @@ function useDialogFocus(open, ref) {
     document.addEventListener('keydown', trap);
     return () => {
       document.removeEventListener('keydown', trap);
-      if (opener && opener.focus) opener.focus();
+      if (opener && opener !== document.body && opener.isConnected) opener.focus();
+      else { const tour = document.querySelector('.tour-btn'); if (tour) tour.focus({ preventScroll: true }); } // the invitation goes away once taken
     };
   }, [open]);
 }
@@ -2133,7 +2202,7 @@ function useDialogFocus(open, ref) {
 // ============================================================
 function encodeHash(state) {
   const parts = [];
-  if (state.window && state.window !== '90D') parts.push('w=' + state.window);
+  if (state.window && state.window !== DEFAULT_WINDOW) parts.push('w=' + state.window);
   if (state.filters.fico.length)    parts.push('f=' + state.filters.fico.map(encodeURIComponent).join(','));
   if (state.filters.degree.length)  parts.push('d=' + state.filters.degree.map(encodeURIComponent).join(','));
   if (state.filters.channel.length) parts.push('c=' + state.filters.channel.map(encodeURIComponent).join(','));
@@ -2142,7 +2211,7 @@ function encodeHash(state) {
 }
 
 function decodeHash() {
-  const out = { window: '90D', filters: { fico: [], degree: [], channel: [] }, compare: false };
+  const out = { window: DEFAULT_WINDOW, filters: { fico: [], degree: [], channel: [] }, compare: false };
   const h = (typeof window !== 'undefined' && window.location.hash || '').replace(/^#/, '');
   if (!h) return out;
   // A shared link can be cut short or edited, so keep only values that exist
@@ -2155,7 +2224,7 @@ function decodeHash() {
     if (eq < 0) return;
     const k = part.slice(0, eq);
     const v = part.slice(eq + 1);
-    if (k === 'w' && ['7D','30D','90D'].includes(v)) out.window = v;
+    if (k === 'w' && Object.keys(WINDOWS).includes(v)) out.window = v;
     else if (k === 'f') out.filters.fico    = known(v, FICO_BANDS);
     else if (k === 'd') out.filters.degree  = known(v, DEGREES);
     else if (k === 'c') out.filters.channel = known(v, CHANNELS);
@@ -2168,7 +2237,7 @@ function decodeHash() {
 // CSV EXPORT
 // ============================================================
 function exportLoansCSV(loans, filename) {
-  const cols = ['id','stage','fico','degree','channel','balance','origRate','refiRate','term','monthlySavings','lifetimeSavings','delinq','daysAgo'];
+  const cols = ['id','stage','fico','degree','channel','balance','origRate','refiRate','term','monthlySavings','lifetimeSavings','appDate','fundDate','loanAge','unpaidSince','delinq'];
   const escape = (v) => {
     if (v == null) return '';
     const s = String(v);
@@ -2190,9 +2259,9 @@ function exportLoansCSV(loans, filename) {
 // ============================================================
 // SPARKLINE DATA BUILDER + COMPONENT
 // ============================================================
-function buildSparklines(loans, windowDays) {
-  const buckets = Math.min(14, windowDays); // days are whole numbers: 14 half-day buckets would leave every other one empty
-  const bucketSize = windowDays / buckets;
+function buildSparklines(loans, days) {
+  const buckets = Math.min(14, days); // days are whole numbers: 14 half-day buckets would leave every other one empty
+  const bucketSize = days / buckets;
   const bucketLoans = Array.from({length: buckets}, () => []);
 
   loans.forEach(l => {
@@ -2201,19 +2270,19 @@ function buildSparklines(loans, windowDays) {
     bucketLoans[idx].push(l);
   });
 
-  const series = { volume: [], savings: [], approval: [], dpd: [] };
+  // Delinquency grows with loan age, so by application date it would always seem
+  // to be falling away. It is drawn by months on book instead.
+  const book = loans.filter(isFunded);
+  const series = { volume: [], savings: [], approval: [], dpd: badRate(book) === null ? [] : agingCurve(book, oldestMonth(book)) };
   bucketLoans.forEach(bl => {
     const funded = bl.filter(l => l.stage === 'Funded');
     const decisioned = bl.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const approved = bl.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
-    const dpdCount = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
     series.volume.push(funded.reduce((s, l) => s + l.balance, 0));
     series.savings.push(funded.length
       ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : 0);
     series.approval.push(decisioned.length
       ? (approved.length / decisioned.length) * 100 : 0);
-    series.dpd.push(funded.length
-      ? (dpdCount / funded.length) * 100 : 0);
   });
   return series;
 }
@@ -2253,7 +2322,7 @@ function buildWhere(filters) {
   return clauses.length ? '\n    ' + clauses.join('\n    ') : '';
 }
 
-function windowDays(w) { return w === '7D' ? 7 : w === '30D' ? 30 : 90; }
+function windowDays(w) { return WINDOWS[w]; }
 
 const sqlLibrary = {
   kpiStrip: (filters, win) => {
@@ -2269,7 +2338,8 @@ WITH base AS (
   SELECT
     loan_id, balance, lifetime_savings, stage,
     delinq_status, channel, fico_band, degree_type,
-    DATEDIFF('day', app_date, CURRENT_DATE()) AS days_ago
+    DATEDIFF('day', app_date, CURRENT_DATE())  AS days_ago,
+    DATEDIFF('day', fund_date, CURRENT_DATE()) AS loan_age   -- null until funded
   FROM refi.loan_applications
   WHERE app_date > DATEADD('day', -${base}, CURRENT_DATE())${w}
 )
@@ -2279,8 +2349,11 @@ SELECT
   AVG(CASE WHEN ${cut}stage = 'Funded' THEN lifetime_savings END)::INT       AS avg_lifetime_savings,
   100.0 * COUNT_IF(${cut}stage IN ('Approved','Funded'))
         / NULLIF(COUNT_IF(${cut}stage NOT IN ('Applied','Soft Pull')), 0)    AS approval_rate_pct,
-  100.0 * COUNT_IF(${cut}stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(${cut}stage = 'Funded'), 0)                        AS dpd_60_rate_pct,
+  -- 60+ DPD takes a missed first payment (day 30) plus 60 days: null while no loan is that old
+  COUNT_IF(${cut}loan_age >= 90)                                             AS loans_old_enough,
+  IFF(COUNT_IF(${cut}loan_age >= 90) > 0,
+      100.0 * COUNT_IF(${cut}stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
+            / COUNT_IF(${cut}stage = 'Funded'), NULL)                        AS dpd_60_rate_pct,
 
   -- WoW deltas: last 7d vs prior 7d, same filter
   100.0 * (
@@ -2288,14 +2361,14 @@ SELECT
     / NULLIF(SUM(CASE WHEN days_ago BETWEEN 7 AND 13 AND stage = 'Funded' THEN balance END), 0)
     - 1
   )                                                                    AS volume_wow_pct,
-  10000.0 * COUNT_IF(days_ago < 7 AND stage = 'Funded'
-                   AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(days_ago < 7 AND stage = 'Funded'), 0)
-  -
-  10000.0 * COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage = 'Funded'
-                   AND delinq_status IN ('60+ DPD','90+ DPD'))
-        / NULLIF(COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage = 'Funded'), 0)
-                                                                       AS dpd_wow_bps
+  AVG(CASE WHEN days_ago < 7 AND stage = 'Funded' THEN lifetime_savings END)
+    - AVG(CASE WHEN days_ago BETWEEN 7 AND 13 AND stage = 'Funded'
+               THEN lifetime_savings END)                              AS savings_wow_usd,
+  100.0 * COUNT_IF(days_ago < 7 AND stage IN ('Approved','Funded'))
+        / NULLIF(COUNT_IF(days_ago < 7 AND stage NOT IN ('Applied','Soft Pull')), 0)
+  - 100.0 * COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage IN ('Approved','Funded'))
+        / NULLIF(COUNT_IF(days_ago BETWEEN 7 AND 13 AND stage NOT IN ('Applied','Soft Pull')), 0)
+                                                                       AS approval_wow_pts
 FROM base;`;
   },
 
@@ -2369,7 +2442,6 @@ SELECT
   CASE WHEN COUNT(*) < 30 THEN TRUE ELSE FALSE END  AS thin_cell
 FROM decisioned
 GROUP BY fico_band, degree_type
-QUALIFY n_decisions > 0
 ORDER BY fico_band DESC, degree_type;`;
   },
 
@@ -2380,7 +2452,8 @@ ORDER BY fico_band DESC, degree_type;`;
 -- Computed in a single GROUP BY with conditional aggregation
 
 WITH base AS (
-  SELECT channel, stage, balance, lifetime_savings, delinq_status
+  SELECT channel, stage, balance, lifetime_savings, delinq_status,
+         DATEDIFF('day', fund_date, CURRENT_DATE()) AS loan_age
   FROM refi.loan_applications
   WHERE app_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 )
@@ -2392,14 +2465,11 @@ SELECT
   ROUND(100.0 * COUNT_IF(stage IN ('Approved','Funded'))
               / NULLIF(COUNT_IF(stage NOT IN ('Applied','Soft Pull')), 0), 1)
                                                                         AS approval_rate_pct,
-  ROUND(100.0 * COUNT_IF(stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
-              / NULLIF(COUNT_IF(stage = 'Funded'), 0), 2)
-                                                                        AS dpd_60_rate_pct,
+  IFF(MAX(loan_age) >= 90,   -- null while no loan is old enough to be 60+ DPD
+      ROUND(100.0 * COUNT_IF(stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
+                  / COUNT_IF(stage = 'Funded'), 2), NULL)               AS dpd_60_rate_pct,
   AVG(CASE WHEN stage = 'Funded' THEN lifetime_savings END)::INT        AS avg_lifetime_savings,
-  RANK() OVER (
-    ORDER BY 100.0 * COUNT_IF(stage = 'Funded' AND delinq_status IN ('60+ DPD','90+ DPD'))
-                  / NULLIF(COUNT_IF(stage = 'Funded'), 0) DESC
-  )                                                                     AS risk_rank
+  RANK() OVER (ORDER BY dpd_60_rate_pct DESC NULLS LAST)                AS risk_rank
 FROM base
 GROUP BY channel
 ORDER BY funded_volume DESC;`;
@@ -2408,114 +2478,83 @@ ORDER BY funded_volume DESC;`;
   vintage: (filters, win) => {
     const days = windowDays(win);
     const w = buildWhere(filters);
-    return `-- Vintage curves: cumulative 60+ DPD rate by funding cohort x months on book
--- The CROSS JOIN against a generated MOB grid produces a long-format result
+    return `-- Vintage curves: share of each funding quarter that reached 60 DPD, by month on book
+-- The CROSS JOIN against a generated month grid gives one row per cohort x month,
 -- ready for a line chart with one series per cohort.
 
 WITH funded AS (
   SELECT
     loan_id,
-    channel,
-    fund_date,
-    delinq_status,
-    DATEDIFF('day', fund_date, CURRENT_DATE())                  AS days_seasoned,
-    DATE_TRUNC('week', fund_date)                               AS cohort_week,
     CASE
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 14 THEN 'Last 2 weeks'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 28 THEN '2-4 weeks ago'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 42 THEN '4-6 weeks ago'
-      WHEN DATEDIFF('day', fund_date, CURRENT_DATE()) < 63 THEN '6-9 weeks ago'
-      ELSE                                                          '9-12 weeks ago'
-    END                                                         AS cohort_label
+      WHEN fund_date >= '2026-02-01' THEN 'Feb–Apr 2026'
+      WHEN fund_date >= '2025-11-01' THEN 'Nov 2025–Jan 2026'
+      WHEN fund_date >= '2025-08-01' THEN 'Aug–Oct 2025'
+      ELSE                                'May–Jul 2025'
+    END                                                         AS cohort,
+    DATEDIFF('day', fund_date, CURRENT_DATE())                  AS loan_age,
+    -- days past due count from the oldest unpaid due date
+    IFF(DATEDIFF('day', oldest_unpaid_due, CURRENT_DATE()) >= 60,
+        DATEDIFF('day', fund_date, oldest_unpaid_due) + 60, NULL) AS age_at_60_dpd
   FROM refi.loan_applications
   WHERE stage = 'Funded'
-    AND fund_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
+    AND app_date > DATEADD('day', -${days}, CURRENT_DATE())${w}
 ),
-mob_grid AS (
-  SELECT (SEQ4() / 4.0) AS mob_month
+cohorts AS (
+  SELECT cohort, COUNT(*) AS cohort_n, FLOOR(MAX(loan_age) / 30) AS oldest_month
+  FROM funded GROUP BY cohort
+),
+months AS (
+  SELECT ROW_NUMBER() OVER (ORDER BY SEQ4()) - 1 AS month_on_book
   FROM TABLE(GENERATOR(ROWCOUNT => 13))
-),
-cohort_size AS (
-  SELECT cohort_label, COUNT(DISTINCT loan_id) AS n
-  FROM funded GROUP BY cohort_label
-),
-joined AS (
-  SELECT
-    f.cohort_label,
-    g.mob_month,
-    f.days_seasoned,
-    f.delinq_status,
-    cs.n AS cohort_n
-  FROM funded f
-  CROSS JOIN mob_grid g
-  JOIN cohort_size cs USING (cohort_label)
-  WHERE g.mob_month * 30 <= f.days_seasoned
 )
 SELECT
-  cohort_label,
-  mob_month,
-  ROUND(
-    100.0 * COUNT_IF(delinq_status IN ('60+ DPD','90+ DPD'))
-          / NULLIF(MAX(cohort_n), 0),
-    2
-  ) AS cumulative_dpd_pct,
-  MAX(cohort_n) AS cohort_n
-FROM joined
-GROUP BY cohort_label, mob_month
-ORDER BY cohort_label, mob_month;`;
+  c.cohort,
+  m.month_on_book,
+  ROUND(100.0 * COUNT_IF(f.age_at_60_dpd <= m.month_on_book * 30) / c.cohort_n, 2)
+                                                                AS cumulative_60_dpd_pct,
+  c.cohort_n
+FROM cohorts c
+JOIN months m ON m.month_on_book <= c.oldest_month
+JOIN funded f ON f.cohort = c.cohort
+GROUP BY c.cohort, m.month_on_book, c.cohort_n
+ORDER BY c.cohort, m.month_on_book;`;
   },
 };
 
 // ============================================================
 // VINTAGE COHORT DEFINITIONS + BUILDER
 // ============================================================
+// By funding quarter, oldest first. Dates are ISO, so they compare as text.
 const VINTAGE_COHORTS = [
-  { label: 'Last 2 weeks',   daysFrom: 0,  daysTo: 14, color: '#00d9f5' },
-  { label: '2–4 weeks ago',  daysFrom: 14, daysTo: 28, color: '#7eebf5' },
-  { label: '4–6 weeks ago',  daysFrom: 28, daysTo: 42, color: '#f5b800' },
-  { label: '6–9 weeks ago',  daysFrom: 42, daysTo: 63, color: '#ff9544' },
-  { label: '9–12 weeks ago', daysFrom: 63, daysTo: 90, color: '#ff5577' },
+  { label: 'May–Jul 2025',      from: '2025-05-01', color: '#ff5577' },
+  { label: 'Aug–Oct 2025',      from: '2025-08-01', color: '#f5b800' },
+  { label: 'Nov 2025–Jan 2026', from: '2025-11-01', color: '#a98bff' },
+  { label: 'Feb–Apr 2026',      from: '2026-02-01', color: '#00d9f5' },
 ];
 
+const oldestMonth = (funded) => Math.floor(funded.reduce((m, l) => Math.max(m, l.loanAge), 0) / 30);
+
+// Percent of these loans that had reached 60 DPD by each month on book. The last
+// point is their 60+ DPD rate today.
+function agingCurve(funded, months) {
+  return Array.from({ length: months + 1 }, (_, m) =>
+    funded.filter(l => isBad(l) && l.month60 <= m).length / funded.length * 100);
+}
+
 function buildVintageData(loans) {
-  const cohortLoans = {};
-  VINTAGE_COHORTS.forEach(c => { cohortLoans[c.label] = []; });
-
-  loans.filter(l => l.stage === 'Funded').forEach(l => {
-    for (const c of VINTAGE_COHORTS) {
-      if (l.daysAgo >= c.daysFrom && l.daysAgo < c.daysTo) {
-        cohortLoans[c.label].push(l);
-        break;
-      }
-    }
+  const funded = loans.filter(isFunded);
+  const cohortStats = VINTAGE_COHORTS.map((c, i) => {
+    const next = VINTAGE_COHORTS[i + 1];
+    const ls = funded.filter(l => l.fundDate >= c.from && (!next || l.fundDate < next.from));
+    const months = oldestMonth(ls);
+    return { ...c, n: ls.length, rate: badRate(ls), months, curve: ls.length ? agingCurve(ls, months) : [] };
   });
-
-  const cohortStats = VINTAGE_COHORTS.map(c => {
-    const ls = cohortLoans[c.label];
-    const total = ls.length;
-    const dpd = ls.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const terminalDpd = total ? (dpd / total) * 100 : 0;
-    const maxMOB = c.daysTo / 30;
-    return { ...c, n: total, terminalDpd, maxMOB };
-  });
-
-  // X-axis: 0 to 3 in 0.25 increments
-  const data = [];
-  const steps = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
-  steps.forEach(mob => {
+  const last = Math.max(3, ...cohortStats.map(c => c.months));
+  const data = Array.from({ length: last + 1 }, (_, mob) => {
     const row = { mob };
-    cohortStats.forEach(c => {
-      if (mob > c.maxMOB || c.n === 0) {
-        row[c.label] = null;
-      } else {
-        // Saturating curve: rises fast early, plateaus toward terminal DPD
-        const progress = mob === 0 ? 0 : 1 - Math.exp(-mob * 0.85);
-        row[c.label] = +(c.terminalDpd * progress).toFixed(2);
-      }
-    });
-    data.push(row);
+    cohortStats.forEach(c => { row[c.label] = mob in c.curve ? +c.curve[mob].toFixed(2) : null; });
+    return row;
   });
-
   return { data, cohortStats };
 }
 
@@ -2607,8 +2646,8 @@ function ApiKeyModal({ isOpen, onClose, currentKey, onSave, onClear }) {
             placeholder="sk-ant-api03-..."
             value={val}
             onChange={e => setVal(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter') save(); }}
-            autoFocus
+            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }} // or the same Enter presses the button that gets focus back
+            data-first=""
           />
           <div className="modal-actions">
             <div>
@@ -2657,11 +2696,6 @@ function buildKpiSeries(loans, weeks = 12) {
       const dec = bs.filter(isDecided).length;
       const app = bs.filter(isApproved).length;
       return dec ? (app / dec) * 100 : null;
-    }),
-    dpd60Rate:    buckets.map(bs => {
-      const f = bs.filter(isFunded).length;
-      const d = bs.filter(l => isFunded(l) && isBad(l)).length;
-      return f ? (d / f) * 100 : null;
     }),
   };
 }
@@ -2741,7 +2775,7 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
       <div className="meta-strip">
         <div className="demo-tag">Synthetic data · Demo build</div>
         <div><span className="lbl">As of</span> 2026-04-30</div>
-        <div><span className="lbl">Cohort size</span> 5,000 apps</div>
+        <div><span className="lbl">Applications</span> 5,000 over 12 months</div>
         <div><span className="lbl">Data</span> Fixed seed, same every load</div>
         <div className="header-actions">
           <button className="icon-btn tour-btn" onClick={openTour}
@@ -2763,7 +2797,7 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
           </button>
           <button className="icon-btn" onClick={() => globalThis.print && globalThis.print()}
             title="Print / save as PDF">
-            🖨 PDF
+            Print / PDF
           </button>
           <button className={'icon-btn ' + (hasApiKey ? 'has-key' : 'no-key')}
             onClick={openKeyModal}
@@ -2773,7 +2807,7 @@ function Header({ window, setWindow, openKeyModal, hasApiKey,
         </div>
         <div style={{marginTop: 10}}>
           <div className="time-select" role="group" aria-label="Time window">
-            {['7D', '30D', '90D'].map(w => (
+            {Object.keys(WINDOWS).map(w => (
               <button key={w}
                 className={'time-btn ' + (window === w ? 'active' : '')}
                 aria-pressed={window === w}
@@ -2815,8 +2849,7 @@ function FilterBar({ filters, removeFilter, clearFilters, totalCount, filteredCo
 
 function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
   const [showSql, setShowSql] = useState(false);
-  const windowDays = windowSel === '7D' ? 7 : windowSel === '30D' ? 30 : 90;
-  const sparks = useMemo(() => buildSparklines(loans, windowDays), [loans, windowDays]);
+  const sparks = useMemo(() => buildSparklines(loans, windowDays(windowSel)), [loans, windowSel]);
   const stats = useMemo(() => {
     const funded = loans.filter(l => l.stage === 'Funded');
     const totalVolume = funded.reduce((s, l) => s + l.balance, 0);
@@ -2826,9 +2859,6 @@ function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
     const decisioned = loans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const approved = loans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
     const apprRate = decisioned.length ? (approved.length / decisioned.length) * 100 : 0;
-    const dpd60 = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const dpd60Rate = funded.length ? (dpd60 / funded.length) * 100 : 0;
-
     // WoW deltas — last 7 days vs prior 7 days within current filter
     const { recent, prior } = weekSplit(history);
 
@@ -2850,11 +2880,9 @@ function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
     const priorApprRate  = priorDec.length  ? (priorAppr.length  / priorDec.length)  * 100 : 0;
     const apprDelta = recentDec.length && priorDec.length ? recentApprRate - priorApprRate : null;
 
-    const dpdDelta = recentFunded.length && priorFunded.length
-      ? (badRate(recentFunded) - badRate(priorFunded)) * 100 : null; // bps
-
     return { funded: funded.length, decided: decisioned.length,
-      totalVolume, avgSavings, apprRate, dpd60Rate, volDelta, savDelta, apprDelta, dpdDelta };
+      totalVolume, avgSavings, apprRate, volDelta, savDelta, apprDelta,
+      dpd60Rate: badRate(funded), bad: funded.filter(isBad).length };
   }, [loans, history]);
 
   // 12-week sparkline series + anomaly detection (±2σ)
@@ -2863,36 +2891,26 @@ function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
     volume:       detectAnomaly(series.volume),
     avgSavings:   detectAnomaly(series.avgSavings),
     approvalRate: detectAnomaly(series.approvalRate),
-    dpd60Rate:    detectAnomaly(series.dpd60Rate),
   }), [series]);
 
   const fmtNum = (n) => n.toLocaleString('en-US');
-  const deltaClass = (v, inverse=false) => {
-    const positive = inverse ? v < 0 : v > 0;
-    if (Math.abs(v) < 0.5) return 'flat';
-    return positive ? 'up' : 'down';
-  };
+  const deltaClass = (v) => Math.abs(v) < 0.5 ? 'flat' : v > 0 ? 'up' : 'down';
   const deltaArrow = (v) => {
     if (Math.abs(v) < 0.5) return '―';
     return v > 0 ? '▲' : '▼';
   };
   // fmt writes the size of the change; the sign goes in front of it
-  const renderDelta = (v, fmt, inverse) => v == null
+  const renderDelta = (v, fmt) => v == null
     ? <div className="kpi-delta flat">No prior week to compare</div>
-    : <div className={'kpi-delta ' + deltaClass(v, inverse)}>
+    : <div className={'kpi-delta ' + deltaClass(v)}>
         <span className="arrow">{deltaArrow(v)}</span>
         {(v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v))}
       </div>;
 
-  // For DPD, "up" is bad (rose); for the others, "up" is good (green).
   const renderAnomalyChip = (key) => {
     const a = anomalies[key];
     if (!a) return null;
-    const isDpd = key === 'dpd60Rate';
-    const cls = isDpd
-      ? (a.dir === 'up' ? 'down' : 'up')
-      : (a.dir === 'up' ? 'up'   : 'down');
-    return <span className={'kpi-anomaly ' + cls}>{a.dir === 'up' ? '↑' : '↓'} {Math.abs(a.z).toFixed(1)}σ</span>;
+    return <span className={'kpi-anomaly ' + a.dir}>{a.dir === 'up' ? '↑' : '↓'} {Math.abs(a.z).toFixed(1)}σ</span>;
   };
 
   const anyAnomaly = Object.values(anomalies).some(a => a !== null);
@@ -2900,7 +2918,6 @@ function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
   if (anomalies.volume)       anomalyDescriptions.push({ lbl: 'Funded Volume', a: anomalies.volume });
   if (anomalies.avgSavings)   anomalyDescriptions.push({ lbl: 'Avg Savings',   a: anomalies.avgSavings });
   if (anomalies.approvalRate) anomalyDescriptions.push({ lbl: 'Approval Rate', a: anomalies.approvalRate });
-  if (anomalies.dpd60Rate)    anomalyDescriptions.push({ lbl: '60+ DPD Rate',  a: anomalies.dpd60Rate });
 
   return (
     <React.Fragment>
@@ -2933,10 +2950,12 @@ function KpiStrip({ loans, history, isFiltered, filters, windowSel }) {
         {renderDelta(stats.apprDelta, v => v.toFixed(1) + ' pts WoW')}
         <Sparkline values={sparks.approval} color="#f5b800" />
       </div>
-      <div className={'kpi' + (stats.funded ? '' : ' no-data')}>
-        <div className="kpi-lbl">60+ DPD Rate {renderAnomalyChip('dpd60Rate')}</div>
-        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.funded ? stats.dpd60Rate.toFixed(2) + '%' : '—'}</div>
-        {renderDelta(stats.dpdDelta, v => Math.round(v) + ' bps WoW', true)}
+      <div className={'kpi' + (stats.dpd60Rate === null ? ' no-data' : '')}>
+        <div className="kpi-lbl">60+ DPD Rate</div>
+        <div className={'kpi-val' + (isFiltered ? ' recalc' : '')}>{stats.dpd60Rate === null ? '—' : stats.dpd60Rate.toFixed(2) + '%'}</div>
+        <div className="kpi-delta flat">{stats.dpd60Rate === null
+          ? (stats.funded ? 'No loan here is 90 days old yet' : 'No funded loans')
+          : `${stats.bad} of ${fmtNum(stats.funded)} loans · by loan age`}</div>
         <Sparkline values={sparks.dpd} color="#ff5577" />
       </div>
     </div>
@@ -3016,19 +3035,17 @@ function Funnel({ loans, filters, windowSel }) {
 
 // The narrative is worked out from the loans on screen, so it can never
 // disagree with the KPIs beside it.
-function buildStory(loans, history) {
+function buildStory(loans) {
   const funded = loans.filter(isFunded);
   const bad = funded.filter(isBad);
-  const { recent, prior } = weekSplit(history.filter(isFunded));
   const story = {
     apps: loans.length, funded: funded.length, bad: bad.length, rate: badRate(funded),
-    wow: recent.length && prior.length ? (badRate(recent) - badRate(prior)) * 100 : null,
     top: null,
   };
   const rows = CHANNELS.map(channel => {
     const f = funded.filter(l => l.channel === channel);
     return { channel, funded: f, bad: f.filter(isBad), rate: badRate(f) };
-  }).filter(r => r.funded.length >= 20 && r.bad.length);
+  }).filter(r => r.funded.length >= 20 && r.bad.length > 1); // one late loan is not a pattern
   if (!rows.length) return story;
 
   const top = rows.reduce((a, b) => b.rate > a.rate ? b : a);
@@ -3045,8 +3062,8 @@ function buildStory(loans, history) {
   return story;
 }
 
-function InsightPanel({ loans, history, addFilter, isFiltered, filters, windowSel, openKeyModal, hasApiKey }) {
-  const story = useMemo(() => buildStory(loans, history), [loans, history]);
+function InsightPanel({ loans, addFilter, isFiltered, filters, windowSel, openKeyModal, hasApiKey }) {
+  const story = useMemo(() => buildStory(loans), [loans]);
 
   const [analyzing, setAnalyzing] = useState(false);
   const [aiResponse, setAiResponse] = useState(null);
@@ -3071,18 +3088,12 @@ function InsightPanel({ loans, history, addFilter, isFiltered, filters, windowSe
     const decisioned = loans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const approved = loans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
     const apprRate = decisioned.length ? approved.length / decisioned.length * 100 : 0;
-    const dpd60 = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-    const dpd60Rate = funded.length ? dpd60 / funded.length * 100 : 0;
+    const rateText = list => { const v = badRate(list); return v === null ? 'n/a (no loan is 90 days old)' : v.toFixed(2) + '%'; };
 
     const channelStats = CHANNELS.map(ch => {
       const chLoans = loans.filter(l => l.channel === ch);
       const chFunded = chLoans.filter(l => l.stage === 'Funded');
-      const chDpd = chFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-      return {
-        channel: ch,
-        funded: chFunded.length,
-        dpdRate: chFunded.length ? (chDpd / chFunded.length * 100).toFixed(2) : 'n/a'
-      };
+      return { channel: ch, funded: chFunded.length, dpdRate: rateText(chFunded) };
     }).sort((a, b) => (parseFloat(b.dpdRate) || 0) - (parseFloat(a.dpdRate) || 0));
 
     const filterDesc = isFiltered
@@ -3104,10 +3115,10 @@ Loan count:     ${loans.length.toLocaleString()}
 KPIs:
 - Funded volume:  $${(fundedVol/1e6).toFixed(2)}M (n=${funded.length})
 - Approval rate:  ${apprRate.toFixed(1)}%
-- 60+ DPD rate:   ${dpd60Rate.toFixed(2)}%
+- 60+ DPD rate:   ${rateText(funded)}
 
 Channel breakdown (sorted by 60+ DPD desc):
-${channelStats.map(c => '- ' + c.channel.padEnd(11) + ' funded=' + String(c.funded).padStart(4) + '   60+ DPD=' + c.dpdRate + '%').join('\n')}
+${channelStats.map(c => '- ' + c.channel.padEnd(11) + ' funded=' + String(c.funded).padStart(4) + '   60+ DPD=' + c.dpdRate).join('\n')}
 
 OUTPUT FORMAT (strict)
 ======================
@@ -3213,6 +3224,10 @@ Return ONLY valid JSON, no prose, no markdown fences:
     headline = 'No funded loans in this slice yet.';
     body = <React.Fragment>{story.apps.toLocaleString()} {story.apps === 1 ? 'application matches' : 'applications match'}, but none has funded, so there is no delinquency to read.</React.Fragment>;
     rec = 'Widen the time window or remove a filter to bring funded loans back in.';
+  } else if (story.rate === null) {
+    headline = 'Too early to read delinquency here.';
+    body = <React.Fragment>None of these {story.funded.toLocaleString()} funded {story.funded === 1 ? 'loan' : 'loans'} is 90 days old. The first payment is due on day 30, so 60 days past due cannot happen before day 90.</React.Fragment>;
+    rec = 'Read volume and approval in this window. For credit quality, switch to 6M or 12M.';
   } else if (!story.bad) {
     headline = 'Nothing here is 60+ days past due.';
     body = <React.Fragment>All {story.funded.toLocaleString()} funded {story.funded === 1 ? 'loan is' : 'loans are'} under 60 DPD.{story.funded < 30 && ' That is a thin sample, so read it as early, not as safe.'}</React.Fragment>;
@@ -3227,14 +3242,13 @@ Return ONLY valid JSON, no prose, no markdown fences:
           ? <React.Fragment> That is <strong>{(top.rate / top.restRate).toFixed(1)}×</strong> the rest of the book (<code>{pct(top.restRate)}</code>).</React.Fragment>
           : <React.Fragment> No other channel has any.</React.Fragment>}
         {' '}Its largest group sits in the <strong>{top.fico}</strong> FICO band.
-        {story.wow !== null && Math.abs(story.wow) >= 1 && <React.Fragment> Across the slice, the rate is {story.wow > 0 ? 'up' : 'down'} {Math.round(Math.abs(story.wow))} bps on last week.</React.Fragment>}
       </React.Fragment>
     );
-    rec = `Pull the ${top.bad} delinquent ${top.channel} ${top.bad === 1 ? 'loan' : 'loans'} for manual review, starting with ${top.fico} FICO. Together they hold ${fmtUsd(top.exposure)} in balance.`;
+    rec = `Pull the ${top.bad} delinquent ${top.channel} loans for manual review, starting with ${top.fico} FICO. Together they hold ${fmtUsd(top.exposure)} in balance.`;
   } else {
     headline = `${story.bad} of ${story.funded.toLocaleString()} funded ${story.funded === 1 ? 'loan is' : 'loans are'} 60+ days past due.`;
-    body = <React.Fragment>That is a rate of <code>{pct(story.rate)}</code>. {isFiltered ? 'Compare it with the full book by clearing a filter.' : 'No single channel has enough funded loans in this window to blame.'}</React.Fragment>;
-    rec = 'Open the loan table below, sort by Status, and review these loans one by one.';
+    body = <React.Fragment>That is a rate of <code>{pct(story.rate)}</code>. {isFiltered ? 'Compare it with the full book by clearing a filter.' : 'That is too few to point at one channel.'}</React.Fragment>;
+    rec = `Open the loan table below, sort by Status, and review ${story.bad === 1 ? 'that loan' : 'these loans one by one'}.`;
   }
 
   return (
@@ -3584,14 +3598,13 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
       const funded = chLoans.filter(l => l.stage === 'Funded');
       const decisioned = chLoans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
       const approved = chLoans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
-      const dpd = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
       return {
         channel: ch,
         apps_n: chLoans.length,
         funded_n: funded.length,
         funded_volume: funded.reduce((s, l) => s + l.balance, 0),
         approval_rate_pct: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
-        dpd_60_rate_pct: funded.length ? (dpd / funded.length) * 100 : null,
+        dpd_60_rate_pct: badRate(funded),
         avg_lifetime_savings: funded.length
           ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
       };
@@ -3609,7 +3622,7 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
 
   // ±2σ anomaly detection on 60+ DPD across channels with enough volume
   const anomalies = useMemo(() => {
-    const eligible = baseRows.filter(r => r.funded_n >= 10);
+    const eligible = baseRows.filter(r => r.funded_n >= 10 && r.dpd_60_rate_pct !== null);
     const dpds = eligible.map(r => r.dpd_60_rate_pct);
     const flagged = detectAnomalies(dpds, 2);
     const m = {};
@@ -3723,29 +3736,51 @@ function ChannelScorecard({ loans, filters, toggleFilter, windowSel }) {
 // ============================================================
 // VINTAGE CURVES (Recharts LineChart)
 // ============================================================
+// The chart library is only used here, so it loads after the page is up
+let chartsLoading = null;
+function loadCharts() {
+  if (!chartsLoading) {
+    const add = (file) => new Promise((done, failed) => {
+      const s = document.createElement('script');
+      s.src = '../assets/vendor/react/' + file;
+      s.onload = done;
+      s.onerror = () => { chartsLoading = null; failed(); };
+      document.head.appendChild(s);
+    });
+    chartsLoading = add('prop-types-15.8.1.min.js').then(() => add('recharts-2.10.3.min.js'));
+  }
+  return chartsLoading;
+}
+
 function VintageCurves({ loans, filters, windowSel }) {
   const [showSql, setShowSql] = useState(false);
+  const [charts, setCharts] = useState('loading'); // 'loading' | 'ready' | 'failed'
+  const getCharts = () => { setCharts('loading'); loadCharts().then(() => setCharts('ready'), () => setCharts('failed')); };
+  useEffect(getCharts, []);
   const vintage = useMemo(() => buildVintageData(loans), [loans]);
 
   const totalFunded = vintage.cohortStats.reduce((s, c) => s + c.n, 0);
-  const peakCohort = vintage.cohortStats.reduce(
-    (best, c) => (c.n > 0 && c.terminalDpd > (best ? best.terminalDpd : -1) ? c : best),
-    null
-  );
-  const oldestSeasoned = [...vintage.cohortStats].reverse().find(c => c.n > 5);
+  const peakCohort = vintage.cohortStats.reduce((best, c) => c.rate && c.rate > (best ? best.rate : 0) ? c : best, null);
+  const oldest = vintage.cohortStats.find(c => c.n > 0);
+  // Evenly spaced whole percents, at most six of them
+  const topRate = Math.max(2, peakCohort ? peakCohort.rate : 0);
+  const step = Math.ceil(topRate / 5);
+  const topTick = Math.ceil(topRate / step) * step;
+  const yTicks = Array.from({ length: topTick / step + 1 }, (_, i) => i * step);
+  const { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } = window.Recharts || {};
 
   return (
     <div className="vintage-wrap">
       <div className="vintage-header">
         <div className="vintage-narrative">
-          Cumulative <strong>60+ DPD rate</strong> across months on book, broken
-          out by funding cohort. Newer cohorts haven't fully seasoned — watch the
-          older curves for terminal risk and the slope of the newer ones for
-          early-warning signal. Each curve is modelled: a standard seasoning shape
-          scaled to the cohort's actual 60+ DPD rate today.
+          Share of each funding quarter that has reached <strong>60+ days past due</strong>,
+          by months on book. The first payment is due 30 days after funding, so no loan
+          gets there before month 3. Each curve stops at the age of its oldest loan, on
+          the quarter's rate today. Compare a young quarter with an older one at the
+          same month.
           {totalFunded < 30 && (
             <div style={{marginTop: 10, color: 'var(--amber)', fontSize: 12}}>
-              ⚠ Thin sample under current filters (n={totalFunded}). Curves may be noisy.
+              ⚠ Only {totalFunded} funded {totalFunded === 1 ? 'loan' : 'loans'} here, so one late loan moves a curve a lot.
             </div>
           )}
         </div>
@@ -3753,24 +3788,25 @@ function VintageCurves({ loans, filters, windowSel }) {
           {peakCohort ? (
             <div className="vintage-stat peak">
               <div className="vintage-stat-label">Peak risk cohort</div>
-              <div className="vintage-stat-val">{peakCohort.terminalDpd.toFixed(2)}%</div>
+              <div className="vintage-stat-val">{peakCohort.rate.toFixed(2)}%</div>
               <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>{peakCohort.label} · n={peakCohort.n}</div>
             </div>
           ) : (
             <div className="vintage-stat">
-              <div className="vintage-stat-label">Peak risk</div>
+              <div className="vintage-stat-label">Peak risk cohort</div>
               <div className="vintage-stat-val">—</div>
+              <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>none at 60+ DPD</div>
             </div>
           )}
           <div className="vintage-stat">
             <div className="vintage-stat-label">Funded loans</div>
             <div className="vintage-stat-val">{totalFunded.toLocaleString()}</div>
-            <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>across {vintage.cohortStats.filter(c => c.n > 0).length} cohorts</div>
+            <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>{(k => `across ${k} ${k === 1 ? 'quarter' : 'quarters'}`)(vintage.cohortStats.filter(c => c.n > 0).length)}</div>
           </div>
           <div className="vintage-stat">
             <div className="vintage-stat-label">Most seasoned</div>
-            <div className="vintage-stat-val">{oldestSeasoned ? oldestSeasoned.maxMOB.toFixed(1) + ' mo' : '—'}</div>
-            <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>{oldestSeasoned ? oldestSeasoned.label : 'no data'}</div>
+            <div className="vintage-stat-val">{oldest ? oldest.months + ' mo' : '—'}</div>
+            <div style={{fontSize: 10, color: 'var(--ink-3)', marginTop: 3}}>{oldest ? oldest.label : 'no data'}</div>
           </div>
         </div>
       </div>
@@ -3780,17 +3816,22 @@ function VintageCurves({ loans, filters, windowSel }) {
           No funded loans match the current filters.<br/>
           <span style={{color: 'var(--cyan)'}}>Clear filters to see vintage curves.</span>
         </div>
+      ) : charts !== 'ready' ? (
+        <div className="vintage-empty" style={{height: 360}} role="status">
+          {charts === 'loading' ? 'Loading the chart…' : <React.Fragment>The chart library did not load.<br/>
+            <button className="sql-toggle" style={{marginTop: 12}} onClick={getCharts}>Try again</button></React.Fragment>}
+        </div>
       ) : (
         <ResponsiveContainer width="100%" height={360}>
           <LineChart data={vintage.data} margin={{ top: 12, right: 24, bottom: 28, left: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
             <XAxis dataKey="mob" stroke="#5a5a68"
               tick={{ fontSize: 11, fill: '#8a8a98' }}
-              tickFormatter={(v) => v + 'mo'}
+              tickFormatter={(v) => v + 'mo'} allowDecimals={false}
               label={{ value: 'Months on Book →', position: 'insideBottom', offset: -12, fill: '#8a8a98', fontSize: 11 }} />
             <YAxis stroke="#5a5a68"
               tick={{ fontSize: 11, fill: '#8a8a98' }}
-              tickFormatter={(v) => v + '%'}
+              tickFormatter={(v) => v + '%'} domain={[0, topTick]} ticks={yTicks}
               label={{ value: 'Cumulative 60+ DPD', angle: -90, position: 'insideLeft', fill: '#8a8a98', fontSize: 11, offset: 14 }} />
             <Tooltip
               contentStyle={{
@@ -3802,10 +3843,10 @@ function VintageCurves({ loans, filters, windowSel }) {
               labelStyle={{ color: '#d4d4dc', fontSize: 11, marginBottom: 6 }}
               itemStyle={{ padding: '2px 0' }}
               formatter={(v) => v != null ? v.toFixed(2) + '%' : '—'}
-              labelFormatter={(v) => 'MOB ' + v} />
+              labelFormatter={(v) => 'Month ' + v + ' on book'} />
             <Legend wrapperStyle={{ fontSize: 11, paddingTop: 14, fontFamily: 'JetBrains Mono, monospace' }} />
             {vintage.cohortStats.map(c => (
-              <Line key={c.label} type="monotone" dataKey={c.label}
+              <Line key={c.label} type="linear" dataKey={c.label} isAnimationActive={!matchMedia('(prefers-reduced-motion: reduce)').matches}
                 stroke={c.color} strokeWidth={2.2}
                 dot={{ r: 3, fill: c.color, strokeWidth: 0 }}
                 activeDot={{ r: 5 }}
@@ -3826,38 +3867,11 @@ function VintageCurves({ loans, filters, windowSel }) {
 }
 
 // ============================================================
-// LOADING SKELETON
-// ============================================================
-function LoadingSkeleton() {
-  return (
-    <div className="app">
-      <div style={{paddingBottom: 28, borderBottom: '1px solid var(--line)', marginBottom: 32}}>
-        <div className="skel skel-line" style={{width: 220}}></div>
-        <div className="skel skel-h" style={{width: 360, marginTop: 14}}></div>
-        <div className="skel skel-line" style={{width: 480}}></div>
-      </div>
-      <div className="kpi-grid" style={{background: 'transparent', border: 'none', gap: 16}}>
-        {[0,1,2,3].map(i => (
-          <div key={i} className="skel-card">
-            <div className="skel skel-line" style={{width: 100}}></div>
-            <div className="skel skel-h" style={{width: 140, height: 24, margin: '14px 0 8px'}}></div>
-            <div className="skel skel-line" style={{width: 80}}></div>
-          </div>
-        ))}
-      </div>
-      <div style={{height: 40}}></div>
-      <div className="skel" style={{height: 280, marginBottom: 32}}></div>
-      <div className="skel" style={{height: 220}}></div>
-    </div>
-  );
-}
-
-// ============================================================
 // LOAN-LEVEL TABLE (sortable, searchable, paginated)
 // ============================================================
 function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
-  const [sortKey, setSortKey] = useState('daysAgo');
-  const [sortDir, setSortDir] = useState('asc');
+  const [sortKey, setSortKey] = useState('appDate');
+  const [sortDir, setSortDir] = useState('desc');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
 
@@ -3876,9 +3890,15 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
     );
   }, [loans, search]);
 
+  // Stage and status sort by how far along or how late, not by the alphabet
+  const RANKS = {
+    stage: ['Applied', 'Soft Pull', 'Underwriting', 'Declined', 'Approved', 'Funded'],
+    delinq: ['—', 'Current', '30+ DPD', '60+ DPD', '90+ DPD'],
+  };
   const sorted = useMemo(() => {
+    const val = l => RANKS[sortKey] ? RANKS[sortKey].indexOf(l[sortKey]) : l[sortKey] ?? -1;
     return [...filtered].sort((a, b) => {
-      const va = a[sortKey], vb = b[sortKey];
+      const va = val(a), vb = val(b);
       if (typeof va === 'string') return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
       return sortDir === 'asc' ? va - vb : vb - va;
     });
@@ -3890,7 +3910,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
 
   const handleSort = (k) => {
     if (sortKey === k) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
-    else { setSortKey(k); setSortDir(typeof loans[0]?.[k] === 'string' ? 'asc' : 'desc'); }
+    else { setSortKey(k); setSortDir(!RANKS[k] && k !== 'appDate' && typeof loans[0]?.[k] === 'string' ? 'asc' : 'desc'); }
   };
 
   const stageClass = (s) => {
@@ -3903,6 +3923,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
 
   const cols = [
     { k: 'id',              l: 'Loan ID',     n: false },
+    { k: 'appDate',         l: 'Applied',     n: false },
     { k: 'stage',           l: 'Stage',       n: false },
     { k: 'fico',            l: 'FICO',        n: false },
     { k: 'degree',          l: 'Degree',      n: false },
@@ -3911,6 +3932,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
     { k: 'refiRate',        l: 'Refi %',      n: true  },
     { k: 'monthlySavings',  l: '$/mo Save',   n: true  },
     { k: 'lifetimeSavings', l: 'Lifetime',    n: true  },
+    { k: 'loanAge',         l: 'Age',         n: true  },
     { k: 'delinq',          l: 'Status',      n: false },
   ];
 
@@ -3959,6 +3981,7 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
             {pageRows.map(l => (
               <tr key={l.id} onClick={() => onRowClick && onRowClick(l)} style={{cursor: onRowClick ? 'pointer' : 'default'}}>
                 <td style={{color: 'var(--cyan)'}}>{l.id}</td>
+                <td style={{whiteSpace: 'nowrap'}}>{l.appDate}</td>
                 <td><span className={stageClass(l.stage)}>{l.stage}</span></td>
                 <td>{l.fico}</td>
                 <td>{l.degree}</td>
@@ -3967,7 +3990,8 @@ function LoanTable({ loans, onRowClick, pageSize = 15, exportName }) {
                 <td className="numeric">{l.refiRate.toFixed(2)}</td>
                 <td className="numeric">${l.monthlySavings.toLocaleString()}</td>
                 <td className="numeric">${l.lifetimeSavings.toLocaleString()}</td>
-                <td>
+                <td className="numeric" title={l.fundDate ? 'Funded ' + l.fundDate : undefined}>{l.loanAge === null ? '—' : l.loanAge + 'd'}</td>
+                <td title={l.unpaidSince ? 'Oldest unpaid payment was due ' + l.unpaidSince : undefined}>
                   <span className={l.delinq === '—' ? '' : 'dpd-badge ' + (l.delinq === 'Current' ? 'low' : l.delinq === '30+ DPD' ? 'mid' : 'high')}>
                     {l.delinq}
                   </span>
@@ -4015,13 +4039,12 @@ function ScenarioSimulator({ loans }) {
     const funded = loans.filter(l => l.stage === 'Funded');
     const decisioned = loans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const approved = loans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
-    const dpdN = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
     return {
       n: loans.length,
       fundedN: funded.length,
       volume: funded.reduce((s, l) => s + l.balance, 0),
       apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
-      dpdRate: funded.length ? (dpdN / funded.length) * 100 : null,
+      dpdRate: badRate(funded),
       avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
     };
   }, [loans]);
@@ -4039,16 +4062,14 @@ function ScenarioSimulator({ loans }) {
       const mNew = pmt(newRate / 100 / 12, l.term, l.balance);
       const monthly = Math.max(0, mOrig - mNew);
       volume += l.balance;
-      savings += monthly * l.term;
+      savings += bump ? monthly * l.term : l.lifetimeSavings; // same whole dollars as the baseline until the rate moves
     });
 
     // DPD model: rate bump amplifies risk (each +0.25% → +5% relative); higher floor reduces risk (0.85^floors)
-    const baseDpd = sFunded.length
-      ? (sFunded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length / sFunded.length) * 100
-      : 0;
+    const baseDpd = badRate(sFunded);
     const bumpEff = 1 + (bump / 0.25) * 0.05;
     const floorEff = Math.pow(0.85, floorIdx);
-    const adjDpd = sFunded.length ? Math.max(0, baseDpd * bumpEff * floorEff) : null;
+    const adjDpd = baseDpd === null ? null : baseDpd * bumpEff * floorEff;
 
     return {
       n: passed.length,
@@ -4061,6 +4082,7 @@ function ScenarioSimulator({ loans }) {
   }, [loans, floorIdx, bump]);
 
   const fmtCur = (n) => fmtUsd(n, 2);
+  const fmtUsdFull = (n) => n === null ? '—' : '$' + Math.round(n).toLocaleString();
   const fmtPct = (v, d) => v === null ? '—' : v.toFixed(d) + '%';
   const diff = (a, b) => a === null || b === null ? null : a - b;
   const dCls = (v, inverse) => {
@@ -4072,7 +4094,8 @@ function ScenarioSimulator({ loans }) {
   const dVol = scenario.volume - baseline.volume;
   const dAppr = diff(scenario.apprRate, baseline.apprRate);
   const dDpd = diff(scenario.dpdRate, baseline.dpdRate);
-  const dSav = diff(scenario.avgSavings, baseline.avgSavings);
+  // from the whole dollars on screen, so the three figures add up
+  const dSav = scenario.avgSavings === null ? null : Math.round(scenario.avgSavings) - Math.round(baseline.avgSavings);
 
   const floorLabel = ['660+ (all)', '700+', '740+', '780+'][floorIdx];
   const bumpLabel = (bump >= 0 ? '+' : '') + bump.toFixed(2) + '%';
@@ -4082,8 +4105,8 @@ function ScenarioSimulator({ loans }) {
       return <span>Move either slider to model a policy change. Volume, approval, DPD, and avg savings re-compute against the same loan pool.</span>;
     }
     if (!scenario.n) return <span>No application in this slice clears a <strong>{floorLabel}</strong> floor, so there is nothing left to fund.</span>;
-    const tighter = floorIdx > 0 ? 'tightening to ' + floorLabel : null;
-    const rateBump = Math.abs(bump) > 0.001 ? (bump > 0 ? 'bumping rate ' : 'cutting rate ') + Math.abs(bump).toFixed(2) + '%' : null;
+    const tighter = floorIdx > 0 ? 'Tightening to ' + floorLabel : null;
+    const rateBump = Math.abs(bump) > 0.001 ? (tighter ? (bump > 0 ? 'bumping rate ' : 'cutting rate ') : bump > 0 ? 'Bumping rate ' : 'Cutting rate ') + Math.abs(bump).toFixed(2) + '%' : null;
     const lever = [tighter, rateBump].filter(Boolean).join(' and ');
     const volPct = baseline.volume > 0 ? (dVol / baseline.volume) * 100 : 0;
     return (
@@ -4154,7 +4177,13 @@ function ScenarioSimulator({ loans }) {
             <div className="sim-cell-lbl">60+ DPD (proj.)</div>
             <div className="sim-cell-base">{fmtPct(baseline.dpdRate, 2)}</div>
             <div className="sim-cell-sim">→ {fmtPct(scenario.dpdRate, 2)}</div>
-            <div className={'sim-cell-delta ' + dCls(dDpd, true)}>{dDpd === null ? '—' : `${arrow(dDpd)} ${dDpd >= 0 ? '+' : ''}${dDpd.toFixed(2)}pts`}</div>
+            <div className={'sim-cell-delta ' + dCls(dDpd, true)}>{dDpd === null ? 'Needs loans 90+ days old' : `${arrow(dDpd)} ${dDpd >= 0 ? '+' : ''}${dDpd.toFixed(2)}pts`}</div>
+          </div>
+          <div className="sim-cell">
+            <div className="sim-cell-lbl">Avg Savings</div>
+            <div className="sim-cell-base">{fmtUsdFull(baseline.avgSavings)}</div>
+            <div className="sim-cell-sim">→ {fmtUsdFull(scenario.avgSavings)}</div>
+            <div className={'sim-cell-delta ' + (dSav === null || Math.abs(dSav) < 1 ? 'flat' : dCls(dSav))}>{dSav === null ? '—' : Math.abs(dSav) < 1 ? '― $0' : `${arrow(dSav)} ${dSav > 0 ? '+' : '−'}${fmtUsdFull(Math.abs(dSav))}`}</div>
           </div>
         </div>
 
@@ -4194,17 +4223,22 @@ function DecisionLog({ loans }) {
     return loans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
   }, [loans]);
 
-  const [feed, setFeed] = useState(() => {
+  const start = () => {
     const seed = pool.slice().sort((a, b) => a.daysAgo - b.daysAgo).slice(0, 6);
     return seed.map((l, i) => ({
       ...l,
       _ts: new Date(Date.now() - (i + 1) * 12000),
       _key: 'init-' + i,
     }));
-  });
+  };
+  const [feed, setFeed] = useState(start);
+  // Anything that moves by itself needs a way to stop it
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const shownPool = useRef(pool);
+  useEffect(() => { if (shownPool.current !== pool) { shownPool.current = pool; setFeed(start()); } }, [pool]);
 
   useEffect(() => {
-    if (pool.length === 0) return;
+    if (pool.length === 0 || paused) return;
     let mounted = true;
     let counter = 0;
     const tick = () => {
@@ -4215,7 +4249,7 @@ function DecisionLog({ loans }) {
     };
     const interval = setInterval(tick, 2600 + Math.random() * 800);
     return () => { mounted = false; clearInterval(interval); };
-  }, [pool]);
+  }, [pool, paused]);
 
   const fmtTime = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 
@@ -4232,7 +4266,10 @@ function DecisionLog({ loans }) {
         <div style={{fontFamily:'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.15em', color: 'var(--ink-2)', textTransform: 'uppercase'}}>
           Decision feed
         </div>
-        <span className="live-pill"><span className="live-dot"></span> Simulated stream</span>
+        <span style={{display: 'flex', alignItems: 'center', gap: 10}}>
+          <span className="live-pill">{!paused && <span className="live-dot"></span>} Simulated stream</span>
+          <button className="sql-toggle" onClick={() => setPaused(!paused)}>{paused ? 'Resume' : 'Pause'}</button>
+        </span>
       </div>
       {feed.map(l => {
         const r = rowFor(l);
@@ -4259,13 +4296,13 @@ function ComparePanel({ allLoans, filters }) {
     const funded = filt.filter(l => l.stage === 'Funded');
     const decisioned = filt.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
     const approved = filt.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
-    const dpdN = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
     return {
       n: filt.length,
       volume: funded.reduce((s, l) => s + l.balance, 0),
       avgSavings: funded.length ? funded.reduce((s, l) => s + l.lifetimeSavings, 0) / funded.length : null,
       apprRate: decisioned.length ? (approved.length / decisioned.length) * 100 : null,
-      dpdRate: funded.length ? (dpdN / funded.length) * 100 : null,
+      // no 60+ DPD here: nothing funded in the last 30 days can be that late
+      fundRate: filt.length ? (funded.length / filt.length) * 100 : null,
       fundedN: funded.length,
     };
   };
@@ -4288,7 +4325,7 @@ function ComparePanel({ allLoans, filters }) {
       <div className="compare-kpi"><span className="lbl">Volume</span><span className="val">{fmtUsd(s.volume, 2)}</span></div>
       <div className="compare-kpi"><span className="lbl">Avg Savings</span><span className="val">{s.avgSavings === null ? '—' : '$' + Math.round(s.avgSavings).toLocaleString()}</span></div>
       <div className="compare-kpi"><span className="lbl">Approval</span><span className="val">{fmtPct(s.apprRate, 1)}</span></div>
-      <div className="compare-kpi"><span className="lbl">60+ DPD</span><span className="val">{fmtPct(s.dpdRate, 2)}</span></div>
+      <div className="compare-kpi"><span className="lbl">Applied to funded</span><span className="val">{fmtPct(s.fundRate, 1)}</span></div>
     </div>
   );
 
@@ -4311,7 +4348,7 @@ function ComparePanel({ allLoans, filters }) {
           <strong>Approval</strong> {vs30(a.apprRate, b.apprRate, 1)}
         </span>
         <span className="anomaly-strip-item">
-          <strong>60+ DPD</strong> {vs30(a.dpdRate, b.dpdRate, 2)}
+          <strong>Applied to funded</strong> {vs30(a.fundRate, b.fundRate, 1)}
         </span>
       </div>
     </div>
@@ -4335,16 +4372,16 @@ function CohortDrillover({ cell, loans, onClose, onFilter }) {
     };
   }, [cell, onClose]);
 
+  // Same list on every render, or the table inside would jump back to page 1
+  const cellLoans = useMemo(() => cell ? loans.filter(l => l.fico === cell.fico && l.degree === cell.degree) : [], [cell, loans]);
   if (!cell) return null;
 
-  const cellLoans = loans.filter(l => l.fico === cell.fico && l.degree === cell.degree);
   const decisioned = cellLoans.filter(l => l.stage !== 'Applied' && l.stage !== 'Soft Pull');
   const approved = cellLoans.filter(l => l.stage === 'Approved' || l.stage === 'Funded');
   const funded = cellLoans.filter(l => l.stage === 'Funded');
   const apprRate = decisioned.length ? (approved.length / decisioned.length) * 100 : null;
   const fundedVol = funded.reduce((s, l) => s + l.balance, 0);
-  const dpdN = funded.filter(l => l.delinq === '60+ DPD' || l.delinq === '90+ DPD').length;
-  const dpdRate = funded.length ? (dpdN / funded.length) * 100 : null;
+  const dpdRate = badRate(funded);
 
   return (
     <React.Fragment>
@@ -4481,11 +4518,13 @@ Return ONLY valid JSON:
   `}<span className="col">term</span>{`             `}<span className="typ">int</span>{`        `}<span className="com">-- months: 60 / 84 / 120 / 180</span>{`
   `}<span className="col">delinq_status</span>{`    `}<span className="typ">enum</span>{`       `}<span className="com">-- Current / 30+ / 60+ / 90+ DPD</span>{`
   `}<span className="col">app_date</span>{`         `}<span className="typ">date</span>{`       `}<span className="com">-- application date; window source</span>{`
-  `}<span className="col">fund_date</span>{`        `}<span className="typ">date</span>{`       `}<span className="com">-- vintage cohort source</span>{``}</div>
+  `}<span className="col">fund_date</span>{`        `}<span className="typ">date</span>{`       `}<span className="com">-- loan age; vintage cohort source</span>{`
+  `}<span className="col">oldest_unpaid_due</span>{`  `}<span className="typ">date</span>{`     `}<span className="com">-- days past due count from here</span>{``}</div>
+                <p style={{marginTop: 12}}>Repayment is walked forward one due date at a time: first payment 30 days after funding, then every 30. A loan's status comes from its oldest unpaid due date, so nothing can be 60+ DPD before it is 90 days old. There are no charge-offs in the sample.</p>
               </div>
               <div className="build-section">
                 <h4>Why synthetic?</h4>
-                <p>Real loan data can't ship in a portfolio demo. Generation rules embed a deliberate signal — Partner C carries a built-in approval penalty + DPD bias — so the cohort heatmap and channel scorecard surface a real anomaly worth investigating. Other channels are noisy but unbiased.</p>
+                <p>Real loan data can't ship in a portfolio demo. Generation rules embed a deliberate signal — Partner C carries a built-in approval penalty and a higher chance of a missed payment — so the cohort heatmap and channel scorecard surface a real anomaly worth investigating. Other channels are noisy but unbiased.</p>
               </div>
             </React.Fragment>
           )}
@@ -4559,7 +4598,7 @@ FROM base;`}</div>
                   <li>CSV export per table; PDF via print stylesheet</li>
                   <li>Compare mode: 7D vs 30D side-by-side</li>
                   <li>Live decision feed (simulated stream)</li>
-                  <li>Loading skeleton on first paint</li>
+                  <li>Heading on screen before anything compiles; the chart library loads last</li>
                 </ul>
               </div>
             </React.Fragment>
@@ -4595,17 +4634,17 @@ const TOUR_STEPS = [
     target: '.time-select',
     tag: 'Time window',
     title: 'Rolling time window',
-    what: 'Toggle the analysis window across the last <strong>7 / 30 / 90 days</strong>. Every KPI, funnel, cohort cell, channel row, and chart re-aggregates against this window.',
+    what: 'Toggle the analysis window across applications from the last <strong>7, 30 or 90 days, 6 months or 12 months</strong>. Every KPI, funnel, cohort cell, channel row, and chart re-aggregates against this window.',
     data: 'Each loan carries an <code>appDate</code> and <code>daysAgo</code> field. The window is a simple <code>daysAgo &lt; N</code> filter applied before any other slicing.',
-    tryIt: 'Click <strong>7D</strong> to see only the last week. The KPI sparklines switch to daily points, and the funnel re-counts off the smaller pool.',
+    tryIt: 'Click <strong>90D</strong>. The 60+ DPD rate goes blank, because no loan in that window is old enough to be 60 days past due. <strong>7D</strong> switches the sparklines to daily points.',
   },
   {
     target: '.kpi-grid',
     tag: '00 · KPIs',
     title: 'Top-line portfolio health',
     what: 'Four headline metrics: <strong>Funded Volume</strong>, <strong>Approval Rate</strong>, <strong>60+ DPD Rate</strong>, and <strong>Avg Lifetime Savings</strong>.',
-    data: 'Volume = sum of <code>balance</code> on Funded loans. Approval = (Approved + Funded) ÷ all decisioned apps. 60+ DPD = share of funded loans with delinquency ≥ 60 days. Lifetime Savings = monthly savings × term, averaged across funded loans.',
-    tryIt: 'Sparklines split the active window into up to 14 buckets. A <code>⚡</code> chip appears on any KPI whose latest week is <strong>±2σ</strong> from the 11 weeks before it.',
+    data: 'Volume = sum of <code>balance</code> on Funded loans. Approval = (Approved + Funded) ÷ all decisioned apps. 60+ DPD = share of funded loans with delinquency ≥ 60 days, blank until a loan is 90 days old. Lifetime Savings = monthly savings × term, averaged across funded loans.',
+    tryIt: 'Sparklines split the active window into up to 14 buckets, except 60+ DPD, which is drawn by loan age. A <code>⚡</code> chip appears on any KPI whose latest week is <strong>±2σ</strong> from the 11 weeks before it.',
   },
   {
     target: '#sec-funnel .panel',
@@ -4652,7 +4691,7 @@ const TOUR_STEPS = [
     tag: '04 · Vintage',
     title: 'Vintage curves — risk seasoning',
     what: 'Cumulative <strong>60+ DPD rate</strong> across <strong>Months on Book (MOB)</strong>, broken out by funding cohort. The classic credit vintage chart: are newer cohorts going bad faster than older ones?',
-    data: 'Each cohort is a 2–4 week band of funded loans. Its curve is modelled: a standard seasoning shape scaled to the share of the cohort that is 60+ DPD today, and cut off at the age of the cohort.',
+    data: 'Each cohort is one quarter of funded loans. Its curve counts the loans that had reached 60 DPD by each month on book, so it ends on today’s rate for that cohort, at the age of its oldest loan.',
     tryIt: 'The right-side stat panel calls out the <strong>Peak risk cohort</strong>, total funded loans across cohorts, and the most-seasoned cohort. Filter the dashboard to a channel or FICO band to see how vintage shifts.',
   },
   {
@@ -4668,8 +4707,8 @@ const TOUR_STEPS = [
     tag: '06 · Loans',
     title: 'Loan-level detail',
     what: 'The underlying record for every loan in the current window/filter — <strong>sortable, searchable, paginated, exportable</strong>.',
-    data: 'Columns: <code>id · stage · fico · degree · channel · balance · refi% · $/mo savings · lifetime savings · delinquency status</code>. The same fields drive every KPI and chart on the page.',
-    tryIt: 'Search by ID, FICO, degree, channel or stage. Click any column header to sort. <strong>⇓ CSV</strong> exports the current sorted result set.',
+    data: 'Columns: <code>id · applied · stage · fico · degree · channel · balance · refi% · $/mo savings · lifetime savings · loan age · status</code>. The same fields drive every KPI and chart on the page.',
+    tryIt: 'Search by ID, FICO, degree, channel, stage or status. Click <strong>Status</strong> to put the latest payers on top. <strong>⇓ CSV</strong> exports the current sorted result set.',
   },
   {
     target: '#sec-calculator .calc-grid',
@@ -4870,7 +4909,6 @@ function FeatureTour({ open, onClose, onOpenKeyModal }) {
 // ============================================================
 function App() {
   const initialHash = useMemo(() => decodeHash(), []);
-  const [loading, setLoading] = useState(true);
   const [windowSel, setWindowSel] = useState(initialHash.window);
   const [filters, setFilters] = useState(initialHash.filters);
   const [compareMode, setCompareMode] = useState(initialHash.compare);
@@ -4883,24 +4921,16 @@ function App() {
 
   const allLoans = useMemo(() => generateLoans(5000), []);
 
-  // First-paint skeleton — gives the impression of an async data fetch and
-  // smooths the first render of 5,000 loans through Babel-transpiled JSX.
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 380);
-    return () => clearTimeout(t);
-  }, []);
-
   // Invite first-time visitors to the tour without covering the page. Taking it
   // or dismissing it is remembered; the header "? Tour" button is always there.
   useEffect(() => {
-    if (loading) return;
     try {
       if (!localStorage.getItem('refi_tour_seen')) {
         const t = setTimeout(() => setShowInvite(true), 1200);
         return () => clearTimeout(t);
       }
     } catch (e) { /* localStorage may be blocked — silently skip the invitation */ }
-  }, [loading]);
+  }, []);
 
   const dismissInvite = () => {
     setShowInvite(false);
@@ -4911,9 +4941,9 @@ function App() {
   // A link to one section (#sec-cohort) lands before React has drawn it
   const [linkedSection] = useState(() => window.location.hash.slice(1));
   useEffect(() => {
-    const el = !loading && linkedSection.startsWith('sec-') && document.getElementById(linkedSection);
+    const el = linkedSection.startsWith('sec-') && document.getElementById(linkedSection);
     if (el) el.scrollIntoView();
-  }, [loading]);
+  }, []);
 
   // Sync state → URL hash so views are shareable / bookmarkable
   const hashWriteGuardRef = useRef(false);
@@ -4945,7 +4975,7 @@ function App() {
   }, []);
 
   const timedLoans = useMemo(() => {
-    const cutoff = windowSel === '7D' ? 7 : windowSel === '30D' ? 30 : 90;
+    const cutoff = windowDays(windowSel);
     return allLoans.filter(l => l.daysAgo < cutoff);
   }, [allLoans, windowSel]);
 
@@ -4996,8 +5026,6 @@ function App() {
     exportLoansCSV(filteredLoans, fname);
   };
 
-  if (loading) return <LoadingSkeleton />;
-
   return (
     <main className="app">
       <Header
@@ -5041,7 +5069,6 @@ function App() {
           <Funnel loans={filteredLoans} filters={filters} windowSel={windowSel} />
           <InsightPanel
             loans={filteredLoans}
-            history={history12w}
             addFilter={addFilter}
             isFiltered={isFiltered}
             filters={filters}

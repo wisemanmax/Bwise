@@ -347,7 +347,7 @@
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px; align-items: end;
+      gap: 16px 24px; align-items: center;
       padding: 22px 26px;
       border-radius: var(--r-lg);
       background:
@@ -378,7 +378,7 @@
       font-size: 14px; font-weight: 500; color: var(--text-3); letter-spacing: 0;
     }
     .hero__chips {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1;
     }
     .chip {
       display: inline-flex; align-items: center; gap: 8px;
@@ -481,6 +481,7 @@
     .section-head h2 {
       font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-1);
       display: flex; align-items: center; gap: 10px;
+      flex: none; white-space: nowrap;
     }
     .section-head h2 .badge {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
@@ -503,6 +504,7 @@
       border: 1px solid var(--border-2);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+      display: flex; flex-direction: column;
     }
     .kpi::before {
       content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
@@ -511,11 +513,11 @@
     }
     .kpi__head {
       display: flex; align-items: center; justify-content: space-between;
-      color: var(--text-3); font-size: 11.5px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-3); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; gap: 4px;
     }
     .kpi__icon {
-      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
       background: var(--kpi-soft, var(--accent-soft)); color: var(--kpi-accent, var(--accent));
       font-size: 12px;
     }
@@ -526,8 +528,10 @@
     }
     .kpi__delta {
       display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 6px; font-size: 12px; font-weight: 600;
+      margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;
+      color: var(--text-3);
     }
+    .kpi__delta abbr { text-decoration: none; color: var(--text-3); font-weight: 500; }
     .kpi__delta.up { color: #6ee7b7; }
     .kpi__delta.down { color: #fca5a5; }
     .kpi__spark {
@@ -540,8 +544,13 @@
     }
     .kpi__foot {
       margin-top: 8px; font-size: 11.5px; color: var(--text-4);
-      display: flex; justify-content: space-between;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px;
     }
+    .kpi__foot span { white-space: nowrap; }
+    .kpi__foot b { font-weight: inherit; }
+    .kpi__note, .pane-note { color: #fcd34d; font-size: 11.5px; }
+    .kpi__note { margin-top: 6px; }
+    .pane-note { padding: 14px 18px 0; font-size: 12.5px; }
 
     /* Reports grid */
     .reports {
@@ -665,7 +674,8 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
     }
     .viewer__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .viewer__title h3 { font-size: 16px; font-weight: 700; color: var(--text-1); }
+    .viewer__title h3 { font-size: 16px; font-weight: 700; color: var(--text-1); white-space: nowrap; }
+    .viewer__title .lineage { white-space: nowrap; }
     .lineage {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 3px 8px; font-size: 11px; font-weight: 600;
@@ -843,7 +853,7 @@
       z-index: 1201;
       display: flex; flex-direction: column;
     }
-    .drawer.is-open { transform: translateX(0); visibility: visible; }
+    .drawer.is-open { transform: translateX(0); visibility: visible; transition: transform .3s ease; } /* visible at once, or the close button cannot take focus */
     .drawer__head {
       display: flex; align-items: center; justify-content: space-between;
       padding: 16px 20px; border-bottom: 1px solid var(--border-2);
@@ -1327,6 +1337,8 @@
       font-size: 13px;
     }
     .bm-row:hover { background: var(--surface-2); color: var(--text-1); }
+    .bm-row .bm-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; color: inherit; font-size: inherit; overflow-wrap: anywhere; }
+    .bm-row .bm-open i { color: var(--accent); font-size: 11px; }
     .bm-row .meta { color: var(--text-4); margin-left: auto; font-size: 11px; }
     .bm-row .del { color: var(--text-4); padding: 4px 6px; border-radius: 4px; }
     .bm-row .del:hover { color: #fca5a5; background: rgba(239,68,68,0.12); }
@@ -1396,9 +1408,33 @@
     .view-select { display: none; }
 
     /* Responsive */
+    @media (max-width: 1520px) {
+      .tab { padding: 0 11px; } /* all eight pages fit beside the sidebar */
+      .tab .count { display: none; }
+    }
+    @media (max-width: 1400px) and (min-width: 1025px) {
+      /* The whole slicer row fits beside the sidebar: a slicer in use swaps its name for its value */
+      .slicers { padding: 12px; }
+      .slicers, .slicers__group { gap: 6px; }
+      .slicers .slicer { padding: 0 9px; gap: 6px; }
+      .slicers .seg button { padding: 0 9px; }
+      .slicer-clear { padding: 6px; }
+      .slicer.is-active .slicer__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #syncIndicator { display: none; }
+      .slicer__value { max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
     @media (max-width: 1180px) {
-      .kpi-strip { grid-template-columns: repeat(3, minmax(0,1fr)); }
-      .kpi:nth-child(n+4) { grid-column: span 1; }
+      .kpi-strip { grid-template-columns: repeat(6, minmax(0,1fr)); }
+      .kpi { grid-column: span 2; }
+      .kpi:nth-child(n+4) { grid-column: span 3; }
+    }
+    @media (max-width: 1180px) {
+      .viewer__head { flex-wrap: wrap; }
+      .tabs { scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; } /* they scroll here, so show it */
+      .tabs::-webkit-scrollbar { display: block; height: 6px; }
+      .tabs::-webkit-scrollbar-thumb { background: var(--border-3); border-radius: 999px; }
+      .crumbs__item:not(.is-current), .crumbs > i { display: none; }
+      .crumbs__item { white-space: nowrap; }
     }
     @media (max-width: 1024px) {
       :root { --sidebar-w: 220px; }
@@ -1414,7 +1450,9 @@
       .sidebar { display: none; }
       .hero { grid-template-columns: 1fr; }
       .hero__actions { justify-content: flex-start; }
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .kpi:nth-child(n) { grid-column: span 3; }
+      .kpi:nth-child(5) { grid-column: 1 / -1; }
+      .section-head { flex-wrap: wrap; }
       .viz--4 { grid-column: span 12; }
       .viewer__head { flex-wrap: wrap; }
       .viewer__ctrls { width: 100%; }
@@ -1423,9 +1461,8 @@
     @media (max-width: 520px) {
       .canvas { padding: 16px; }
       .hero { padding: 18px; }
-      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi:nth-child(n) { grid-column: 1 / -1; }
       .topbar__search kbd { display: none; }
-      .section-head { flex-wrap: wrap; }
       .section-head__actions { flex-wrap: wrap; }
       .slicers__group .seg { width: 100%; }
       .viewer__title { flex-wrap: wrap; }
@@ -1549,18 +1586,18 @@
           Power BI Workspace
           <small>Executive reporting, KPI standardization, reconciliation — backed by Snowflake, automated with Python.</small>
         </h1>
-        <div class="hero__chips">
-          <span class="chip chip--success"><i class="fas fa-circle-check"></i> Healthy</span>
-          <span class="chip chip--accent"><i class="fas fa-bolt"></i> Refresh every 15 min</span>
-          <span class="chip chip--info"><i class="fas fa-database"></i> Snowflake · DirectQuery + Import</span>
-          <span class="chip"><i class="fas fa-user-shield"></i> RLS: 5 roles</span>
-          <span class="chip"><i class="fas fa-clock"></i> <span id="lastRefresh">Last refresh 09:42 (3 min ago)</span></span>
-        </div>
       </div>
       <div class="hero__actions">
         <button class="btn btn--ghost" id="subscribeBtn" type="button"><i class="far fa-bell"></i> Subscribe</button>
         <a class="btn btn--soft" href="../mock-exports/power-bi-export.svg" download title="Download a sample export (SVG)"><i class="fas fa-download"></i> Export SVG</a>
         <button class="btn btn--primary" id="newReportBtn" type="button"><i class="fas fa-plus"></i> New report</button>
+      </div>
+      <div class="hero__chips">
+        <span class="chip chip--success"><i class="fas fa-circle-check"></i> Healthy</span>
+        <span class="chip chip--accent"><i class="fas fa-bolt"></i> Refresh every 15 min</span>
+        <span class="chip chip--info"><i class="fas fa-database"></i> Snowflake · DirectQuery + Import</span>
+        <span class="chip"><i class="fas fa-user-shield"></i> RLS: 5 roles</span>
+        <span class="chip"><i class="fas fa-clock"></i> <span id="lastRefresh">Last refresh 09:42 (3 min ago)</span></span>
       </div>
     </section>
 
@@ -1578,19 +1615,19 @@
 
       <div class="slicers__group">
         <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="bu" data-label="Business unit" data-icon="fas fa-building">
-          <i class="fas fa-building"></i> Business unit · <span class="slicer__value">All</span>
+          <i class="fas fa-building"></i> <span class="slicer__label">Business unit ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
         <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="region" data-label="Region" data-icon="fas fa-location-dot">
-          <i class="fas fa-location-dot"></i> Region · <span class="slicer__value">All</span>
+          <i class="fas fa-location-dot"></i> <span class="slicer__label">Region ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
         <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="segment" data-label="Segment" data-icon="fas fa-layer-group">
-          <i class="fas fa-layer-group"></i> Segment · <span class="slicer__value">All</span>
+          <i class="fas fa-layer-group"></i> <span class="slicer__label">Segment ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
         <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="status" data-label="Status" data-icon="fas fa-flag">
-          <i class="fas fa-flag"></i> Status · <span class="slicer__value">All</span>
+          <i class="fas fa-flag"></i> <span class="slicer__label">Status ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
       </div>
@@ -1604,48 +1641,51 @@
     <!-- KPI Strip -->
     <div class="section-head">
       <h2>Key indicators <span class="badge" id="kpiRange">Last 30 days</span></h2>
-      <p>Business unit, region and segment re-cut the headline figures. The date range moves revenue; the rest are latest readings.</p>
+      <p>Slicers re-cut every card. The date range moves revenue; the rest show the latest month.</p>
     </div>
 
     <section class="kpi-strip" aria-label="Key indicators">
       <article class="kpi" style="--kpi-accent: var(--accent); --kpi-soft: var(--accent-soft)">
         <div class="kpi__head"><span>Revenue</span><span class="kpi__icon"><i class="fas fa-dollar-sign"></i></span></div>
         <div class="kpi__value" id="kpi-rev">$12.4M</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> <span id="kpi-rev-delta">+1.6% vs prior month</span></div>
-        <div class="kpi__spark"><canvas data-spark="9.2,9.6,10.1,10.4,10.8,11.0,11.2,11.5,11.8,12.0,12.2,12.4"></canvas></div>
+        <div class="kpi__delta up" id="kpi-rev-delta"><i class="fas fa-arrow-trend-up"></i> <span>+1.6%</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="rev"></canvas></div>
         <div class="kpi__foot"><span id="kpi-rev-target">Target $13.0M</span><span id="kpi-rev-pct">95%</span></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--info); --kpi-soft: var(--info-soft)">
         <div class="kpi__head"><span>Active customers</span><span class="kpi__icon"><i class="fas fa-users"></i></span></div>
         <div class="kpi__value" id="kpi-cust">18,423</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +3.4% vs prior month</div>
-        <div class="kpi__spark"><canvas data-spark="160,162,164,166,168,170,171,173,175,176,178.2,184.2"></canvas></div>
-        <div class="kpi__foot"><span>Churn 1.8%</span><span>NPS 62</span></div>
+        <div class="kpi__delta up" id="kpi-cust-delta"><i class="fas fa-arrow-trend-up"></i> <span>+3.4%</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="cust"></canvas></div>
+        <div class="kpi__foot"><span>Churn <b id="kpi-churn">1.8%</b></span><span>NPS <b id="kpi-nps">62</b></span></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--success); --kpi-soft: var(--success-soft)">
         <div class="kpi__head"><span>Approval rate</span><span class="kpi__icon"><i class="fas fa-circle-check"></i></span></div>
         <div class="kpi__value" id="kpi-appr">68%</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +1.6 pp vs prior month</div>
-        <div class="kpi__spark"><canvas data-spark="62,63,64,65,64,65,66,66,66.2,66.3,66.4,68"></canvas></div>
-        <div class="kpi__foot"><span>Auto 82%</span><span>SLA 99.1%</span></div>
+        <div class="kpi__delta up" id="kpi-appr-delta"><i class="fas fa-arrow-trend-up"></i> <span>+1.6 pp</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="appr"></canvas></div>
+        <div class="kpi__foot"><span>Auto <b id="kpi-auto">82%</b></span><span>SLA <b id="kpi-sla">99.1%</b></span></div>
+        <div class="kpi__note" data-splits="region segment" hidden></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--warn); --kpi-soft: var(--warn-soft)">
         <div class="kpi__head"><span>Default rate</span><span class="kpi__icon"><i class="fas fa-triangle-exclamation"></i></span></div>
         <div class="kpi__value" id="kpi-def">3.2%</div>
-        <div class="kpi__delta down"><i class="fas fa-arrow-trend-up"></i> +0.3 pp vs prior month</div>
-        <div class="kpi__spark"><canvas data-spark="2.6,2.6,2.7,2.7,2.7,2.8,2.8,2.8,2.9,2.9,2.9,3.2"></canvas></div>
+        <div class="kpi__delta down" id="kpi-def-delta"><i class="fas fa-arrow-trend-up"></i> <span>+0.3 pp</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="def"></canvas></div>
         <div class="kpi__foot"><span>Threshold 3.5%</span><span id="kpi-def-flag">Watch</span></div>
+        <div class="kpi__note" data-splits="region segment" hidden></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--violet); --kpi-soft: var(--violet-soft)">
         <div class="kpi__head"><span>QA score</span><span class="kpi__icon"><i class="fas fa-star"></i></span></div>
         <div class="kpi__value" id="kpi-qa">87.4</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +2.1 vs prior month</div>
-        <div class="kpi__spark"><canvas data-spark="82,82,83,83,84,84,84.5,85,85,85.2,85.3,87.4"></canvas></div>
-        <div class="kpi__foot"><span>Audits 342</span><span>Open 3</span></div>
+        <div class="kpi__delta up" id="kpi-qa-delta"><i class="fas fa-arrow-trend-up"></i> <span>+2.1</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="qa"></canvas></div>
+        <div class="kpi__foot"><span>Audits <b id="kpi-audits">342</b></span><span>Open <b id="kpi-open">3</b></span></div>
+        <div class="kpi__note" data-splits="bu" hidden></div>
       </article>
     </section>
 
@@ -1730,6 +1770,8 @@
         </button>
       </nav>
 
+      <p class="pane-note" id="paneNote" hidden>This page shows the whole book. Slicers re-cut the indicators, the reports and the Overview page.</p>
+
       <!-- Overview pane -->
       <div class="pane is-active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="viz-grid">
@@ -1757,6 +1799,7 @@
               <button class="viz__menu" type="button" aria-label="Chart options" aria-expanded="false"><i class="fas fa-ellipsis"></i></button>
             </div>
             <div class="viz__chart"><canvas data-chart="mix-doughnut"></canvas></div>
+            <div class="viz__sub">Click a slice to filter to that unit. Click it again to clear.</div>
           </article>
 
           <article class="viz viz--12">
@@ -2186,76 +2229,131 @@
      Indicator model: every KPI and Overview chart reads from here,
      so they agree with each other whatever is filtered
      ============================================================ */
-  // Share of revenue and customers, and the rate inside each slice. With
-  // nothing selected, the weighted rates come back to the headline numbers.
+  // Each slice holds its share of revenue and customers, its customer growth on
+  // the month, and [reading, change on the month] for every rate. The weighted
+  // figures come back to HEADLINE when nothing is selected. A rate missing from
+  // a dimension is not split that way, and its card says so.
   const MIX = {
     bu: {
-      'Collections':           { share: 0.32, qa: 85.1 },
-      'Credit & Underwriting': { share: 0.26, qa: 88.9 },
-      'Fraud & Risk':          { share: 0.12, qa: 89.5 },
-      'Servicing':             { share: 0.18, qa: 86.2 },
-      'Compliance':            { share: 0.12, qa: 90.8 }
+      'Collections':           { share: 0.32, grow: 1.9, qa: [84.8, 2.6], churn: [2.6, 0], nps: [53, 0], audits: 118, open: 1 },
+      'Credit & Underwriting': { share: 0.26, grow: 5.2, qa: [88.9, 1.9], churn: [1.4, 0], nps: [66, 0], audits: 84, open: 1 },
+      'Fraud & Risk':          { share: 0.12, grow: 3.1, qa: [89.5, 1.2], churn: [1.5, 0], nps: [65, 0], audits: 46, open: 0 },
+      'Servicing':             { share: 0.18, grow: 4.3, qa: [86.2, 2.4], churn: [1.2, 0], nps: [70, 0], audits: 66, open: 1 },
+      'Compliance':            { share: 0.12, grow: 2.6, qa: [90.8, 1.5], churn: [1.6, 0], nps: [61, 0], audits: 28, open: 0 }
     },
     region: {
-      'Northeast': { share: 0.28, appr: 69, def: 2.6 },
-      'Southeast': { share: 0.20, appr: 66, def: 3.3 },
-      'Midwest':   { share: 0.17, appr: 70, def: 2.2 },
-      'West':      { share: 0.35, appr: 67, def: 4.1 }
+      'Northeast': { share: 0.28, grow: 2.9, appr: [69, 1.4], def: [2.6, 0.1],  churn: [1.6, 0], nps: [64, 0], auto: [83, 0], sla: [99.3, 0] },
+      'Southeast': { share: 0.20, grow: 4.4, appr: [66, 1.9], def: [3.3, 0.4],  churn: [2.0, 0], nps: [61, 0], auto: [80, 0], sla: [98.9, 0] },
+      'Midwest':   { share: 0.17, grow: 2.2, appr: [70, 1.2], def: [2.2, -0.1], churn: [1.5, 0], nps: [65, 0], auto: [84, 0], sla: [99.4, 0] },
+      'West':      { share: 0.35, grow: 3.8, appr: [67, 1.8], def: [4.1, 0.6],  churn: [2.0, 0], nps: [60, 0], auto: [81, 0], sla: [98.9, 0] }
     },
     segment: {
-      'Prime':      { share: 0.52, appr: 82, def: 1.4 },
-      'Near-prime': { share: 0.31, appr: 62, def: 3.9 },
-      'Subprime':   { share: 0.17, appr: 36, def: 7.4 }
+      'Prime':      { share: 0.52, grow: 4.1, appr: [82, 1.2], def: [1.4, 0.1], churn: [1.3, 0], nps: [66, 0], auto: [91, 0], sla: [99.2, 0] },
+      'Near-prime': { share: 0.31, grow: 3.0, appr: [62, 2.3], def: [3.9, 0.4], churn: [2.1, 0], nps: [60, 0], auto: [77, 0], sla: [99.0, 0] },
+      'Subprime':   { share: 0.17, grow: 2.0, appr: [36, 1.5], def: [7.4, 0.7], churn: [2.8, 0], nps: [54, 0], auto: [64, 0], sla: [99.0, 0] }
     }
   };
-  const HEADLINE = { cust: 18423, appr: 68, def: 3.2, qa: 87.4 };
+  const HEADLINE = { appr: [68, 1.6], def: [3.2, 0.3], qa: [87.4, 2.1], churn: [1.8, 0], nps: [62, 0], auto: [82, 0], sla: [99.1, 0] };
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // The last two points of each series are the reading and the month before it
   const MONTHLY = {
     revenue: [9.2,9.6,10.1,10.4,10.8,11.0,11.2,11.5,11.8,12.0,12.2,12.4],
-    target:  [9.5,9.8,10.0,10.4,10.8,11.2,11.5,11.8,12.0,12.3,12.6,13.0]
+    target:  [9.5,9.8,10.0,10.4,10.8,11.2,11.5,11.8,12.0,12.3,12.6,13.0],
+    cust:    [15980,16190,16410,16620,16790,16980,17120,17290,17460,17630,17817,18423],
+    appr:    [62,63,64,65,64,65,66,66,66.2,66.3,66.4,68],
+    def:     [2.6,2.6,2.7,2.7,2.7,2.8,2.8,2.8,2.9,2.9,2.9,3.2],
+    qa:      [82,82,83,83,84,84,84.5,85,85,85.2,85.3,87.4]
   };
   const RANGES = {
-    1:   { label: 'Today',        months: 1 / 30, vs: 'vs prior day' },
-    7:   { label: 'Last 7 days',  months: 7 / 30, vs: 'vs prior 7 days' },
-    30:  { label: 'Last 30 days', months: 1,      vs: 'vs prior month' },
-    90:  { label: 'QTD',          months: 3,      vs: 'vs prior quarter' },
-    365: { label: 'YTD',          months: 12,     vs: 'vs target' }
+    1:   { label: 'Today',        months: 1 / 30, vs: 'DoD', long: 'against the day before' },
+    7:   { label: 'Last 7 days',  months: 7 / 30, vs: 'WoW', long: 'against the 7 days before' },
+    30:  { label: 'Last 30 days', months: 1,      vs: 'MoM', long: 'against the month before' },
+    90:  { label: 'QTD',          months: 3,      vs: 'QoQ', long: 'against the quarter before' },
+    365: { label: 'YTD',          months: 12,     vs: 'vs target', long: 'against the target for the year' }
   };
+  const DIMS = ['bu','region','segment'];
   const picked = dim => Object.entries(MIX[dim]).filter(([k]) => !filters[dim].size || filters[dim].has(k)).map(([, v]) => v);
   const sum = a => a.reduce((x, y) => x + y, 0);
   function shareOf(dims) { return dims.reduce((f, d) => f * sum(picked(d).map(v => v.share)), 1); }
+  // Returns the reading for the current slicers and the one a month earlier
   function rateOf(key) {
-    return ['bu','region','segment'].reduce((v, d) => {
+    const read = back => DIMS.reduce((v, d) => {
       const all = Object.values(MIX[d]);
-      if (all[0][key] === undefined) return v;
-      const avg = list => sum(list.map(x => x.share * x[key])) / sum(list.map(x => x.share));
+      if (!all[0][key]) return v;
+      const avg = list => sum(list.map(x => x.share * (x[key][0] - back * x[key][1]))) / sum(list.map(x => x.share));
       return v * avg(picked(d)) / avg(all);
-    }, HEADLINE[key]);
+    }, HEADLINE[key][0] - back * HEADLINE[key][1]);
+    return { now: read(0), was: read(1) };
+  }
+  function customers() {
+    const before = list => sum(list.map(x => x.share / (1 + x.grow / 100)));
+    return {
+      now: MONTHLY.cust[11] * shareOf(DIMS),
+      was: DIMS.reduce((n, d) => n * before(picked(d)) / before(Object.values(MIX[d])), MONTHLY.cust[10])
+    };
+  }
+  // The headline history, scaled so its last two points are the ones on the card
+  function sliceSeries(series, r) {
+    return series.map((v, i) => v * (i === 11 ? r.now / series[11] : r.was / series[10]));
   }
   const fmtMoney = m => m >= 1 ? '$' + m.toFixed(1) + 'M' : '$' + Math.round(m * 1000) + 'K';
+  const KPI_FMT = {
+    rev:  fmtMoney,
+    cust: v => Math.round(v).toLocaleString('en-US'),
+    appr: v => Math.round(v) + '%',
+    def:  v => v.toFixed(1) + '%',
+    qa:   v => v.toFixed(1)
+  };
+  const kpiSeries = {};
+  const kpiCharts = {};
   function renderKpis() {
-    const { label, months, vs } = RANGES[filters.range];
-    const share = shareOf(['bu','region','segment']);
+    const { label, months, vs, long } = RANGES[filters.range];
+    const share = shareOf(DIMS);
     const total = (series, from) => months < 1 ? series[11] * months : sum(series.slice(from - months, from));
     const rev = total(MONTHLY.revenue, 12) * share, target = total(MONTHLY.target, 12) * share;
     const base = months === 12 ? target
       : months < 1 ? rev / (1 + (MONTHLY.revenue[11] / MONTHLY.revenue[10] - 1) * months)
       : total(MONTHLY.revenue, 12 - months) * share;
-    const change = (rev / base - 1) * 100;
     const set = (id, v) => { document.getElementById(id).textContent = v; };
+    // A rise is good news except where riseIsBad: colour follows the news, the arrow follows the number
+    const delta = (id, change, unit, riseIsBad, [short, full] = ['MoM', RANGES[30].long]) => {
+      const v = Math.round(change * 10) / 10, box = document.getElementById('kpi-' + id + '-delta');
+      box.className = 'kpi__delta ' + (!v ? '' : (v > 0) !== !!riseIsBad ? 'up' : 'down');
+      box.querySelector('i').className = 'fas fa-' + (!v ? 'minus' : v > 0 ? 'arrow-trend-up' : 'arrow-trend-down');
+      box.querySelector('span').textContent = (!v ? '' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + unit;
+      Object.assign(box.querySelector('abbr'), { textContent: short, title: full });
+    };
     set('kpiRange', label);
     set('kpi-rev', fmtMoney(rev));
-    set('kpi-rev-delta', `${change < 0 ? '−' : '+'}${Math.abs(change).toFixed(1)}% ${vs}`);
+    delta('rev', (rev / base - 1) * 100, '%', false, [vs, long]);
     set('kpi-rev-target', 'Target ' + fmtMoney(target));
     set('kpi-rev-pct', Math.round(rev / target * 100) + '%');
-    const delta = document.getElementById('kpi-rev-delta').parentElement;
-    delta.className = 'kpi__delta ' + (change < 0 ? 'down' : 'up');
-    delta.querySelector('i').className = 'fas fa-arrow-trend-' + (change < 0 ? 'down' : 'up');
-    const def = rateOf('def');
-    set('kpi-cust', Math.round(HEADLINE.cust * share).toLocaleString('en-US'));
-    set('kpi-appr', Math.round(rateOf('appr')) + '%');
-    set('kpi-def', def.toFixed(1) + '%');
-    set('kpi-def-flag', def > 3.5 ? 'Breach' : def > 3 ? 'Watch' : 'OK');
-    set('kpi-qa', rateOf('qa').toFixed(1));
+
+    const cust = customers(), appr = rateOf('appr'), def = rateOf('def'), qa = rateOf('qa');
+    Object.entries({ cust, appr, def, qa }).forEach(([id, r]) => set('kpi-' + id, KPI_FMT[id](r.now)));
+    delta('cust', (cust.now / cust.was - 1) * 100, '%');
+    delta('appr', appr.now - appr.was, ' pp');
+    delta('def', def.now - def.was, ' pp', true);
+    delta('qa', qa.now - qa.was, '');
+    set('kpi-churn', rateOf('churn').now.toFixed(1) + '%');
+    set('kpi-nps', Math.round(rateOf('nps').now));
+    set('kpi-auto', Math.round(rateOf('auto').now) + '%');
+    set('kpi-sla', rateOf('sla').now.toFixed(1) + '%');
+    set('kpi-def-flag', def.now > 3.5 ? 'Breach' : def.now > 3 ? 'Watch' : 'OK');
+    set('kpi-audits', sum(picked('bu').map(u => u.audits)));
+    set('kpi-open', sum(picked('bu').map(u => u.open)));
+
+    document.querySelectorAll('.kpi__note').forEach(note => {
+      const missed = DIMS.filter(d => filters[d].size && !note.dataset.splits.split(' ').includes(d));
+      note.hidden = !missed.length;
+      note.textContent = 'Not split by ' + missed.map(d => DIM_META[d].label.toLowerCase()).join(' or ');
+    });
+
+    Object.assign(kpiSeries, {
+      rev: MONTHLY.revenue.map(v => v * share), cust: sliceSeries(MONTHLY.cust, cust),
+      appr: sliceSeries(MONTHLY.appr, appr), def: sliceSeries(MONTHLY.def, def), qa: sliceSeries(MONTHLY.qa, qa)
+    });
+    Object.entries(kpiCharts).forEach(([id, c]) => { c.data.datasets[0].data = kpiSeries[id]; c.update('none'); });
   }
   // Mix doughnut: the selected units, re-based to 100%
   function mixData() {
@@ -2325,7 +2423,11 @@
         const init = cv.__init;
         if (init && !cv.__initialized) {
           cv.__initialized = true;
-          requestAnimationFrame(() => { if (cv.isConnected) init(cv); });
+          requestAnimationFrame(() => {
+            if (!cv.isConnected) return;
+            if (window.Chart) init(cv);
+            else cv.replaceWith(el('span', { class: 'viz__sub' }, 'Chart not loaded. Reload the page to try again.'));
+          });
         }
         observer.unobserve(cv);
       }
@@ -2343,14 +2445,14 @@
   function renderSparklines() {
     document.querySelectorAll('.kpi__spark > canvas').forEach(cv => {
       lazy(cv, (canvas) => {
-        const data = (canvas.dataset.spark || '').split(',').map(Number);
+        const id = canvas.dataset.spark, data = kpiSeries[id];
         const ctx = canvas.getContext('2d');
         const accent = getComputedStyle(canvas.closest('.kpi'))
           .getPropertyValue('--kpi-accent').trim() || COLORS.accent;
         const c = new Chart(ctx, {
           type: 'line',
           data: {
-            labels: data.map((_, i) => i),
+            labels: MONTHS,
             datasets: [{
               data, borderColor: accent, borderWidth: 1.6,
               backgroundColor: gradient(ctx, accent, 0.32, 0),
@@ -2364,13 +2466,13 @@
             interaction: { intersect: false, mode: 'nearest' },
             plugins: {
               legend: { display: false },
-              tooltip: { displayColors: false, callbacks: { title: () => '', label: ctx => `${ctx.parsed.y}` } }
+              tooltip: { displayColors: false, callbacks: { title: () => '', label: c => `${c.label} ${KPI_FMT[id](c.parsed.y)}` } }
             },
             scales: { x: { display: false }, y: { display: false } },
             elements: { line: { capBezierPoints: true } }
           }
         });
-        chartRegistry.set(canvas, c);
+        kpiCharts[id] = c;
       });
     });
   }
@@ -2521,6 +2623,7 @@
       card.dataset.id = r.id;
       card.dataset.cat = r.cat;
       const isFav = filters.fav.has(r.id);
+      // everything here is a constant except the title, which a draft lets people type
       card.innerHTML = `
         <div class="report__thumb">
           <span class="report__cat"><span class="swatch" style="--cat-color:${CAT_COLOR[r.cat]}"></span> ${CAT_LABEL[r.cat]}</span>
@@ -2529,7 +2632,7 @@
         </div>
         <div class="report__body">
           <div class="report__title">
-            <span>${esc(r.title)}</span>
+            <span class="report__name"></span>
             <button class="fav-btn ${isFav ? 'is-on' : ''}" aria-label="Toggle favorite" aria-pressed="${isFav}">
               <i class="${isFav ? 'fas' : 'far'} fa-star"></i>
             </button>
@@ -2543,6 +2646,7 @@
           <span class="report__owners">${r.owners.map(o => `<span class="av">${o}</span>`).join('')}</span>
           <span class="report__time"><i class="far fa-clock"></i> ${timeAgo(r.updatedMin)}</span>
         </footer>`;
+      card.querySelector('.report__name').textContent = r.title;
       grid.appendChild(card);
 
       const cv = card.querySelector('canvas');
@@ -2617,15 +2721,24 @@
   function openSlicer(btn) {
     openPopover(btn, btn.__pop || (btn.__pop = buildPop(btn)));
   }
-  // Small one-off menus (notifications, chart options, columns)
-  function openMenu(btn, label, html) {
+  // Builds one element. Strings are added as text, so nothing in them is read as HTML.
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => { if (v != null) n.setAttribute(k, v); });
+    n.append(...kids);
+    return n;
+  }
+  const icon = (cls, style) => el('i', { class: cls, style, 'aria-hidden': 'true' });
+  const popHead = title => el('div', { class: 'pop__head' }, el('span', { class: 'pop__title' }, title));
+  // Small one-off menus (notifications, chart options, columns), given as elements
+  function openMenu(btn, label, ...items) {
     if (openPop && openPop.btn === btn) { closePop(); return null; }
     if (btn.__pop) btn.__pop.remove();
     const pop = btn.__pop = document.createElement('div');
     pop.className = 'pop';
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', label);
-    pop.innerHTML = html;
+    pop.append(...items);
     document.body.appendChild(pop);
     openPopover(btn, pop);
     return pop;
@@ -2647,36 +2760,26 @@
   /* ============================================================
      Active filter chips
      ============================================================ */
-  // Filters and saved views can come from the URL, so they are never trusted as HTML
+  // For the few places that build HTML around text that is not a constant
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+  // Filter values can come from the page address, so chips are built from text, not HTML
   function renderChips() {
-    const host = document.getElementById('activeFilters');
-    host.innerHTML = '';
-    const dims = ['bu','region','segment','status'];
-    dims.forEach(d => {
-      Array.from(filters[d]).forEach(v => {
-        const chip = document.createElement('span');
-        chip.className = 'filter-chip';
-        chip.innerHTML = `<span class="label">${DIM_META[d].label}:</span> ${esc(v)}
-          <button type="button" aria-label="Remove ${esc(v)}"><i class="fas fa-xmark"></i></button>`;
-        chip.querySelector('button').addEventListener('click', () => {
-          filters[d].delete(v); onFiltersChanged();
-        });
-        host.appendChild(chip);
+    const chip = (label, text, removeLabel, onRemove) => {
+      const x = el('button', { type: 'button', 'aria-label': removeLabel }, icon('fas fa-xmark'));
+      x.addEventListener('click', () => {
+        onRemove(); onFiltersChanged();
+        (document.querySelector('#activeFilters button') || document.getElementById('resetFilters')).focus();
       });
-    });
-    if (filters.search) {
-      const chip = document.createElement('span');
-      chip.className = 'filter-chip';
-      chip.innerHTML = `<span class="label">Search:</span> "${esc(filters.search)}"
-        <button type="button" aria-label="Clear search"><i class="fas fa-xmark"></i></button>`;
-      chip.querySelector('button').addEventListener('click', () => {
-        filters.search = ''; document.getElementById('globalSearch').value = ''; onFiltersChanged();
-      });
-      host.appendChild(chip);
-    }
+      return el('span', { class: 'filter-chip' }, el('span', { class: 'label' }, label + ':'), ` ${text} `, x);
+    };
+    const chips = ['bu','region','segment','status'].flatMap(d => [...filters[d]].map(v =>
+      chip(DIM_META[d].label, v, 'Remove ' + v, () => filters[d].delete(v))));
+    if (filters.search) chips.push(chip('Search', '"' + filters.search + '"', 'Clear search', () => {
+      filters.search = ''; document.getElementById('globalSearch').value = '';
+    }));
+    document.getElementById('activeFilters').replaceChildren(...chips);
   }
 
   function onFiltersChanged() {
@@ -2686,6 +2789,7 @@
     renderTable();
     renderKpis();
     refreshOverviewCharts();
+    refreshPaneNote();
     flashToast(activeFilterCount() ? 'Filters applied' : 'Filters reset');
   }
   function activeFilterCount() {
@@ -2729,7 +2833,8 @@
       </tr>`;
     }).join('') || `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--text-3)">No rows match your filter.</td></tr>`;
     applyColumns();
-    foot.textContent = `Showing ${rows.length} of ${TABLE_ROWS.length} · Sorted by ${sort.key} ${sort.dir === 1 ? 'asc' : 'desc'}`;
+    foot.textContent = `Showing ${rows.length} of ${TABLE_ROWS.length} · Sorted by ${sort.key} ${sort.dir === 1 ? 'asc' : 'desc'}`
+      + (filters.region.size || filters.segment.size ? ' · Targets are set per unit, so region and segment do not apply here' : '');
     document.querySelectorAll('#unitsTable thead th').forEach(th => {
       const k = th.dataset.key;
       const i = th.querySelector('.sort-i');
@@ -2780,6 +2885,15 @@
         type: 'doughnut',
         data: mixData(),
         options: { responsive: true, maintainAspectRatio: false, cutout: '62%',
+          // cross-filter, the way a Power BI visual does
+          onClick: (e, hit, chart) => {
+            if (!hit.length) return;
+            const unit = chart.data.labels[hit[0].index], only = filters.bu.size === 1 && filters.bu.has(unit);
+            filters.bu.clear();
+            if (!only) filters.bu.add(unit);
+            onFiltersChanged();
+          },
+          onHover: (e, hit) => { cv.style.cursor = hit.length ? 'pointer' : ''; },
           plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, padding: 10 } },
                      tooltip: { callbacks: { label: c => `${c.label}: ${c.parsed}%` } } } }
       }),
@@ -3421,6 +3535,7 @@ CALCULATE (
       '4_3': '// PII columns masked (OLS) + region filter\nDIM_BORROWER[Region] =\n    LOOKUPVALUE (\n        UserRegion[Region],\n        UserRegion[Email], USERPRINCIPALNAME ()\n    )'
     }
   };
+  const RLS_LABEL = { read:'Read', filter:'Filter', mask:'Mask', deny:'Deny' };
   function renderRLS() {
     const host = document.getElementById('rlsMatrix');
     if (!host) return;
@@ -3429,7 +3544,7 @@ CALCULATE (
       html += `<div class="rls-rh">${role}</div>`;
       RLS.tables.forEach((_, ci) => {
         const v = RLS.matrix[ri][ci];
-        const lbl = { read:'Read', filter:'Filter', mask:'Mask', deny:'Deny' }[v];
+        const lbl = RLS_LABEL[v];
         html += `<div class="rls-c ${v}" data-r="${ri}" data-c="${ci}" tabindex="0" role="button" aria-label="${role} on ${RLS.tables[ci]}: ${lbl}">${lbl}</div>`;
       });
     });
@@ -3439,7 +3554,7 @@ CALCULATE (
         host.querySelectorAll('.rls-c').forEach(x => x.classList.remove('is-selected'));
         c.classList.add('is-selected');
         const key = `${c.dataset.r}_${c.dataset.c}`;
-        const dax = RLS.daxByCell[key] || `// ${RLS.roles[c.dataset.r]} · ${RLS.tables[c.dataset.c]}\n// ${c.textContent} access — default policy applies`;
+        const dax = RLS.daxByCell[key] || `// ${RLS.roles[c.dataset.r]} · ${RLS.tables[c.dataset.c]}\n// ${RLS_LABEL[RLS.matrix[c.dataset.r][c.dataset.c]]} access — default policy applies`;
         const block = document.getElementById('rlsDax');
         block.innerHTML = highlightDAX(dax);
         block.hidden = false;
@@ -3602,11 +3717,12 @@ CALCULATE (
     const states = ['Current','30 DPD','60 DPD','90 DPD','COF'];
     // Probability of moving from row state to col state (next month)
     const m = [
-      [0.962, 0.030, 0.005, 0.002, 0.001],
-      [0.580, 0.260, 0.120, 0.030, 0.010],
-      [0.190, 0.180, 0.310, 0.260, 0.060],
+      // one month can add at most one missed payment, so no state skips a bucket
+      [0.967, 0.033, 0.000, 0.000, 0.000],
+      [0.580, 0.260, 0.160, 0.000, 0.000],
+      [0.190, 0.180, 0.310, 0.320, 0.000],
       [0.060, 0.060, 0.110, 0.430, 0.340],
-      [0.020, 0.000, 0.000, 0.000, 0.980]
+      [0.000, 0.000, 0.000, 0.000, 1.000]
     ];
     let html = `<div class="rr-h"></div>` + states.map(s => `<div class="rr-h">${s}</div>`).join('');
     states.forEach((row, ri) => {
@@ -3714,7 +3830,7 @@ CALCULATE (
     const share = shareOf(fieldKey === 'revenue' ? ['bu','region','segment'] : ['region','segment']);
     const cut = a => a.map(v => +(v * share).toFixed(share < 1 ? 3 : 2));
     return {
-      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      labels: MONTHS,
       datasets: [
         { type: 'bar', label: fp.title.split(' vs ')[0], data: cut(fp.bars),
           backgroundColor: hexA(COLORS.accent, 0.85), borderRadius: 6, borderSkipped: false },
@@ -3760,6 +3876,11 @@ CALCULATE (
       b.setAttribute('aria-pressed', String(on));
     });
   }
+  // Only the Overview page follows the slicers, so the others say so while one is set
+  function refreshPaneNote() {
+    const page = document.querySelector('.tab.is-active').dataset.pane;
+    document.getElementById('paneNote').hidden = page === 'overview' || !DIMS.some(d => filters[d].size);
+  }
   function showTab(name) {
     const tab = [...document.querySelectorAll('.tab')].find(t => t.dataset.pane === name);
     if (!tab) return;
@@ -3769,6 +3890,11 @@ CALCULATE (
       t.tabIndex = t === tab ? 0 : -1;
     });
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-active', p.id === 'pane-' + name));
+    const bar = tab.parentElement;
+    if (tab.offsetLeft - bar.offsetLeft < bar.scrollLeft || tab.offsetLeft - bar.offsetLeft + tab.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+    }
+    refreshPaneNote();
     // These two draw lines between measured boxes, which have no size while the pane is hidden
     if (name === 'model') renderSchema();
     if (name === 'governance') renderLineage();
@@ -3792,9 +3918,11 @@ CALCULATE (
   // "r=90&region=West" reads as "QTD · West"
   function describeView(params) {
     const p = new URLSearchParams(params);
-    const parts = [(RANGES[p.get('r')] || RANGES[30]).label];
+    const parts = [(RANGES[+p.get('r')] || RANGES[30]).label];
     ['bu','region','segment','status'].forEach(d => { if (p.get(d)) parts.push(p.get(d).split('|').join(', ')); });
     if (p.get('q')) parts.push('"' + p.get('q') + '"');
+    const tab = p.get('t') && document.getElementById('tab-' + p.get('t'));
+    if (tab) parts.push(tab.childNodes[2].textContent.trim() + ' page');
     return parts.join(' · ');
   }
   function renderBookmarksMenu() {
@@ -3806,50 +3934,45 @@ CALCULATE (
       document.querySelector('.bookmarks-wrap').appendChild(menu);
     }
     const list = loadBookmarks();
-    menu.innerHTML = `
-      <div class="bm-h"><span class="bm-h__title">Saved views (${list.length})</span></div>
-      <div class="bm-list">
-        ${list.length ? list.map((b,i) => `
-          <div class="bm-row" data-i="${i}" role="button" tabindex="0">
-            <i class="fas fa-bookmark" style="color:var(--accent);font-size:11px"></i>
-            <span>${esc(b.name)}</span>
-            <span class="meta">${esc(describeView(b.params))}</span>
-            <button class="del" data-del="${i}" aria-label="Delete"><i class="fas fa-trash"></i></button>
-          </div>`).join('') : '<div class="bm-row empty">No saved views yet</div>'}
-      </div>
-      <div class="bm-add">
-        <input id="bmName" aria-label="Name this view" placeholder="Name this view…" maxlength="60">
-        <button class="btn btn--primary btn--sm" id="bmSave"><i class="fas fa-plus"></i> Save</button>
-      </div>`;
-
-    menu.querySelectorAll('.bm-row[data-i]').forEach(r => {
-      r.addEventListener('click', e => {
-        if (e.target.closest('.del')) return;
-        const i = +r.dataset.i;
-        const b = loadBookmarks()[i]; if (!b) return;
-        applyState(new URLSearchParams(b.params));
-        onFiltersChanged();
-        flashToast('Loaded: ' + b.name);
-        toggleBookmarksMenu(false);
-      });
-    });
-    menu.querySelectorAll('.del').forEach(d => d.addEventListener('click', e => {
+    // Names are typed and views come from storage, so rows are built from text, not HTML
+    menu.replaceChildren(
+      el('div', { class: 'bm-h' }, el('span', { class: 'bm-h__title' }, `Saved views (${list.length})`)),
+      el('div', { class: 'bm-list' }, ...(list.length ? list.map((b, i) => {
+        const open = el('button', { class: 'bm-open', type: 'button' }, icon('fas fa-bookmark'), el('span', {}, b.name), el('span', { class: 'meta' }, describeView(b.params)));
+        open.addEventListener('click', () => {
+          applyState(new URLSearchParams(b.params));
+          onFiltersChanged();
+          flashToast('Loaded: ' + b.name);
+          toggleBookmarksMenu(false);
+          document.getElementById('bookmarkBtn').focus();
+        });
+        const del = el('button', { class: 'del', type: 'button', 'aria-label': 'Delete ' + b.name }, icon('fas fa-trash'));
+        del.addEventListener('click', e => {
+          e.stopPropagation(); // the row is about to be replaced, which would read as a click outside the menu
+          const now = loadBookmarks();
+          now.splice(i, 1);
+          saveBookmarks(now);
+          renderBookmarksMenu();
+          menu.querySelector('.del, #bmName').focus();
+        });
+        return el('div', { class: 'bm-row' }, open, del);
+      }) : [el('div', { class: 'bm-row empty' }, 'No saved views yet')])),
+      el('div', { class: 'bm-add' },
+        el('input', { id: 'bmName', 'aria-label': 'Name this view', placeholder: 'Name this view…', maxlength: 60 }),
+        el('button', { class: 'btn btn--primary btn--sm', id: 'bmSave', type: 'button' }, icon('fas fa-plus'), ' Save'))
+    );
+    menu.querySelector('#bmSave').addEventListener('click', e => {
       e.stopPropagation();
-      const list = loadBookmarks();
-      list.splice(+d.dataset.del, 1);
-      saveBookmarks(list);
-      renderBookmarksMenu();
-    }));
-    menu.querySelector('#bmSave').addEventListener('click', () => {
       const name = (menu.querySelector('#bmName').value || '').trim() || 'View ' + (list.length + 1);
       const params = stateToParams().toString();
       const list2 = loadBookmarks();
       list2.unshift({ name, params, ts: Date.now() });
       saveBookmarks(list2);
       renderBookmarksMenu();
-      flashToast('View saved');
+      menu.querySelector('.bm-open')?.focus();
+      flashToast(loadBookmarks().length > list.length ? 'View saved' : 'This browser blocked saving');
     });
-    menu.querySelector('#bmName').addEventListener('keydown', e => { if (e.key === 'Enter') menu.querySelector('#bmSave').click(); });
+    menu.querySelector('#bmName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); menu.querySelector('#bmSave').click(); } });
   }
   function toggleBookmarksMenu(force) {
     const menu = document.getElementById('bookmarksMenu');
@@ -3924,6 +4047,7 @@ CALCULATE (
     const closeBtn = document.getElementById('drawerClose');
     const titleEl  = document.getElementById('drawerTitle');
     const bodyEl   = document.getElementById('drawerBody');
+    const behind = document.querySelectorAll('.demo-back, .skip-link, .topbar, .shell'); // out of reach while the drawer is open
     let drawerId = null, drawerOpener = null;
     function openDrawer(id) {
       const r = REPORTS.find(x => x.id === id);
@@ -3946,11 +4070,13 @@ CALCULATE (
         <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn--soft btn--sm" type="button" data-act="open"><i class="fas fa-arrow-up-right-from-square"></i> Open report</button>
           <button class="btn btn--ghost btn--sm" type="button" data-act="fav"><i class="${filters.fav.has(id) ? 'fas' : 'far'} fa-star"></i> ${filters.fav.has(id) ? 'Remove favorite' : 'Add to favorites'}</button>
-          <button class="btn btn--ghost btn--sm" type="button" data-act="share"><i class="fas fa-share-alt"></i> Copy link</button>
+          ${r.status === 'Draft' ? '' /* a draft lives in this tab only, so a link to it would open nothing */
+            : '<button class="btn btn--ghost btn--sm" type="button" data-act="share"><i class="fas fa-share-alt"></i> Copy link</button>'}
         </div>`;
       drawer.classList.add('is-open'); mask.classList.add('is-open');
-      drawer.inert = false;
       if (!drawerId) drawerOpener = document.activeElement;
+      drawer.inert = false;
+      behind.forEach(x => { x.inert = true; });
       drawerId = id;
       closeBtn.focus({ preventScroll: true });
     }
@@ -3958,6 +4084,7 @@ CALCULATE (
       if (!drawerId) return;
       drawer.classList.remove('is-open'); mask.classList.remove('is-open');
       drawer.inert = true;
+      behind.forEach(x => { x.inert = false; });
       const card = document.querySelector(`.report[data-id="${drawerId}"]`);
       (drawerOpener?.isConnected ? drawerOpener : card)?.focus({ preventScroll: true });
       drawerId = drawerOpener = null;
@@ -4120,10 +4247,11 @@ CALCULATE (
     // Notifications, chart options, columns
     document.getElementById('notifBtn').addEventListener('click', e => {
       const btn = e.currentTarget;
-      const pop = openMenu(btn, 'Notifications', `
-        <div class="pop__head"><span class="pop__title">Notifications</span></div>
-        <button class="pop__item" type="button" data-go="governance"><i class="fas fa-circle-xmark" style="color:var(--danger)"></i><span>Refresh failed, then recovered<small>Run 17 of the last 30. See refresh history.</small></span></button>
-        <button class="pop__item" type="button" data-go="vintage"><i class="fas fa-triangle-exclamation" style="color:var(--warn)"></i><span>Default rate is close to its threshold<small>3.2% against 3.5%. See the decomposition tree.</small></span></button>`);
+      const note = (go, ic, color, title, more) => el('button', { class: 'pop__item', type: 'button', 'data-go': go },
+        icon(ic, 'color:' + color), el('span', {}, title, el('small', {}, more)));
+      const pop = openMenu(btn, 'Notifications', popHead('Notifications'),
+        note('governance', 'fas fa-circle-xmark', 'var(--danger)', 'Refresh failed, then recovered', 'Run 17 of the last 30. See refresh history.'),
+        note('vintage', 'fas fa-triangle-exclamation', 'var(--warn)', 'Default rate is close to its threshold', '3.2% against 3.5%. See the decomposition tree.'));
       if (!pop) return;
       btn.querySelector('.dot')?.remove();
       btn.setAttribute('aria-label', 'Notifications');
@@ -4136,9 +4264,8 @@ CALCULATE (
       const viz = btn.closest('.viz'), chart = chartRegistry.get(viz.querySelector('canvas'));
       if (!chart) return;
       const name = viz.querySelector('.viz__title').textContent.trim().split(' — ')[0].toLowerCase().replace(/[^a-z]+/g, '-');
-      const pop = openMenu(btn, 'Chart options', `
-        <button class="pop__item" type="button" data-save="png"><i class="fas fa-image"></i> Save as PNG</button>
-        <button class="pop__item" type="button" data-save="csv"><i class="fas fa-file-csv"></i> Save data as CSV</button>`);
+      const save = (kind, ic, text) => el('button', { class: 'pop__item', type: 'button', 'data-save': kind }, icon(ic), ' ' + text);
+      const pop = openMenu(btn, 'Chart options', save('png', 'fas fa-image', 'Save as PNG'), save('csv', 'fas fa-file-csv', 'Save data as CSV'));
       if (!pop) return;
       pop.addEventListener('click', e => {
         const kind = e.target.closest('[data-save]')?.dataset.save;
@@ -4150,9 +4277,9 @@ CALCULATE (
     }));
     const heads = [...document.querySelectorAll('#unitsTable thead th')].map(th => th.textContent.trim());
     document.getElementById('columnsBtn').addEventListener('click', e => {
-      const pop = openMenu(e.currentTarget, 'Columns', `
-        <div class="pop__head"><span class="pop__title">Columns</span></div>
-        ${heads.map((h, i) => i ? `<label class="pop__opt"><input type="checkbox" value="${i}" ${hiddenCols.has(i) ? '' : 'checked'}><span>${h}</span></label>` : '').join('')}`);
+      // the first column names the row, so it always stays
+      const pop = openMenu(e.currentTarget, 'Columns', popHead('Columns'), ...heads.slice(1).map((h, i) =>
+        el('label', { class: 'pop__opt' }, el('input', { type: 'checkbox', value: i + 1, checked: hiddenCols.has(i + 1) ? null : '' }), el('span', {}, h))));
       if (pop) pop.addEventListener('change', ev => {
         if (ev.target.checked) hiddenCols.delete(+ev.target.value); else hiddenCols.add(+ev.target.value);
         applyColumns();
@@ -4176,49 +4303,56 @@ CALCULATE (
 
     // Dialogs
     const modal = document.getElementById('modal');
-    function openModal(html, onSubmit) {
-      modal.innerHTML = `<form method="dialog">${html}</form>`;
-      modal.querySelector('form').addEventListener('submit', e => { if (e.submitter?.value === 'ok') onSubmit?.(new FormData(e.target)); });
+    function openModal(body, foot, onSubmit) {
+      const form = el('form', { method: 'dialog' }, ...body, el('div', { class: 'modal__foot' }, ...foot));
+      modal.replaceChildren(form);
+      form.addEventListener('submit', e => { if (e.submitter?.value === 'ok') onSubmit?.(new FormData(e.target)); });
       modal.showModal();
     }
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-    const CANCEL = '<button class="btn btn--ghost" value="cancel" formnovalidate>Cancel</button>';
-    document.getElementById('helpBtn').addEventListener('click', () => openModal(`
-      <h4 id="modalTitle">Getting around</h4>
-      <p>A demo workspace on synthetic data. Slicers re-cut the indicators, the reports and the Overview page.</p>
-      <dl>
-        <dt><kbd>/</kbd></dt><dd>Search reports</dd>
-        <dt><kbd>Ctrl K</kbd></dt><dd>Search the whole site</dd>
-        <dt><kbd>← →</kbd></dt><dd>Move between report pages, with a page tab focused</dd>
-        <dt><kbd>Enter</kbd></dt><dd>Open a report card, sort a column, drill a node</dd>
-        <dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd>
-      </dl>
-      <div class="modal__foot"><button class="btn btn--primary" value="cancel">Got it</button></div>`));
-    document.getElementById('subscribeBtn').addEventListener('click', () => openModal(`
-      <h4 id="modalTitle">Subscribe to Operations Pulse</h4>
-      <p>This is a demo: it shows the flow, and no email is sent.</p>
-      <label>Send <select name="when"><option>Every weekday at 7:00 AM</option><option>Every Monday at 7:00 AM</option><option>When a refresh fails</option></select></label>
-      <label>Include <select name="what"><option>Current slicers (${esc(describeView(stateToParams().toString()))})</option><option>All data</option></select></label>
-      <div class="modal__foot">${CANCEL}<button class="btn btn--primary" value="ok">Subscribe</button></div>`,
-      d => flashToast('Demo subscription: ' + d.get('when'))));
-    document.getElementById('newReportBtn').addEventListener('click', () => openModal(`
-      <h4 id="modalTitle">New report</h4>
-      <p>Adds a draft card to the workspace until you reload the page.</p>
-      <label>Name <input name="title" maxlength="60" required placeholder="Weekly roll-rate review"></label>
-      <label>Area <select name="cat">${Object.entries(CAT_LABEL).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-      <div class="modal__foot">${CANCEL}<button class="btn btn--primary" value="ok">Create draft</button></div>`,
-      d => {
-        const cat = d.get('cat');
-        REPORTS.unshift({
-          id: 'r-draft-' + Date.now(), title: d.get('title').trim() || 'Untitled report', cat,
-          desc: 'Empty draft. Pick visuals from the semantic model to start building.',
-          bu: REPORTS.find(r => r.cat === cat).bu, region: Object.keys(MIX.region), segment: Object.keys(MIX.segment),
-          status: 'Draft', updatedMin: 0, owners: ['You'], stats: [['0','Visuals'],['11','Measures']]
-        });
-        resetAll();
-        flashToast('Draft added');
-        document.getElementById('reports').scrollIntoView({ behavior: 'smooth' });
-      }));
+    const modalTitle = text => el('h4', { id: 'modalTitle' }, text);
+    const okBtn = (text, value = 'ok') => el('button', { class: 'btn btn--primary', value }, text);
+    // Not a submit button: pressing Enter in a field picks the first one, which must be the action
+    const cancelBtn = () => {
+      const b = el('button', { class: 'btn btn--ghost', type: 'button' }, 'Cancel');
+      b.addEventListener('click', () => modal.close());
+      return b;
+    };
+    const select = (name, options) => el('select', { name }, ...options.map(([value, text]) => el('option', { value }, text)));
+    document.getElementById('helpBtn').addEventListener('click', () => openModal([
+      modalTitle('Getting around'),
+      el('p', {}, 'A demo workspace on synthetic data. Slicers re-cut the indicators, the reports and the Overview page.'),
+      el('dl', {}, ...[
+        ['/', 'Search reports'],
+        ['Ctrl K', 'Search the whole site'],
+        ['← →', 'Move between report pages, with a page tab focused'],
+        ['Enter', 'Open a report card, sort a column, drill a node'],
+        ['Esc', 'Close whatever is open']
+      ].flatMap(([key, what]) => [el('dt', {}, el('kbd', {}, key)), el('dd', {}, what)]))
+    ], [okBtn('Got it', 'cancel')]));
+    document.getElementById('subscribeBtn').addEventListener('click', () => openModal([
+      modalTitle('Subscribe to Operations Pulse'),
+      el('p', {}, 'This is a demo: it shows the flow, and no email is sent.'),
+      el('label', {}, 'Send ', select('when', ['Every weekday at 7:00 AM', 'Every Monday at 7:00 AM', 'When a refresh fails'].map(t => [t, t]))),
+      el('label', {}, 'Include ', select('what', [['view', `Current slicers (${describeView(stateToParams())})`], ['all', 'All data']]))
+    ], [cancelBtn(), okBtn('Subscribe')], d => flashToast('Demo subscription: ' + d.get('when'))));
+    document.getElementById('newReportBtn').addEventListener('click', () => openModal([
+      modalTitle('New report'),
+      el('p', {}, 'Adds a draft card to the workspace until you reload the page.'),
+      el('label', {}, 'Name ', el('input', { name: 'title', maxlength: 60, required: '', placeholder: 'Weekly roll-rate review' })),
+      el('label', {}, 'Area ', select('cat', Object.entries(CAT_LABEL)))
+    ], [cancelBtn(), okBtn('Create draft')], d => {
+      const cat = d.get('cat');
+      REPORTS.unshift({
+        id: 'r-draft-' + Date.now(), title: d.get('title').trim() || 'Untitled report', cat,
+        desc: 'Empty draft. Pick visuals from the semantic model to start building.',
+        bu: REPORTS.find(r => r.cat === cat).bu, region: Object.keys(MIX.region), segment: Object.keys(MIX.segment),
+        status: 'Draft', updatedMin: 0, owners: ['You'], stats: [['0','Visuals'],['11','Measures']]
+      });
+      resetAll();
+      flashToast('Draft added');
+      document.getElementById('reports').scrollIntoView({ behavior: 'smooth' });
+    }));
 
     // Model pane sub-views
     document.querySelectorAll('#modelSeg button').forEach(b => b.addEventListener('click', () => {

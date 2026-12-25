@@ -16,11 +16,13 @@
 <meta name="description" content="A regulated-servicing AI copilot: case workspace, explainable AI analyst with policy citations, a guardrails engine, MCP-style tool connectors, tamper-evident audit timeline, human-in-the-loop approval, and a Snowflake-style data-validation layer. Runs entirely in-browser on synthetic data." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Fonts and scripts must not hold back the first paint -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/vendor/react/react-18.2.0.min.js"></script>
-<script src="../assets/vendor/react/react-dom-18.2.0.min.js"></script>
-<script src="../assets/vendor/react/babel-standalone-7.23.5.min.js"></script>
+<script src="../assets/vendor/react/react-18.2.0.min.js" defer></script>
+<script src="../assets/vendor/react/react-dom-18.2.0.min.js" defer></script>
+<script src="../assets/vendor/react/babel-standalone-7.23.5.min.js" defer></script>
 <style>
   :root {
     --bg-0:#08080d; --bg-1:#0e0e16; --bg-2:#14141f; --bg-3:#1c1c2a;
@@ -114,11 +116,13 @@
   table.data tr:last-child td { border-bottom:none; }
   .right, table.data th.right { text-align:right; }
   table.data td.mono { white-space:nowrap; }
+  table.data td.test-name { color:var(--cyan); white-space:normal; overflow-wrap:anywhere; min-width:150px; font-size:12.5px; }
   .comm { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
   .comm:last-child { border-bottom:none; }
   .comm .dot { width:8px; height:8px; border-radius:50%; margin-top:6px; flex:0 0 auto; }
   .comm .body .meta { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-3); }
   .comm .body .txt { font-size:13px; color:var(--ink-1); margin-top:2px; }
+  .case-status { text-align:right; }
   .flag-row { display:flex; align-items:flex-start; gap:9px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; color:var(--ink-1); }
   .flag-row:last-child { border-bottom:none; }
 
@@ -186,9 +190,16 @@
   .audit-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
   .empty { color:var(--ink-3); font-size:13px; text-align:center; padding:30px 10px; }
 
-  @media (max-width:1180px){
+  @media (max-width:1400px){
+    .grid { grid-template-columns:216px minmax(0,1fr) 300px; gap:18px; }
+    .tab { padding:8px 10px; letter-spacing:.04em; }
+    table.data th, table.data td { padding-left:7px; padding-right:7px; }
+  }
+  @media (max-width:1250px){
     .grid { grid-template-columns:minmax(0,1fr); }
     .audit { position:static; max-height:none; }
+    .case-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:12px; }
+    .case-item { margin-bottom:0; }
     .audit-feed { flex:none; max-height:520px; }
   }
 
@@ -209,10 +220,22 @@
     .demo-back { padding:8px 16px; }
     .demo-back__sub { display:none; }
     .header-title { font-size:31px; }
+    .case-status { text-align:left; }
     .kpi { padding:12px; }
     .kpi .val { font-size:18px; }
   }
   @media (prefers-reduced-motion:reduce){ .brand-dot { animation:none; } }
+
+  /* ===== WHILE THE PAGE COMPILES ===== */
+  .boot-bar { position:relative; height:2px; margin:0 0 18px; background:var(--line-strong); overflow:hidden; }
+  .boot-bar::after { content:''; position:absolute; inset:0 auto 0 0; width:28%; background:var(--cyan); animation:boot 1.3s ease-in-out infinite; }
+  @keyframes boot { from { transform:translateX(-100%); } to { transform:translateX(360%); } }
+  .boot-msg { max-width:560px; font-size:14px; color:var(--ink-2); }
+  .boot-msg strong { display:block; margin-bottom:4px; font-size:16px; font-weight:500; color:var(--ink-0); }
+  .boot-acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .boot-acts > * { padding:9px 16px; border:1px solid var(--line-strong); border-radius:8px; background:var(--bg-3); color:var(--ink-0); font:500 14px 'Outfit',sans-serif; text-decoration:none; cursor:pointer; }
+  .boot-acts > *:hover { border-color:var(--cyan); }
+  @media (prefers-reduced-motion:reduce){ .boot-bar::after { animation:none; width:100%; opacity:.5; } }
 </style>
 </head>
 <body>
@@ -220,7 +243,65 @@
   <a href="../index.html#work"><span class="demo-back__chev" aria-hidden="true">←</span> Portfolio</a>
   <span class="demo-back__sub">byheir.com · LoanOps Control Plane</span>
 </div>
-<div id="root"></div>
+<div id="root">
+  <div class="app">
+    <!-- Same heading the app draws, so it is on screen while the rest compiles -->
+    <div class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span> LoanOps Control Plane</div>
+      <span class="demo-tag">Portfolio demo · synthetic data · runs in-browser</span>
+    </div>
+    <header class="header">
+      <h1 class="header-title">LoanOps <em>Agent Control Plane</em></h1>
+      <p class="header-sub">
+          A regulated-servicing copilot for student-loan operations. An AI analyst summarizes each borrower
+          case, detects missing data, and recommends a next-best action with citations to internal policy —
+          then a guardrails engine validates that recommendation against servicing and federal-compliance
+          rules, a human approves or rejects, and every AI call, tool call, policy check, and decision is
+          written to a tamper-evident audit timeline.
+      </p>
+    </header>
+    <div id="boot">
+      <div class="boot-bar" aria-hidden="true"></div>
+      <div class="boot-msg" role="status"><strong>Loading the demo</strong>The page compiles itself in your browser, so the first visit takes a few seconds.</div>
+      <noscript><style>.boot-bar, .boot-msg { display:none; }</style>
+        <p>This demo runs in your browser and needs JavaScript. Turn it on and reload, or go <a href="../index.html#work">back to the portfolio</a>.</p></noscript>
+    </div>
+  </div>
+</div>
+<script>
+/* Runs before the big scripts. If one of them is blocked, or the app throws and
+   React clears the page, say so and offer a way on. A later successful render
+   replaces whatever is in #root, so a false alarm fixes itself. */
+(function () {
+  var root = document.getElementById('root'), home = '../index.html#work';
+  function missing() { return !(window.React && window.ReactDOM && window.Babel); }
+  function say(title, text) {
+    var box = document.createElement('div'), msg = document.createElement('div'), acts = document.createElement('div');
+    var strong = document.createElement('strong'), again = document.createElement('button'), back = document.createElement('a');
+    msg.className = 'boot-msg'; msg.setAttribute('role', 'alert');
+    strong.textContent = title; msg.append(strong, text);
+    again.type = 'button'; again.textContent = 'Reload the page'; again.onclick = function () { location.reload(); };
+    back.href = home; back.textContent = 'Back to the portfolio';
+    acts.className = 'boot-acts'; acts.append(again, back);
+    box.id = 'boot'; box.append(msg, acts);
+    var old = document.getElementById('boot');
+    if (old) old.replaceWith(box);
+    else { var app = document.createElement('div'); app.className = 'app'; app.append(box); root.replaceChildren(app); }
+  }
+  window.addEventListener('error', function (e) {
+    if (e.target !== window || missing()) return; // a failed file is reported below; a failed font is not the app
+    setTimeout(function () {
+      if (document.getElementById('boot') || !root.firstChild) say('The demo stopped working', 'An error in the page ended it. Reloading starts it again from the beginning.');
+    }, 0);
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (missing()) say('The demo did not load', 'One of its files could not be fetched. The connection may have dropped, or something blocked it.');
+  });
+  setTimeout(function () {
+    if (document.querySelector('#boot .boot-bar')) document.querySelector('#boot .boot-msg').lastChild.textContent = 'Still loading. The connection looks slow: about 1 MB has to arrive first.';
+  }, 9000);
+})();
+</script>
 
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useMemo, useRef, useCallback } = React;
@@ -263,9 +344,9 @@ const CASES = [
     payments:[
       { date:"2026-05-12", amount:0.00, principal:0, interest:0, status:"Missed" },
       { date:"2026-04-12", amount:0.00, principal:0, interest:0, status:"Missed" },
-      { date:"2026-03-12", amount:312.00, principal:136.21, interest:175.79, status:"Posted" },
-      { date:"2026-02-12", amount:312.00, principal:135.37, interest:176.63, status:"Posted" },
-      { date:"2026-01-12", amount:312.00, principal:134.54, interest:177.46, status:"Posted" },
+      { date:"2026-03-12", amount:312.00, principal:135.17, interest:176.83, status:"Posted" },
+      { date:"2026-02-12", amount:312.00, principal:134.34, interest:177.66, status:"Posted" },
+      { date:"2026-01-12", amount:312.00, principal:133.52, interest:178.48, status:"Posted" },
     ],
     comms:[
       { date:"2026-05-02 14:22", channel:"Inbound Call", note:"Borrower reports reduced hours; asked about hardship options.", tone:"amber" },
@@ -285,9 +366,9 @@ const CASES = [
     complianceFlags:[ "Active-duty servicemember — SCRA protections apply", "Interest accrued above 6% cap pending adjustment" ],
     payments:[
       { date:"2026-05-19", amount:0.00, principal:0, interest:0, status:"Missed" },
-      { date:"2026-04-19", amount:245.00, principal:94.21, interest:150.79, status:"Posted" },
-      { date:"2026-03-19", amount:245.00, principal:93.50, interest:151.50, status:"Posted" },
-      { date:"2026-02-19", amount:245.00, principal:92.79, interest:152.21, status:"Posted" },
+      { date:"2026-04-19", amount:245.00, principal:93.53, interest:151.47, status:"Posted" },
+      { date:"2026-03-19", amount:245.00, principal:92.83, interest:152.17, status:"Posted" },
+      { date:"2026-02-19", amount:245.00, principal:92.13, interest:152.87, status:"Posted" },
     ],
     comms:[
       { date:"2026-05-22 08:30", channel:"Email (out)", note:"Past-due reminder, cycle 1.", tone:"grey" },
@@ -309,7 +390,7 @@ const CASES = [
       { date:"2026-04-22", amount:0.00, principal:0, interest:0, status:"Missed" },
       { date:"2026-03-22", amount:0.00, principal:0, interest:0, status:"Missed" },
       { date:"2026-02-22", amount:0.00, principal:0, interest:0, status:"Missed" },
-      { date:"2026-01-22", amount:498.00, principal:216.40, interest:281.60, status:"Posted" },
+      { date:"2026-01-22", amount:498.00, principal:214.92, interest:283.08, status:"Posted" },
     ],
     comms:[
       { date:"2026-04-18 10:05", channel:"Written Request", note:"Borrower submitted written cease-communication request.", tone:"rose" },
@@ -507,6 +588,8 @@ function checkChain(audit) {
 const fmtMoney = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 });
 const nowStamp = () => new Date().toISOString().replace("T"," ").slice(0,19) + "Z";
 
+const TABS = [["workspace","Case Workspace"],["analyst","AI Analyst + Approval"],["guardrails","Guardrails"],["tools","MCP Tools"],["validation","Data Validation"]];
+
 function App() {
   const [activeCaseId, setActiveCaseId] = useState(CASES[0].id);
   const [tab, setTab] = useState("workspace");
@@ -534,7 +617,7 @@ function App() {
 
   // On stacked layouts the workspace is below the case list, so bring it into view.
   const revealMain = () => {
-    if (window.innerWidth <= 1180 && mainRef.current) mainRef.current.scrollIntoView({ behavior:"smooth", block:"start" });
+    if (window.innerWidth <= 1250 && mainRef.current) mainRef.current.scrollIntoView({ behavior:"smooth", block:"start" });
   };
 
   const appendAudit = useCallback((type, summary, detail, ctx) => {
@@ -675,7 +758,23 @@ function App() {
   const resetDemo = () => {
     openForDecision.current.clear();
     setAudit([]); setAnalysis({}); setGuardResult({}); setApproval({}); setToolLog({});
-    setProbeResult(null); setChain(null); setTampered(null); setTab("workspace");
+    setProbeResult(null); setChain(null); setTampered(null); setAllCases(false); setTab("workspace");
+  };
+  const downloadLog = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(audit, null, 2)], { type:"application/json" }));
+    const link = document.createElement("a");
+    link.href = url; link.download = "loanops-audit-log.json"; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Arrow keys, Home and End move between tabs, as in any tab list
+  const onTabKey = e => {
+    const at = TABS.findIndex(([k]) => k === tab), last = TABS.length - 1;
+    const to = { ArrowRight: at === last ? 0 : at + 1, ArrowLeft: at ? at - 1 : last, Home:0, End:last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setTab(TABS[to][0]);
+    document.getElementById("tab-" + TABS[to][0]).focus();
   };
 
   const shownAudit = allCases ? audit : audit.filter(e => e.caseId === c.id);
@@ -703,6 +802,7 @@ function App() {
         <aside className="panel">
           <div className="panel-h"><span className="t">Borrower Cases</span><span className="badge b-grey">{CASES.length}</span></div>
           <div className="panel-b">
+            <div className="case-list">
             {CASES.map(cs => {
               const sev = cs.dpd > 90 ? "b-rose" : cs.dpd > 30 ? "b-amber" : "b-cyan";
               return (
@@ -722,6 +822,7 @@ function App() {
                 </button>
               );
             })}
+            </div>
             <button className="btn btn-primary" style={{width:"100%",marginTop:6}} onClick={runTriage} disabled={running || appr==="approved"}>
               {running ? "Running triage…" : appr==="approved" ? "✓ Decision recorded" : a ? "↻ Re-run AI triage" : "▶ Run AI triage"}
             </button>
@@ -731,16 +832,18 @@ function App() {
 
         {/* ---------------- CENTER: tabs ---------------- */}
         <main ref={mainRef}>
-          <div className="tabs" role="tablist" aria-label="Case views">
-            {[["workspace","Case Workspace"],["analyst","AI Analyst + Approval"],["guardrails","Guardrails"],["tools","MCP Tools"],["validation","Data Validation"]].map(([k,l]) =>
-              <button key={k} role="tab" aria-selected={tab===k} className={"tab"+(tab===k?" active":"")} onClick={()=>setTab(k)}>{l}</button>)}
+          <div className="tabs" role="tablist" aria-label="Case views" onKeyDown={onTabKey}>
+            {TABS.map(([k,l]) =>
+              <button key={k} id={"tab-"+k} role="tab" aria-selected={tab===k} aria-controls="case-view" tabIndex={tab===k?0:-1} className={"tab"+(tab===k?" active":"")} onClick={()=>setTab(k)}>{l}</button>)}
           </div>
 
+          <div id="case-view" role="tabpanel" aria-labelledby={"tab-"+tab}>
           {tab==="workspace" && <Workspace c={c} />}
           {tab==="analyst" && <Analyst c={c} a={a} g={g} appr={appr} running={running} runningCase={CASES.find(x=>x.id===runningId)} streamStep={streamStep} onRun={runTriage} onDecide={decide} />}
           {tab==="guardrails" && <Guardrails c={c} a={a} g={g} probeAction={probeAction} setProbeAction={k => { setProbeAction(k); setProbeResult(null); }} probe={probe} probeResult={probeResult} />}
           {tab==="tools" && <Tools c={c} toolLog={toolLog[c.id] || []} />}
           {tab==="validation" && <Validation audit={audit} approval={approval} analysis={analysis} />}
+          </div>
 
           <div className="disclaimer">
             <strong style={{color:"var(--ink-2)"}}>About this demo.</strong> Everything here is synthetic and runs entirely
@@ -796,9 +899,11 @@ function App() {
             </div>
             {audit.length > 0 && <>
               <div className="audit-tools">
-                {tampered ? <button className="btn btn-sm" onClick={restore}>Undo tampering</button>
-                  : <button className="btn btn-sm btn-rose" onClick={tamper} disabled={running}>Tamper with the log</button>}
+                {/* Undo comes last: a double click must not land on a button that just appeared */}
+                <button className="btn btn-sm btn-rose" onClick={tamper} disabled={running || !!tampered}>Tamper with the log</button>
+                <button className="btn btn-sm" onClick={downloadLog}>Download JSON</button>
                 <button className="btn btn-sm" onClick={resetDemo} disabled={running}>Reset demo</button>
+                {tampered && <button className="btn btn-sm" onClick={restore}>Undo tampering</button>}
               </div>
               <p className="note">Each entry's hash covers its content and the hash before it, across every case, so an edit to any one entry breaks the chain.</p>
             </>}
@@ -819,7 +924,7 @@ function Workspace({ c }) {
           <div className="serif" style={{fontSize:26}}>{c.name}</div>
           <div className="mono" style={{fontSize:12,color:"var(--ink-2)",marginTop:4}}>{c.loanId} · {c.product} · opened {c.openedDate}</div>
         </div>
-        <div style={{textAlign:"right"}}>
+        <div className="case-status">
           <span className={"badge "+(c.dpd>90?"b-rose":c.dpd>30?"b-amber":"b-cyan")}>{c.status}</span>
           <div className="mono" style={{fontSize:10,color:"var(--ink-3)",marginTop:6}}>synced {c.lastSync}</div>
         </div>
@@ -1068,6 +1173,14 @@ function Validation({ audit, approval, analysis }) {
           const unpaid = c.payments.filter(p => p.status === "Missed").map(p => p.date).sort()[0];
           return c.dpd !== (unpaid ? Math.floor((Date.parse(SNAPSHOT_AT) - Date.parse(unpaid)) / 864e5) : 0);
         }).length },
+      { id:"DQ-08", name:"interest_at_contract_rate(payment)", type:"business_rule", target:`${rows.reduce((s,c)=>s+c.payments.filter(p=>p.status==="Posted").length,0)} posted`, fails: rows.flatMap(c => {
+          // walk back from today's balance: each payment's interest is a month at the note rate
+          let after = c.balance;
+          return c.payments.filter(p => p.status === "Posted").map(p => {
+            const before = after + p.principal; after = before;
+            return Math.abs(before * c.rate / 1200 - p.interest) > TOL;
+          });
+        }).filter(Boolean).length },
     ];
 
     // Decisions made in this session, checked against the audit log below.
@@ -1131,7 +1244,7 @@ function TestTable({ rows, compliance }) {
         {rows.map(r=>(
           <tr key={r.id}>
             <td className="mono">{r.id}</td>
-            <td className="mono" style={{color:"var(--cyan)"}}>{r.name}</td>
+            <td className="mono test-name">{r.name}</td>
             <td style={{color:"var(--ink-2)",fontSize:12,minWidth:compliance?200:0}}>{compliance? r.assertion : r.type}</td>
             <td className="mono" style={{color:"var(--ink-3)",fontSize:11}}>{r.target}</td>
             <td className="right mono">{r.fails}</td>
