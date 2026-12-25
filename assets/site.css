@@ -156,3 +156,38 @@
         display: none;
     }
 }
+
+/* Demos hosted elsewhere (site.js loads the frame on request) */
+.embed {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem;
+    border: 1px dashed rgba(236, 234, 227, 0.24);
+    border-radius: 14px;
+    background: rgba(236, 234, 227, 0.03);
+    text-align: center;
+}
+
+.embed p { margin: 0; }
+.embed__title { font: 400 1.75rem/1.1 "Instrument Serif", Georgia, serif; }
+.embed__text { max-width: 44ch; opacity: 0.8; }
+
+.embed__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.embed iframe {
+    width: 100%;
+    height: min(850px, 85vh);
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.embed.is-loaded { padding: 0.75rem; }
+.embed.is-loaded .embed__title,
+.embed.is-loaded .embed__text { display: none; }

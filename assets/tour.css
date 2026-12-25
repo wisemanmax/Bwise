@@ -613,3 +613,29 @@
         margin-top: var(--space-sm);
     }
 }
+
+/* Phones: a shorter card, so the page behind it stays readable */
+@media (max-width: 640px) {
+    .tour-prompt {
+        padding: 14px 16px 12px;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__body {
+        display: none;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__actions--stacked {
+        flex-flow: row wrap;
+        margin-top: 10px;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__btn {
+        flex: 1 1 0;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__btn--text {
+        flex-basis: 100%;
+        padding: 0.3rem;
+    }
+}

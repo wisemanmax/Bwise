@@ -459,6 +459,47 @@
     });
   });
 
+  // --------------------------------------------------------------------------
+  // Tabs — roles, selected state and arrow keys. The pages switch the panels
+  // themselves, in switchTab(event, 'panel-id').
+  // --------------------------------------------------------------------------
+  $$('.tabs').forEach(function (bar) {
+    var tabs = $$('.tab', bar);
+    if (tabs.length < 2) return;
+    bar.setAttribute('role', 'tablist');
+
+    function sync() {
+      tabs.forEach(function (tab) {
+        var on = tab.classList.contains('active');
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      var id = ((tab.getAttribute('onclick') || '').match(/,\s*'([^']+)'/) || [])[1];
+      var panel = id && document.getElementById(id);
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      if (panel) {
+        if (!tab.id) tab.id = 'tab-' + id;
+        tab.setAttribute('aria-controls', id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+      }
+      tab.addEventListener('click', sync);
+      tab.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        var next = tabs[(to + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+    sync();
+  });
+
   var DENSITY = 'byheir-suite-density';
   var densityBtns = $$('[data-action="density"]');
   function setDensity(compact, save) {

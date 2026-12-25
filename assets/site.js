@@ -106,6 +106,35 @@
     return { url: p[0], title: p[1], group: p[2], hay: (p[1] + ' ' + p[2] + ' ' + p[3]).toLowerCase() };
   });
 
+  // Code blocks and wide tables that scroll must be reachable by keyboard
+  function focusScrollers() {
+    var boxes = document.querySelectorAll('pre, table, .card, .pattern-code, .animation-code, .component-code, .edu-table-wrap, .table-container, .data-table, .gantt');
+    Array.prototype.forEach.call(boxes, function (el) {
+      if (el.hasAttribute('tabindex')) return;
+      if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) return;
+      if (!/auto|scroll/.test(getComputedStyle(el).overflow)) return;
+      if (el.querySelector('a[href], button, input, select, textarea, [tabindex]')) return;
+      el.tabIndex = 0;
+    });
+  }
+  window.addEventListener('load', focusScrollers);
+
+  // Demos hosted elsewhere load on request: [data-embed] holds the address
+  Array.prototype.forEach.call(document.querySelectorAll('[data-embed-load]'), function (btn) {
+    var box = btn.closest('[data-embed]');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = box.getAttribute('data-embed');
+      frame.title = box.getAttribute('data-embed-title');
+      frame.allow = 'clipboard-write; fullscreen';
+      box.insertBefore(frame, box.firstChild);
+      box.classList.add('is-loaded');
+      btn.remove();
+      frame.focus();
+    });
+  });
+
   // Site root, from this script's own URL — works on Pages, localhost and file://
   var root = new URL('..', document.currentScript.src).href;
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');

@@ -80,7 +80,7 @@
                         using landmarks and meaningful structure so teams can build safely on top.
                     </p>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a semantic header, navigation, and KPI cards">
+                        <div class="code-preview" role="group" aria-label="Preview of a semantic header, navigation, and KPI cards">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-header">
                                 <div class="preview-logo">Byheir Wise</div>
@@ -141,7 +141,7 @@
                         headers, captions, sorting controls, and responsive behavior.
                     </p>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a metrics data table">
+                        <div class="code-preview" role="group" aria-label="Preview of a metrics data table">
                             <div class="code-preview__label">Preview</div>
                             <table class="metrics-table">
                                 <caption>Monthly collections performance by portfolio</caption>
@@ -209,12 +209,12 @@
                 <article class="card">
                     <h3 class="card-title">Form layouts</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a two-column form layout">
+                        <div class="code-preview" role="group" aria-label="Preview of a two-column form layout">
                             <div class="code-preview__label">Preview</div>
-                            <form class="form-preview" aria-label="Risk form preview">
+                            <form class="form-preview" novalidate aria-label="Risk form preview">
                                 <div class="form-preview__row">
                                     <label for="acct-preview">Account number</label>
-                                    <input id="acct-preview" name="acct-preview" placeholder="000-12345" />
+                                    <input id="acct-preview" name="acct-preview" placeholder="000-12345" inputmode="numeric" autocomplete="off" />
                                 </div>
                                 <div class="form-preview__row">
                                     <label for="segment-preview">Risk segment</label>
@@ -224,7 +224,8 @@
                                         <option>Sub-prime</option>
                                     </select>
                                 </div>
-                                <button type="button" class="btn btn-primary">Run decision</button>
+                                <button type="submit" class="btn btn-primary">Run decision</button>
+                                <p class="preview-result" role="status"></p>
                             </form>
                         </div>
                         <pre class="code-block"><code>&lt;form class="form form--two-col" novalidate&gt;
@@ -249,7 +250,7 @@
                 <article class="card">
                     <h3 class="card-title">Accessible modals</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a confirmation modal dialog">
+                        <div class="code-preview" role="group" aria-label="Preview of a confirmation modal dialog">
                             <div class="code-preview__label">Preview</div>
                             <div class="modal-preview">
                                 <header class="modal-preview__header">
@@ -262,6 +263,8 @@
                                     <button type="button" class="btn btn-danger">Confirm</button>
                                 </footer>
                             </div>
+                            <p class="preview-result" role="status" data-modal-status></p>
+                            <button type="button" class="btn btn-secondary" data-modal-reopen hidden>Open the dialog again</button>
                         </div>
                         <pre class="code-block"><code>&lt;div class="modal" role="dialog"
      aria-modal="true"
@@ -287,7 +290,7 @@
                 <article class="card">
                     <h3 class="card-title">Dashboard cards</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a dashboard statistics card">
+                        <div class="code-preview" role="group" aria-label="Preview of a dashboard statistics card">
                             <div class="code-preview__label">Preview</div>
                             <article class="stat-preview-card" aria-label="Time saved">
                                 <span class="stat-preview-card__label">Manual hours eliminated</span>
@@ -319,7 +322,7 @@
                 <article class="card">
                     <h3 class="card-title">Breadcrumb navigation</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a breadcrumb navigation trail">
+                        <div class="code-preview" role="group" aria-label="Preview of a breadcrumb navigation trail">
                             <div class="code-preview__label">Preview</div>
                             <nav aria-label="Breadcrumb" class="preview-breadcrumb">
                                 <ol>
@@ -342,7 +345,7 @@
                 <article class="card">
                     <h3 class="card-title">Status alerts</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a success alert message">
+                        <div class="code-preview" role="group" aria-label="Preview of a success alert message">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-alert preview-alert--success" role="status">
                                 <strong>Batch published.</strong>
@@ -370,7 +373,7 @@
                 <article class="card">
                     <h3 class="card-title">Disclosure (details/summary)</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a collapsible details disclosure">
+                        <div class="code-preview" role="group" aria-label="Preview of a collapsible details disclosure">
                             <div class="code-preview__label">Preview</div>
                             <details class="preview-details">
                                 <summary>Audit evidence pack</summary>
@@ -397,15 +400,15 @@
                 <article class="card">
                     <h3 class="card-title">Tabbed interface</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a tab list with three tabs">
+                        <div class="code-preview" role="group" aria-label="Preview of a tab list with three tabs">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-tabs">
                                 <div role="tablist" aria-label="Account view">
-                                    <button role="tab" aria-selected="true" class="preview-tab is-active">Overview</button>
-                                    <button role="tab" aria-selected="false" class="preview-tab">Activity</button>
-                                    <button role="tab" aria-selected="false" class="preview-tab">Documents</button>
+                                    <button type="button" role="tab" id="preview-tab-1" aria-controls="preview-tabpanel" aria-selected="true" class="preview-tab is-active" data-panel="Balance: $12,450 · Status: Current · Risk: Prime">Overview</button>
+                                    <button type="button" role="tab" id="preview-tab-2" aria-controls="preview-tabpanel" aria-selected="false" tabindex="-1" class="preview-tab" data-panel="Payment posted · Address verified · 2 calls this month">Activity</button>
+                                    <button type="button" role="tab" id="preview-tab-3" aria-controls="preview-tabpanel" aria-selected="false" tabindex="-1" class="preview-tab" data-panel="Loan agreement · Income statement · Disclosure notice">Documents</button>
                                 </div>
-                                <div role="tabpanel" class="preview-tabpanel">
+                                <div role="tabpanel" id="preview-tabpanel" aria-labelledby="preview-tab-1" tabindex="0" class="preview-tabpanel">
                                     Balance: $12,450 · Status: Current · Risk: Prime
                                 </div>
                             </div>
@@ -431,7 +434,7 @@
                 <article class="card">
                     <h3 class="card-title">Definition list</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a definition list of account terms">
+                        <div class="code-preview" role="group" aria-label="Preview of a definition list of account terms">
                             <div class="code-preview__label">Preview</div>
                             <dl class="preview-deflist">
                                 <dt>Roll rate</dt>
@@ -457,7 +460,7 @@
                 <article class="card">
                     <h3 class="card-title">Progress and meter</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of progress and meter elements">
+                        <div class="code-preview" role="group" aria-label="Preview of progress and meter elements">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-progress-row">
                                 <label for="upload-progress">Upload</label>
@@ -487,7 +490,7 @@
                 <article class="card">
                     <h3 class="card-title">Figure with caption</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a figure with caption">
+                        <div class="code-preview" role="group" aria-label="Preview of a figure with caption">
                             <div class="code-preview__label">Preview</div>
                             <figure class="preview-figure">
                                 <div class="preview-figure__chart" aria-hidden="true">
@@ -516,7 +519,7 @@
                 <article class="card">
                     <h3 class="card-title">Skip link + landmarks</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of a skip link and landmark structure">
+                        <div class="code-preview" role="group" aria-label="Preview of a skip link and landmark structure">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-skip-wrapper">
                                 <a href="#preview-main" class="preview-skip">Skip to content</a>
@@ -548,7 +551,7 @@
                 <article class="card">
                     <h3 class="card-title">Picture with art direction</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="img" aria-label="Preview of responsive picture sources">
+                        <div class="code-preview" role="group" aria-label="Preview of responsive picture sources">
                             <div class="code-preview__label">Preview</div>
                             <div class="preview-picture">
                                 <div class="preview-picture__source">
@@ -586,6 +589,68 @@
         <p>Additional technical deep dives for hiring managers and engineering leaders.</p>
     </footer>
     <script src="../assets/script.js"></script>
+    <script>
+    // The previews are the real patterns, so they respond like them
+    (function () {
+        const tabs = Array.from(document.querySelectorAll('.preview-tab'));
+        const panel = document.getElementById('preview-tabpanel');
+        const select = (tab, focus) => {
+            tabs.forEach((t) => {
+                const on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+            });
+            panel.textContent = tab.dataset.panel;
+            panel.setAttribute('aria-labelledby', tab.id);
+            if (focus) tab.focus();
+        };
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => select(tab));
+            tab.addEventListener('keydown', (e) => {
+                const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+                if (to === undefined) return;
+                e.preventDefault();
+                select(tabs[(to + tabs.length) % tabs.length], true);
+            });
+        });
+
+        const form = document.querySelector('.form-preview');
+        const account = document.getElementById('acct-preview');
+        const result = form.querySelector('.preview-result');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ok = /^\d{3}-?\d{5}$/.test(account.value.trim());
+            account.setAttribute('aria-invalid', String(!ok));
+            if (!ok) {
+                result.textContent = 'Enter an account number like 000-12345.';
+                account.focus();
+                return;
+            }
+            const outcome = { 'Prime': 'Approved', 'Near-prime': 'Sent to manual review', 'Sub-prime': 'Declined: adverse action notice required' };
+            result.textContent = outcome[document.getElementById('segment-preview').value] + ' (sample rule).';
+        });
+
+        const modal = document.querySelector('.modal-preview');
+        const status = document.querySelector('[data-modal-status]');
+        const reopen = document.querySelector('[data-modal-reopen]');
+        const close = (message) => {
+            modal.hidden = true;
+            reopen.hidden = false;
+            status.textContent = message;
+            reopen.focus();
+        };
+        modal.querySelector('.modal-preview__close').addEventListener('click', () => close('Dialog closed. Focus moved back to the button that opened it.'));
+        modal.querySelector('.btn-secondary').addEventListener('click', () => close('Cancelled. Nothing was changed.'));
+        modal.querySelector('.btn-danger').addEventListener('click', () => close('Confirmed and written to the log.'));
+        reopen.addEventListener('click', () => {
+            modal.hidden = false;
+            reopen.hidden = true;
+            status.textContent = '';
+            modal.querySelector('.btn-secondary').focus();
+        });
+    })();
+    </script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

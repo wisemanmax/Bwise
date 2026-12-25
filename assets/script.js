@@ -67,10 +67,7 @@ class MobileNavigation {
     this.navMenu = safeQuery('.nav-menu');
     this.focusableElements = [];
     
-    if (!this.navToggle || !this.navMenu) {
-      console.warn('Navigation elements not found');
-      return;
-    }
+    if (!this.navToggle || !this.navMenu) return;
     
     this.init();
   }
@@ -79,12 +76,18 @@ class MobileNavigation {
     // Setup event listeners
     this.navToggle.addEventListener('click', () => this.toggleMenu());
     
-    // Close menu when clicking on links
+    // Close the menu once something in it is chosen — a link, or the tour button
     this.navMenu.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A' && this.navMenu.classList.contains('open')) {
+      if (e.target.closest('a, button') && this.navMenu.classList.contains('open')) {
         this.closeMenu();
       }
     });
+
+    // Widening past the menu breakpoint (or rotating) hides the toggle, which
+    // would leave the page scroll-locked with no way to close the menu
+    window.addEventListener('resize', debounce(() => {
+      if (this.navMenu.classList.contains('open') && !this.navToggle.offsetParent) this.closeMenu();
+    }, 100));
 
     // Close menu on Escape key
     document.addEventListener('keydown', (e) => {
@@ -108,10 +111,11 @@ class MobileNavigation {
 
   trapFocus(e) {
     if (e.key !== 'Tab' || !this.navMenu.classList.contains('open')) return;
-    if (this.focusableElements.length === 0) return;
+    const items = this.focusableElements.filter(el => !el.hidden);
+    if (items.length === 0) return;
 
-    const first = this.focusableElements[0];
-    const last = this.focusableElements[this.focusableElements.length - 1];
+    const first = items[0];
+    const last = items[items.length - 1];
 
     if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
@@ -389,7 +393,6 @@ class DashboardManager {
     this.sections = safeQueryAll('.demo-section');
 
     if (this.sections.length === 0) {
-      console.info('Dashboard not present on this page');
       return;
     }
 
@@ -420,7 +423,6 @@ class ScrollAnimations {
   init() {
     // Check for browser support
     if (!('IntersectionObserver' in window)) {
-      console.info('IntersectionObserver not supported');
       return;
     }
 
@@ -479,90 +481,6 @@ class ScrollAnimations {
         });
       }
     });
-  }
-}
-
-// ============================================================================
-// STAT COUNTER — counts the hero "7+ yrs" numeral up when it scrolls into view
-// ============================================================================
-
-class StatCounter {
-  constructor() {
-    const counters = safeQueryAll('.stat-count');
-    if (!counters.length) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        !('IntersectionObserver' in window)) {
-      return; // markup already shows the final value
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        this.count(entry.target);
-      });
-    }, { threshold: 0.4 });
-
-    counters.forEach(el => observer.observe(el));
-  }
-
-  count(el) {
-    const target = parseInt(el.dataset.countTo, 10);
-    if (!Number.isFinite(target)) return;
-    const duration = 900;
-    let start = null;
-
-    const tick = (ts) => {
-      if (start === null) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = String(Math.round(eased * target));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-
-    el.textContent = '0';
-    requestAnimationFrame(tick);
-  }
-}
-
-// ============================================================================
-// 3D CARD TILT — subtle pointer-follow tilt on work cards (desktop only)
-// ============================================================================
-
-class CardTilt {
-  constructor() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    this.maxTilt = 4;
-    this.frame = null;
-
-    safeQueryAll('.work-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => this.onMove(card, e));
-      card.addEventListener('mouseleave', () => this.onLeave(card));
-    });
-  }
-
-  onMove(card, e) {
-    if (this.frame) cancelAnimationFrame(this.frame);
-    this.frame = requestAnimationFrame(() => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transition = 'transform 0.15s ease-out';
-      card.style.transform =
-        `perspective(900px) rotateX(${(-y * this.maxTilt).toFixed(2)}deg) ` +
-        `rotateY(${(x * this.maxTilt).toFixed(2)}deg) translateY(-6px)`;
-    });
-  }
-
-  onLeave(card) {
-    if (this.frame) cancelAnimationFrame(this.frame);
-    card.style.transition = '';
-    card.style.transform = '';
   }
 }
 
@@ -628,8 +546,9 @@ function initSmoothScroll() {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
       
-      // Skip empty anchors
+      // Skip empty anchors, and leave "open in a new tab" clicks to the browser
       if (href === '#' || href === '#!') return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       const target = safeQuery(href);
       if (!target) return;
@@ -639,11 +558,14 @@ function initSmoothScroll() {
       // Move focus for accessibility first, without letting focus() scroll —
       // an un-prevented focus scroll cancels the smooth scroll below and
       // leaves tall sections parked at the wrong offset.
-      target.setAttribute('tabindex', '-1');
+      if (!target.hasAttribute('tabindex') && !target.matches('a[href], button, input, select, textarea')) {
+        target.setAttribute('tabindex', '-1');
+      }
       target.focus({ preventScroll: true });
 
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({
-        behavior: 'smooth',
+        behavior: calm ? 'auto' : 'smooth',
         block: 'start'
       });
       
@@ -1479,7 +1401,7 @@ class SiteTour {
           title: "The 60-second pitch",
           body: "Hands-on AI engineer. Seven years engineering inside a federally regulated bank. Builds the workflows himself. Currently available.",
           details: [
-            "7 stops · ~60 seconds",
+            "7 stops, about a minute",
             "Skip or finish anytime"
           ] },
         { page: '/', id: 'projects-cowork',
@@ -1572,11 +1494,17 @@ class SiteTour {
   init() {
     this.buildPrompt();
 
+    // data-tour-trigger opens the picker; with a tour's name it starts that tour
     const chip = safeQuery('[data-tour-trigger]');
     if (chip) {
+      const direct = chip.dataset.tourTrigger;
       chip.hidden = false;
-      chip.addEventListener('click', () => this.openPrompt());
+      chip.addEventListener('click', () => {
+        if (this.tourSets[direct] && !this.loadState()) this.start(direct);
+        else this.openPrompt();
+      });
       this.elements.chip = chip;
+      this.chipLabel = safeQuery('[data-tour-chip-label]', chip)?.textContent.trim() || 'Take the tour';
     }
     this.updateChipText();
 
@@ -1602,9 +1530,22 @@ class SiteTour {
         // Page reload or external return — offer resume
         setTimeout(() => this.openPrompt(), 600);
       }
-    } else if (!this.hasBeenSeen()) {
-      setTimeout(() => this.openPrompt(), 1400);
+    } else if (!this.hasBeenSeen() && this.pageMatches('/')) {
+      this.offerAfterHero();
     }
+  }
+
+  // First visit: wait until the visitor has read the hero and started down the
+  // page, so the card never sits on top of the headline or its buttons.
+  offerAfterHero() {
+    const hero = safeQuery('[data-tour-id="hero"]');
+    if (!hero || !('IntersectionObserver' in window)) return;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting || entry.boundingClientRect.top >= 0) return;
+      watch.disconnect();
+      if (!this.active && !this.hasBeenSeen()) this.openPrompt();
+    });
+    watch.observe(hero);
   }
 
   readUrlMode() {
@@ -1632,7 +1573,7 @@ class SiteTour {
     if (!chip) return;
     const state = this.loadState();
     const labelNode = chip.querySelector('[data-tour-chip-label]');
-    const targetText = state && this.tourSets[state.mode] ? 'Resume tour' : 'Take the tour';
+    const targetText = state && this.tourSets[state.mode] ? 'Resume tour' : this.chipLabel;
     if (labelNode) {
       labelNode.textContent = targetText;
     } else {
@@ -1699,6 +1640,7 @@ class SiteTour {
   }
 
   logEvent(name, data) {
+    if (!/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) return;
     try {
       console.info(`[tour] ${name}`, { mode: this.mode, index: this.currentIndex, ...(data || {}) });
     } catch (e) {}
@@ -1754,11 +1696,11 @@ class SiteTour {
       <div class="tour-prompt__actions tour-prompt__actions--stacked">
         <button type="button" class="tour-prompt__btn tour-prompt__btn--primary" data-tour-action="start-recruiter">
           <strong>Recruiter snapshot</strong>
-          <span class="tour-prompt__btn-hint">~60 seconds · headlines + metrics</span>
+          <span class="tour-prompt__btn-hint">About a minute · ${this.tourSets.recruiter.length} stops, headlines and metrics</span>
         </button>
         <button type="button" class="tour-prompt__btn tour-prompt__btn--ghost" data-tour-action="start-full">
           <strong>Full tour</strong>
-          <span class="tour-prompt__btn-hint">~90 seconds · every section, with deep-dive option</span>
+          <span class="tour-prompt__btn-hint">A few minutes · ${this.tourSets.full.length} stops, with a dashboard deep dive</span>
         </button>
         <button type="button" class="tour-prompt__btn tour-prompt__btn--text" data-tour-action="dismiss">Not now</button>
       </div>
@@ -1830,6 +1772,7 @@ class SiteTour {
 
   openPrompt() {
     if (this.active) return;
+    clearTimeout(this._hidePrompt);
     const state = this.loadState();
     if (state && this.tourSets[state.mode]) {
       this.renderResumePrompt(state);
@@ -1846,7 +1789,8 @@ class SiteTour {
   dismissPrompt() {
     if (!this.elements.prompt) return;
     this.elements.prompt.classList.remove('is-visible');
-    setTimeout(() => {
+    clearTimeout(this._hidePrompt);
+    this._hidePrompt = setTimeout(() => {
       if (this.elements.prompt) this.elements.prompt.hidden = true;
     }, 250);
     this.markSeen();
@@ -2040,7 +1984,7 @@ class SiteTour {
     [overlay, spotlight, tooltip].forEach(el => {
       if (el) el.classList.remove('is-visible');
     });
-    setTimeout(() => this._teardownOverlay(false), 260);
+    setTimeout(() => { if (!this.active) this._teardownOverlay(false); }, 260);
 
     if (this.lastFocus && typeof this.lastFocus.focus === 'function') {
       try { this.lastFocus.focus(); } catch (e) {}
@@ -2140,6 +2084,7 @@ class SiteTour {
 
   handleKeydown(e) {
     if (!this.active) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return; // Alt+← is the browser's Back
     switch (e.key) {
       case 'Escape':
         e.preventDefault();
@@ -2393,19 +2338,26 @@ class SiteTour {
     const spaceAbove = top;
 
     let tipTop;
-    let placement; // 'below' | 'above' | 'pinned'
+    let tipLeft = left + (width - tipWidth) / 2;
+    let placement; // 'below' | 'above' | 'beside' | 'corner'
     if (spaceBelow >= tipHeight + gap + 12) {
       tipTop = bottom + gap;
       placement = 'below';
     } else if (spaceAbove >= tipHeight + gap + 12) {
       tipTop = top - tipHeight - gap;
       placement = 'above';
+    } else if (Math.max(left, vw - right) >= tipWidth + gap + 12) {
+      // No room above or below, but there is next to it
+      tipTop = Math.max(12, Math.min(top + (height - tipHeight) / 2, vh - tipHeight - 12));
+      tipLeft = vw - right >= left ? right + gap : left - tipWidth - gap;
+      placement = 'beside';
     } else {
+      // The target fills the screen: take a corner rather than the middle of it
       tipTop = Math.max(12, vh - tipHeight - 12);
-      placement = 'pinned';
+      tipLeft = vw - tipWidth - 12;
+      placement = 'corner';
     }
 
-    let tipLeft = left + (width - tipWidth) / 2;
     tipLeft = Math.max(12, Math.min(tipLeft, vw - tipWidth - 12));
 
     this.elements.tooltip.style.top = `${tipTop}px`;
@@ -2428,10 +2380,7 @@ class SiteTour {
     } else if (placement === 'above') {
       direction = 'down';
     } else {
-      // Pinned (no vertical room either side) — arrow points toward whichever
-      // side the spotlight sits on relative to the tooltip.
-      const spotCenterY = (geom.top + geom.bottom) / 2;
-      direction = spotCenterY < geom.tipTop ? 'up' : 'down';
+      return; // beside or in a corner: the spotlight is enough
     }
 
     requestAnimationFrame(() => {
@@ -2461,12 +2410,6 @@ function init() {
 
     // Initialize scroll animations
     new ScrollAnimations();
-
-    // Initialize stat counters
-    new StatCounter();
-
-    // Initialize 3D tilt on work cards (desktop pointers only)
-    new CardTilt();
 
     // Initialize smooth scrolling
     initSmoothScroll();

@@ -39,7 +39,7 @@
         @media (max-width: 900px) { .code-editor-pane { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); } }
         .code-editor-pane textarea { width: 100%; height: 100%; min-height: 380px; background: transparent; border: none; color: #e2e8f0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.85rem; line-height: 1.7; padding: var(--space-lg); resize: none; outline: none; }
         .code-output-pane { background: #1e293b; padding: var(--space-lg); overflow: auto; }
-        .output-label { font-size: var(--text-xs); color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-md); font-weight: 600; }
+        .output-label { font-size: var(--text-xs); color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-md); font-weight: 600; }
         .output-content { font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.85rem; line-height: 1.7; white-space: pre-wrap; color: #4ade80; }
         .output-content.has-error { color: #f87171; }
 
@@ -56,12 +56,16 @@
         .pattern-badge { font-size: var(--text-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-full); background: rgba(39,174,96,0.12); color: var(--success); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
         .pattern-preview { padding: var(--space-lg); background: linear-gradient(145deg, rgba(255,106,61,0.06), rgba(255,138,99,0.06)); min-height: 140px; }
         .pattern-code { padding: var(--space-lg); max-height: 280px; overflow: auto; }
-        .pattern-code pre { margin: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.8rem; line-height: 1.7; color: #64748b; }
+        .pattern-code pre { margin: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.8rem; line-height: 1.7; color: #94a3b8; }
         .pattern-code .kw { color: #a78bfa; }
         .pattern-code .str { color: #4ade80; }
         .pattern-code .fn { color: #38bdf8; }
         .pattern-code .num { color: #fb923c; }
-        .pattern-code .cmt { color: #64748b; font-style: italic; }
+        .preview-note { margin: var(--space-sm) 0 0; color: var(--text-muted); font-size: var(--text-xs); }
+        .preview-note:empty { display: none; }
+        .search-results li[hidden], .modal-demo-box[hidden] { display: none; }
+        .demo-btn:disabled { opacity: .55; cursor: progress; }
+        .pattern-code .cmt { color: #94a3b8; font-style: italic; }
 
         /* Mini Dashboard */
         .mini-dashboard { display: grid; gap: var(--space-md); }
@@ -84,7 +88,7 @@
         .modal-demo-body { padding: var(--space-md); font-size: var(--text-sm); color: var(--text-muted); }
         .modal-demo-footer { padding: var(--space-md); display: flex; gap: var(--space-sm); justify-content: flex-end; border-top: 1px solid rgba(0,0,0,0.08); }
         .modal-btn-cancel { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: transparent; border: 1px solid rgba(0,0,0,0.15); color: var(--text-muted); font-size: var(--text-xs); cursor: pointer; }
-        .modal-btn-confirm { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--accent); border: none; color: white; font-size: var(--text-xs); font-weight: 600; cursor: pointer; }
+        .modal-btn-confirm { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--accent); border: none; color: #15151a; font-size: var(--text-xs); font-weight: 600; cursor: pointer; }
 
         /* Search Demo */
         .search-demo { display: grid; gap: var(--space-sm); }
@@ -100,6 +104,7 @@
         .flag-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm); background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); }
         .flag-name { font-family: "SFMono-Regular", Consolas, monospace; font-size: var(--text-xs); color: var(--text-muted); }
         .flag-state { font-size: var(--text-xs); font-weight: 700; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); }
+        button.flag-state { border: 0; font-family: inherit; cursor: pointer; min-width: 3rem; }
         .flag-state.on { background: rgba(39,174,96,0.12); color: var(--success); }
         .flag-state.off { background: rgba(231,76,60,0.12); color: var(--error); }
 
@@ -343,9 +348,9 @@ searchInput.addEventListener(<span class="str">"input"</span>,
                     </div>
                     <div class="pattern-preview">
                         <div class="flags-demo">
-                            <div class="flag-row"><span class="flag-name">newCollectionsView</span><span class="flag-state on">ON</span></div>
-                            <div class="flag-row"><span class="flag-name">agentAssistPanel</span><span class="flag-state off">OFF</span></div>
-                            <div class="flag-row"><span class="flag-name">darkModeToggle</span><span class="flag-state on">ON</span></div>
+                            <div class="flag-row"><span class="flag-name" id="flag-newCollectionsView">newCollectionsView</span><button type="button" class="flag-state on" role="switch" aria-checked="true" aria-labelledby="flag-newCollectionsView">ON</button></div>
+                            <div class="flag-row"><span class="flag-name" id="flag-agentAssistPanel">agentAssistPanel</span><button type="button" class="flag-state off" role="switch" aria-checked="false" aria-labelledby="flag-agentAssistPanel">OFF</button></div>
+                            <div class="flag-row"><span class="flag-name" id="flag-darkModeToggle">darkModeToggle</span><button type="button" class="flag-state on" role="switch" aria-checked="true" aria-labelledby="flag-darkModeToggle">ON</button></div>
                         </div>
                     </div>
                     <div class="pattern-code"><pre><code><span class="kw">const</span> flags = <span class="kw">new</span> Map([
@@ -370,7 +375,7 @@ searchInput.addEventListener(<span class="str">"input"</span>,
                         <span class="pattern-badge">UX</span>
                     </div>
                     <div class="pattern-preview">
-                        <form class="form-demo" onsubmit="return false;">
+                        <form class="form-demo" novalidate>
                             <label for="qa-score-demo">QA Score</label>
                             <input id="qa-score-demo" type="number" min="0" max="100" placeholder="0 - 100" />
                             <button type="submit" class="demo-btn">Submit Score</button>
@@ -821,6 +826,7 @@ validateQAScore({ score: 150, notes: '' });`
         const startCallStackBtn = document.getElementById('startCallStack');
         const frames = document.querySelectorAll('.stack-frame');
         startCallStackBtn?.addEventListener('click', () => {
+            startCallStackBtn.disabled = true;
             frames.forEach(f => { f.classList.remove('visible', 'active'); f.querySelector('.frame-status').textContent = 'waiting'; f.style.opacity = ''; });
             let delay = 0;
             frames.forEach((frame, i) => {
@@ -841,7 +847,7 @@ validateQAScore({ score: 150, notes: '' });`
                 }, delay);
                 delay += 400;
             }
-            setTimeout(() => { frames.forEach(f => { f.classList.remove('visible', 'active'); f.style.opacity = ''; f.querySelector('.frame-status').textContent = 'waiting'; }); }, delay + 500);
+            setTimeout(() => { frames.forEach(f => { f.classList.remove('visible', 'active'); f.style.opacity = ''; f.querySelector('.frame-status').textContent = 'waiting'; }); startCallStackBtn.disabled = false; }, delay + 500);
         });
 
         // Event Loop Animation
@@ -850,6 +856,7 @@ validateQAScore({ score: 150, notes: '' });`
         const loopTasks = document.getElementById('loopTasks');
         const loopMicrotasks = document.getElementById('loopMicrotasks');
         startEventLoopBtn?.addEventListener('click', () => {
+            startEventLoopBtn.disabled = true;
             const tasks = Array.from(loopTasks?.children || []);
             const microtasks = Array.from(loopMicrotasks?.children || []);
             tasks.forEach(t => t.classList.remove('executing'));
@@ -879,6 +886,96 @@ validateQAScore({ score: 150, notes: '' });`
                 }, delay);
                 delay += 800;
             });
+            setTimeout(() => { startEventLoopBtn.disabled = false; }, delay);
+        });
+
+        // Pattern previews: each one runs the pattern printed under it
+        const say = (el, message) => {
+            let note = el.querySelector('.preview-note');
+            if (!note) {
+                note = document.createElement('p');
+                note.className = 'preview-note';
+                note.setAttribute('role', 'status');
+                el.appendChild(note);
+            }
+            note.textContent = message;
+        };
+
+        const modalWrap = document.querySelector('.modal-demo-wrapper');
+        if (modalWrap) {
+            const box = modalWrap.querySelector('.modal-demo-box');
+            const reopen = document.createElement('button');
+            reopen.type = 'button';
+            reopen.className = 'demo-btn';
+            reopen.textContent = 'Open the modal';
+            reopen.hidden = true;
+            modalWrap.appendChild(reopen);
+            const close = (message) => { box.hidden = true; reopen.hidden = false; say(modalWrap, message); reopen.focus(); };
+            box.querySelector('.modal-demo-close').addEventListener('click', () => close('Closed. Focus went back to the opener.'));
+            box.querySelector('.modal-btn-cancel').addEventListener('click', () => close('Cancelled. Focus went back to the opener.'));
+            box.querySelector('.modal-btn-confirm').addEventListener('click', () => close('Published.'));
+            box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close('Closed with Escape.'); });
+            reopen.addEventListener('click', () => { box.hidden = false; reopen.hidden = true; say(modalWrap, ''); box.querySelector('.modal-btn-cancel').focus(); });
+        }
+
+        const demoSearch = document.getElementById('search-demo-input');
+        if (demoSearch) {
+            const items = Array.from(demoSearch.parentElement.querySelectorAll('.search-results li'));
+            let handle;
+            let keys = 0;
+            demoSearch.addEventListener('input', () => {
+                keys += 1;
+                clearTimeout(handle);
+                handle = setTimeout(() => {
+                    const q = demoSearch.value.trim().toLowerCase();
+                    const hits = items.filter((li) => { li.hidden = !li.textContent.toLowerCase().includes(q); return !li.hidden; });
+                    say(demoSearch.parentElement, `${keys} input event${keys === 1 ? '' : 's'}, 1 search · ${hits.length} match${hits.length === 1 ? '' : 'es'}`);
+                    keys = 0;
+                }, 300);
+            });
+        }
+
+        document.querySelectorAll('.flags-demo').forEach((demo) => {
+            if (!/Click any row/.test(demo.textContent)) return;
+            demo.addEventListener('click', (e) => {
+                const row = e.target.closest('.flag-row');
+                if (row) say(demo, `One listener on the parent handled “${row.querySelector('.flag-name').textContent}”.`);
+            });
+        });
+
+        document.querySelectorAll('button.flag-state').forEach((flag) => {
+            flag.addEventListener('click', () => {
+                const on = flag.getAttribute('aria-checked') !== 'true';
+                flag.setAttribute('aria-checked', String(on));
+                flag.classList.toggle('on', on);
+                flag.classList.toggle('off', !on);
+                flag.textContent = on ? 'ON' : 'OFF';
+            });
+        });
+
+        const scoreForm = document.querySelector('.form-demo');
+        scoreForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const field = document.getElementById('qa-score-demo');
+            const score = Number(field.value);
+            const error = !field.value.trim() ? 'Enter a score.' : (score < 0 || score > 100) ? 'Must be between 0 and 100.' : '';
+            field.setAttribute('aria-invalid', String(Boolean(error)));
+            say(scoreForm, error || `Score ${score} saved.`);
+            if (error) field.focus();
+        });
+
+        document.querySelectorAll('.search-demo .demo-btn').forEach((btn) => {
+            const field = btn.parentElement.querySelector('input[readonly]');
+            if (!field) return;
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(field.value);
+                    say(btn.parentElement, 'Copied to the clipboard.');
+                } catch (error) {
+                    field.select();
+                    say(btn.parentElement, 'Clipboard is blocked here, so the text is selected instead.');
+                }
+            });
         });
 
         // Scroll animations
@@ -893,7 +990,7 @@ validateQAScore({ score: 150, notes: '' });`
             scrollObserver.observe(el);
         });
 
-        console.log('✓ JavaScript Deep Dive page initialized');
+       
     </script>
 <script src="../assets/site.js" defer></script>
 </body>

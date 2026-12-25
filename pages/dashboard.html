@@ -1521,7 +1521,7 @@
         </div>
         <button class="btn-ghost" type="button" id="clear-notifications">Clear all</button>
       </div>
-      <div class="notification-filter" role="tablist" aria-label="Notification filters">
+      <div class="notification-filter" role="group" aria-label="Notification filters">
         <button class="btn-ghost is-active" type="button" data-notification-filter="all" aria-pressed="true">All</button>
         <button class="btn-ghost" type="button" data-notification-filter="critical" aria-pressed="false">Critical</button>
         <button class="btn-ghost" type="button" data-notification-filter="attention" aria-pressed="false">Attention</button>
@@ -1654,9 +1654,9 @@
     <div class="main-header" data-tour-id="dashboard-header">
       <div class="main-header__intro-wrapper">
         <div class="main-header__welcome">
-          <div class="main-header__welcome-title text-light" role="heading" aria-level="1">
+          <h1 class="main-header__welcome-title text-light">
             Welcome, <strong>Admin</strong>
-          </div>
+          </h1>
           <div class="main-header__welcome-subtitle text-light">
             Shipping code, data, and content on one board.
           </div>
@@ -1664,6 +1664,7 @@
             <span class="meta-pill"><i class="fas fa-calendar-alt"></i>Reporting window: Week 32</span>
             <span class="meta-pill"><i class="fas fa-shield-alt"></i>Risk posture: Guarded</span>
             <span class="meta-pill"><i class="fas fa-sync-alt"></i>Data refreshed 9 min ago</span>
+            <button type="button" class="meta-pill meta-pill--tour" data-tour-trigger="dashboardDeepDive" hidden><i class="fas fa-route"></i><span data-tour-chip-label>Walk me through it</span></button>
           </div>
         </div>
 
@@ -1703,7 +1704,7 @@
           <button class="btn-ghost" type="button">Manage views</button>
         </div>
       </div>
-      <div class="chip-group" role="tablist" aria-label="Dashboard saved views">
+      <div class="chip-group" role="group" aria-label="Dashboard saved views">
         <button class="chip-pill is-active" type="button" data-view="all" aria-pressed="true">All Operations</button>
         <button class="chip-pill" type="button" data-view="risk" aria-pressed="false">Risk Focus</button>
         <button class="chip-pill" type="button" data-view="collections" aria-pressed="false">Collections Focus</button>
@@ -2036,7 +2037,7 @@
           <h2>Insights Snapshot</h2>
           <p class="text-light">Live snippets across Ops, Risk, and CX so teams stay aligned.</p>
         </div>
-        <div class="tab-group" role="tablist" aria-label="Insight range">
+        <div class="tab-group" role="group" aria-label="Insight range">
           <button class="tab-button is-active" type="button" data-range="today" aria-pressed="true">Today</button>
           <button class="tab-button" type="button" data-range="week" aria-pressed="false">7 Days</button>
           <button class="tab-button" type="button" data-range="month" aria-pressed="false">30 Days</button>

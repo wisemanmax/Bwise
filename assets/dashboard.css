@@ -28,7 +28,7 @@ html[data-dash] {
     /* The pages' own names, re-pointed */
     --mine-shaft: #15151a;
     --fiord: #3d3d43;
-    --abbey: #6e6d70;
+    --abbey: #66656a;
     --athens-gray: #f4f1ea;
     --catskill-white: #faf9f5;
     --white: #ffffff;
@@ -43,8 +43,8 @@ html[data-dash] {
 html[data-dash] body {
     --d-accent: #135e96;
     --java: var(--d-accent);
-    --zest: #b45309;
-    --jungle-green: #177a48;
+    --zest: #9a4406;
+    --jungle-green: #136a3d;
 }
 
 html[data-dash="education"] body {
@@ -52,7 +52,7 @@ html[data-dash="education"] body {
 }
 
 html[data-dash] body.accent-green {
-    --d-accent: #177a48;
+    --d-accent: #136a3d;
 }
 
 html[data-dash] body.accent-orange {
@@ -375,6 +375,17 @@ html[data-dash] .meta-pill {
     color: var(--fiord);
 }
 
+html[data-dash] .meta-pill--tour {
+    border-color: var(--d-accent);
+    color: var(--d-accent);
+    cursor: pointer;
+}
+
+html[data-dash] .meta-pill--tour:hover {
+    background: var(--d-accent);
+    color: var(--athens-gray);
+}
+
 html[data-dash] .status-pill {
     background: color-mix(in srgb, var(--d-accent) 12%, transparent);
     color: var(--d-accent);
@@ -505,6 +516,13 @@ html[data-dash] .card-tag {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* The tour card is dark in both themes; the heading rule above turned its title dark too */
+html[data-dash] .tour-prompt__title,
+html[data-dash] .tour-tooltip__title {
+    color: #fff;
+    font-size: 1.5rem;
 }
 
 /* ----------------------------------------------------------------------------
