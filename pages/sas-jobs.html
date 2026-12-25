@@ -277,6 +277,8 @@
       .container { padding: 20px 15px; }
       .stats-grid, .jobs-grid { grid-template-columns: 1fr; }
     }
+      /* Status labels keep their own height beside a two-line job name */
+    .timeline-item .badge { align-self: flex-start; }
   </style>
 
 <style id="demo-back-styles">
@@ -362,7 +364,7 @@
       <div>
         <h4 style="font-size: 18px; margin-bottom: 5px;">18 Jobs Currently Running</h4>
         <p style="margin: 0; color: var(--text-light);">
-          All critical jobs executing normally. System performance optimal.
+          17 are on schedule. Fraud_Risk_Score is past its 20 minute limit.
         </p>
       </div>
     </div>
@@ -374,7 +376,7 @@
       <div>
         <h4 style="font-size: 18px; margin-bottom: 5px;">2 Jobs Require Attention</h4>
         <p style="margin: 0; color: var(--text-light);">
-          Collection_Daily_Summary and Fraud_Risk_Score delayed beyond SLA threshold.
+          Collection_Daily_Summary failed after three attempts. Fraud_Risk_Score is running late.
         </p>
       </div>
     </div>
@@ -428,12 +430,12 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Collection_Daily_Summary</div>
-                <div class="job-card__id">JOB_COL_001</div>
+                <div class="job-card__title">Promise_<wbr>To_<wbr>Pay_<wbr>Match</div>
+                <div class="job-card__id">JOB_COL_004</div>
               </div>
               <div class="job-card__status running">Running</div>
             </div>
-            <div>Aggregates daily collection metrics and generates executive reports</div>
+            <div>Matches promises to pay against the payments that posted overnight</div>
             <div class="progress-bar">
               <div class="progress-bar__fill" style="width: 67%;"></div>
             </div>
@@ -460,7 +462,7 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Credit_Score_Refresh</div>
+                <div class="job-card__title">Credit_<wbr>Score_<wbr>Refresh</div>
                 <div class="job-card__id">JOB_CRD_003</div>
               </div>
               <div class="job-card__status running">Running</div>
@@ -492,7 +494,7 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Fraud_Risk_Score</div>
+                <div class="job-card__title">Fraud_<wbr>Risk_<wbr>Score</div>
                 <div class="job-card__id">JOB_FRD_002</div>
               </div>
               <div class="job-card__status running">Running</div>
@@ -524,7 +526,7 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Portfolio_Valuation</div>
+                <div class="job-card__title">Portfolio_<wbr>Valuation</div>
                 <div class="job-card__id">JOB_FIN_005</div>
               </div>
               <div class="job-card__status running">Running</div>
@@ -556,7 +558,7 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Customer_Segmentation</div>
+                <div class="job-card__title">Customer_<wbr>Segmentation</div>
                 <div class="job-card__id">JOB_MKT_007</div>
               </div>
               <div class="job-card__status running">Running</div>
@@ -588,7 +590,7 @@
           <div class="job-card">
             <div class="job-card__header">
               <div>
-                <div class="job-card__title">Compliance_Audit_Extract</div>
+                <div class="job-card__title">Compliance_<wbr>Audit_<wbr>Extract</div>
                 <div class="job-card__id">JOB_CMP_004</div>
               </div>
               <div class="job-card__status running">Running</div>
@@ -745,12 +747,12 @@
               <span class="badge warning">Delayed</span>
             </div>
             <p style="margin: 10px 0; color: var(--text-light);">
-              <strong>Issue:</strong> Job exceeded SLA by 12 minutes due to high data volume
+              <strong>Issue:</strong> Still running, 15 minutes past its limit, because the input is larger than usual
             </p>
             <div style="font-size: 13px; color: var(--text-light);">
               <strong>Started:</strong> Dec 19, 2025 09:15 AM | 
               <strong>SLA:</strong> 20 mins | 
-              <strong>Actual:</strong> 32 mins
+              <strong>Actual:</strong> 35 mins so far
             </div>
             <div style="margin-top: 15px;">
               <button class="btn btn-sm btn-secondary" type="button" data-job="log">View log</button>
@@ -784,10 +786,10 @@
           <div style="margin: 15px 0;">
             <strong>Impact if Failed:</strong>
             <ul style="margin: 10px 0; padding-left: 20px; color: var(--text-light);">
-              <li>⚠️ 47 users unable to access collections data</li>
-              <li>⚠️ Leadership dashboard outdated</li>
-              <li>⚠️ Daily operational meeting delayed</li>
-              <li>⚠️ Performance reviews missing current day data</li>
+              <li>47 users unable to access collections data</li>
+              <li>Leadership dashboard outdated</li>
+              <li>Daily operational meeting delayed</li>
+              <li>Performance reviews missing current day data</li>
             </ul>
           </div>
 
@@ -817,9 +819,9 @@
           <div style="margin: 15px 0;">
             <strong>Impact if Failed:</strong>
             <ul style="margin: 10px 0; padding-left: 20px; color: var(--text-light);">
-              <li>⚠️ Credit decisions delayed by 4-6 hours</li>
-              <li>⚠️ 1,200+ applications queued</li>
-              <li>⚠️ Potential revenue loss: ~$120K</li>
+              <li>Credit decisions delayed by 4-6 hours</li>
+              <li>1,200+ applications queued</li>
+              <li>Potential revenue loss: ~$120K</li>
             </ul>
           </div>
         </div>
@@ -844,8 +846,8 @@
           <div style="margin: 15px 0;">
             <strong>Impact if Failed:</strong>
             <ul style="margin: 10px 0; padding-left: 20px; color: var(--text-light);">
-              <li>ℹ️ Finance team uses cached data from yesterday</li>
-              <li>ℹ️ No immediate operational impact</li>
+              <li>Finance team uses cached data from yesterday</li>
+              <li>No immediate operational impact</li>
             </ul>
           </div>
         </div>
@@ -854,7 +856,7 @@
 
     <div class="card">
       <h3 class="card-title">Job <strong>Performance</strong> History</h3>
-      <canvas id="jobPerformanceChart" style="max-height: 300px;"></canvas>
+      <div class="chart-canvas" style="height: 280px;"><canvas id="jobPerformanceChart" role="img" aria-label="Jobs per day this week: 34 to 42 succeeded and 1 to 3 failed each day"></canvas></div>
     </div>
   </div>
 
@@ -898,7 +900,7 @@
           },
           options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             plugins: {
               legend: { position: 'top' }
             },
@@ -941,7 +943,7 @@
         'NOTE: 1,842,066 observations read from FRAUD.TXN_FEATURES (expected about 1,100,000).',
         'NOTE: PROC SORT used 11 minutes 52 seconds.',
         'WARNING: Elapsed time passed the 20 minute SLA.',
-        'NOTE: Scoring step finished. Total elapsed time 32 minutes.'
+        'NOTE: Scoring step running, 89% complete after 35 minutes.'
       ]
     };
 

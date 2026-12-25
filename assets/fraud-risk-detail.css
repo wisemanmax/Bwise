@@ -627,3 +627,412 @@ body {
     font-size: 12px;
   }
 }
+
+/* ----------------------------------------------------------------------------
+   Working panels: a small tool that reads the sample table on its own page.
+   Prefixed like suite.css, which loads after this file.
+   ---------------------------------------------------------------------------- */
+
+html[data-suite] .card-note {
+  max-width: 860px;
+  margin: -8px 0 18px;
+  color: var(--s-ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html[data-suite] .lab,
+html[data-suite] #records {
+  margin-bottom: 24px;
+  scroll-margin-top: 130px;
+}
+
+html[data-suite] .lab[hidden] {
+  display: none;
+}
+
+html[data-suite] .lab__result {
+  margin: 16px 0 0;
+  color: var(--s-ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+html[data-suite] .lab__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+html[data-suite] .lab__caption {
+  margin: 14px 0 -4px;
+  color: var(--s-ink-2);
+  font-size: 13px;
+}
+
+html[data-suite] .lab__caption:has(+ .lab__row:empty),
+html[data-suite] .lab__row:empty {
+  display: none;
+}
+
+html[data-suite] .lab__btn {
+  min-height: 32px;
+  padding: 6px 13px;
+  border: 1px solid var(--s-line-strong);
+  border-radius: 999px;
+  background: var(--s-surface);
+  color: var(--s-ink);
+  cursor: pointer;
+  font: 500 13px/1.35 var(--s-body);
+  text-align: left;
+}
+
+html[data-suite] .lab__btn:hover,
+html[data-suite] .lab__btn[aria-pressed="true"] {
+  border-color: var(--s-ink);
+  background: var(--s-ink);
+  color: #fff;
+}
+
+html[data-suite] .lab__btn:disabled {
+  border-color: var(--s-line);
+  background: none;
+  color: var(--s-ink-3);
+  cursor: default;
+}
+
+html[data-suite] .lab__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  background: var(--s-line);
+  overflow: hidden;
+}
+
+html[data-suite] .lab__figures > div {
+  padding: 14px 16px;
+  background: var(--s-surface);
+}
+
+html[data-suite] .lab__figures dt {
+  color: var(--s-ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+html[data-suite] .lab__figures dd {
+  margin: 2px 0 0;
+  color: var(--s-ink);
+  font: 500 1.5rem/1.25 var(--s-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-suite] .lab__figures dd small {
+  display: block;
+  color: var(--s-ink-3);
+  font: 400 12.5px/1.45 var(--s-body);
+}
+
+/* Link analysis: the network drawing */
+html[data-suite] .net__types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+
+html[data-suite] .net__types legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+  color: var(--s-ink);
+  font-weight: 600;
+}
+
+html[data-suite] .net__types label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  color: var(--s-ink);
+  cursor: pointer;
+}
+
+html[data-suite] .net__types input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--s-accent);
+}
+
+html[data-suite] .net {
+  display: grid;
+  gap: 16px;
+}
+
+html[data-suite] .net__list {
+  display: grid;
+  grid-auto-columns: 215px;
+  grid-auto-flow: column;
+  gap: 6px;
+  margin: -3px;
+  padding: 3px 3px 8px;
+  overflow-x: auto;
+}
+
+html[data-suite] .net__list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  background: var(--s-surface);
+  color: var(--s-ink-2);
+  cursor: pointer;
+  font: 400 12.5px/1.45 var(--s-body);
+  text-align: left;
+}
+
+html[data-suite] .net__list button strong {
+  color: var(--s-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-suite] .net__list button span:last-child {
+  grid-column: 1 / -1;
+}
+
+html[data-suite] .net__list button:hover {
+  border-color: var(--s-ink);
+}
+
+html[data-suite] .net__list button[aria-pressed="true"] {
+  border-color: var(--s-accent);
+  background: var(--s-tint);
+  box-shadow: inset 3px 0 0 var(--s-accent);
+}
+
+html[data-suite] .net__stage {
+  min-width: 0;
+  border: 1px solid var(--s-line);
+  border-radius: 10px;
+  background: var(--s-surface-2);
+}
+
+html[data-suite] .net__stage svg {
+  display: block;
+  width: 100%;
+}
+
+html[data-suite] .net__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--s-line);
+  color: var(--s-ink-2);
+  font-size: 12.5px;
+}
+
+html[data-suite] .net__key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-suite] .net__key i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--s-accent-dark);
+  border-radius: 50%;
+}
+
+.net-line { stroke: #b9b5aa; stroke-width: 1.4; }
+.net-node { cursor: pointer; outline: none; }
+.net-mark text { font: 500 11px "JetBrains Mono", ui-monospace, monospace; fill: #15151a; text-anchor: middle; pointer-events: none; }
+.net-mark .net-label { paint-order: stroke; stroke: #faf9f5; stroke-width: 4px; stroke-linejoin: round; }
+.net-hit { fill: transparent; }
+.net-account { stroke: #8a1a11; stroke-width: 1.5; }
+.net-account.is-critical, .net__key .is-critical { fill: #b42318; background: #b42318; }
+.net-account.is-high, .net__key .is-high { fill: #e59a90; background: #e59a90; }
+.net-account.is-low, .net__key .is-low { fill: #fff; background: #fff; }
+.net-attr { fill: #15151a; }
+.net-mark text.net-letter { fill: #fff; font-size: 10px; }
+.net-node:hover .net-shape, .net-node.is-on .net-shape { stroke: #15151a; stroke-width: 3; }
+.net-node:focus-visible .net-ring { stroke: #b42318; stroke-width: 2; }
+.net-ring { fill: none; stroke: transparent; }
+.net-off { opacity: 0.16; }
+.net-line.is-on { stroke: #15151a; stroke-width: 2; }
+
+@media (min-width: 900px) {
+  html[data-suite] .net {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+
+  html[data-suite] .net__list {
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    align-content: start;
+    max-height: 524px;
+  }
+}
+
+/* Alert management: where to draw the alert line */
+html[data-suite] .thr {
+  display: grid;
+  gap: 20px;
+}
+
+html[data-suite] .thr__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--s-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+html[data-suite] .thr__head output {
+  font: 500 1.75rem/1 var(--s-mono);
+}
+
+html[data-suite] .thr input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--s-accent);
+  cursor: pointer;
+}
+
+html[data-suite] .thr svg {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.thr-fraud { fill: #b42318; }
+.thr-ok { fill: #8d8a83; }
+.thr-below { opacity: 0.32; }
+.thr-line { stroke: #15151a; stroke-width: 2; }
+.thr svg text { fill: #45454b; font: 400 11px "JetBrains Mono", ui-monospace, monospace; }
+.thr svg .thr-tag { fill: #15151a; font-weight: 500; }
+
+html[data-suite] .net__key.thr__key {
+  padding: 8px 0 0;
+  border: 0;
+}
+
+html[data-suite] .thr__key .is-fraud { border-color: #b42318; border-radius: 2px; background: #b42318; }
+html[data-suite] .thr__key .is-ok { border-color: #8d8a83; border-radius: 2px; background: #8d8a83; }
+
+@media (min-width: 1000px) {
+  html[data-suite] .thr {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+/* Block lists: check one value */
+html[data-suite] .check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+html[data-suite] .check label {
+  flex: 1 1 260px;
+  max-width: 460px;
+  color: var(--s-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-suite] .check input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--s-line-strong);
+  border-radius: 8px;
+  background: var(--s-surface);
+  color: var(--s-ink);
+  font: 400 16px/1.4 var(--s-mono);
+}
+
+html[data-suite] .check .btn {
+  min-height: 44px;
+}
+
+html[data-suite] .verdict {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--s-line);
+  border-left: 4px solid var(--s-ink-3);
+  border-radius: 10px;
+  background: var(--s-surface-2);
+  color: var(--s-ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+html[data-suite] .verdict:empty {
+  display: none;
+}
+
+html[data-suite] .verdict strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--s-ink);
+  font-size: 1.0625rem;
+}
+
+html[data-suite] .verdict.is-blocked { border-left-color: var(--danger); }
+html[data-suite] .verdict.is-review { border-left-color: var(--warning); }
+html[data-suite] .verdict.is-clear { border-left-color: var(--success); }
+
+/* List names that filter the table */
+html[data-suite] .list-link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--s-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--s-line-strong);
+  text-underline-offset: 4px;
+}
+
+html[data-suite] .list-link:hover,
+html[data-suite] .list-link[aria-pressed="true"] {
+  color: var(--s-accent);
+  text-decoration-color: currentColor;
+}
+
+/* IDs and dates stay on one line when nine columns get tight */
+html[data-suite] #records td:is(:first-child, :nth-child(2)) {
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1180px) {
+  html[data-suite] #records .table :is(th, td) {
+    padding: 12px 8px;
+  }
+}

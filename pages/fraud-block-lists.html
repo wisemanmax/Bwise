@@ -52,7 +52,7 @@
     <div class="header__title">Block Lists</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="fraud-risk.html">Tool Hub</a>
-      <a class="btn btn-primary" href="fraud-risk-new-case.html">Add Entry</a>
+      <a class="btn btn-primary" href="fraud-risk-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -100,6 +100,379 @@
       </div>
     </div>
 
+    <section class="card lab" id="check" aria-labelledby="check-title" hidden>
+      <h2 class="card-title" id="check-title">Is this <strong>blocked?</strong></h2>
+      <p class="card-note">Type an IP address, email, domain, device ID or the last four digits of an account. It is checked against the entries in the table below, on this page only.</p>
+      <form class="check">
+        <label>Value to check
+          <input name="value" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="203.0.113.40">
+        </label>
+        <button class="btn btn-primary" type="submit">Check</button>
+      </form>
+      <div class="lab__row" role="group" aria-label="Examples to try">
+        <button type="button" class="lab__btn">203.0.113.40</button>
+        <button type="button" class="lab__btn">198.51.100.77</button>
+        <button type="button" class="lab__btn">offers@news.quickmail.example</button>
+        <button type="button" class="lab__btn">DEV-44D9</button>
+        <button type="button" class="lab__btn">192.0.2.250</button>
+      </div>
+      <div class="verdict" role="status"></div>
+    </section>
+
+    <section class="card" id="records">
+      <div class="card-title">All entries</div>
+      <p class="card-note">Every one of the 342 sample entries. Clean values pass; these do not.</p>
+      <table class="table">
+          <thead>
+            <tr><th>Entry</th><th>List type</th><th>Reason</th><th>Source</th><th>Added</th><th>Expires</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>****9821</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>28 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-44D9</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>28 Sep 2025</td><td>28 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.51.100.0/24</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>28 Sep 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>mailer99.example</td><td>Email domains</td><td>Phishing</td><td>Partner feeds</td><td>27 Sep 2025</td><td>26 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.93.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>15 Aug 2025</td><td>13 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-38A1</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>10 Jul 2025</td><td>10 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-95D6</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>20 Sep 2025</td><td>19 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8794</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>30 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-BD22</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>14 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-5D68</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>22 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7252</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>08 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9517</td><td>Accounts</td><td>Chargeback abuse</td><td>Fraud ops</td><td>31 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-0181</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>14 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7152</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>03 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-ED85</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>24 May 2025</td><td>24 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4721</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>28 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-E595</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>09 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1130</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>18 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3728</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>25 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3653</td><td>Accounts</td><td>Chargeback abuse</td><td>Fraud ops</td><td>14 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7365</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>20 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.64/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>25 May 2025</td><td>25 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4722</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>08 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5180</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>21 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7A46</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>03 May 2025</td><td>03 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-BE73</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>26 May 2025</td><td>22 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B660</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>08 Aug 2025</td><td>08 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-9648</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>23 Aug 2025</td><td>21 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6961</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>13 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-977B</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>15 May 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>192.0.2.160/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>11 Apr 2025</td><td>11 Apr 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-79FD</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>11 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.66.0/24</td><td>IP ranges</td><td>Anonymous proxy</td><td>Partner feeds</td><td>16 Sep 2025</td><td>15 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1479</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>17 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-5E50</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>14 Aug 2025</td><td>12 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.32/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>14 May 2025</td><td>10 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-421E</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>18 Sep 2025</td><td>17 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-9124</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>25 Aug 2025</td><td>23 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.48/28</td><td>IP ranges</td><td>Bot traffic</td><td>Fraud ops</td><td>10 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9498</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>28 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2244</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>22 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.48.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>09 May 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****3562</td><td>Accounts</td><td>Chargeback abuse</td><td>Fraud ops</td><td>10 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.12.0/24</td><td>IP ranges</td><td>Bot traffic</td><td>Fraud ops</td><td>03 Jul 2025</td><td>03 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4380</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>15 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3495</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>10 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-FAD4</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>14 Aug 2025</td><td>10 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8323</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>24 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-0D69</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>21 May 2025</td><td>21 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1010</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>29 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8967</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>07 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-03C7</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>01 Sep 2025</td><td>01 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8671</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>17 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7297</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>01 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>fastloan-help.example</td><td>Email domains</td><td>Disposable email</td><td>Fraud ops</td><td>23 Aug 2025</td><td>19 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9526</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>24 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3237</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>26 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.0/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>31 Aug 2025</td><td>29 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-78CE</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>10 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-0FF5</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>18 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>postvanish.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>14 Sep 2025</td><td>14 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8549</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>02 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-D31B</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>27 Aug 2025</td><td>23 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4815</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>15 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.96/28</td><td>IP ranges</td><td>Bot traffic</td><td>Partner feeds</td><td>06 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>dropletter.example</td><td>Email domains</td><td>Phishing</td><td>Fraud ops</td><td>11 Aug 2025</td><td>11 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8541</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>12 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5257</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>24 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3915</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>14 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9793</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>09 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-D5B3</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>29 Jul 2025</td><td>29 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>reset-billing.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>16 Sep 2025</td><td>16 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6114</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>27 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B8C7</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>08 Jul 2025</td><td>08 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9735</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>21 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6890</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>15 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-F2F2</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>10 May 2025</td><td>06 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B7DF</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>13 Sep 2025</td><td>12 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3324</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>03 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.96/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>12 Sep 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****9536</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>27 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6707</td><td>Accounts</td><td>Chargeback abuse</td><td>Fraud ops</td><td>07 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4952</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>12 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>zipinbox.example</td><td>Email domains</td><td>Phishing</td><td>Automated rules</td><td>13 Apr 2025</td><td>13 Apr 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.57.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>29 Apr 2025</td><td>29 Apr 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4462</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>07 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.84.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>18 Aug 2025</td><td>18 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3845</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>01 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.160/28</td><td>IP ranges</td><td>Bot traffic</td><td>Partner feeds</td><td>01 Jul 2025</td><td>28 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8829</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>27 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4532</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>18 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-A7D2</td><td>Devices</td><td>Repeat applications</td><td>Partner feeds</td><td>27 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7048</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>06 Aug 2025</td><td>04 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.176/28</td><td>IP ranges</td><td>Bot traffic</td><td>Partner feeds</td><td>29 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3860</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>04 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7347</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>24 Jun 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****8859</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>21 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4615</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>14 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-082A</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>18 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4158</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>14 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8681</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>07 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-582D</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>27 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.128/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>04 May 2025</td><td>04 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2234</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>24 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1538</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>19 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9267</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>14 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-1D5D</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>13 Jul 2025</td><td>09 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9934</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>04 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-6AE5</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>11 Apr 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****4567</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>17 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3478</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>20 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.3.0/24</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>10 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5346</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>16 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-5878</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>15 Aug 2025</td><td>11 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-EBE9</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>04 Jul 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****7420</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>24 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4147</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>29 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7056</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>24 Jul 2025</td><td>22 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9294</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>20 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2538</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>11 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9042</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>29 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-0130</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>12 Sep 2025</td><td>12 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.192/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Partner feeds</td><td>27 Jul 2025</td><td>27 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9175</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>22 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-1734</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>15 Sep 2025</td><td>14 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.80/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>17 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-EE8B</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>03 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-83B3</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>19 Apr 2025</td><td>19 Apr 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>mailhop.example</td><td>Email domains</td><td>Phishing</td><td>Automated rules</td><td>19 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-C5B5</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>11 Aug 2025</td><td>07 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5258</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>29 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B8C6</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>15 Jul 2025</td><td>15 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6829</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>01 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6049</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>23 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9983</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>31 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5039</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>15 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2904</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>17 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4928</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>12 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4459</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>12 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>secure-lender.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>09 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8113</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>01 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5505</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>27 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.48/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Fraud ops</td><td>22 Aug 2025</td><td>22 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6732</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>12 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-1CAC</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>24 Jun 2025</td><td>21 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-A957</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>09 Aug 2025</td><td>09 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-9B4D</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>21 Jun 2025</td><td>21 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-C4F2</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>25 Jul 2025</td><td>23 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1711</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>09 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9486</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>02 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6236</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>13 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-394B</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>08 Jun 2025</td><td>08 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3143</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>24 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6045</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>13 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7965</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>22 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-5248</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>02 Sep 2025</td><td>01 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-4B42</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>21 Aug 2025</td><td>19 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-EF6D</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>20 May 2025</td><td>16 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-F6BA</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>07 Aug 2025</td><td>05 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B921</td><td>Devices</td><td>Repeat applications</td><td>Partner feeds</td><td>10 Sep 2025</td><td>10 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2808</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>28 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-C3F2</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>08 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7DCD</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>08 Sep 2025</td><td>08 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7893</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>06 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-2DD7</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>13 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-2B94</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>03 Jul 2025</td><td>03 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8428</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>20 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-BD35</td><td>Devices</td><td>Repeat applications</td><td>Partner feeds</td><td>08 Sep 2025</td><td>08 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-AF0C</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>15 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1912</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>31 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5504</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>03 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9985</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>03 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7826</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>13 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6507</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>16 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5802</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>24 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2953</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>12 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7086</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>01 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4159</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>17 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.111.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>28 Jul 2025</td><td>24 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9049</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>01 Jul 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>****4548</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>28 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-9961</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>27 Jul 2025</td><td>23 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6390</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>18 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>quickmail.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>04 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2632</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>13 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1998</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>19 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>byte-post.example</td><td>Email domains</td><td>Disposable email</td><td>Fraud ops</td><td>15 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4429</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>19 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.120.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>21 May 2025</td><td>21 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-D9B8</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>08 Aug 2025</td><td>04 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-3148</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>18 Jul 2025</td><td>18 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.176/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>09 Aug 2025</td><td>05 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3453</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>18 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.112/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>29 Aug 2025</td><td>25 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-0A0B</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>28 Aug 2025</td><td>26 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.30.0/24</td><td>IP ranges</td><td>Credential stuffing</td><td>Automated rules</td><td>11 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6718</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>09 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>nomail.example</td><td>Email domains</td><td>Disposable email</td><td>Partner feeds</td><td>31 Aug 2025</td><td>27 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-3002</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>24 May 2025</td><td>20 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3356</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>14 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8296</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>12 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1424</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>15 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.32/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Fraud ops</td><td>03 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7445</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>05 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.75.0/24</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>18 Sep 2025</td><td>17 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6984</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>06 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-D130</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>12 Jun 2025</td><td>12 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6327</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>03 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5907</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>04 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1351</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>13 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4558</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>19 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4441</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>30 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8496</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>19 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9608</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>29 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-AF65</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>13 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9002</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>23 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-4155</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>12 May 2025</td><td>08 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-C3FF</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>25 Jul 2025</td><td>23 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-212F</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>21 Jun 2025</td><td>21 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2424</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>27 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.144/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>20 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2061</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>08 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-04F5</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>10 May 2025</td><td>06 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-BEE4</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>08 Aug 2025</td><td>08 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-6C61</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>08 Aug 2025</td><td>06 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-00A2</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>16 Jul 2025</td><td>16 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>throwmail.example</td><td>Email domains</td><td>Phishing</td><td>Fraud ops</td><td>04 May 2025</td><td>04 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.16/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>13 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9909</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>04 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.128/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>23 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5287</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>28 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4938</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>24 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9491</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>08 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9736</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>01 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7876</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>22 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6477</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>26 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>burnbox.example</td><td>Email domains</td><td>Phishing</td><td>Fraud ops</td><td>18 Aug 2025</td><td>14 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>tempbox.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>03 Sep 2025</td><td>02 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.80/28</td><td>IP ranges</td><td>Bot traffic</td><td>Partner feeds</td><td>18 Sep 2025</td><td>17 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1411</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>07 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7583</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>19 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-A0A4</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>22 Jul 2025</td><td>20 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3123</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>22 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2652</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>17 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>loan-desk-support.example</td><td>Email domains</td><td>Phishing</td><td>Fraud ops</td><td>15 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.16/28</td><td>IP ranges</td><td>Bot traffic</td><td>Automated rules</td><td>02 Jun 2025</td><td>02 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-79D0</td><td>Devices</td><td>Emulator or rooted device</td><td>Automated rules</td><td>26 Jul 2025</td><td>22 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9393</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>07 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8352</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>14 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5416</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>25 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3409</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>16 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.112/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Partner feeds</td><td>19 Jun 2025</td><td>19 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.21.0/24</td><td>IP ranges</td><td>Bot traffic</td><td>Fraud ops</td><td>14 Apr 2025</td><td>14 Apr 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-5BA3</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>14 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2673</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>14 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1467</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>08 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-2602</td><td>Devices</td><td>Emulator or rooted device</td><td>Partner feeds</td><td>01 Jun 2025</td><td>01 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-2278</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>14 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9700</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>21 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-C275</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>20 Sep 2025</td><td>19 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8395</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>03 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-88D7</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>06 Sep 2025</td><td>06 Sep 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.144/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>16 Aug 2025</td><td>12 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4425</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>30 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6631</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>07 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.39.0/24</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>10 Sep 2025</td><td>09 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4415</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>01 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-7A29</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>15 Jul 2025</td><td>11 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9316</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>24 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8211</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>02 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-63B7</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>08 May 2025</td><td>04 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3228</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>03 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-BE0C</td><td>Devices</td><td>Repeat applications</td><td>Partner feeds</td><td>08 Aug 2025</td><td>06 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1893</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>19 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-FDB1</td><td>Devices</td><td>Emulator or rooted device</td><td>Fraud ops</td><td>30 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>one-hour-mail.example</td><td>Email domains</td><td>Phishing</td><td>Automated rules</td><td>29 Aug 2025</td><td>25 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>verify-acct.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>19 Jun 2025</td><td>16 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3621</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>22 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1773</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>13 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-A2D0</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>20 Sep 2025</td><td>19 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-9858</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>15 Sep 2025</td><td>14 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7027</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>20 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4816</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>21 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2269</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>21 Jun 2025</td><td>—</td><td><span class="badge warning">Review</span></td></tr>
+          <tr><td>203.0.113.208/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>19 Jul 2025</td><td>19 Jul 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8584</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>20 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3504</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>12 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8476</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>26 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5772</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>27 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8120</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>27 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8225</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>22 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>203.0.113.0/28</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>02 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.192/28</td><td>IP ranges</td><td>Bot traffic</td><td>Fraud ops</td><td>26 Jun 2025</td><td>26 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4351</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>07 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4031</td><td>Accounts</td><td>Synthetic identity</td><td>Fraud ops</td><td>27 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9477</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>30 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-839B</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>18 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5424</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>05 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-F43E</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>26 Aug 2025</td><td>22 Feb 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4971</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>09 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****5240</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>20 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6588</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>19 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3518</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>05 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-8868</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>27 Aug 2025</td><td>27 Aug 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3810</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>10 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9792</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>13 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4376</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>11 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3529</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>12 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7138</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>23 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9287</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>02 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-B639</td><td>Devices</td><td>Fraud ring</td><td>Fraud ops</td><td>26 Apr 2025</td><td>23 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4565</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>13 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>inbox-drop.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>12 Aug 2025</td><td>10 Nov 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3667</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>30 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1919</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>25 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2311</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>19 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-8319</td><td>Devices</td><td>Repeat applications</td><td>Automated rules</td><td>17 Jul 2025</td><td>13 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-98A4</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>11 May 2025</td><td>11 May 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4070</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>01 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****6230</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>24 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7573</td><td>Accounts</td><td>First-payment default ring</td><td>Partner feeds</td><td>07 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****7477</td><td>Accounts</td><td>First-payment default ring</td><td>Automated rules</td><td>08 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****4306</td><td>Accounts</td><td>ATO confirmed</td><td>Fraud ops</td><td>17 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9084</td><td>Accounts</td><td>Synthetic identity</td><td>Partner feeds</td><td>10 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****1227</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>03 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****2691</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>05 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3689</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>28 Jun 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8215</td><td>Accounts</td><td>First-payment default ring</td><td>Fraud ops</td><td>12 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>198.18.102.0/24</td><td>IP ranges</td><td>Anonymous proxy</td><td>Automated rules</td><td>05 Sep 2025</td><td>04 Mar 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9145</td><td>Accounts</td><td>Chargeback abuse</td><td>Automated rules</td><td>03 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****9230</td><td>Accounts</td><td>Chargeback abuse</td><td>Partner feeds</td><td>10 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>lending-alerts.example</td><td>Email domains</td><td>Phishing</td><td>Fraud ops</td><td>18 Jun 2025</td><td>18 Jun 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-264C</td><td>Devices</td><td>Repeat applications</td><td>Fraud ops</td><td>30 Apr 2025</td><td>27 Oct 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****3663</td><td>Accounts</td><td>Synthetic identity</td><td>Automated rules</td><td>11 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-612C</td><td>Devices</td><td>Fraud ring</td><td>Partner feeds</td><td>20 Jul 2025</td><td>16 Jan 2026</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>anon-post.example</td><td>Email domains</td><td>Disposable email</td><td>Automated rules</td><td>14 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8287</td><td>Accounts</td><td>ATO confirmed</td><td>Automated rules</td><td>24 Aug 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8822</td><td>Accounts</td><td>ATO confirmed</td><td>Partner feeds</td><td>21 Jul 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>192.0.2.64/28</td><td>IP ranges</td><td>Credential stuffing</td><td>Fraud ops</td><td>27 Jun 2025</td><td>24 Dec 2025</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>****8071</td><td>Accounts</td><td>Chargeback abuse</td><td>Fraud ops</td><td>22 Sep 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-25A0</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>21 May 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          <tr><td>DEV-2280</td><td>Devices</td><td>Fraud ring</td><td>Automated rules</td><td>18 Apr 2025</td><td>Never</td><td><span class="badge danger">Blocked</span></td></tr>
+          </tbody>
+        </table>
+    </section>
+
     <section class="summary-grid">
       <div class="summary-card">
         <div class="summary-card__icon"><i class="fas fa-layer-group"></i></div>
@@ -136,17 +509,17 @@
       <div class="kpi-card">
         <div class="kpi-label">Accounts</div>
         <div class="kpi-value">184</div>
-        <div class="kpi-meta"><i class="fas fa-user-slash"></i> +12 today</div>
+        <div class="kpi-meta"><i class="fas fa-user-slash"></i> 12 added this week</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Devices</div>
         <div class="kpi-value">96</div>
-        <div class="kpi-meta"><i class="fas fa-laptop"></i> 4 flagged</div>
+        <div class="kpi-meta"><i class="fas fa-laptop"></i> 4 in review</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">IP Ranges</div>
         <div class="kpi-value">42</div>
-        <div class="kpi-meta"><i class="fas fa-network-wired"></i> 3 new</div>
+        <div class="kpi-meta"><i class="fas fa-network-wired"></i> 3 in review</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Email Domains</div>
@@ -252,14 +625,14 @@
             <td><span class="badge danger">Blocked</span></td>
           </tr>
           <tr>
-            <td>Device ID 44D-92A</td>
+            <td>DEV-44D9</td>
             <td>Device</td>
             <td>Fraud ring</td>
             <td>1 hr ago</td>
             <td><span class="badge danger">Blocked</span></td>
           </tr>
           <tr>
-            <td>183.22.14.0/24</td>
+            <td>198.51.100.0/24</td>
             <td>IP Range</td>
             <td>Bot traffic</td>
             <td>3 hrs ago</td>
@@ -275,2667 +648,7 @@
         </tbody>
       </table>
     </section>
-      <section class="card" style="margin-top: 24px;">
-      <div class="card-title">Blocklist Governance Ledger</div>
-      <p class="card-subtitle">Expanded mock data for enterprise readiness, governance, and operational coverage.</p>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Record</th>
-            <th>List type</th>
-            <th>Source</th>
-            <th>Priority Tier</th>
-            <th>Owner</th>
-            <th>Playbook</th>
-            <th>Last Reviewed</th>
-            <th>Health</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BLK-GOV-0001</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0002</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0003</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0004</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0005</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0006</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0007</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0008</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0009</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0010</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0011</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0012</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0013</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0014</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0015</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0016</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0017</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0018</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0019</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0020</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0021</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0022</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0023</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0024</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0025</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0026</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0027</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0028</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0029</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0030</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0031</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0032</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0033</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0034</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0035</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0036</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0037</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0038</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0039</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0040</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0041</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0042</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0043</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0044</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0045</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0046</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0047</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0048</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0049</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0050</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0051</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0052</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0053</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0054</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0055</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0056</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0057</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0058</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0059</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0060</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0061</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0062</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0063</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0064</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0065</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0066</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0067</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0068</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0069</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0070</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0071</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0072</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0073</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>18 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0074</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>19 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0075</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>20 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0076</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>21 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0077</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>22 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0078</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>23 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0079</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>24 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0080</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>25 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0081</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>26 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0082</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>27 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0083</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>28 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0084</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>01 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0085</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0086</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0087</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0088</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0089</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0090</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0091</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0092</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0093</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0094</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0095</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0096</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0097</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0098</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0099</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0100</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0101</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0102</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0103</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0104</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0105</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0106</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0107</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0108</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0109</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0110</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0111</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0112</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0113</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0114</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0115</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0116</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0117</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0118</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0119</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0120</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0121</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0122</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0123</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0124</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0125</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0126</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0127</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0128</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0129</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0130</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0131</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0132</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0133</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0134</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0135</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0136</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0137</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0138</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0139</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0140</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0141</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0142</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0143</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0144</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0145</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0146</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0147</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0148</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0149</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0150</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0151</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0152</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0153</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0154</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0155</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0156</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0157</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>18 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0158</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>19 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0159</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>20 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0160</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>21 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0161</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>22 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0162</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>23 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0163</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>24 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0164</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>25 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0165</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>26 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0166</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>27 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0167</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>28 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0168</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>01 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0169</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0170</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0171</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0172</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0173</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0174</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0175</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0176</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0177</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0178</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0179</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0180</td>
-            <td>IP ranges</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0181</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0182</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0183</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0184</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0185</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0186</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0187</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0188</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0189</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0190</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0191</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0192</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0193</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0194</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0195</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0196</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0197</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0198</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0199</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0200</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0201</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0202</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0203</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0204</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0205</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0206</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0207</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0208</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0209</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0210</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0211</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0212</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0213</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0214</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0215</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0216</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0217</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0218</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0219</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0220</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0221</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0222</td>
-            <td>Devices</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0223</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0224</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0225</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0226</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0227</td>
-            <td>IP ranges</td>
-            <td>Fraud ops</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0228</td>
-            <td>Accounts</td>
-            <td>Partner feeds</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0229</td>
-            <td>Email domains</td>
-            <td>Fraud ops</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0230</td>
-            <td>Devices</td>
-            <td>Fraud ops</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0231</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0232</td>
-            <td>Accounts</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0233</td>
-            <td>Devices</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0234</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0235</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0236</td>
-            <td>Accounts</td>
-            <td>Fraud ops</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0237</td>
-            <td>Email domains</td>
-            <td>Partner feeds</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0238</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0239</td>
-            <td>Email domains</td>
-            <td>Automated rules</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>BLK-GOV-0240</td>
-            <td>IP ranges</td>
-            <td>Automated rules</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+
     <section class="grid" style="margin-top: 24px;">
       <div class="card">
         <div class="card-title">Blocklist Governance Ledger Detail 01</div>
@@ -3540,6 +1253,107 @@
     </section>
   </main>
 <script src="../assets/demo-dates.js" data-as-of="2025-09-28" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const lab = document.getElementById('check');
+  const table = window.suite && suite.tables.find(t => t.el.closest('#records'));
+  if (!table) return;
+
+  const entries = table.original.map(row => {
+    const v = Array.from(row.cells, c => c.textContent.trim());
+    return { row, value: v[0], type: v[1], why: v[2], source: v[3], added: v[4], expires: v[5], status: v[6] };
+  });
+  const form = lab.querySelector('form');
+  const box = lab.querySelector('.verdict');
+  const of = type => entries.filter(e => e.type === type);
+
+  function ipNumber(text) {
+    const parts = text.split('.').map(Number);
+    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(text) || parts.some(n => n > 255)) return null;
+    return parts.reduce((sum, n) => sum * 256 + n, 0);
+  }
+
+  // 203.0.113.32/28 covers every address that shares its first 28 bits
+  function inRange(ip, range) {
+    const [start, bits] = range.split('/');
+    const size = 2 ** (32 - bits);
+    return Math.floor(ip / size) === Math.floor(ipNumber(start) / size);
+  }
+
+  // What the text is, the entry it hits, and why it hits
+  function look(text) {
+    const value = text.trim();
+    const ip = ipNumber(value);
+    if (ip !== null) {
+      const hit = of('IP ranges').find(e => inRange(ip, e.value));
+      return { kind: 'IP address', value, hit, because: hit && `${value} is inside the range ${hit.value}, which covers ${2 ** (32 - hit.value.split('/')[1])} addresses.` };
+    }
+    if (/^(\*{0,4}|x{0,4})\s?\d{4}$/i.test(value)) {
+      const last = value.slice(-4);
+      const hit = of('Accounts').find(e => e.value.endsWith(last));
+      return { kind: 'account', value: '****' + last, hit, because: hit && 'The last four digits match. Two accounts can share them, so confirm the full number.' };
+    }
+    if (/^(dev-)?[0-9a-f]{4}$/i.test(value)) {
+      const id = 'DEV-' + value.slice(-4).toUpperCase();
+      const hit = of('Devices').find(e => e.value === id);
+      return { kind: 'device', value: id, hit, because: hit && 'The device ID matches exactly.' };
+    }
+    const domain = value.toLowerCase().replace(/^https?:\/\//, '').replace(/^.*@/, '').replace(/[/?#].*$/, '');
+    if (/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(domain)) {
+      const hit = of('Email domains').find(e => domain === e.value || domain.endsWith('.' + e.value));
+      return { kind: value.includes('@') ? 'email' : 'domain', value, hit, because: hit && (domain === hit.value ? `Its domain is ${hit.value}.` : `${domain} is part of ${hit.value}, so the block covers it.`) };
+    }
+    return null;
+  }
+
+  function check(text) {
+    table.filter(() => true);
+    const found = look(text);
+    const head = document.createElement('strong');
+    const line = document.createElement('span');
+    box.className = 'verdict';
+    if (!found) {
+      head.textContent = text.trim() ? 'That does not look like something on these lists' : 'Type a value first';
+      line.textContent = 'Try 203.0.113.40, name@mail.example, DEV-44D9 or 9821.';
+      box.replaceChildren(head, line);
+      return;
+    }
+    const { hit } = found;
+    if (!hit) {
+      box.classList.add('is-clear');
+      head.textContent = `${found.value} is not on a list`;
+      line.textContent = `No ${found.kind === 'IP address' ? 'IP range' : found.kind} entry covers it, so it would pass this step.`;
+      box.replaceChildren(head, line);
+      return;
+    }
+    const review = hit.status === 'Review';
+    box.classList.add(review ? 'is-review' : 'is-blocked');
+    head.textContent = `${found.value} is ${review ? 'waiting for review' : 'blocked'}`;
+    line.textContent = `${found.because} Reason: ${hit.why}. Added ${hit.added} by ${hit.source.toLowerCase()}` +
+      (review ? ', and not enforced until an analyst approves it. ' : hit.expires === 'Never' ? ', with no end date. ' : `, until ${hit.expires}. `);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toolbar-clear';
+    btn.textContent = 'Show the entry';
+    let only = false;
+    btn.addEventListener('click', () => {
+      only = !only;
+      table.filter(row => !only || row === hit.row);
+      btn.textContent = only ? 'Show all entries' : 'Show the entry';
+      if (only) document.getElementById('records').scrollIntoView({ block: 'nearest' });
+    });
+    line.append(btn);
+    box.replaceChildren(head, line);
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); check(form.elements.value.value); });
+  lab.querySelectorAll('.lab__btn').forEach(b => b.addEventListener('click', () => {
+    form.elements.value.value = b.textContent;
+    check(b.textContent);
+  }));
+  lab.hidden = false;
+});
+</script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

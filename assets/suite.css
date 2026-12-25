@@ -1246,7 +1246,7 @@ html[data-suite="servicing"] .page-header {
 
 /* Servicing hub + intake: the page is a grid with a fixed 50px header row,
    so wrapped header buttons used to spill over the content on phones. */
-html[data-suite="servicing"] .grid {
+html[data-suite="servicing"] body > .grid {
     grid-template-rows: auto 1fr auto;
 }
 
@@ -2203,4 +2203,10 @@ html[data-suite] .lab__note {
     html[data-suite] .lab__body {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/* Fraud's accent is red, so a neutral badge in it would read as critical */
+html[data-suite="fraud"] .badge.info {
+    background: rgba(21, 21, 26, 0.07);
+    color: #45454b;
 }

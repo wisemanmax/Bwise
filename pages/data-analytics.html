@@ -663,16 +663,16 @@
         <div id="overview" class="tab-content active">
           <div class="chart-grid">
             <div class="chart-card">
-              <div class="chart-title">Ingest Volume by Source</div>
-              <div class="chart-canvas"><canvas id="ingestChart"></canvas></div>
+              <div class="chart-title">Ingest Volume by Source (TB)</div>
+              <div class="chart-canvas"><canvas id="ingestChart" role="img" aria-label="Bar chart of terabytes ingested from SAS, APIs, CRM, core and third-party sources"></canvas></div>
             </div>
             <div class="chart-card">
-              <div class="chart-title">Query Performance</div>
-              <div class="chart-canvas"><canvas id="queryChart"></canvas></div>
+              <div class="chart-title">Average Query Time (seconds)</div>
+              <div class="chart-canvas"><canvas id="queryChart" role="img" aria-label="Line chart: average query time fell from 3.6 seconds on Monday to 2.6 on Sunday"></canvas></div>
             </div>
             <div class="chart-card">
-              <div class="chart-title">Model Accuracy Trend</div>
-              <div class="chart-canvas"><canvas id="modelChart"></canvas></div>
+              <div class="chart-title">Scoring Traffic by Model (%)</div>
+              <div class="chart-canvas"><canvas id="modelChart" role="img" aria-label="Doughnut chart: champion model 87%, challenger 9%, shadow 4%"></canvas></div>
             </div>
           </div>
         </div>
@@ -709,7 +709,7 @@
             <div class="status-item">
               <div>
                 <div class="status-item__name">Cost Controls</div>
-                <div class="metrics__updated">Warehouse spend 4% under forecast</div>
+                <div class="metrics__updated">Compute spend up 4% on last month, still under forecast</div>
               </div>
               <span class="status-pill info">Optimized</span>
             </div>
@@ -839,7 +839,10 @@
     window.addEventListener('load', () => {
       const refreshButton = document.getElementById('refreshMetrics');
       if (refreshButton) {
-        refreshButton.addEventListener('click', updateMetrics);
+        refreshButton.addEventListener('click', () => {
+          updateMetrics();
+          suite.toast('Sample figures recalculated for the filters you chose.');
+        });
       }
 
       const ingestCtx = document.getElementById('ingestChart');
