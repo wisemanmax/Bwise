@@ -138,7 +138,10 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 │   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /), and the links that end each sub-page
 │   ├── login.css           # Sign-in demo
 │   ├── vendor/             # Self-hosted Chart.js 4.4.1 and Font Awesome 6.4.0
-│   ├── education.js        # Education pages: sample records, summary, filters, paged ledger
+│   ├── education.js, .css  # Education pages: sample records, measures, breakdown, searchable table
+│   ├── ops-dashboard.js    # Operations dashboard: figures and charts, all from data/dashboard-data.json
+│   ├── intake.js, .css     # The five intake forms: checks, drafts, live rules, and the panel on the hub
+│   ├── reading.js          # Case studies and code pages: section links, copy buttons
 │   ├── dashboard.css, .js  # Operations and Education dashboards: skin (light + dark), saved views, notifications
 │   ├── script.js           # Shared behaviour (mobile nav, guided tour, demos)
 │   ├── tour.css            # Guided-tour UI, shared by the homepage and sub-pages

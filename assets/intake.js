@@ -403,7 +403,7 @@
   // --------------------------------------------------------------------------
   function nameOf(el) {
     var label = form.querySelector('label[for="' + el.id + '"]');
-    return label.textContent.replace('*', '').trim();
+    return label.textContent.replace(/\s*\*\s*$/, '').trim();
   }
   var EMPTY = {
     money: 'Enter an amount.', pct: 'Enter a percentage.', int: 'Enter a number.', ssn4: 'Enter the last 4 digits.',

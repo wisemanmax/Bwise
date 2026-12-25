@@ -659,6 +659,8 @@
     .report__time i { color: var(--text-4); margin-right: 4px; }
 
     /* Active report viewer */
+    /* The cards are drawn by script: hold their place so the report below does not jump */
+    .reports[aria-busy="true"] { min-height: 100vh; }
     .viewer {
       margin-top: 28px;
       background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
