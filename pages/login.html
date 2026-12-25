@@ -89,8 +89,8 @@
                                 id="login-email" 
                                 name="email" 
                                 type="email" 
-                                placeholder="you@company.com" 
-                                autocomplete="username" 
+                                value="demo@example.com" 
+                                autocomplete="off" 
                                 required
                             >
                         </div>
@@ -101,12 +101,12 @@
                                 id="login-password" 
                                 name="password" 
                                 type="password" 
-                                placeholder="Enter your password" 
-                                autocomplete="current-password" 
+                                value="demo-only" 
+                                autocomplete="new-password" 
                                 aria-describedby="login-hint" 
                                 required
                             >
-                            <p class="login-hint" id="login-hint">Demo mode: any credentials will work</p>
+                            <p class="login-hint" id="login-hint">Filled in for you. Anything works, so please do not use a real password.</p>
                         </div>
 
                         <button class="login-button" type="submit">
@@ -120,7 +120,7 @@
                             <button type="button" class="sso-btn" data-provider="Okta">Okta</button>
                         </div>
 
-                        <p class="login-note">This is a front-end demo. The form never sends what you type; it plays the sign-in steps and opens the dashboard.</p>
+                        <p class="login-note">This is a front-end demo. The form never sends what you type; it plays the sign-in steps and opens the dashboard. <a href="dashboard.html">Skip the sign-in</a></p>
                     </form>
                 </div>
             </div>

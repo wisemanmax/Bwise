@@ -599,8 +599,6 @@ class BackendShowcase {
     this.maskedValues = safeQueryAll('[data-mask-value]');
     this.retryButton = safeQuery('[data-retry-button]');
     this.retryStatus = safeQuery('[data-retry-status]');
-    this.logStream = safeQuery('[data-log-stream]');
-    this.auditLog = safeQuery('[data-audit-log]');
 
     this.kpiValues = {
       all: {
@@ -674,14 +672,6 @@ class BackendShowcase {
 
     if (this.retryButton) {
       this.retryButton.addEventListener('click', () => this.simulateRetries());
-    }
-
-    if (this.logStream) {
-      this.startLogStreamRotation();
-    }
-
-    if (this.auditLog) {
-      this.startAuditLogRotation();
     }
   }
 
@@ -758,43 +748,6 @@ class BackendShowcase {
       }
       this.retryStatus.textContent = steps[index];
     }, 1000);
-  }
-
-  startLogStreamRotation() {
-    const messages = [
-      '[2025-01-08 10:11:32Z] api.v1.qa-scores POST 201 (Auth=Required, Trace=8f3a...)',
-      '[2025-01-08 10:11:33Z] jobs.qa-score-rollup SUCCESS duration=842ms',
-      '[2025-01-08 10:11:34Z] sql.reporting VIEW REFRESHED (QaScoresDaily)',
-      '[2025-01-08 10:11:36Z] audit.user-role UPDATE user=ops_admin role=ComplianceLead',
-      '[2025-01-08 10:11:40Z] security.masking PII redaction applied fields=SSN,DOB',
-      '[2025-01-08 10:11:45Z] auth.jwt REFRESH token issued user=qa_supervisor'
-    ];
-
-    let offset = 0;
-    setInterval(() => {
-      if (!this.logStream) return;
-      offset = (offset + 1) % messages.length;
-      const output = messages.slice(offset).concat(messages.slice(0, offset)).join('\n');
-      this.logStream.textContent = output;
-    }, 6000);
-  }
-
-  startAuditLogRotation() {
-    const entries = [
-      '[2025-01-08 09:02] jlee updated form qa-scorecard-v4 (sections=2, questions=6)',
-      '[2025-01-08 09:11] kpatel updated role compliance_lead (added audit.write)',
-      '[2025-01-08 09:21] mrobinson toggled feature flag new-qa-dashboard ON',
-      '[2025-01-08 09:34] rhuang exported QA report (filters=region-east, month=Dec)',
-      '[2025-01-08 09:47] sjohnson approved release v1.4.0 (change-id=CR-1842)'
-    ];
-
-    let start = 0;
-    setInterval(() => {
-      if (!this.auditLog) return;
-      start = (start + 1) % entries.length;
-      const output = entries.slice(start).concat(entries.slice(0, start)).join('\n');
-      this.auditLog.textContent = output;
-    }, 8000);
   }
 }
 
@@ -1282,7 +1235,7 @@ class SiteTour {
           detailHref: '/pages/refi-intelligence.html', detailLabel: "Open Refi Intelligence" },
         { page: '/', id: 'work-sql',
           title: "SQL Playground — real SQL, in the browser",
-          body: "SQLite compiled to WebAssembly with a Snowflake-shaped lending schema. ~1,700 loans, ~28k payments, seeded patterns that reveal vintage drift, channel skew, and FICO-driven loss curves.",
+          body: "SQLite compiled to WebAssembly with a Snowflake-shaped lending schema. ~1,400 loans, ~32k payments, seeded patterns that reveal vintage drift, channel skew, and FICO-driven loss curves.",
           details: [
             "21 challenges across Risk, Funnel, Portfolio, Behavior, Vintage, Pricing",
             "Hard prompts use window functions and multi-CTE constructs",

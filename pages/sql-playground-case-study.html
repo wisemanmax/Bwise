@@ -74,6 +74,17 @@
       </div>
     </section>
 
+    <nav class="page-toc" aria-label="On this page">
+      <ol>
+        <li><a href="#problem-title">Problem</a></li>
+        <li><a href="#architecture-title">Under the hood</a></li>
+        <li><a href="#data-title">Data</a></li>
+        <li><a href="#challenges-title">Challenges</a></li>
+        <li><a href="#ux-title">Interaction</a></li>
+        <li><a href="#why-title">What it shows</a></li>
+      </ol>
+    </nav>
+
     <section class="container" aria-labelledby="problem-title">
       <div class="section-header">
         <h2 id="problem-title" class="section-title">The problem worth solving</h2>
@@ -84,7 +95,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What I wanted to prove</div>
+            <h3 class="card-title">What I wanted to prove</h3>
             <div class="card-date">Portfolio audience · 30-second window</div>
           </div>
           <div class="card-content">
@@ -98,7 +109,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Constraints I gave myself</div>
+            <h3 class="card-title">Constraints I gave myself</h3>
             <div class="card-date">Frictionless by design</div>
           </div>
           <div class="card-content">
@@ -123,7 +134,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Stack</div>
+            <h3 class="card-title">Stack</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -137,7 +148,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Schema (Snowflake-shaped)</div>
+            <h3 class="card-title">Schema (Snowflake-shaped)</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -159,10 +170,50 @@
           The data is modeled, not random. Patterns are baked in so the harder challenges don't just return rows — they reveal a story a real lending analyst would recognize.
         </p>
       </div>
+      <figure class="flow flow--chart">
+          <svg class="flow__wide" viewBox="0 0 1024 230" role="img" aria-label="Share of loans that ever reached 30 or more days past due, by the quarter they were made. Most quarters from 2022 to mid 2024 sit between 5 and 12 percent. The third quarter of 2024 is 18.87 percent. Loans from late 2025 show zero because they are too new.">
+            <path d="M30 200H1010"/>
+            <g><rect x="34" y="150.6" width="44" height="49.4" rx="3"/><text class="sub" x="56" y="142.6">5.5%</text><text class="sub" x="56" y="220">22 Q1</text></g>
+            <g><rect x="95" y="99.9" width="44" height="100.1" rx="3"/><text class="sub" x="117" y="91.9">11.1%</text><text class="sub" x="117" y="220">Q2</text></g>
+            <g><rect x="156" y="106.1" width="44" height="93.9" rx="3"/><text class="sub" x="178" y="98.1">10.4%</text><text class="sub" x="178" y="220">Q3</text></g>
+            <g><rect x="217" y="112.8" width="44" height="87.2" rx="3"/><text class="sub" x="239" y="104.8">9.7%</text><text class="sub" x="239" y="220">Q4</text></g>
+            <g><rect x="278" y="104.7" width="44" height="95.3" rx="3"/><text class="sub" x="300" y="96.7">10.6%</text><text class="sub" x="300" y="220">23 Q1</text></g>
+            <g><rect x="339" y="119.2" width="44" height="80.8" rx="3"/><text class="sub" x="361" y="111.2">9.0%</text><text class="sub" x="361" y="220">Q2</text></g>
+            <g><rect x="400" y="152.6" width="44" height="47.4" rx="3"/><text class="sub" x="422" y="144.6">5.3%</text><text class="sub" x="422" y="220">Q3</text></g>
+            <g><rect x="461" y="155.0" width="44" height="45.0" rx="3"/><text class="sub" x="483" y="147.0">5.0%</text><text class="sub" x="483" y="220">Q4</text></g>
+            <g><rect x="522" y="91.1" width="44" height="108.9" rx="3"/><text class="sub" x="544" y="83.1">12.1%</text><text class="sub" x="544" y="220">24 Q1</text></g>
+            <g><rect x="583" y="122.2" width="44" height="77.8" rx="3"/><text class="sub" x="605" y="114.2">8.6%</text><text class="sub" x="605" y="220">Q2</text></g>
+            <g class="is-key"><rect x="644" y="30.0" width="44" height="170.0" rx="3"/><text x="666" y="22.0">18.9%</text><text class="sub" x="666" y="220">Q3</text></g>
+            <g><rect x="705" y="113.8" width="44" height="86.2" rx="3"/><text class="sub" x="727" y="105.8">9.6%</text><text class="sub" x="727" y="220">Q4</text></g>
+            <g><rect x="766" y="131.6" width="44" height="68.4" rx="3"/><text class="sub" x="788" y="123.6">7.6%</text><text class="sub" x="788" y="220">25 Q1</text></g>
+            <g><rect x="827" y="175.0" width="44" height="25.0" rx="3"/><text class="sub" x="849" y="167.0">2.8%</text><text class="sub" x="849" y="220">Q2</text></g>
+            <g><rect x="888" y="200.0" width="44" height="0.0" rx="3"/><text class="sub" x="910" y="192.0">0.0%</text><text class="sub" x="910" y="220">Q3</text></g>
+            <g><rect x="949" y="200.0" width="44" height="0.0" rx="3"/><text class="sub" x="971" y="192.0">0.0%</text><text class="sub" x="971" y="220">Q4</text></g>
+          </svg>
+          <svg class="flow__tall" viewBox="0 0 320 388" role="img" aria-label="Share of loans that ever reached 30 or more days past due, by the quarter they were made. Most quarters from 2022 to mid 2024 sit between 5 and 12 percent. The third quarter of 2024 is 18.87 percent. Loans from late 2025 show zero because they are too new.">
+            <g><text class="sub" x="2" y="15" style="text-anchor:start">2022 Q1</text><rect x="64" y="2" width="55.2" height="17" rx="3"/><text class="sub" x="127.2" y="15" style="text-anchor:start">5.5%</text></g>
+            <g><text class="sub" x="2" y="39" style="text-anchor:start">2022 Q2</text><rect x="64" y="26" width="111.9" height="17" rx="3"/><text class="sub" x="183.9" y="39" style="text-anchor:start">11.1%</text></g>
+            <g><text class="sub" x="2" y="63" style="text-anchor:start">2022 Q3</text><rect x="64" y="50" width="104.9" height="17" rx="3"/><text class="sub" x="176.9" y="63" style="text-anchor:start">10.4%</text></g>
+            <g><text class="sub" x="2" y="87" style="text-anchor:start">2022 Q4</text><rect x="64" y="74" width="97.5" height="17" rx="3"/><text class="sub" x="169.5" y="87" style="text-anchor:start">9.7%</text></g>
+            <g><text class="sub" x="2" y="111" style="text-anchor:start">2023 Q1</text><rect x="64" y="98" width="106.5" height="17" rx="3"/><text class="sub" x="178.5" y="111" style="text-anchor:start">10.6%</text></g>
+            <g><text class="sub" x="2" y="135" style="text-anchor:start">2023 Q2</text><rect x="64" y="122" width="90.3" height="17" rx="3"/><text class="sub" x="162.3" y="135" style="text-anchor:start">9.0%</text></g>
+            <g><text class="sub" x="2" y="159" style="text-anchor:start">2023 Q3</text><rect x="64" y="146" width="53.0" height="17" rx="3"/><text class="sub" x="125.0" y="159" style="text-anchor:start">5.3%</text></g>
+            <g><text class="sub" x="2" y="183" style="text-anchor:start">2023 Q4</text><rect x="64" y="170" width="50.3" height="17" rx="3"/><text class="sub" x="122.3" y="183" style="text-anchor:start">5.0%</text></g>
+            <g><text class="sub" x="2" y="207" style="text-anchor:start">2024 Q1</text><rect x="64" y="194" width="121.7" height="17" rx="3"/><text class="sub" x="193.7" y="207" style="text-anchor:start">12.1%</text></g>
+            <g><text class="sub" x="2" y="231" style="text-anchor:start">2024 Q2</text><rect x="64" y="218" width="87.0" height="17" rx="3"/><text class="sub" x="159.0" y="231" style="text-anchor:start">8.6%</text></g>
+            <g class="is-key"><text class="sub" x="2" y="255" style="text-anchor:start">2024 Q3</text><rect x="64" y="242" width="190.0" height="17" rx="3"/><text class="sub" x="262.0" y="255" style="text-anchor:start">18.9%</text></g>
+            <g><text class="sub" x="2" y="279" style="text-anchor:start">2024 Q4</text><rect x="64" y="266" width="96.4" height="17" rx="3"/><text class="sub" x="168.4" y="279" style="text-anchor:start">9.6%</text></g>
+            <g><text class="sub" x="2" y="303" style="text-anchor:start">2025 Q1</text><rect x="64" y="290" width="76.4" height="17" rx="3"/><text class="sub" x="148.4" y="303" style="text-anchor:start">7.6%</text></g>
+            <g><text class="sub" x="2" y="327" style="text-anchor:start">2025 Q2</text><rect x="64" y="314" width="28.0" height="17" rx="3"/><text class="sub" x="100.0" y="327" style="text-anchor:start">2.8%</text></g>
+            <g><text class="sub" x="2" y="351" style="text-anchor:start">2025 Q3</text><rect x="64" y="338" width="1.0" height="17" rx="3"/><text class="sub" x="73.0" y="351" style="text-anchor:start">0.0%</text></g>
+            <g><text class="sub" x="2" y="375" style="text-anchor:start">2025 Q4</text><rect x="64" y="362" width="1.0" height="17" rx="3"/><text class="sub" x="73.0" y="375" style="text-anchor:start">0.0%</text></g>
+          </svg>
+          <figcaption>Loans that ever went 30 or more days past due, by origination quarter. This is the answer to challenge 01, run on the seeded data. The newest quarters look clean because those loans have had little time to go bad. <a href="sql-playground.html">Run the query yourself →</a></figcaption>
+      </figure>
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What's modeled in</div>
+            <h3 class="card-title">What's modeled in</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -176,7 +227,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Why it matters</div>
+            <h3 class="card-title">Why it matters</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -200,7 +251,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Categories</div>
+            <h3 class="card-title">Categories</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -215,7 +266,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Difficulty tiers</div>
+            <h3 class="card-title">Difficulty tiers</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -238,7 +289,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Result surface</div>
+            <h3 class="card-title">Result surface</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -250,7 +301,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Side features</div>
+            <h3 class="card-title">Side features</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -275,7 +326,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What it signals</div>
+            <h3 class="card-title">What it signals</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -288,7 +339,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What's next</div>
+            <h3 class="card-title">What's next</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -322,6 +373,7 @@
   </footer>
 
   <script src="../assets/script.js"></script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

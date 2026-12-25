@@ -20,6 +20,17 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="../assets/style.css">
 
+<style>
+.sort-btn{padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:left}
+.sort-btn::after{content:" ↕";color:var(--text-muted)}
+[aria-sort="descending"] .sort-btn::after{content:" ↓";color:var(--accent)}
+[aria-sort="ascending"] .sort-btn::after{content:" ↑";color:var(--accent)}
+.form-preview small{color:var(--text-muted)}
+.dialog-preview{width:min(26rem,calc(100vw - 2rem));margin:auto;padding:1.5rem;border:1px solid var(--glass-border);border-radius:var(--radius-md);background:var(--bg-elevated);color:var(--text-main);box-shadow:var(--shadow-strong)}
+.dialog-preview::backdrop{background:rgba(8,9,11,.7)}
+.dialog-preview__actions{display:flex;justify-content:flex-end;gap:.6rem}
+.preview-header{flex-wrap:wrap}
+</style>
 <style id="demo-back-styles">
 .demo-back{position:sticky;top:0;z-index:999999;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,13,16,.08);font:600 .85rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#15151a}
 .demo-back a{display:inline-flex;align-items:center;gap:.4rem;color:#15151a;text-decoration:none;padding:.3rem .7rem;border-radius:999px;transition:background .15s ease}
@@ -109,16 +120,17 @@
                                 </div>
                             </div>
                         </div>
-                        <pre class="code-block"><code>&lt;header class="app-header" aria-label="Primary site header"&gt;
-    &lt;nav class="top-nav" aria-label="Main navigation"&gt;
-        &lt;a class="logo" href="/"&gt;Byheir Wise&lt;/a&gt;
-        &lt;button class="nav-toggle"
+                        <pre class="code-block"><code>&lt;header class="app-header"&gt;
+    &lt;a class="logo" href="/"&gt;Byheir Wise&lt;/a&gt;
+    &lt;nav aria-label="Main"&gt;
+        &lt;button type="button" class="nav-toggle"
                 aria-label="Toggle navigation"
-                aria-expanded="false"&gt;☰&lt;/button&gt;
-        &lt;ul class="nav-menu"&gt;
+                aria-controls="nav-menu"
+                aria-expanded="true"&gt;☰&lt;/button&gt;
+        &lt;ul id="nav-menu" class="nav-menu"&gt;
             &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
             &lt;li&gt;&lt;a href="#experience"&gt;Experience&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="pages/login.html"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
     &lt;/nav&gt;
 &lt;/header&gt;
@@ -126,10 +138,12 @@
 &lt;main id="content" tabindex="-1"&gt;
     &lt;section aria-labelledby="kpi-title"&gt;
         &lt;h2 id="kpi-title"&gt;Key delivery metrics&lt;/h2&gt;
-        &lt;div class="kpi-grid" role="list"&gt;
-            &lt;article class="kpi-card" role="listitem"&gt;...&lt;/article&gt;
-        &lt;/div&gt;
-            &lt;/section&gt;
+        &lt;ul class="kpi-grid"&gt;
+            &lt;li class="kpi-card"&gt;Reports &lt;strong&gt;2,847&lt;/strong&gt;&lt;/li&gt;
+            &lt;li class="kpi-card"&gt;Time saved &lt;strong&gt;1,240 hrs&lt;/strong&gt;&lt;/li&gt;
+            &lt;li class="kpi-card"&gt;Accuracy &lt;strong&gt;98.6%&lt;/strong&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
 &lt;/main&gt;</code></pre>
                     </div>
                 </article>
@@ -138,7 +152,7 @@
                     <h2 class="card-title">Accessible data tables</h2>
                     <p>
                         Collections, fraud, and compliance work lives in data. I build tables with proper
-                        headers, captions, sorting controls, and responsive behavior.
+                        headers, captions, sort buttons, and responsive behavior. Try the column headings.
                     </p>
                     <div class="code-example">
                         <div class="code-preview" role="group" aria-label="Preview of a metrics data table">
@@ -148,9 +162,9 @@
                                 <thead>
                                     <tr>
                                         <th scope="col">Portfolio</th>
-                                        <th scope="col">Delinquency rate</th>
-                                        <th scope="col">Roll rate</th>
-                                        <th scope="col">Agent coverage</th>
+                                        <th scope="col" aria-sort="descending"><button type="button" class="sort-btn">Delinquency rate</button></th>
+                                        <th scope="col"><button type="button" class="sort-btn">Roll rate</button></th>
+                                        <th scope="col"><button type="button" class="sort-btn">Agent coverage</button></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -174,17 +188,19 @@
     &lt;thead&gt;
         &lt;tr&gt;
             &lt;th scope="col"&gt;Portfolio&lt;/th&gt;
-            &lt;th scope="col"&gt;Delinquency rate&lt;/th&gt;
-            &lt;th scope="col"&gt;Roll rate&lt;/th&gt;
-            &lt;th scope="col"&gt;Agent coverage&lt;/th&gt;
+            &lt;th scope="col" aria-sort="descending"&gt;
+                &lt;button type="button"&gt;Delinquency rate&lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope="col"&gt;&lt;button type="button"&gt;Roll rate&lt;/button&gt;&lt;/th&gt;
+            &lt;th scope="col"&gt;&lt;button type="button"&gt;Agent coverage&lt;/button&gt;&lt;/th&gt;
         &lt;/tr&gt;
     &lt;/thead&gt;
     &lt;tbody&gt;
         &lt;tr&gt;
             &lt;th scope="row"&gt;Private Student Loans&lt;/th&gt;
-            &lt;td data-label="Delinquency rate"&gt;1.8%&lt;/td&gt;
-            &lt;td data-label="Roll rate"&gt;0.3%&lt;/td&gt;
-            &lt;td data-label="Agent coverage"&gt;97%&lt;/td&gt;
+            &lt;td&gt;1.8%&lt;/td&gt;
+            &lt;td&gt;0.3%&lt;/td&gt;
+            &lt;td&gt;97%&lt;/td&gt;
         &lt;/tr&gt;
         &lt;tr&gt;
             &lt;th scope="row"&gt;Refi&lt;/th&gt;
@@ -209,12 +225,13 @@
                 <article class="card">
                     <h3 class="card-title">Form layouts</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="group" aria-label="Preview of a two-column form layout">
+                        <div class="code-preview" role="group" aria-label="Preview of a form layout">
                             <div class="code-preview__label">Preview</div>
                             <form class="form-preview" novalidate aria-label="Risk form preview">
                                 <div class="form-preview__row">
                                     <label for="acct-preview">Account number</label>
-                                    <input id="acct-preview" name="acct-preview" placeholder="000-12345" inputmode="numeric" autocomplete="off" />
+                                    <input id="acct-preview" name="acct-preview" required inputmode="numeric" autocomplete="off" aria-describedby="acct-preview-hint" />
+                                    <small id="acct-preview-hint">Eight digits, like 000-12345.</small>
                                 </div>
                                 <div class="form-preview__row">
                                     <label for="segment-preview">Risk segment</label>
@@ -228,11 +245,13 @@
                                 <p class="preview-result" role="status"></p>
                             </form>
                         </div>
-                        <pre class="code-block"><code>&lt;form class="form form--two-col" novalidate&gt;
+                        <pre class="code-block"><code>&lt;form class="form" novalidate&gt;
     &lt;div class="form-row"&gt;
         &lt;label for="acct"&gt;Account number&lt;/label&gt;
-        &lt;input id="acct" name="acct" inputmode="numeric"
-               autocomplete="off" required /&gt;
+        &lt;input id="acct" name="acct" required
+               inputmode="numeric" autocomplete="off"
+               aria-describedby="acct-hint" /&gt;
+        &lt;small id="acct-hint"&gt;Eight digits, like 000-12345.&lt;/small&gt;
     &lt;/div&gt;
     &lt;div class="form-row"&gt;
         &lt;label for="segment"&gt;Risk segment&lt;/label&gt;
@@ -243,6 +262,7 @@
         &lt;/select&gt;
     &lt;/div&gt;
     &lt;button type="submit" class="btn btn-primary"&gt;Run decision&lt;/button&gt;
+    &lt;p role="status"&gt;&lt;/p&gt;
 &lt;/form&gt;</code></pre>
                     </div>
                 </article>
@@ -250,40 +270,45 @@
                 <article class="card">
                     <h3 class="card-title">Accessible modals</h3>
                     <div class="code-example">
-                        <div class="code-preview" role="group" aria-label="Preview of a confirmation modal dialog">
+                        <div class="code-preview" role="group" aria-label="Preview of a confirmation dialog">
                             <div class="code-preview__label">Preview</div>
-                            <div class="modal-preview">
-                                <header class="modal-preview__header">
-                                    <h4>Confirm batch publish</h4>
-                                    <button type="button" class="modal-preview__close" aria-label="Close dialog">×</button>
-                                </header>
-                                <p>You are about to update 1,000+ accounts. This action is logged.</p>
-                                <footer class="modal-preview__footer">
-                                    <button type="button" class="btn btn-secondary">Cancel</button>
-                                    <button type="button" class="btn btn-danger">Confirm</button>
-                                </footer>
-                            </div>
-                            <p class="preview-result" role="status" data-modal-status></p>
-                            <button type="button" class="btn btn-secondary" data-modal-reopen hidden>Open the dialog again</button>
+                            <button type="button" class="btn btn-primary" data-dialog-open>Publish batch</button>
+                            <dialog class="dialog-preview" aria-labelledby="dialog-preview-title" aria-describedby="dialog-preview-body">
+                                <form method="dialog">
+                                    <h4 id="dialog-preview-title">Confirm batch publish</h4>
+                                    <p id="dialog-preview-body">You are about to update 1,000+ accounts. This action is logged.</p>
+                                    <div class="dialog-preview__actions">
+                                        <button class="btn btn-secondary" value="cancel" autofocus>Cancel</button>
+                                        <button class="btn btn-danger" value="confirm">Confirm</button>
+                                    </div>
+                                </form>
+                            </dialog>
+                            <p class="preview-result" role="status" data-dialog-status></p>
                         </div>
-                        <pre class="code-block"><code>&lt;div class="modal" role="dialog"
-     aria-modal="true"
-     aria-labelledby="modal-title"
-     aria-describedby="modal-body"&gt;
-    &lt;div class="modal__content"&gt;
-        &lt;header class="modal__header"&gt;
-            &lt;h2 id="modal-title"&gt;Confirm batch publish&lt;/h2&gt;
-            &lt;button class="icon-button" aria-label="Close dialog"&gt;×&lt;/button&gt;
-        &lt;/header&gt;
-        &lt;div id="modal-body" class="modal__body"&gt;
-            You are about to update 1,000+ accounts. This action is logged.
-        &lt;/div&gt;
-        &lt;footer class="modal__footer"&gt;
-            &lt;button class="btn btn-secondary"&gt;Cancel&lt;/button&gt;
-            &lt;button class="btn btn-danger"&gt;Confirm&lt;/button&gt;
-        &lt;/footer&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+                        <pre class="code-block"><code>&lt;button type="button" id="open-publish"&gt;Publish batch&lt;/button&gt;
+
+&lt;dialog id="publish" aria-labelledby="publish-title"
+        aria-describedby="publish-body"&gt;
+    &lt;form method="dialog"&gt;
+        &lt;h2 id="publish-title"&gt;Confirm batch publish&lt;/h2&gt;
+        &lt;p id="publish-body"&gt;You are about to update 1,000+
+            accounts. This action is logged.&lt;/p&gt;
+        &lt;button value="cancel" autofocus&gt;Cancel&lt;/button&gt;
+        &lt;button value="confirm"&gt;Confirm&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+const dialog = document.getElementById("publish");
+// showModal() traps focus, closes on Escape and
+// gives focus back to the button that opened it
+document.getElementById("open-publish")
+    .addEventListener("click", () =&gt; dialog.showModal());
+dialog.addEventListener("close", () =&gt; {
+    if (dialog.returnValue === "confirm") publishBatch();
+    dialog.returnValue = "";
+});
+&lt;/script&gt;</code></pre>
                     </div>
                 </article>
 
@@ -326,8 +351,8 @@
                             <div class="code-preview__label">Preview</div>
                             <nav aria-label="Breadcrumb" class="preview-breadcrumb">
                                 <ol>
-                                    <li><a href="#">Dashboard</a></li>
-                                    <li><a href="#">Collections</a></li>
+                                    <li><a href="#html-overview-title">Dashboard</a></li>
+                                    <li><a href="#html-extra-patterns-title">Collections</a></li>
                                     <li aria-current="page">Account PSL-22031</li>
                                 </ol>
                             </nav>
@@ -347,25 +372,25 @@
                     <div class="code-example">
                         <div class="code-preview" role="group" aria-label="Preview of a success alert message">
                             <div class="code-preview__label">Preview</div>
-                            <div class="preview-alert preview-alert--success" role="status">
+                            <div class="preview-alert preview-alert--success">
                                 <strong>Batch published.</strong>
                                 <span>1,000 accounts updated. Audit log generated.</span>
                             </div>
-                            <div class="preview-alert preview-alert--warning" role="status">
+                            <div class="preview-alert preview-alert--warning">
                                 <strong>Coverage below threshold.</strong>
-                                <span>Tests at 82% — minimum is 85%.</span>
+                                <span>Tests at 82%, minimum is 85%.</span>
                             </div>
                         </div>
-                        <pre class="code-block"><code>&lt;div class="alert alert--success"
-     role="status"
-     aria-live="polite"&gt;
+                        <pre class="code-block"><code>&lt;!-- Both boxes exist, empty, when the page loads.
+     Screen readers announce text added to them later. --&gt;
+&lt;div class="alert alert--success" role="status"&gt;
     &lt;strong&gt;Batch published.&lt;/strong&gt;
-    &lt;span&gt;1,000 accounts updated.&lt;/span&gt;
+    &lt;span&gt;1,000 accounts updated. Audit log generated.&lt;/span&gt;
 &lt;/div&gt;
 
-&lt;div class="alert alert--warning"
-     role="alert"&gt;
+&lt;div class="alert alert--warning" role="alert"&gt;
     &lt;strong&gt;Coverage below threshold.&lt;/strong&gt;
+    &lt;span&gt;Tests at 82%, minimum is 85%.&lt;/span&gt;
 &lt;/div&gt;</code></pre>
                     </div>
                 </article>
@@ -386,13 +411,14 @@
                         </div>
                         <pre class="code-block"><code>&lt;details class="disclosure"&gt;
     &lt;summary&gt;Audit evidence pack&lt;/summary&gt;
-    &lt;p&gt;Includes pipeline run ID, security
-       scan summary, and coverage report.&lt;/p&gt;
+    &lt;p&gt;Includes pipeline run ID, security scan
+       summary, and coverage report.&lt;/p&gt;
 &lt;/details&gt;
 
-&lt;details class="disclosure" open&gt;
+&lt;details class="disclosure"&gt;
     &lt;summary&gt;Stakeholder approvals&lt;/summary&gt;
-    &lt;p&gt;Compliance lead and PM sign-off.&lt;/p&gt;
+    &lt;p&gt;Compliance lead, engineering manager,
+       and product owner sign-off.&lt;/p&gt;
 &lt;/details&gt;</code></pre>
                     </div>
                 </article>
@@ -414,20 +440,25 @@
                             </div>
                         </div>
                         <pre class="code-block"><code>&lt;div role="tablist" aria-label="Account view"&gt;
-    &lt;button role="tab"
-            aria-selected="true"
-            aria-controls="overview-panel"
-            id="overview-tab"&gt;Overview&lt;/button&gt;
-    &lt;button role="tab"
-            aria-selected="false"
-            aria-controls="activity-panel"&gt;Activity&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-overview"
+            aria-controls="panel-overview"
+            aria-selected="true"&gt;Overview&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-activity"
+            aria-controls="panel-activity"
+            aria-selected="false" tabindex="-1"&gt;Activity&lt;/button&gt;
 &lt;/div&gt;
 
-&lt;div role="tabpanel"
-     id="overview-panel"
-     aria-labelledby="overview-tab"&gt;
+&lt;div role="tabpanel" id="panel-overview"
+     aria-labelledby="tab-overview" tabindex="0"&gt;
     Balance, status, and risk profile.
-&lt;/div&gt;</code></pre>
+&lt;/div&gt;
+&lt;div role="tabpanel" id="panel-activity"
+     aria-labelledby="tab-activity" tabindex="0" hidden&gt;
+    Payments, calls, and address changes.
+&lt;/div&gt;
+
+&lt;!-- Script moves aria-selected, tabindex and hidden
+     on click and on the arrow, Home and End keys --&gt;</code></pre>
                     </div>
                 </article>
 
@@ -447,12 +478,16 @@
                         </div>
                         <pre class="code-block"><code>&lt;dl class="def-list"&gt;
     &lt;dt&gt;Roll rate&lt;/dt&gt;
-    &lt;dd&gt;Percentage of accounts moving to
-        a worse delinquency bucket.&lt;/dd&gt;
+    &lt;dd&gt;Percentage of accounts moving to a
+        worse delinquency bucket.&lt;/dd&gt;
 
     &lt;dt&gt;Cure rate&lt;/dt&gt;
     &lt;dd&gt;Percentage of delinquent accounts
         brought back to current.&lt;/dd&gt;
+
+    &lt;dt&gt;Vintage&lt;/dt&gt;
+    &lt;dd&gt;The origination cohort an account
+        belongs to.&lt;/dd&gt;
 &lt;/dl&gt;</code></pre>
                     </div>
                 </article>
@@ -474,16 +509,11 @@
                             </div>
                         </div>
                         <pre class="code-block"><code>&lt;label for="upload"&gt;Upload&lt;/label&gt;
-&lt;progress id="upload"
-          value="68"
-          max="100"&gt;68%&lt;/progress&gt;
+&lt;progress id="upload" value="68" max="100"&gt;68%&lt;/progress&gt;
 
 &lt;label for="coverage"&gt;Coverage&lt;/label&gt;
-&lt;meter id="coverage"
-       value="93"
-       low="60" high="85"
-       optimum="95"
-       max="100"&gt;93%&lt;/meter&gt;</code></pre>
+&lt;meter id="coverage" value="93" min="0" max="100"
+       low="60" high="85" optimum="95"&gt;93%&lt;/meter&gt;</code></pre>
                     </div>
                 </article>
 
@@ -493,24 +523,20 @@
                         <div class="code-preview" role="group" aria-label="Preview of a figure with caption">
                             <div class="code-preview__label">Preview</div>
                             <figure class="preview-figure">
-                                <div class="preview-figure__chart" aria-hidden="true">
-                                    <span style="height: 40%"></span>
-                                    <span style="height: 65%"></span>
-                                    <span style="height: 50%"></span>
-                                    <span style="height: 80%"></span>
-                                    <span style="height: 95%"></span>
+                                <div class="preview-figure__chart" role="img" aria-label="Bar chart: cure rate rose every quarter, from 32% in Q1 to 58% in Q4.">
+                                    <span style="height: 32%"><b>32%</b>Q1</span>
+                                    <span style="height: 41%"><b>41%</b>Q2</span>
+                                    <span style="height: 50%"><b>50%</b>Q3</span>
+                                    <span style="height: 58%"><b>58%</b>Q4</span>
                                 </div>
-                                <figcaption>Quarterly cure rate trend across PSL portfolio.</figcaption>
+                                <figcaption>Quarterly cure rate across the PSL portfolio.</figcaption>
                             </figure>
                         </div>
                         <pre class="code-block"><code>&lt;figure&gt;
-    &lt;img src="cure-rate-chart.svg"
-         alt="Quarterly cure rate
-              from 32% to 58%
-              across four quarters" /&gt;
+    &lt;img src="cure-rate.svg" width="640" height="320"
+         alt="Bar chart: cure rate rose every quarter, from 32% in Q1 to 58% in Q4." /&gt;
     &lt;figcaption&gt;
-        Quarterly cure rate trend across
-        the PSL portfolio.
+        Quarterly cure rate across the PSL portfolio.
     &lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
                     </div>
@@ -570,13 +596,15 @@
                         </div>
                         <pre class="code-block"><code>&lt;picture&gt;
     &lt;source media="(min-width: 1024px)"
-            srcset="hero-wide.webp" /&gt;
+            srcset="hero-wide.webp"
+            width="1920" height="800" /&gt;
     &lt;source media="(min-width: 640px)"
-            srcset="hero-tablet.webp" /&gt;
+            srcset="hero-tablet.webp"
+            width="1024" height="768" /&gt;
     &lt;img src="hero-mobile.webp"
-         alt="Operations dashboard hero"
          width="720" height="900"
-         loading="lazy" /&gt;
+         alt="Operations dashboard on a phone"
+         fetchpriority="high" /&gt;
 &lt;/picture&gt;</code></pre>
                     </div>
                 </article>
@@ -640,26 +668,37 @@
             result.textContent = outcome[document.getElementById('segment-preview').value] + ' (sample rule).';
         });
 
-        const modal = document.querySelector('.modal-preview');
-        const status = document.querySelector('[data-modal-status]');
-        const reopen = document.querySelector('[data-modal-reopen]');
-        const close = (message) => {
-            modal.hidden = true;
-            reopen.hidden = false;
-            status.textContent = message;
-            reopen.focus();
-        };
-        modal.querySelector('.modal-preview__close').addEventListener('click', () => close('Dialog closed. Focus moved back to the button that opened it.'));
-        modal.querySelector('.btn-secondary').addEventListener('click', () => close('Cancelled. Nothing was changed.'));
-        modal.querySelector('.btn-danger').addEventListener('click', () => close('Confirmed and written to the log.'));
-        reopen.addEventListener('click', () => {
-            modal.hidden = false;
-            reopen.hidden = true;
+        const dialog = document.querySelector('.dialog-preview');
+        const status = document.querySelector('[data-dialog-status]');
+        document.querySelector('[data-dialog-open]').addEventListener('click', () => {
             status.textContent = '';
-            modal.querySelector('.btn-secondary').focus();
+            dialog.showModal();
+        });
+        dialog.addEventListener('close', () => {
+            status.textContent = dialog.returnValue === 'confirm'
+                ? 'Confirmed and written to the log.'
+                : 'Nothing was changed. Focus went back to the button.';
+            dialog.returnValue = '';
+        });
+
+        const table = document.querySelector('.metrics-table');
+        const heads = Array.from(table.querySelectorAll('thead th'));
+        table.querySelector('thead').addEventListener('click', (e) => {
+            const head = e.target.closest('.sort-btn')?.parentElement;
+            if (!head) return;
+            const column = heads.indexOf(head);
+            const down = head.getAttribute('aria-sort') !== 'descending';
+            heads.forEach((h) => h.removeAttribute('aria-sort'));
+            head.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+            const value = (row) => parseFloat(row.cells[column].textContent);
+            const body = table.tBodies[0];
+            Array.from(body.rows)
+                .sort((a, b) => (down ? value(b) - value(a) : value(a) - value(b)))
+                .forEach((row) => body.appendChild(row));
         });
     })();
     </script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

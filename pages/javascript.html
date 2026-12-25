@@ -23,7 +23,7 @@
         /* Playground */
         .playground-wrapper { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-strong); overflow: hidden; margin-bottom: var(--space-2xl); }
         .playground-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) var(--space-lg); background: linear-gradient(135deg, #0f172a, #1e293b); border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: var(--space-md); }
-        .playground-tabs { display: flex; gap: var(--space-xs); }
+        .playground-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
         .playground-tab { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); font-family: "SFMono-Regular", Consolas, monospace; font-size: var(--text-sm); cursor: pointer; transition: all var(--transition-fast); }
         .playground-tab:hover { background: rgba(255,255,255,0.12); color: #e2e8f0; }
         .playground-tab.active { background: #ff6a3d; color: #0f172a; border-color: #ff6a3d; font-weight: 600; }
@@ -50,8 +50,14 @@
         .pattern-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; transition: transform var(--transition), box-shadow var(--transition); }
         .pattern-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
         .pattern-header { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-lg); border-bottom: 1px solid rgba(0,0,0,0.06); }
-        .pattern-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: linear-gradient(135deg, rgba(255,106,61,0.15), rgba(255,138,99,0.15)); }
         .pattern-info { flex: 1; }
+        .preview-label { display: block; margin-bottom: var(--space-sm); color: var(--text-muted); font-size: var(--text-xs); }
+        .pattern-preview input[type="range"] { width: 100%; margin-bottom: var(--space-md); accent-color: var(--primary); }
+        .pattern-preview .mini-kpis + .mini-btn, .pattern-preview .flags-demo + .mini-btn, .pattern-preview .flags-demo + .mini-controls { margin-top: var(--space-sm); }
+        .state-view { margin: var(--space-md) 0 0; padding: var(--space-md); border-radius: var(--radius-sm); background: #0f172a; color: #e2e8f0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.78rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .search-demo select { width: 100%; min-height: 40px; padding: 0 var(--space-sm); border: 1px solid rgba(160,158,150,0.35); border-radius: var(--radius-sm); background: var(--white); color: var(--text-main); }
+        .lazy-demo { height: 120px; overflow: auto; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); }
+        .lazy-demo > div { display: flex; justify-content: space-between; align-items: center; height: 105px; padding: 0 var(--space-md); border-bottom: 1px solid var(--glass-border); }
         .pattern-title { font-size: var(--text-lg); font-weight: 700; margin: 0; }
         .pattern-badge { font-size: var(--text-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-full); background: rgba(39,174,96,0.12); color: var(--success); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
         .pattern-preview { padding: var(--space-lg); background: linear-gradient(145deg, rgba(255,106,61,0.06), rgba(255,138,99,0.06)); min-height: 140px; }
@@ -65,11 +71,12 @@
         .preview-note:empty { display: none; }
         .search-results li[hidden], .modal-demo-box[hidden] { display: none; }
         .demo-btn:disabled { opacity: .55; cursor: progress; }
+        .demo-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
         .pattern-code .cmt { color: #94a3b8; font-style: italic; }
 
         /* Mini Dashboard */
         .mini-dashboard { display: grid; gap: var(--space-md); }
-        .mini-controls { display: flex; gap: var(--space-xs); }
+        .mini-controls { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
         .mini-btn { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); border: 1px solid rgba(255,106,61,0.3); background: var(--white); font-size: var(--text-xs); font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
         .mini-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-alt)); color: white; border-color: transparent; }
         .mini-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
@@ -120,19 +127,20 @@
         .viz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md); }
         .viz-title { font-size: var(--text-xl); font-weight: 700; margin: 0; }
         .viz-canvas { min-height: 280px; background: linear-gradient(135deg, rgba(15,23,42,0.03), rgba(30,41,59,0.05)); border-radius: var(--radius-md); overflow: hidden; }
-        .callstack-viz { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); height: 100%; }
-        .stack-frame { background: linear-gradient(135deg, rgba(255,106,61,0.1), rgba(52,152,219,0.1)); border: 1px solid rgba(255,106,61,0.2); border-radius: var(--radius-sm); padding: var(--space-sm) var(--space-md); display: flex; justify-content: space-between; align-items: center; font-family: "SFMono-Regular", Consolas, monospace; font-size: var(--text-sm); transform: translateX(-100%); opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .stack-frame.visible { transform: translateX(0); opacity: 1; }
-        .stack-frame.active { background: linear-gradient(135deg, rgba(247,223,30,0.2), rgba(251,191,36,0.2)); border-color: #ff6a3d; }
-        .frame-name { color: var(--accent); font-weight: 600; }
-        .frame-status { font-size: var(--text-xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); background: rgba(39,174,96,0.12); color: var(--success); }
-        .eventloop-viz { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); padding: var(--space-lg); height: 100%; }
-        @media (max-width: 768px) { .eventloop-viz { grid-template-columns: 1fr; } }
-        .loop-section { background: rgba(255,255,255,0.6); border-radius: var(--radius-md); padding: var(--space-md); display: flex; flex-direction: column; }
-        .loop-section-title { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-sm); text-align: center; font-weight: 700; }
-        .loop-items { flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); }
-        .loop-item { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); padding: var(--space-sm); font-family: "SFMono-Regular", Consolas, monospace; font-size: var(--text-xs); text-align: center; transition: all 0.3s; }
-        .loop-item.executing { border-color: #ff6a3d; background: rgba(247,223,30,0.1); font-weight: 600; }
+        .loop-note { min-height: 3.2em; margin: 0 0 var(--space-md); max-width: 46rem; color: var(--text-main); }
+        .loop-grid { display: grid; gap: var(--space-lg); }
+        @media (min-width: 900px) { .loop-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+        .loop-line { display: block; margin-inline: -0.5rem; padding-inline: 0.5rem; border-inline-start: 3px solid transparent; }
+        .loop-line.is-on { border-inline-start-color: var(--primary); background: rgba(255,106,61,0.16); }
+        #loopCode .kw { color: #a78bfa; } #loopCode .str { color: #4ade80; } #loopCode .fn { color: #38bdf8; } #loopCode .num { color: #fb923c; }
+        .loop-panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+        .loop-panels[hidden] { display: none; }
+        .loop-section { min-height: 9.5rem; padding: var(--space-md); border: 1px solid var(--glass-border); border-radius: var(--radius-md); }
+        .loop-section-title { margin: 0 0 var(--space-sm); font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+        .loop-items { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+        .loop-item { padding: 0.35rem 0.6rem; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); font-family: "SFMono-Regular", Consolas, monospace; font-size: 0.75rem; overflow-wrap: anywhere; color: var(--text-main); }
+        .loop-item.is-top { border-color: var(--primary); }
+        #loopOut .loop-item { padding-block: 0; border-color: transparent; color: #4ade80; }
 
         .library-section-wrapper { margin-top: var(--space-3xl); }
     </style>
@@ -184,7 +192,7 @@
             <h1 id="hero-title" class="code-hero-title">Building <span class="highlight">Interactive</span><br>Systems That Scale</h1>
             <p class="code-hero-subtitle">Interaction patterns, state handling, and data-driven UI logic without overcomplicating the stack. Real patterns from fraud detection, collections management, and QA tooling at scale.</p>
             <div class="code-stats-row">
-                <div class="code-stat"><div class="code-stat-value" data-count="15">0</div><div class="code-stat-label">Production Apps</div></div>
+                <div class="code-stat"><div class="code-stat-value">15+</div><div class="code-stat-label">Production Apps</div></div>
                 <div class="code-stat"><div class="code-stat-value">98%</div><div class="code-stat-label">Test Coverage</div></div>
                 <div class="code-stat"><div class="code-stat-value">&lt;200ms</div><div class="code-stat-label">Avg Response</div></div>
                 <div class="code-stat"><div class="code-stat-value">0</div><div class="code-stat-label">Framework Lock-in</div></div>
@@ -196,23 +204,23 @@
         <section aria-labelledby="playground-title">
             <div class="section-header">
                 <h2 id="playground-title" class="section-title">Live Code Playground</h2>
-                <p class="section-subtitle">Edit the code and see results in real-time. Experiment with patterns used in production financial systems.</p>
+                <p class="section-subtitle">Edit the code, press Run, and read what it prints. It runs in your browser and nothing is sent anywhere.</p>
             </div>
             <div class="playground-wrapper">
                 <div class="playground-header">
                     <div class="playground-tabs">
-                        <button class="playground-tab active" data-tab="debounce">Debounce</button>
-                        <button class="playground-tab" data-tab="state">State Machine</button>
-                        <button class="playground-tab" data-tab="validation">Validation</button>
+                        <button type="button" class="playground-tab active" aria-pressed="true" data-tab="debounce">Debounce</button>
+                        <button type="button" class="playground-tab" aria-pressed="false" data-tab="state">State Machine</button>
+                        <button type="button" class="playground-tab" aria-pressed="false" data-tab="validation">Validation</button>
                     </div>
                     <div class="playground-actions">
-                        <button class="playground-btn playground-btn--secondary" id="resetCode">↻ Reset</button>
-                        <button class="playground-btn playground-btn--primary" id="runCode">▶ Run Code</button>
+                        <button type="button" class="playground-btn playground-btn--secondary" id="resetCode">Reset</button>
+                        <button type="button" class="playground-btn playground-btn--primary" id="runCode">Run code</button>
                     </div>
                 </div>
                 <div class="playground-body">
                     <div class="code-editor-pane">
-                        <textarea id="codeInput" spellcheck="false" aria-label="Code editor">// Debounce Pattern - Used in search inputs
+                        <textarea id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code editor">// Debounce Pattern - Used in search inputs
 function debounce(fn, delay = 300) {
     let timeout;
     return function (...args) {
@@ -234,7 +242,7 @@ searchAPI("PSL-22031");</textarea>
                     </div>
                     <div class="code-output-pane">
                         <div class="output-label">Console Output</div>
-                        <div class="output-content" id="codeOutput">// Click "Run Code" to execute</div>
+                        <div class="output-content" id="codeOutput" role="log">// Press Run code</div>
                     </div>
                 </div>
             </div>
@@ -243,21 +251,21 @@ searchAPI("PSL-22031");</textarea>
         <section class="patterns-section" aria-labelledby="patterns-title">
             <div class="section-header">
                 <h2 id="patterns-title" class="section-title">Core Interaction Patterns</h2>
-                <p class="section-subtitle">Practical vanilla JS patterns used in fraud detection, collections management, and QA tooling.</p>
+                <p class="section-subtitle">Practical vanilla JS patterns used in fraud detection, collections management, and QA tooling. The previews behave the way the code under them does.</p>
+                <noscript><p class="section-subtitle">The previews need JavaScript, which is off in this browser. The code is still readable.</p></noscript>
             </div>
             <div class="patterns-grid">
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">📊</div>
                         <div class="pattern-info"><h3 class="pattern-title">Stateful Dashboard</h3></div>
                         <span class="pattern-badge">Interactive</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="mini-dashboard">
                             <div class="mini-controls">
-                                <button class="mini-btn active" data-mode="monthly">Monthly</button>
-                                <button class="mini-btn" data-mode="quarterly">Quarterly</button>
-                                <button class="mini-btn" data-mode="yearly">Yearly</button>
+                                <button type="button" class="mini-btn active" aria-pressed="true" data-mode="monthly">Monthly</button>
+                                <button type="button" class="mini-btn" aria-pressed="false" data-mode="quarterly">Quarterly</button>
+                                <button type="button" class="mini-btn" aria-pressed="false" data-mode="yearly">Yearly</button>
                             </div>
                             <div class="mini-kpis">
                                 <div class="mini-kpi"><div class="mini-kpi-label">Reports</div><div class="mini-kpi-value" data-kpi="reports">2,847</div></div>
@@ -265,55 +273,68 @@ searchAPI("PSL-22031");</textarea>
                             </div>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">const</span> dashboardState = {
+                    <div class="pattern-code"><pre><code><span class="kw">const</span> dashboard = {
     mode: <span class="str">"monthly"</span>,
     data: {
         monthly: { reports: <span class="num">2847</span>, timeSaved: <span class="num">1240</span> },
-        quarterly: { reports: <span class="num">8310</span>, timeSaved: <span class="num">3720</span> }
+        quarterly: { reports: <span class="num">8310</span>, timeSaved: <span class="num">3720</span> },
+        yearly: { reports: <span class="num">32400</span>, timeSaved: <span class="num">14800</span> }
     }
 };
 
 <span class="kw">function</span> <span class="fn">setDashboardMode</span>(mode) {
-    <span class="kw">if</span> (!dashboardState.data[mode]) <span class="kw">return</span>;
-    dashboardState.mode = mode;
+    <span class="kw">if</span> (!Object.<span class="fn">hasOwn</span>(dashboard.data, mode)) <span class="kw">return</span>;
+    dashboard.mode = mode;
     <span class="fn">renderDashboard</span>();
+}
+
+<span class="kw">function</span> <span class="fn">renderDashboard</span>() {
+    <span class="kw">const</span> { reports, timeSaved } = dashboard.data[dashboard.mode];
+    reportsEl.textContent = reports.<span class="fn">toLocaleString</span>(<span class="str">"en-US"</span>);
+    timeSavedEl.textContent =
+        <span class="str">`${timeSaved.toLocaleString("en-US")} hrs`</span>;
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🔲</div>
                         <div class="pattern-info"><h3 class="pattern-title">Accessible Modal</h3></div>
                         <span class="pattern-badge">A11y Ready</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="modal-demo-wrapper">
-                            <div class="modal-demo-box">
-                                <div class="modal-demo-header"><h4>Update QA Checklist</h4><button class="modal-demo-close" aria-label="Close">×</button></div>
+                            <div class="modal-demo-box" role="group" aria-label="Sample dialog">
+                                <div class="modal-demo-header"><h4>Update QA Checklist</h4><button type="button" class="modal-demo-close" aria-label="Close">×</button></div>
                                 <div class="modal-demo-body">Review the latest compliance updates before publishing.</div>
-                                <div class="modal-demo-footer"><button class="modal-btn-cancel">Cancel</button><button class="modal-btn-confirm">Publish</button></div>
+                                <div class="modal-demo-footer"><button type="button" class="modal-btn-cancel">Cancel</button><button type="button" class="modal-btn-confirm">Publish</button></div>
                             </div>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">createModalController</span>(root) {
-    <span class="kw">const</span> dialog = root.querySelector(<span class="str">"[role='dialog']"</span>);
+                    <div class="pattern-code"><pre><code><span class="cmt">// dialog has role="dialog", aria-modal="true" and tabindex="-1"</span>
+<span class="kw">function</span> <span class="fn">createModal</span>(dialog, page) {
+    <span class="kw">let</span> opener;
 
-    <span class="kw">function</span> <span class="fn">openModal</span>() {
-        root.hidden = <span class="kw">false</span>;
-        dialog.focus();
-        document.body.style.overflow = <span class="str">"hidden"</span>;
+    <span class="kw">function</span> <span class="fn">open</span>() {
+        opener = document.activeElement;
+        dialog.hidden = <span class="kw">false</span>;
+        page.inert = <span class="kw">true</span>;     <span class="cmt">// no focus or clicks behind it</span>
+        dialog.<span class="fn">focus</span>();
     }
 
-    <span class="cmt">// Escape key closes modal</span>
-    document.addEventListener(<span class="str">"keydown"</span>, (e) => {
-        <span class="kw">if</span> (e.key === <span class="str">"Escape"</span>) <span class="fn">closeModal</span>();
+    <span class="kw">function</span> <span class="fn">close</span>() {
+        dialog.hidden = <span class="kw">true</span>;
+        page.inert = <span class="kw">false</span>;
+        opener?.<span class="fn">focus</span>();       <span class="cmt">// back to where the user was</span>
+    }
+
+    dialog.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, (e) =&gt; {
+        <span class="kw">if</span> (e.key === <span class="str">"Escape"</span>) <span class="fn">close</span>();
     });
+
+    <span class="kw">return</span> { open, close };
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🔍</div>
                         <div class="pattern-info"><h3 class="pattern-title">Debounced Search</h3></div>
                         <span class="pattern-badge">Performance</span>
                     </div>
@@ -327,22 +348,18 @@ searchAPI("PSL-22031");</textarea>
                     <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">debounce</span>(fn, delay = <span class="num">250</span>) {
     <span class="kw">let</span> handle;
     <span class="kw">return</span> <span class="kw">function</span> (...args) {
-        clearTimeout(handle);
-        handle = setTimeout(() => 
-            fn.apply(<span class="kw">this</span>, args), delay);
+        <span class="fn">clearTimeout</span>(handle);
+        handle = <span class="fn">setTimeout</span>(() =&gt; fn.<span class="fn">apply</span>(<span class="kw">this</span>, args), delay);
     };
 }
 
-searchInput.addEventListener(<span class="str">"input"</span>,
-    <span class="fn">debounce</span>(e => {
-        <span class="fn">fetch</span>(<span class="str">`/api/accounts?q=${e.target.value}`</span>);
-    }, <span class="num">300</span>)
-);</code></pre></div>
+searchInput.<span class="fn">addEventListener</span>(<span class="str">"input"</span>, <span class="fn">debounce</span>((e) =&gt; {
+    <span class="kw">const</span> q = <span class="fn">encodeURIComponent</span>(e.target.value.<span class="fn">trim</span>());
+    <span class="fn">loadResults</span>(<span class="str">`/api/accounts?q=${q}`</span>);
+}, <span class="num">300</span>));</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🚩</div>
                         <div class="pattern-info"><h3 class="pattern-title">Feature Flags</h3></div>
                         <span class="pattern-badge">DevOps</span>
                     </div>
@@ -353,290 +370,324 @@ searchInput.addEventListener(<span class="str">"input"</span>,
                             <div class="flag-row"><span class="flag-name" id="flag-darkModeToggle">darkModeToggle</span><button type="button" class="flag-state on" role="switch" aria-checked="true" aria-labelledby="flag-darkModeToggle">ON</button></div>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">const</span> flags = <span class="kw">new</span> Map([
+                    <div class="pattern-code"><pre><code><span class="kw">const</span> flags = <span class="kw">new</span> <span class="fn">Map</span>([
     [<span class="str">"newCollectionsView"</span>, <span class="kw">true</span>],
-    [<span class="str">"agentAssistPanel"</span>, <span class="kw">false</span>]
+    [<span class="str">"agentAssistPanel"</span>, <span class="kw">false</span>],
+    [<span class="str">"darkModeToggle"</span>, <span class="kw">true</span>]
 ]);
 
-<span class="kw">export function</span> <span class="fn">isFeatureEnabled</span>(name) {
-    <span class="kw">return</span> flags.get(name) === <span class="kw">true</span>;
+<span class="cmt">// An unknown flag counts as off</span>
+<span class="kw">export</span> <span class="kw">function</span> <span class="fn">isFeatureEnabled</span>(name) {
+    <span class="kw">return</span> flags.<span class="fn">get</span>(name) === <span class="kw">true</span>;
 }
 
-<span class="cmt">// Usage in component</span>
+<span class="cmt">// Usage in a component</span>
 <span class="kw">if</span> (<span class="fn">isFeatureEnabled</span>(<span class="str">"newCollectionsView"</span>)) {
     <span class="fn">renderNewView</span>();
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">✅</div>
                         <div class="pattern-info"><h3 class="pattern-title">Form Validation</h3></div>
                         <span class="pattern-badge">UX</span>
                     </div>
                     <div class="pattern-preview">
                         <form class="form-demo" novalidate>
                             <label for="qa-score-demo">QA Score</label>
-                            <input id="qa-score-demo" type="number" min="0" max="100" placeholder="0 - 100" />
+                            <input id="qa-score-demo" name="score" type="number" min="0" max="100" placeholder="0 - 100" />
                             <button type="submit" class="demo-btn">Submit Score</button>
                         </form>
                     </div>
-                    <div class="pattern-code"><pre><code>form.addEventListener(<span class="str">"submit"</span>, event => {
-    <span class="kw">const</span> score = Number(form.elements[<span class="str">"score"</span>].value);
-    
-    <span class="kw">if</span> (Number.isNaN(score) || score < <span class="num">0</span> || score > <span class="num">100</span>) {
-        event.preventDefault();
-        <span class="fn">showError</span>(<span class="str">"Score must be 0-100"</span>);
+                    <div class="pattern-code"><pre><code>form.<span class="fn">addEventListener</span>(<span class="str">"submit"</span>, (event) =&gt; {
+    event.<span class="fn">preventDefault</span>();
+    <span class="kw">const</span> field = form.elements.score;
+    <span class="kw">const</span> text = field.value.<span class="fn">trim</span>();
+    <span class="kw">const</span> score = <span class="fn">Number</span>(text);
+
+    <span class="cmt">// Number("") is 0, so check for an empty field first</span>
+    <span class="kw">const</span> error = text === <span class="str">""</span> ? <span class="str">"Enter a score."</span>
+        : !(score &gt;= <span class="num">0</span> &amp;&amp; score &lt;= <span class="num">100</span>) ? <span class="str">"Must be between 0 and 100."</span>
+        : <span class="str">""</span>;
+
+    field.<span class="fn">setAttribute</span>(<span class="str">"aria-invalid"</span>, <span class="fn">String</span>(error !== <span class="str">""</span>));
+    <span class="kw">if</span> (error) {
+        <span class="fn">showError</span>(error);
+        field.<span class="fn">focus</span>();
         <span class="kw">return</span>;
     }
-    
     <span class="fn">submitQAScore</span>(score);
 });</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🎯</div>
                         <div class="pattern-info"><h3 class="pattern-title">Event Delegation</h3></div>
                         <span class="pattern-badge">Scale</span>
                     </div>
                     <div class="pattern-preview">
-                        <div class="flags-demo">
-                            <div class="flag-row" style="cursor: pointer;"><span class="flag-name">Click any row</span><span class="flag-state on">ACTION</span></div>
-                            <div class="flag-row" style="cursor: pointer;"><span class="flag-name">Single handler</span><span class="flag-state on">ACTION</span></div>
-                            <div class="flag-row" style="cursor: pointer;"><span class="flag-name">Handles 1000+ rows</span><span class="flag-state on">ACTION</span></div>
+                        <div class="flags-demo" id="delegationDemo">
+                            <div class="flag-row" data-account-id="PSL-22031"><span class="flag-name">PSL-22031</span><button type="button" class="mini-btn edit-btn">Edit</button></div>
+                            <div class="flag-row" data-account-id="PSL-22044"><span class="flag-name">PSL-22044</span><button type="button" class="mini-btn edit-btn">Edit</button></div>
                         </div>
+                        <button type="button" class="mini-btn" id="delegationAdd">Add a row</button>
+                        <p class="preview-note" id="delegationNote" role="status">One listener, also for rows added later.</p>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="cmt">// One handler for unlimited rows</span>
-table.addEventListener(<span class="str">"click"</span>, (e) => {
-    <span class="kw">const</span> row = e.target.closest(<span class="str">"tr"</span>);
-    <span class="kw">if</span> (!row) <span class="kw">return</span>;
+                    <div class="pattern-code"><pre><code><span class="cmt">// One listener on the table covers every row,</span>
+<span class="cmt">// including rows added later</span>
+table.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) =&gt; {
+    <span class="cmt">// closest() also works when an icon inside is clicked</span>
+    <span class="kw">const</span> button = e.target.<span class="fn">closest</span>(<span class="str">".edit-btn"</span>);
+    <span class="kw">if</span> (!button) <span class="kw">return</span>;
 
-    <span class="kw">const</span> id = row.dataset.accountId;
-    <span class="kw">if</span> (e.target.matches(<span class="str">".edit-btn"</span>)) {
-        <span class="fn">openEditor</span>(id);
-    }
+    <span class="kw">const</span> row = button.<span class="fn">closest</span>(<span class="str">"[data-account-id]"</span>);
+    <span class="fn">openEditor</span>(row.dataset.accountId);
 });</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">⏱️</div>
                         <div class="pattern-info"><h3 class="pattern-title">Throttle</h3></div>
                         <span class="pattern-badge">Performance</span>
                     </div>
                     <div class="pattern-preview">
+                        <label class="preview-label" for="throttleRange">Drag the slider back and forth</label>
+                        <input type="range" id="throttleRange" min="0" max="1000" value="0">
                         <div class="mini-kpis">
-                            <div class="mini-kpi"><div class="mini-kpi-label">Scroll events/s</div><div class="mini-kpi-value">120 → 4</div></div>
-                            <div class="mini-kpi"><div class="mini-kpi-label">CPU saved</div><div class="mini-kpi-value">~96%</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">Input events</div><div class="mini-kpi-value" id="throttleEvents">0</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">Handler calls</div><div class="mini-kpi-value" id="throttleCalls">0</div></div>
                         </div>
                     </div>
                     <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">throttle</span>(fn, wait = <span class="num">250</span>) {
     <span class="kw">let</span> last = <span class="num">0</span>;
+    <span class="kw">let</span> timer;
     <span class="kw">return</span> <span class="kw">function</span> (...args) {
-        <span class="kw">const</span> now = Date.now();
-        <span class="kw">if</span> (now - last >= wait) {
-            last = now;
-            fn.apply(<span class="kw">this</span>, args);
-        }
+        <span class="kw">const</span> run = () =&gt; {
+            last = Date.<span class="fn">now</span>();
+            fn.<span class="fn">apply</span>(<span class="kw">this</span>, args);
+        };
+        <span class="kw">const</span> left = wait - (Date.<span class="fn">now</span>() - last);
+        <span class="fn">clearTimeout</span>(timer);
+        <span class="kw">if</span> (left &lt;= <span class="num">0</span>) <span class="fn">run</span>();
+        <span class="cmt">// Without this the final position would be lost</span>
+        <span class="kw">else</span> timer = <span class="fn">setTimeout</span>(run, left);
     };
 }
 
-window.addEventListener(<span class="str">"scroll"</span>,
-    <span class="fn">throttle</span>(updateScrollProgress, <span class="num">100</span>));</code></pre></div>
+slider.<span class="fn">addEventListener</span>(<span class="str">"input"</span>, <span class="fn">throttle</span>(update, <span class="num">250</span>));</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">💾</div>
                         <div class="pattern-info"><h3 class="pattern-title">LocalStorage Cache</h3></div>
                         <span class="pattern-badge">Resilience</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="flags-demo">
-                            <div class="flag-row"><span class="flag-name">cache:portfolios</span><span class="flag-state on">FRESH</span></div>
-                            <div class="flag-row"><span class="flag-name">cache:agents</span><span class="flag-state off">EXPIRED</span></div>
-                            <div class="flag-row"><span class="flag-name">cache:filters</span><span class="flag-state on">FRESH</span></div>
+                            <div class="flag-row"><span class="flag-name">cache:demo</span><span class="flag-state off" id="cacheState">EMPTY</span></div>
                         </div>
+                        <div class="mini-controls">
+                            <button type="button" class="mini-btn" id="cacheSave">Save for 5 seconds</button>
+                            <button type="button" class="mini-btn" id="cacheRead">Read</button>
+                        </div>
+                        <p class="preview-note" id="cacheNote" role="status">Save a value, then read it before and after it expires.</p>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">cacheGet</span>(key, ttlMs = <span class="num">60000</span>) {
-    <span class="kw">const</span> raw = localStorage.getItem(key);
-    <span class="kw">if</span> (!raw) <span class="kw">return null</span>;
-    <span class="kw">const</span> { value, savedAt } = JSON.parse(raw);
-    <span class="kw">if</span> (Date.now() - savedAt > ttlMs) {
-        localStorage.removeItem(key);
-        <span class="kw">return null</span>;
+                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">cacheSet</span>(key, value) {
+    <span class="kw">try</span> {
+        localStorage.<span class="fn">setItem</span>(key,
+            JSON.<span class="fn">stringify</span>({ value, savedAt: Date.<span class="fn">now</span>() }));
+    } <span class="kw">catch</span> {
+        <span class="cmt">// Storage is full or blocked: carry on uncached</span>
     }
-    <span class="kw">return</span> value;
 }
 
-<span class="kw">function</span> <span class="fn">cacheSet</span>(key, value) {
-    localStorage.setItem(key,
-        JSON.stringify({ value, savedAt: Date.now() }));
+<span class="kw">function</span> <span class="fn">cacheGet</span>(key, ttlMs = <span class="num">60_000</span>) {
+    <span class="kw">try</span> {
+        <span class="kw">const</span> entry = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(key));
+        <span class="kw">if</span> (!entry) <span class="kw">return</span> <span class="kw">null</span>;
+        <span class="kw">if</span> (Date.<span class="fn">now</span>() - entry.savedAt &lt;= ttlMs) <span class="kw">return</span> entry.value;
+        localStorage.<span class="fn">removeItem</span>(key);
+    } <span class="kw">catch</span> {
+        <span class="cmt">// Blocked, or not something this code saved</span>
+    }
+    <span class="kw">return</span> <span class="kw">null</span>;
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🔁</div>
                         <div class="pattern-info"><h3 class="pattern-title">Fetch with Retry</h3></div>
                         <span class="pattern-badge">Reliability</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="mini-kpis">
-                            <div class="mini-kpi"><div class="mini-kpi-label">Attempts</div><div class="mini-kpi-value">1 → 4</div></div>
-                            <div class="mini-kpi"><div class="mini-kpi-label">Backoff</div><div class="mini-kpi-value">2s · 4s · 8s</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">Attempts</div><div class="mini-kpi-value">up to 4</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">Waits between</div><div class="mini-kpi-value">1s · 2s · 4s</div></div>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">async function</span> <span class="fn">fetchRetry</span>(url, opts = {}, retries = <span class="num">3</span>) {
-    <span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i <= retries; i++) {
+                    <div class="pattern-code"><pre><code><span class="cmt">// For requests that are safe to send twice</span>
+<span class="kw">async</span> <span class="kw">function</span> <span class="fn">fetchRetry</span>(url, opts = {}, retries = <span class="num">3</span>) {
+    <span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; ; i++) {
         <span class="kw">try</span> {
             <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(url, opts);
-            <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(res.status);
-            <span class="kw">return</span> res.json();
+            <span class="kw">if</span> (res.ok) <span class="kw">return</span> <span class="kw">await</span> res.<span class="fn">json</span>();
+
+            <span class="kw">const</span> error = <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">`HTTP ${res.status}`</span>);
+            <span class="cmt">// Most 4xx answers will be the same next time</span>
+            error.final = res.status &lt; <span class="num">500</span>
+                &amp;&amp; ![<span class="num">408</span>, <span class="num">429</span>].<span class="fn">includes</span>(res.status);
+            <span class="kw">throw</span> error;
         } <span class="kw">catch</span> (err) {
-            <span class="kw">if</span> (i === retries) <span class="kw">throw</span> err;
-            <span class="kw">await new</span> Promise(r =>
-                setTimeout(r, <span class="num">1000</span> * <span class="num">2</span> ** i));
+            <span class="kw">const</span> stop = err.final || opts.signal?.aborted;
+            <span class="kw">if</span> (stop || i === retries) <span class="kw">throw</span> err;
+            <span class="kw">await</span> <span class="kw">new</span> <span class="fn">Promise</span>((r) =&gt;
+                <span class="fn">setTimeout</span>(r, <span class="num">1000</span> * <span class="num">2</span> ** i));
         }
     }
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">⚡</div>
                         <div class="pattern-info"><h3 class="pattern-title">Promise.all + Map</h3></div>
                         <span class="pattern-badge">Async</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="mini-kpis">
-                            <div class="mini-kpi"><div class="mini-kpi-label">Sequential</div><div class="mini-kpi-value">2.4s</div></div>
-                            <div class="mini-kpi"><div class="mini-kpi-label">Parallel</div><div class="mini-kpi-value">0.6s</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">One after another</div><div class="mini-kpi-value" id="seqTime">1.8s</div></div>
+                            <div class="mini-kpi"><div class="mini-kpi-label">All at once</div><div class="mini-kpi-value" id="parTime">0.9s</div></div>
                         </div>
+                        <button type="button" class="mini-btn" id="parallelRun">Time both</button>
+                        <p class="preview-note" id="parallelNote" role="status">Three pretend requests of 0.3, 0.6 and 0.9 seconds.</p>
                     </div>
                     <div class="pattern-code"><pre><code><span class="kw">const</span> portfolioIds = [<span class="str">"PSL"</span>, <span class="str">"REFI"</span>, <span class="str">"PRIME"</span>];
 
-<span class="cmt">// Run all fetches in parallel</span>
-<span class="kw">const</span> results = <span class="kw">await</span> Promise.all(
-    portfolioIds.map(id =>
-        <span class="fn">fetch</span>(<span class="str">`/api/portfolios/${id}`</span>)
-            .then(r => r.json())
-    )
+<span class="kw">async</span> <span class="kw">function</span> <span class="fn">getPortfolio</span>(id) {
+    <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/portfolios/${id}`</span>);
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Error</span>(<span class="str">`${id}: HTTP ${res.status}`</span>);
+    <span class="kw">return</span> res.<span class="fn">json</span>();
+}
+
+<span class="cmt">// All three start at once. If one fails, this throws.</span>
+<span class="kw">const</span> results = <span class="kw">await</span> Promise.<span class="fn">all</span>(
+    portfolioIds.<span class="fn">map</span>((id) =&gt; <span class="fn">getPortfolio</span>(id))
 );
 
 <span class="kw">const</span> totalBalance = results
-    .reduce((sum, p) => sum + p.balance, <span class="num">0</span>);</code></pre></div>
+    .<span class="fn">reduce</span>((sum, p) =&gt; sum + p.balance, <span class="num">0</span>);</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">👁️</div>
                         <div class="pattern-info"><h3 class="pattern-title">Lazy Loading</h3></div>
                         <span class="pattern-badge">Performance</span>
                     </div>
                     <div class="pattern-preview">
-                        <div class="flags-demo">
-                            <div class="flag-row"><span class="flag-name">section.kpi</span><span class="flag-state on">VISIBLE</span></div>
-                            <div class="flag-row"><span class="flag-name">section.charts</span><span class="flag-state off">PENDING</span></div>
-                            <div class="flag-row"><span class="flag-name">section.audit</span><span class="flag-state off">PENDING</span></div>
+                        <div class="lazy-demo" id="lazyDemo" role="region" aria-label="Lazy loading sample, scroll down" tabindex="0">
+                            <div data-lazy><span class="flag-name">section.kpi</span><span class="flag-state off">PENDING</span></div>
+                            <div data-lazy><span class="flag-name">section.charts</span><span class="flag-state off">PENDING</span></div>
+                            <div data-lazy><span class="flag-name">section.audit</span><span class="flag-state off">PENDING</span></div>
                         </div>
+                        <p class="preview-note">Scroll inside the box.</p>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">const</span> observer = <span class="kw">new</span> IntersectionObserver(
-    (entries) => {
-        entries.forEach(entry => {
-            <span class="kw">if</span> (entry.isIntersecting) {
-                <span class="fn">loadSection</span>(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    },
-    { rootMargin: <span class="str">"100px"</span> }
-);
+                    <div class="pattern-code"><pre><code><span class="kw">const</span> observer = <span class="kw">new</span> <span class="fn">IntersectionObserver</span>((entries) =&gt; {
+    <span class="kw">for</span> (<span class="kw">const</span> entry <span class="kw">of</span> entries) {
+        <span class="kw">if</span> (!entry.isIntersecting) continue;
+        <span class="fn">loadSection</span>(entry.target);
+        observer.<span class="fn">unobserve</span>(entry.target);
+    }
+}, { rootMargin: <span class="str">"100px"</span> });   <span class="cmt">// start a little early</span>
 
-document.querySelectorAll(<span class="str">"[data-lazy]"</span>)
-    .forEach(el => observer.observe(el));</code></pre></div>
+document.<span class="fn">querySelectorAll</span>(<span class="str">"[data-lazy]"</span>)
+    .<span class="fn">forEach</span>((el) =&gt; observer.<span class="fn">observe</span>(el));</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">📋</div>
                         <div class="pattern-info"><h3 class="pattern-title">Copy to Clipboard</h3></div>
                         <span class="pattern-badge">UX</span>
                     </div>
                     <div class="pattern-preview">
                         <div class="search-demo">
-                            <label>Account reference</label>
-                            <input type="text" value="PSL-22031-Q4-2025" aria-label="Sample reference" readonly />
-                            <button type="button" class="demo-btn">📋 Copy reference</button>
+                            <label for="copy-demo-input">Account reference</label>
+                            <input id="copy-demo-input" type="text" value="PSL-22031-Q4-2025" readonly />
+                            <button type="button" class="demo-btn" id="copyDemo">Copy reference</button>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">async function</span> <span class="fn">copyText</span>(text, button) {
+                    <div class="pattern-code"><pre><code><span class="kw">async</span> <span class="kw">function</span> <span class="fn">copyField</span>(field, status) {
     <span class="kw">try</span> {
-        <span class="kw">await</span> navigator.clipboard.writeText(text);
-        button.textContent = <span class="str">"✓ Copied"</span>;
-        setTimeout(() => {
-            button.textContent = <span class="str">"📋 Copy"</span>;
-        }, <span class="num">2000</span>);
-    } <span class="kw">catch</span> (err) {
-        <span class="fn">showError</span>(<span class="str">"Could not copy"</span>);
+        <span class="kw">await</span> navigator.clipboard.<span class="fn">writeText</span>(field.value);
+        status.textContent = <span class="str">"Copied to the clipboard."</span>;
+    } <span class="kw">catch</span> {
+        <span class="cmt">// Blocked or not HTTPS: let the user press Ctrl+C</span>
+        field.<span class="fn">select</span>();
+        status.textContent = <span class="str">"Selected. Press Ctrl+C to copy."</span>;
     }
 }</code></pre></div>
                 </article>
-
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🧮</div>
                         <div class="pattern-info"><h3 class="pattern-title">Reducer Pattern</h3></div>
                         <span class="pattern-badge">State</span>
                     </div>
                     <div class="pattern-preview">
-                        <div class="mini-kpis">
-                            <div class="mini-kpi"><div class="mini-kpi-label">Actions</div><div class="mini-kpi-value">14</div></div>
-                            <div class="mini-kpi"><div class="mini-kpi-label">State trees</div><div class="mini-kpi-value">3</div></div>
+                        <div class="mini-controls">
+                            <button type="button" class="mini-btn" data-action="LOADED">LOADED</button>
+                            <button type="button" class="mini-btn" data-action="FILTER">FILTER</button>
+                            <button type="button" class="mini-btn" data-action="RESET">RESET</button>
                         </div>
+                        <pre class="state-view" id="reducerState" role="status">{ "items": [], "filter": "" }</pre>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">reducer</span>(state, action) {
+                    <div class="pattern-code"><pre><code><span class="kw">const</span> initialState = { items: [], filter: <span class="str">""</span> };
+
+<span class="kw">function</span> <span class="fn">reducer</span>(state, action) {
     <span class="kw">switch</span> (action.type) {
         <span class="kw">case</span> <span class="str">"FILTER"</span>:
             <span class="kw">return</span> { ...state, filter: action.value };
         <span class="kw">case</span> <span class="str">"LOADED"</span>:
             <span class="kw">return</span> { ...state, items: action.items };
         <span class="kw">case</span> <span class="str">"RESET"</span>:
-            <span class="kw">return</span> { items: [], filter: <span class="str">""</span> };
+            <span class="kw">return</span> initialState;
         <span class="kw">default</span>:
             <span class="kw">return</span> state;
     }
 }
 
-<span class="kw">let</span> state = <span class="fn">reducer</span>(state,
-    { type: <span class="str">"FILTER"</span>, value: <span class="str">"escalated"</span> });</code></pre></div>
-                </article>
+<span class="kw">let</span> state = initialState;
 
+<span class="kw">function</span> <span class="fn">dispatch</span>(action) {
+    state = <span class="fn">reducer</span>(state, action);
+    <span class="fn">render</span>(state);
+}
+
+<span class="fn">dispatch</span>({ type: <span class="str">"FILTER"</span>, value: <span class="str">"escalated"</span> });</code></pre></div>
+                </article>
                 <article class="pattern-card">
                     <div class="pattern-header">
-                        <div class="pattern-icon">🌐</div>
                         <div class="pattern-info"><h3 class="pattern-title">URL State Sync</h3></div>
                         <span class="pattern-badge">Routing</span>
                     </div>
                     <div class="pattern-preview">
-                        <div class="search-demo">
-                            <label>Shareable URL</label>
-                            <input type="text" value="?portfolio=PSL&status=active&page=2" aria-label="Sample query string" readonly />
+                        <div class="search-demo" id="urlDemo">
+                            <div class="mini-kpis">
+                                <div><label for="url-portfolio">Portfolio</label>
+                                <select id="url-portfolio" name="portfolio"><option value="">Any</option><option selected>PSL</option><option>REFI</option></select></div>
+                                <div><label for="url-page">Page</label>
+                                <select id="url-page" name="page"><option>0</option><option>1</option><option selected>2</option></select></div>
+                            </div>
+                            <pre class="state-view" id="urlState" role="status">/accounts?portfolio=PSL&amp;page=2</pre>
                         </div>
                     </div>
-                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">syncFiltersToURL</span>(filters) {
-    <span class="kw">const</span> params = <span class="kw">new</span> URLSearchParams();
-    Object.entries(filters).forEach(([k, v]) => {
-        <span class="kw">if</span> (v) params.set(k, v);
-    });
-    history.replaceState(<span class="kw">null</span>, <span class="str">""</span>,
-        <span class="str">`?${params.toString()}`</span>);
+                    <div class="pattern-code"><pre><code><span class="kw">function</span> <span class="fn">urlWithFilters</span>(path, filters) {
+    <span class="kw">const</span> params = <span class="kw">new</span> <span class="fn">URLSearchParams</span>();
+    <span class="kw">for</span> (<span class="kw">const</span> [key, value] <span class="kw">of</span> Object.<span class="fn">entries</span>(filters)) {
+        <span class="cmt">// Skips blanks but keeps 0 and false</span>
+        <span class="kw">if</span> (value !== <span class="str">""</span> &amp;&amp; value != <span class="kw">null</span>) params.<span class="fn">set</span>(key, value);
+    }
+    <span class="kw">const</span> query = params.<span class="fn">toString</span>();
+    <span class="kw">return</span> query ? <span class="str">`${path}?${query}`</span> : path;
+}
+
+<span class="kw">function</span> <span class="fn">syncFiltersToURL</span>(filters) {
+    history.<span class="fn">replaceState</span>(<span class="kw">null</span>, <span class="str">""</span>,
+        <span class="fn">urlWithFilters</span>(location.pathname, filters));
 }
 
 <span class="kw">function</span> <span class="fn">readFiltersFromURL</span>() {
-    <span class="kw">return</span> Object.fromEntries(
-        <span class="kw">new</span> URLSearchParams(location.search));
+    <span class="kw">return</span> Object.<span class="fn">fromEntries</span>(
+        <span class="kw">new</span> <span class="fn">URLSearchParams</span>(location.search));
 }</code></pre></div>
                 </article>
             </div>
@@ -645,33 +696,37 @@ document.querySelectorAll(<span class="str">"[data-lazy]"</span>)
         <section class="viz-section" aria-labelledby="viz-title">
             <div class="section-header">
                 <h2 id="viz-title" class="section-title">JavaScript Runtime Visualized</h2>
-                <p class="section-subtitle">Understanding how JavaScript executes code is essential for debugging and performance optimization.</p>
+                <p class="section-subtitle">Step through twelve lines and watch the call stack and both queues. The rule to look for: every waiting microtask runs before the next task.</p>
             </div>
-            <div class="viz-container">
+            <div class="viz-container" id="loopDemo">
                 <div class="viz-header">
-                    <h3 class="viz-title">Call Stack Animation</h3>
-                    <button class="demo-btn" id="startCallStack">▶ Run Animation</button>
-                </div>
-                <div class="viz-canvas">
-                    <div class="callstack-viz" id="callstackViz">
-                        <div class="stack-frame" data-frame="0"><span class="frame-name">main()</span><span class="frame-status">waiting</span></div>
-                        <div class="stack-frame" data-frame="1"><span class="frame-name">fetchAccounts()</span><span class="frame-status">waiting</span></div>
-                        <div class="stack-frame" data-frame="2"><span class="frame-name">validateResponse()</span><span class="frame-status">waiting</span></div>
-                        <div class="stack-frame" data-frame="3"><span class="frame-name">transformData()</span><span class="frame-status">waiting</span></div>
-                        <div class="stack-frame" data-frame="4"><span class="frame-name">renderDashboard()</span><span class="frame-status">waiting</span></div>
+                    <h3 class="viz-title">Call stack and event loop</h3>
+                    <div class="mini-controls" id="loopControls" hidden>
+                        <button type="button" class="demo-btn" id="loopBack">Back</button>
+                        <button type="button" class="demo-btn" id="loopNext">Next</button>
+                        <button type="button" class="demo-btn" id="loopPlay">Play</button>
                     </div>
                 </div>
-            </div>
-            <div class="viz-container">
-                <div class="viz-header">
-                    <h3 class="viz-title">Event Loop Simulation</h3>
-                    <button class="demo-btn" id="startEventLoop">▶ Run Simulation</button>
-                </div>
-                <div class="viz-canvas">
-                    <div class="eventloop-viz" id="eventloopViz">
-                        <div class="loop-section"><div class="loop-section-title">Call Stack</div><div class="loop-items" id="loopStack"></div></div>
-                        <div class="loop-section"><div class="loop-section-title">Task Queue</div><div class="loop-items" id="loopTasks"><div class="loop-item">setTimeout callback</div><div class="loop-item">click handler</div><div class="loop-item">fetch callback</div></div></div>
-                        <div class="loop-section"><div class="loop-section-title">Microtask Queue</div><div class="loop-items" id="loopMicrotasks"><div class="loop-item">Promise.then()</div><div class="loop-item">queueMicrotask()</div></div></div>
+                <p class="loop-note" id="loopNote" role="status">This prints: start, saved, end, promise 1, microtask, promise 2, timeout.</p>
+                <div class="loop-grid">
+                    <pre class="code-block" id="loopCode" data-no-copy><code><span class="loop-line"><span class="kw">function</span> <span class="fn">save</span>() {
+</span><span class="loop-line">    console.<span class="fn">log</span>(<span class="str">"saved"</span>);
+</span><span class="loop-line">}
+</span><span class="loop-line"> 
+</span><span class="loop-line">console.<span class="fn">log</span>(<span class="str">"start"</span>);
+</span><span class="loop-line"><span class="fn">setTimeout</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">"timeout"</span>), <span class="num">0</span>);
+</span><span class="loop-line">Promise.<span class="fn">resolve</span>()
+</span><span class="loop-line">    .<span class="fn">then</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">"promise 1"</span>))
+</span><span class="loop-line">    .<span class="fn">then</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">"promise 2"</span>));
+</span><span class="loop-line"><span class="fn">queueMicrotask</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">"microtask"</span>));
+</span><span class="loop-line"><span class="fn">save</span>();
+</span><span class="loop-line">console.<span class="fn">log</span>(<span class="str">"end"</span>);
+</span></code></pre>
+                    <div class="loop-panels" id="loopPanels" hidden>
+                        <div class="loop-section"><h4 class="loop-section-title">Call stack</h4><ul class="loop-items" id="loopStack"></ul></div>
+                        <div class="loop-section"><h4 class="loop-section-title">Microtask queue</h4><ul class="loop-items" id="loopMicro"></ul></div>
+                        <div class="loop-section"><h4 class="loop-section-title">Task queue</h4><ul class="loop-items" id="loopTasks"></ul></div>
+                        <div class="loop-section"><h4 class="loop-section-title">Console</h4><ul class="loop-items" id="loopOut"></ul></div>
                     </div>
                 </div>
             </div>
@@ -685,26 +740,6 @@ document.querySelectorAll(<span class="str">"[data-lazy]"</span>)
     <script>
         document.documentElement.classList.add('js-enabled');
 
-        // Stat counter animation
-        const statValues = document.querySelectorAll('.code-stat-value[data-count]');
-        const countObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.count);
-                    let current = 0;
-                    const increment = target / 40;
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) { el.textContent = target + '+'; clearInterval(timer); }
-                        else { el.textContent = Math.floor(current) + '+'; }
-                    }, 25);
-                    countObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-        statValues.forEach(el => countObserver.observe(el));
-
         // Code Playground
         const codeExamples = {
             debounce: `// Debounce Pattern - Used in search inputs
@@ -716,11 +751,13 @@ function debounce(fn, delay = 300) {
     };
 }
 
+// Simulate API calls
 const searchAPI = debounce((query) => {
     console.log(\`Searching for: "\${query}"\`);
     console.log(\`Results: Found 3 accounts matching "\${query}"\`);
 }, 500);
 
+// Test it - only the last call executes
 searchAPI("PSL-220");
 searchAPI("PSL-2203");
 searchAPI("PSL-22031");`,
@@ -753,7 +790,7 @@ const validators = {
     required: (value) => value?.trim() ? null : 'This field is required',
     range: (min, max) => (value) => {
         const num = Number(value);
-        if (isNaN(num)) return 'Must be a number';
+        if (String(value).trim() === '' || Number.isNaN(num)) return 'Must be a number';
         if (num < min || num > max) return \`Must be between \${min} and \${max}\`;
         return null;
     }
@@ -765,7 +802,7 @@ const validateQAScore = (data) => {
     errors.notes = validators.required(data.notes);
     const activeErrors = Object.fromEntries(Object.entries(errors).filter(([, v]) => v !== null));
     const isValid = Object.keys(activeErrors).length === 0;
-    console.log(isValid ? '✅ Validation passed!' : '❌ Validation failed:');
+    console.log(isValid ? 'Validation passed' : 'Validation failed:');
     if (!isValid) console.log(activeErrors);
     return { isValid, errors: activeErrors };
 };
@@ -776,120 +813,94 @@ validateQAScore({ score: 150, notes: '' });`
 
         const codeInput = document.getElementById('codeInput');
         const codeOutput = document.getElementById('codeOutput');
-        const runBtn = document.getElementById('runCode');
-        const resetBtn = document.getElementById('resetCode');
         const tabs = document.querySelectorAll('.playground-tab');
         let currentTab = 'debounce';
 
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                currentTab = tab.dataset.tab;
-                codeInput.value = codeExamples[currentTab];
-                codeOutput.textContent = '// Click "Run Code" to execute';
-                codeOutput.classList.remove('has-error');
+        function press(buttons, chosen) {
+            buttons.forEach((b) => {
+                b.classList.toggle('active', b === chosen);
+                b.setAttribute('aria-pressed', String(b === chosen));
             });
-        });
+        }
 
-        runBtn?.addEventListener('click', () => {
-            const code = codeInput.value;
-            const logs = [];
-            const originalLog = console.log;
-            console.log = (...args) => { logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' ')); };
-            try {
-                eval(code);
-                setTimeout(() => { codeOutput.textContent = logs.join('\n') || '// No output'; codeOutput.classList.remove('has-error'); console.log = originalLog; }, 600);
-            } catch (error) { codeOutput.textContent = `Error: ${error.message}`; codeOutput.classList.add('has-error'); console.log = originalLog; }
-        });
-
-        resetBtn?.addEventListener('click', () => { codeInput.value = codeExamples[currentTab]; codeOutput.textContent = '// Click "Run Code" to execute'; codeOutput.classList.remove('has-error'); });
-
-        // Mini Dashboard
-        const dashboardData = { monthly: { reports: '2,847', timeSaved: '1,240 hrs' }, quarterly: { reports: '8,310', timeSaved: '3,720 hrs' }, yearly: { reports: '32,400', timeSaved: '14,800 hrs' } };
-        document.querySelectorAll('.mini-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const mode = btn.dataset.mode;
-                const data = dashboardData[mode];
-                if (!data) return;
-                document.querySelectorAll('.mini-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                document.querySelectorAll('.mini-kpi').forEach(kpi => { kpi.classList.add('pulse'); setTimeout(() => kpi.classList.remove('pulse'), 400); });
-                const reportsEl = document.querySelector('[data-kpi="reports"]');
-                const timeSavedEl = document.querySelector('[data-kpi="timeSaved"]');
-                if (reportsEl) reportsEl.textContent = data.reports;
-                if (timeSavedEl) timeSavedEl.textContent = data.timeSaved;
-            });
-        });
-
-        // Call Stack Animation
-        const startCallStackBtn = document.getElementById('startCallStack');
-        const frames = document.querySelectorAll('.stack-frame');
-        startCallStackBtn?.addEventListener('click', () => {
-            startCallStackBtn.disabled = true;
-            frames.forEach(f => { f.classList.remove('visible', 'active'); f.querySelector('.frame-status').textContent = 'waiting'; f.style.opacity = ''; });
-            let delay = 0;
-            frames.forEach((frame, i) => {
-                setTimeout(() => {
-                    frame.classList.add('visible');
-                    frame.querySelector('.frame-status').textContent = 'running';
-                    if (i > 0) { frames[i - 1].classList.remove('active'); frames[i - 1].querySelector('.frame-status').textContent = 'waiting'; }
-                    frame.classList.add('active');
-                }, delay);
-                delay += 400;
-            });
-            delay += 500;
-            for (let i = frames.length - 1; i >= 0; i--) {
-                setTimeout(() => {
-                    frames[i].classList.add('active');
-                    frames[i].querySelector('.frame-status').textContent = 'completed';
-                    setTimeout(() => { frames[i].classList.remove('active'); frames[i].style.opacity = '0.4'; }, 300);
-                }, delay);
-                delay += 400;
+        // The visitor's code runs in a worker, so an endless loop cannot freeze
+        // the page and it never touches this page's own console or variables
+        const workerSource = `
+            const show = (v) => {
+                if (typeof v !== 'object' || v === null) return String(v);
+                if (v instanceof Error) return v.name + ': ' + v.message;
+                try { return JSON.stringify(v, null, 2); } catch { return String(v); }
+            };
+            for (const level of ['log', 'info', 'warn', 'error']) {
+                console[level] = (...args) => postMessage({ line: args.map(show).join(' ') });
             }
-            setTimeout(() => { frames.forEach(f => { f.classList.remove('visible', 'active'); f.style.opacity = ''; f.querySelector('.frame-status').textContent = 'waiting'; }); startCallStackBtn.disabled = false; }, delay + 500);
+            onmessage = (e) => {
+                try { (0, eval)(e.data); } catch (err) { postMessage({ error: show(err) }); }
+                postMessage({ ready: true });
+            };`;
+        let worker;
+        let limit;
+
+        function stopWorker() {
+            clearTimeout(limit);
+            worker?.terminate();
+            worker = null;
+        }
+
+        function resetOutput() {
+            stopWorker();
+            codeOutput.textContent = '// Press Run code';
+            codeOutput.classList.remove('has-error');
+        }
+
+        function runCode() {
+            stopWorker();
+            const lines = [];
+            const print = (text) => {
+                if (lines.length === 200) lines.push('… more output not shown');
+                if (lines.length > 200) return;
+                lines.push(text);
+                codeOutput.textContent = lines.join('\n');
+            };
+            codeOutput.textContent = '// Running';
+            codeOutput.classList.remove('has-error');
+            const fail = (text) => { codeOutput.classList.add('has-error'); print(text); };
+            const url = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+            worker = new Worker(url);
+            // Some browsers only fetch the script after this turn, so the URL has to outlive it
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            worker.onmessage = ({ data }) => {
+                if (data.line !== undefined) print(data.line);
+                if (data.error) fail(data.error);
+                if (data.ready) {
+                    // Timers and promises get a few more seconds to report
+                    clearTimeout(limit);
+                    limit = setTimeout(() => {
+                        stopWorker();
+                        if (!lines.length) print('// Finished without printing anything');
+                    }, 5000);
+                }
+            };
+            worker.onerror = (e) => { e.preventDefault(); fail(e.message); };
+            limit = setTimeout(() => { stopWorker(); fail('Stopped: the code was still busy after 3 seconds.'); }, 3000);
+            worker.postMessage(codeInput.value);
+        }
+
+        tabs.forEach((tab) => tab.addEventListener('click', () => {
+            press(tabs, tab);
+            currentTab = tab.dataset.tab;
+            codeInput.value = codeExamples[currentTab];
+            resetOutput();
+        }));
+        document.getElementById('runCode').addEventListener('click', runCode);
+        document.getElementById('resetCode').addEventListener('click', () => {
+            codeInput.value = codeExamples[currentTab];
+            resetOutput();
         });
 
-        // Event Loop Animation
-        const startEventLoopBtn = document.getElementById('startEventLoop');
-        const loopStack = document.getElementById('loopStack');
-        const loopTasks = document.getElementById('loopTasks');
-        const loopMicrotasks = document.getElementById('loopMicrotasks');
-        startEventLoopBtn?.addEventListener('click', () => {
-            startEventLoopBtn.disabled = true;
-            const tasks = Array.from(loopTasks?.children || []);
-            const microtasks = Array.from(loopMicrotasks?.children || []);
-            tasks.forEach(t => t.classList.remove('executing'));
-            microtasks.forEach(t => t.classList.remove('executing'));
-            loopStack.innerHTML = '';
-            let delay = 0;
-            microtasks.forEach((task) => {
-                setTimeout(() => {
-                    task.classList.add('executing');
-                    const stackItem = document.createElement('div');
-                    stackItem.className = 'loop-item executing';
-                    stackItem.textContent = task.textContent;
-                    loopStack.appendChild(stackItem);
-                    setTimeout(() => { task.classList.remove('executing'); stackItem.remove(); }, 600);
-                }, delay);
-                delay += 800;
-            });
-            delay += 200;
-            tasks.forEach((task) => {
-                setTimeout(() => {
-                    task.classList.add('executing');
-                    const stackItem = document.createElement('div');
-                    stackItem.className = 'loop-item executing';
-                    stackItem.textContent = task.textContent;
-                    loopStack.appendChild(stackItem);
-                    setTimeout(() => { task.classList.remove('executing'); stackItem.remove(); }, 600);
-                }, delay);
-                delay += 800;
-            });
-            setTimeout(() => { startEventLoopBtn.disabled = false; }, delay);
-        });
-
-        // Pattern previews: each one runs the pattern printed under it
+        // ---- Pattern previews: each one runs the pattern printed under it
+        const byId = (id) => document.getElementById(id);
+        const wait = (ms) => new Promise((done) => setTimeout(done, ms));
         const say = (el, message) => {
             let note = el.querySelector('.preview-note');
             if (!note) {
@@ -901,46 +912,48 @@ validateQAScore({ score: 150, notes: '' });`
             note.textContent = message;
         };
 
+        const dashboard = {
+            monthly: { reports: 2847, timeSaved: 1240 },
+            quarterly: { reports: 8310, timeSaved: 3720 },
+            yearly: { reports: 32400, timeSaved: 14800 }
+        };
+        const modeButtons = document.querySelectorAll('[data-mode]');
+        modeButtons.forEach((btn) => btn.addEventListener('click', () => {
+            const { reports, timeSaved } = dashboard[btn.dataset.mode];
+            press(modeButtons, btn);
+            document.querySelector('[data-kpi="reports"]').textContent = reports.toLocaleString('en-US');
+            document.querySelector('[data-kpi="timeSaved"]').textContent = `${timeSaved.toLocaleString('en-US')} hrs`;
+        }));
+
         const modalWrap = document.querySelector('.modal-demo-wrapper');
-        if (modalWrap) {
-            const box = modalWrap.querySelector('.modal-demo-box');
-            const reopen = document.createElement('button');
-            reopen.type = 'button';
-            reopen.className = 'demo-btn';
-            reopen.textContent = 'Open the modal';
-            reopen.hidden = true;
-            modalWrap.appendChild(reopen);
-            const close = (message) => { box.hidden = true; reopen.hidden = false; say(modalWrap, message); reopen.focus(); };
-            box.querySelector('.modal-demo-close').addEventListener('click', () => close('Closed. Focus went back to the opener.'));
-            box.querySelector('.modal-btn-cancel').addEventListener('click', () => close('Cancelled. Focus went back to the opener.'));
-            box.querySelector('.modal-btn-confirm').addEventListener('click', () => close('Published.'));
-            box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close('Closed with Escape.'); });
-            reopen.addEventListener('click', () => { box.hidden = false; reopen.hidden = true; say(modalWrap, ''); box.querySelector('.modal-btn-cancel').focus(); });
-        }
+        const box = modalWrap.querySelector('.modal-demo-box');
+        const reopen = document.createElement('button');
+        reopen.type = 'button';
+        reopen.className = 'demo-btn';
+        reopen.textContent = 'Open the modal';
+        reopen.hidden = true;
+        modalWrap.appendChild(reopen);
+        const closeModal = (message) => { box.hidden = true; reopen.hidden = false; say(modalWrap, message); reopen.focus(); };
+        box.querySelector('.modal-demo-close').addEventListener('click', () => closeModal('Closed. Focus went back to the opener.'));
+        box.querySelector('.modal-btn-cancel').addEventListener('click', () => closeModal('Cancelled. Focus went back to the opener.'));
+        box.querySelector('.modal-btn-confirm').addEventListener('click', () => closeModal('Published.'));
+        box.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal('Closed with Escape.'); });
+        reopen.addEventListener('click', () => { box.hidden = false; reopen.hidden = true; say(modalWrap, ''); box.querySelector('.modal-btn-cancel').focus(); });
 
-        const demoSearch = document.getElementById('search-demo-input');
-        if (demoSearch) {
-            const items = Array.from(demoSearch.parentElement.querySelectorAll('.search-results li'));
-            let handle;
-            let keys = 0;
-            demoSearch.addEventListener('input', () => {
-                keys += 1;
-                clearTimeout(handle);
-                handle = setTimeout(() => {
-                    const q = demoSearch.value.trim().toLowerCase();
-                    const hits = items.filter((li) => { li.hidden = !li.textContent.toLowerCase().includes(q); return !li.hidden; });
-                    say(demoSearch.parentElement, `${keys} input event${keys === 1 ? '' : 's'}, 1 search · ${hits.length} match${hits.length === 1 ? '' : 'es'}`);
-                    keys = 0;
-                }, 300);
-            });
-        }
-
-        document.querySelectorAll('.flags-demo').forEach((demo) => {
-            if (!/Click any row/.test(demo.textContent)) return;
-            demo.addEventListener('click', (e) => {
-                const row = e.target.closest('.flag-row');
-                if (row) say(demo, `One listener on the parent handled “${row.querySelector('.flag-name').textContent}”.`);
-            });
+        const demoSearch = byId('search-demo-input');
+        const accounts = Array.from(demoSearch.parentElement.querySelectorAll('.search-results li'));
+        let searchTimer;
+        let keys = 0;
+        demoSearch.addEventListener('input', () => {
+            keys += 1;
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                const q = demoSearch.value.trim().toLowerCase();
+                accounts.forEach((li) => { li.hidden = !li.textContent.toLowerCase().includes(q); });
+                const hits = accounts.filter((li) => !li.hidden).length;
+                say(demoSearch.parentElement, `${keys} input event${keys === 1 ? '' : 's'}, 1 search · ${hits} match${hits === 1 ? '' : 'es'}`);
+                keys = 0;
+            }, 300);
         });
 
         document.querySelectorAll('button.flag-state').forEach((flag) => {
@@ -954,44 +967,218 @@ validateQAScore({ score: 150, notes: '' });`
         });
 
         const scoreForm = document.querySelector('.form-demo');
-        scoreForm?.addEventListener('submit', (e) => {
+        scoreForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const field = document.getElementById('qa-score-demo');
-            const score = Number(field.value);
-            const error = !field.value.trim() ? 'Enter a score.' : (score < 0 || score > 100) ? 'Must be between 0 and 100.' : '';
-            field.setAttribute('aria-invalid', String(Boolean(error)));
+            const field = scoreForm.elements.score;
+            const text = field.value.trim();
+            const score = Number(text);
+            const error = text === '' ? 'Enter a score.' : !(score >= 0 && score <= 100) ? 'Must be between 0 and 100.' : '';
+            field.setAttribute('aria-invalid', String(error !== ''));
             say(scoreForm, error || `Score ${score} saved.`);
             if (error) field.focus();
         });
 
-        document.querySelectorAll('.search-demo .demo-btn').forEach((btn) => {
-            const field = btn.parentElement.querySelector('input[readonly]');
-            if (!field) return;
-            btn.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText(field.value);
-                    say(btn.parentElement, 'Copied to the clipboard.');
-                } catch (error) {
-                    field.select();
-                    say(btn.parentElement, 'Clipboard is blocked here, so the text is selected instead.');
-                }
-            });
+        const rows = byId('delegationDemo');
+        rows.addEventListener('click', (e) => {
+            const button = e.target.closest('.edit-btn');
+            if (!button) return;
+            byId('delegationNote').textContent = `Editing ${button.closest('[data-account-id]').dataset.accountId}. Handled by the one listener on the list.`;
+        });
+        byId('delegationAdd').addEventListener('click', (e) => {
+            const row = rows.firstElementChild.cloneNode(true);
+            const id = `PSL-${22044 + (rows.children.length - 1) * 13}`;
+            row.dataset.accountId = id;
+            row.querySelector('.flag-name').textContent = id;
+            rows.appendChild(row);
+            byId('delegationNote').textContent = `${id} added. No listener was attached to it; try its Edit button.`;
+            e.currentTarget.disabled = rows.children.length > 4;
         });
 
-        // Scroll animations
-        const scrollObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!calm) document.querySelectorAll('.pattern-card, .viz-container').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            scrollObserver.observe(el);
+        function throttle(fn, ms = 250) {
+            let last = 0;
+            let timer;
+            return function (...args) {
+                const run = () => { last = Date.now(); fn.apply(this, args); };
+                const left = ms - (Date.now() - last);
+                clearTimeout(timer);
+                if (left <= 0) run();
+                else timer = setTimeout(run, left);
+            };
+        }
+        const count = (id) => { byId(id).textContent = Number(byId(id).textContent) + 1; };
+        const throttled = throttle(() => count('throttleCalls'), 250);
+        byId('throttleRange').addEventListener('input', () => { count('throttleEvents'); throttled(); });
+
+        const TTL = 5000;
+        const cacheKey = 'cache:demo';
+        const cacheShow = (state, on, message) => {
+            byId('cacheState').textContent = state;
+            byId('cacheState').className = `flag-state ${on ? 'on' : 'off'}`;
+            byId('cacheNote').textContent = message;
+        };
+        byId('cacheSave').addEventListener('click', () => {
+            try {
+                localStorage.setItem(cacheKey, JSON.stringify({ value: 'PSL', savedAt: Date.now() }));
+                cacheShow('SAVED', true, 'Saved "PSL". Read it now, and again in 5 seconds.');
+            } catch {
+                cacheShow('BLOCKED', false, 'This browser blocks storage, so nothing was cached.');
+            }
+        });
+        byId('cacheRead').addEventListener('click', () => {
+            let entry = null;
+            try { entry = JSON.parse(localStorage.getItem(cacheKey)); } catch { /* blocked or damaged: same as empty */ }
+            if (!entry) return cacheShow('EMPTY', false, 'Nothing cached, so this would fetch again.');
+            const age = Date.now() - entry.savedAt;
+            if (age <= TTL) return cacheShow('FRESH', true, `"${entry.value}" from the cache, ${(age / 1000).toFixed(1)}s old.`);
+            localStorage.removeItem(cacheKey);
+            cacheShow('EXPIRED', false, `${(age / 1000).toFixed(1)}s old, over the limit. Removed.`);
         });
 
-       
+        byId('parallelRun').addEventListener('click', async (e) => {
+            const button = e.currentTarget;
+            const delays = [300, 600, 900];
+            const timed = async (work) => {
+                const start = performance.now();
+                await work();
+                return `${((performance.now() - start) / 1000).toFixed(2)}s`;
+            };
+            button.disabled = true;
+            byId('seqTime').textContent = byId('parTime').textContent = '…';
+            byId('seqTime').textContent = await timed(async () => { for (const ms of delays) await wait(ms); });
+            byId('parTime').textContent = await timed(() => Promise.all(delays.map(wait)));
+            byId('parallelNote').textContent = `Measured here: ${byId('seqTime').textContent} in a row, ${byId('parTime').textContent} together.`;
+            button.disabled = false;
+        });
+
+        const lazy = byId('lazyDemo');
+        const lazyObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const state = entry.target.querySelector('.flag-state');
+                state.textContent = 'LOADED';
+                state.className = 'flag-state on';
+                lazyObserver.unobserve(entry.target);
+            }
+        }, { root: lazy, threshold: 0.5 });
+        lazy.querySelectorAll('[data-lazy]').forEach((el) => lazyObserver.observe(el));
+
+        byId('copyDemo').addEventListener('click', async (e) => {
+            const field = byId('copy-demo-input');
+            const holder = e.currentTarget.parentElement;
+            try {
+                await navigator.clipboard.writeText(field.value);
+                say(holder, 'Copied to the clipboard.');
+            } catch {
+                field.select();
+                say(holder, 'Selected. Press Ctrl+C to copy.');
+            }
+        });
+
+        const initialState = { items: [], filter: '' };
+        function reducer(state, action) {
+            switch (action.type) {
+                case 'FILTER': return { ...state, filter: action.value };
+                case 'LOADED': return { ...state, items: action.items };
+                case 'RESET': return initialState;
+                default: return state;
+            }
+        }
+        const actions = {
+            FILTER: { type: 'FILTER', value: 'escalated' },
+            LOADED: { type: 'LOADED', items: ['PSL-22031', 'PSL-22098'] },
+            RESET: { type: 'RESET' }
+        };
+        let state = initialState;
+        document.querySelectorAll('[data-action]').forEach((btn) => btn.addEventListener('click', () => {
+            state = reducer(state, actions[btn.dataset.action]);
+            byId('reducerState').textContent = JSON.stringify(state, null, 1).replace(/\n\s*/g, ' ');
+        }));
+
+        const urlDemo = byId('urlDemo');
+        urlDemo.addEventListener('change', () => {
+            const params = new URLSearchParams();
+            urlDemo.querySelectorAll('select').forEach((s) => { if (s.value !== '') params.set(s.name, s.value); });
+            byId('urlState').textContent = `/accounts?${params}`;
+        });
+
+        // ---- Event loop: line = highlighted line, lists are shown first-out first
+        const T = 'timeout callback';
+        const P1 = 'promise 1 callback';
+        const P2 = 'promise 2 callback';
+        const M = 'microtask callback';
+        const steps = [
+            { line: 5, stack: ['console.log', 'script'], out: 'start', note: 'The script runs from the top. console.log goes on the call stack, prints, and comes off.' },
+            { line: 6, stack: ['setTimeout', 'script'], tasks: [T], note: 'setTimeout hands its callback to the browser. Even with 0 ms it has to wait in the task queue.' },
+            { line: 8, stack: ['then', 'script'], micro: [P1], note: 'The promise is already resolved, so its first callback is queued as a microtask. The second .then waits for the first.' },
+            { line: 10, stack: ['queueMicrotask', 'script'], micro: [P1, M], note: 'This callback joins the same microtask queue, behind promise 1.' },
+            { line: 11, stack: ['save', 'script'], note: 'Calling save puts a frame for it on the stack.' },
+            { line: 2, stack: ['console.log', 'save', 'script'], out: 'saved', note: 'Inside save, console.log sits on top. The last one in is the first one out.' },
+            { line: 12, stack: ['console.log', 'script'], out: 'end', note: 'save has returned. The last line of the script prints. Nothing from the queues has run yet.' },
+            { line: 0, stack: [], note: 'The script is done and the stack is empty. Microtasks go first, although the timeout was queued before them.' },
+            { line: 8, stack: ['console.log', P1], micro: [M], out: 'promise 1', note: 'promise 1 runs. When it returns, the second .then is queued behind the microtask that is already waiting.' },
+            { line: 10, stack: ['console.log', M], micro: [P2], out: 'microtask', note: 'Next in line. promise 2 is now in the queue.' },
+            { line: 9, stack: ['console.log', P2], micro: [], out: 'promise 2', note: 'Added while the queue was being emptied, and it still runs before any task.' },
+            { line: 6, stack: ['console.log', T], tasks: [], out: 'timeout', note: 'Only now is the microtask queue empty, so the event loop takes the next task.' },
+            { line: 0, stack: [], note: 'Everything has run. Queued first, printed last: that is why setTimeout with 0 ms does not mean "now".' }
+        ];
+        const codeLines = document.querySelectorAll('.loop-line');
+        let step = 0;
+        let playing;
+
+        function fill(id, items) {
+            byId(id).replaceChildren(...items.map((text, i) => {
+                const li = document.createElement('li');
+                li.className = `loop-item${i === 0 && id === 'loopStack' ? ' is-top' : ''}`;
+                li.textContent = text;
+                return li;
+            }));
+        }
+
+        function showStep() {
+            const now = steps[step];
+            // Queues keep their contents until a step changes them
+            const latest = (key) => steps.slice(0, step + 1).reduce((v, s) => s[key] ?? v, []);
+            codeLines.forEach((el, i) => el.classList.toggle('is-on', i + 1 === now.line));
+            fill('loopStack', now.stack);
+            fill('loopMicro', latest('micro'));
+            fill('loopTasks', latest('tasks'));
+            fill('loopOut', steps.slice(0, step + 1).filter((s) => s.out).map((s) => s.out));
+            byId('loopNote').textContent = `Step ${step + 1} of ${steps.length}. ${now.note}`;
+            // Not disabled outright: that would drop keyboard focus at either end
+            byId('loopBack').setAttribute('aria-disabled', String(step === 0));
+            byId('loopNext').setAttribute('aria-disabled', String(step === steps.length - 1));
+        }
+
+        function stopPlaying() {
+            clearInterval(playing);
+            playing = null;
+            byId('loopPlay').textContent = 'Play';
+        }
+
+        const move = (by) => {
+            stopPlaying();
+            step = Math.min(steps.length - 1, Math.max(0, step + by));
+            showStep();
+        };
+        byId('loopBack').addEventListener('click', () => move(-1));
+        byId('loopNext').addEventListener('click', () => move(1));
+        byId('loopPlay').addEventListener('click', () => {
+            if (playing) return stopPlaying();
+            if (step === steps.length - 1) step = -1;
+            const tick = () => {
+                step += 1;
+                showStep();
+                if (step === steps.length - 1) stopPlaying();
+            };
+            byId('loopPlay').textContent = 'Pause';
+            playing = setInterval(tick, 2600);
+            tick();
+        });
+        byId('loopControls').hidden = false;
+        byId('loopPanels').hidden = false;
+        showStep();
     </script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

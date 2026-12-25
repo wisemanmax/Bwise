@@ -83,12 +83,12 @@
                         </p>
                     </div>
                     <div class="demo-controls" aria-label="Capability focus controls">
-                        <button class="demo-btn active" data-showcase-filter="all" aria-pressed="true">All systems</button>
-                        <button class="demo-btn" data-showcase-filter="backend" aria-pressed="false">Backend APIs</button>
-                        <button class="demo-btn" data-showcase-filter="data" aria-pressed="false">Data platforms</button>
-                        <button class="demo-btn" data-showcase-filter="enterprise" aria-pressed="false">Enterprise tools</button>
-                        <button class="demo-btn" data-showcase-filter="devops" aria-pressed="false">DevOps &amp; QA</button>
-                        <button class="demo-btn" data-showcase-filter="security" aria-pressed="false">Security &amp; compliance</button>
+                        <button type="button" class="demo-btn active" data-showcase-filter="all" aria-pressed="true">All systems</button>
+                        <button type="button" class="demo-btn" data-showcase-filter="backend" aria-pressed="false">Backend APIs</button>
+                        <button type="button" class="demo-btn" data-showcase-filter="data" aria-pressed="false">Data platforms</button>
+                        <button type="button" class="demo-btn" data-showcase-filter="enterprise" aria-pressed="false">Enterprise tools</button>
+                        <button type="button" class="demo-btn" data-showcase-filter="devops" aria-pressed="false">DevOps &amp; QA</button>
+                        <button type="button" class="demo-btn" data-showcase-filter="security" aria-pressed="false">Security &amp; compliance</button>
                     </div>
                 </div>
 
@@ -132,7 +132,7 @@
 
                 <div class="card">
                     <h3 class="card-title">Real-time log stream (simulated)</h3>
-                    <pre class="code-block" data-log-stream><code>[2025-01-08 10:11:32Z] api.v1.qa-scores POST 201 (Auth=Required, Trace=8f3a...)
+                    <pre class="code-block" data-no-copy><code>[2025-01-08 10:11:32Z] api.v1.qa-scores POST 201 (Auth=Required, Trace=8f3a...)
 [2025-01-08 10:11:33Z] jobs.qa-score-rollup SUCCESS duration=842ms
 [2025-01-08 10:11:34Z] sql.reporting VIEW REFRESHED (QaScoresDaily)
 [2025-01-08 10:11:36Z] audit.user-role UPDATE user=ops_admin role=ComplianceLead
@@ -152,122 +152,154 @@
 
             <div class="grid two-cols">
                 <article class="card" data-showcase-tag="backend,security">
-                    <h3 class="card-title">C# API for collections QA (CRUD + auth)</h3>
+                    <h3 class="card-title">C# API for collections QA (create, read, auth)</h3>
                     <pre class="code-block"><code>public sealed record QaScoreRequest(
     string AccountNumber,
     string AgentId,
-    int    Score,
+    int Score,
     string Category,
     DateTimeOffset CallDateUtc);
 
 [ApiController]
-[Authorize(Policy = "CollectionsQaWrite")]
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/qa-scores")]
-public sealed class QaScoresController : ControllerBase
+public sealed class QaScoresController(
+    IQaScoreService service,
+    IValidator&lt;QaScoreRequest&gt; validator,
+    ILogger&lt;QaScoresController&gt; logger) : ControllerBase
 {
-    private readonly QaScoreService _service;
-    private readonly ILogger&lt;QaScoresController&gt; _logger;
-
-    public QaScoresController(QaScoreService service, ILogger&lt;QaScoresController&gt; logger)
-    {
-        _service = service;
-        _logger = logger;
-    }
-
     [HttpPost]
-    public async Task&lt;IActionResult&gt; Create(QaScoreRequest request)
+    [Authorize(Policy = "QaWrite")]
+    public async Task&lt;IActionResult&gt; Create(
+        QaScoreRequest request, CancellationToken ct)
     {
-        if (!ModelState.IsValid)
+        var check = await validator.ValidateAsync(request, ct);
+        if (!check.IsValid)
         {
-            return ValidationProblem(ModelState);
+            return ValidationProblem(
+                new ValidationProblemDetails(check.ToDictionary()));
         }
 
-        var result = await _service.StoreAsync(request, User);
-        _logger.LogInformation("QaScore created {QaScoreId} for {Account}", result.Id, result.AccountNumber);
+        var saved = await service.StoreAsync(request, User, ct);
 
-        return CreatedAtAction(nameof(GetByAccount),
-            new { version = "1.0", accountNumber = result.AccountNumber }, result);
+        // The account number is customer data: log the id only
+        logger.LogInformation(
+            "QaScore {QaScoreId} created", saved.Id);
+
+        return CreatedAtAction(nameof(GetById),
+            new { version = "1.0", id = saved.Id }, saved);
     }
 
-    [HttpGet("{accountNumber}")]
-    public async Task&lt;ActionResult&lt;QaScoreSummary&gt;&gt; GetByAccount(string accountNumber)
-        =&gt; Ok(await _service.FetchByAccountAsync(accountNumber));
+    [HttpGet("{id:int}")]
+    [Authorize(Policy = "QaRead")]
+    public async Task&lt;ActionResult&lt;QaScore&gt;&gt; GetById(
+        int id, CancellationToken ct)
+        =&gt; await service.FindAsync(id, ct) is { } score
+            ? Ok(score)
+            : NotFound();
 }</code></pre>
                 </article>
 
                 <article class="card" data-showcase-tag="backend,security">
                     <h3 class="card-title">Validation, error handling, and standard responses</h3>
-                    <pre class="code-block"><code>public sealed class QaScoreValidator : AbstractValidator&lt;QaScoreRequest&gt;
+                    <pre class="code-block"><code>public sealed class QaScoreValidator
+    : AbstractValidator&lt;QaScoreRequest&gt;
 {
+    public static readonly string[] Categories =
+        ["Greeting", "Disclosures", "Empathy", "Resolution"];
+
     public QaScoreValidator()
     {
+        // \z, not $: in .NET, $ also accepts a trailing newline
         RuleFor(x =&gt; x.AccountNumber)
             .NotEmpty()
             .Length(10, 20)
-            .Matches(@"^[0-9A-Z]+$");
+            .Matches(@"^[0-9A-Z]+\z");
+
+        RuleFor(x =&gt; x.AgentId)
+            .NotEmpty()
+            .MaximumLength(16);
 
         RuleFor(x =&gt; x.Score)
             .InclusiveBetween(0, 100);
 
         RuleFor(x =&gt; x.Category)
-            .NotEmpty()
-            .MaximumLength(32);
+            .Must(c =&gt; Categories.Contains(c))
+            .WithMessage("Category is not in the QA rubric.");
     }
 }
 
-app.UseExceptionHandler(appBuilder =&gt;
+app.UseExceptionHandler(handler =&gt; handler.Run(async context =&gt;
 {
-    appBuilder.Run(async context =&gt;
+    // The details stay in the log. The caller gets a trace id.
+    var problem = new ProblemDetails
     {
-        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        await context.Response.WriteAsJsonAsync(new ProblemDetails
-        {
-            Title = "Unexpected error",
-            Detail = "Reference the trace id when reporting issues.",
-            Instance = context.TraceIdentifier
-        });
-    });
-});</code></pre>
+        Status = StatusCodes.Status500InternalServerError,
+        Title = "Unexpected error",
+        Detail = "Quote the trace id when reporting this."
+    };
+    problem.Extensions["traceId"] = context.TraceIdentifier;
+
+    context.Response.StatusCode = problem.Status.Value;
+    await context.Response.WriteAsJsonAsync(problem,
+        options: null, contentType: "application/problem+json");
+}));</code></pre>
                 </article>
             </div>
 
             <div class="grid two-cols">
                 <article class="card" data-showcase-tag="backend,devops">
                     <h3 class="card-title">Structured logging with correlation IDs</h3>
-                    <pre class="code-block"><code>app.Use(async (context, next) =&gt;
-{
-    context.Items["CorrelationId"] = Guid.NewGuid().ToString("N");
-    using (LogContext.PushProperty("CorrelationId", context.Items["CorrelationId"]))
-    {
-        await next();
-    }
-});
+                    <pre class="code-block"><code>const string Header = "X-Correlation-Id";
 
-Log.ForContext("Service", "CollectionsQa")
-   .ForContext("Environment", env.EnvironmentName)
-   .Information("Inbound request {Method} {Path}", context.Request.Method, context.Request.Path);</code></pre>
+app.Use(async (context, next) =&gt;
+{
+    // Keep the caller's id only if it is a GUID, so nobody
+    // can write their own text into the log
+    var id = Guid.TryParse(context.Request.Headers[Header],
+        out var sent) ? sent : Guid.NewGuid();
+    context.Response.Headers[Header] = id.ToString("N");
+
+    using (LogContext.PushProperty("CorrelationId", id.ToString("N")))
+    {
+        Log.ForContext("Service", "CollectionsQa")
+           .ForContext("Environment", app.Environment.EnvironmentName)
+           .Information("Inbound request {Method} {Path}",
+               context.Request.Method, context.Request.Path);
+
+        await next(context);
+    }
+});</code></pre>
                 </article>
 
                 <article class="card" data-showcase-tag="backend,devops">
                     <h3 class="card-title">Background jobs + retry logic</h3>
-                    <pre class="code-block"><code>services.AddHangfire(config =&gt; config.UseSqlServerStorage(connString));
-services.AddHangfireServer();
+                    <pre class="code-block"><code>builder.Services.AddHangfire(config =&gt;
+    config.UseSqlServerStorage(connectionString));
+builder.Services.AddHangfireServer();
 
-RecurringJob.AddOrUpdate&lt;QaScoreRollupJob&gt;(
-    "qa-score-rollup",
-    job =&gt; job.ExecuteAsync(),
-    "0 */2 * * *");
+var app = builder.Build();
 
-public async Task ExecuteAsync()
+app.Services.GetRequiredService&lt;IRecurringJobManager&gt;()
+    .AddOrUpdate&lt;QaScoreRollupJob&gt;(
+        "qa-score-rollup",
+        job =&gt; job.ExecuteAsync(),
+        "0 */2 * * *");   // every two hours
+
+public sealed class QaScoreRollupJob(IQaScoreRepository repository)
 {
-    await Policy
+    // Waits 2s, 4s and 8s, then lets the job fail
+    private static readonly AsyncRetryPolicy Retry = Policy
         .Handle&lt;SqlException&gt;()
-        .WaitAndRetryAsync(3, retry =&gt; TimeSpan.FromSeconds(retry * 2))
-        .ExecuteAsync(() =&gt; _repository.RollupDailyAsync());
+        .Or&lt;TimeoutException&gt;()
+        .WaitAndRetryAsync(3, attempt =&gt;
+            TimeSpan.FromSeconds(Math.Pow(2, attempt)));
+
+    public Task ExecuteAsync()
+        =&gt; Retry.ExecuteAsync(() =&gt; repository.RollupDailyAsync());
 }</code></pre>
                     <div>
-                        <button class="demo-btn" data-retry-button>Simulate retry sequence</button>
+                        <button type="button" class="demo-btn" data-retry-button>Simulate retry sequence</button>
                         <p data-retry-status>Ready to run a simulated job retry loop.</p>
                     </div>
                 </article>
@@ -276,41 +308,66 @@ public async Task ExecuteAsync()
             <div class="grid two-cols">
                 <article class="card" data-showcase-tag="backend,devops">
                     <h3 class="card-title">Secure config + secrets handling</h3>
-                    <pre class="code-block"><code>public sealed class SecretsProvider : ISecretsProvider
-{
-    public string GetDatabasePassword()
-        =&gt; Environment.GetEnvironmentVariable("DB_PASSWORD") ?? "mock-secret";
-}
+                    <pre class="code-block"><code>builder.Configuration.AddEnvironmentVariables(
+    prefix: "CollectionsQa_");
 
-builder.Configuration.AddEnvironmentVariables(prefix: "CollectionsQa_");
-builder.Services.Configure&lt;DatabaseOptions&gt;(
-    builder.Configuration.GetSection("Database"));</code></pre>
+builder.Services
+    .AddOptions&lt;DatabaseOptions&gt;()
+    .Bind(builder.Configuration.GetSection("Database"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();   // a missing secret stops the start
+
+// Set by CollectionsQa_Database__Password
+public sealed class DatabaseOptions
+{
+    [Required]
+    public string Host { get; init; } = "";
+
+    [Required]
+    public string Password { get; init; } = "";
+}</code></pre>
                     <p>
                         Config values are stored in env vars or a secrets manager. The UI below shows how values are
                         masked for demos and logs.
                     </p>
                     <ul class="achievement-list">
-                        <li>DB_PASSWORD: <span data-mask-value="••••••••" data-mask-raw="s3cr3t-qa">••••••••</span></li>
-                        <li>JWT_SIGNING_KEY: <span data-mask-value="••••••••••••" data-mask-raw="qa-key-2025">••••••••••••</span></li>
+                        <li>CollectionsQa_Database__Password: <span data-mask-value="••••••••" data-mask-raw="s3cr3t-qa">••••••••</span></li>
+                        <li>CollectionsQa_Jwt__SigningKey: <span data-mask-value="••••••••••••" data-mask-raw="qa-key-2025">••••••••••••</span></li>
                     </ul>
-                    <button class="demo-btn" data-mask-toggle>Toggle masked values</button>
+                    <button type="button" class="demo-btn" data-mask-toggle>Toggle masked values</button>
                 </article>
 
                 <article class="card" data-showcase-tag="backend,devops">
                     <h3 class="card-title">Unit tests + coverage proof</h3>
-                    <pre class="code-block"><code>public class QaScoresControllerTests
+                    <pre class="code-block"><code>public class QaScoreValidatorTests
 {
+    private static readonly QaScoreRequest Valid = new(
+        "9988776655", "A102", 95, "Empathy", DateTimeOffset.UtcNow);
+
+    private readonly QaScoreValidator _validator = new();
+
     [Fact]
-    public async Task Create_ReturnsCreated_WhenValidRequest()
+    public void Accepts_a_complete_request()
+        =&gt; Assert.True(_validator.Validate(Valid).IsValid);
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(101)]
+    public void Rejects_a_score_outside_0_to_100(int score)
     {
-        var controller = BuildController();
-        var request = new QaScoreRequest("99887766", "A102", 95, "Empathy", DateTimeOffset.UtcNow);
+        var result = _validator.Validate(Valid with { Score = score });
 
-        var response = await controller.Create(request);
-
-        var created = Assert.IsType&lt;CreatedAtActionResult&gt;(response);
-        Assert.Equal(201, created.StatusCode);
+        var error = Assert.Single(result.Errors);
+        Assert.Equal("Score", error.PropertyName);
     }
+
+    [Theory]
+    [InlineData("998877")]          // too short
+    [InlineData("998877665a")]      // lower case
+    [InlineData("9988776655\n")]    // trailing newline
+    public void Rejects_a_malformed_account(string account)
+        =&gt; Assert.False(_validator.Validate(
+            Valid with { AccountNumber = account }).IsValid);
 }
 
 // Coverage output: 92.4% (line coverage)
@@ -336,14 +393,17 @@ builder.Services.Configure&lt;DatabaseOptions&gt;(
                 <article class="card" data-showcase-tag="data">
                     <h3 class="card-title">Schema design + indexing</h3>
                     <pre class="code-block"><code>CREATE TABLE Collections.QaScores (
-    QaScoreId       INT IDENTITY(1,1) PRIMARY KEY,
-    AccountNumber   VARCHAR(20)  NOT NULL,
-    AgentId         VARCHAR(16)  NOT NULL,
-    Score           TINYINT      NOT NULL CHECK (Score BETWEEN 0 AND 100),
-    Category        VARCHAR(32)  NOT NULL,
-    CallDateUtc     DATETIME2(0) NOT NULL,
-    CreatedUtc      DATETIME2(0) NOT NULL DEFAULT SYSUTCDATETIME(),
-    CreatedBy       VARCHAR(32)  NOT NULL DEFAULT SYSTEM_USER
+    QaScoreId      INT IDENTITY(1,1) PRIMARY KEY,
+    AccountNumber  VARCHAR(20)   NOT NULL,
+    AgentId        VARCHAR(16)   NOT NULL,
+    Score          TINYINT       NOT NULL
+        CHECK (Score BETWEEN 0 AND 100),
+    Category       VARCHAR(32)   NOT NULL,
+    CallDateUtc    DATETIME2(0)  NOT NULL,
+    CreatedUtc     DATETIME2(0)  NOT NULL
+        DEFAULT SYSUTCDATETIME(),
+    CreatedBy      NVARCHAR(128) NOT NULL
+        DEFAULT SUSER_SNAME()
 );
 
 CREATE INDEX IX_QaScores_AccountDate
@@ -356,24 +416,28 @@ CREATE INDEX IX_QaScores_AgentDate
 
                 <article class="card" data-showcase-tag="data">
                     <h3 class="card-title">Legacy to clean schema migration</h3>
-                    <pre class="code-block"><code>INSERT INTO Collections.QaScores (
-    AccountNumber,
-    AgentId,
-    Score,
-    Category,
-    CallDateUtc,
-    CreatedUtc,
-    CreatedBy)
+                    <pre class="code-block"><code>SET XACT_ABORT ON;   -- any error rolls back both steps
+BEGIN TRANSACTION;
+
+INSERT INTO Legacy.QaScoreRejects (
+    account_no, agent_code, score_value, call_ts, reason)
 SELECT
-    legacy.account_no,
-    legacy.agent_code,
-    legacy.score_value,
-    legacy.score_type,
-    legacy.call_ts,
-    SYSUTCDATETIME(),
-    'migration-script'
-FROM Legacy.QaScoreDump legacy
-WHERE legacy.score_value BETWEEN 0 AND 100;</code></pre>
+    account_no, agent_code, score_value, call_ts,
+    'score missing or outside 0-100'
+FROM Legacy.QaScoreDump
+WHERE score_value IS NULL
+   OR score_value NOT BETWEEN 0 AND 100;
+
+INSERT INTO Collections.QaScores (
+    AccountNumber, AgentId, Score, Category,
+    CallDateUtc, CreatedBy)
+SELECT
+    account_no, agent_code, score_value, score_type,
+    call_ts, 'migration-script'
+FROM Legacy.QaScoreDump
+WHERE score_value BETWEEN 0 AND 100;
+
+COMMIT;</code></pre>
                     <ul class="achievement-list">
                         <li>Data quality checks before load with reject tables for invalid scores.</li>
                         <li>Batch size control for predictable migration windows.</li>
@@ -423,16 +487,23 @@ GROUP BY CAST(CallDateUtc AS DATE), AgentId;</code></pre>
             <div class="grid two-cols">
                 <article class="card" data-showcase-tag="enterprise,security">
                     <h3 class="card-title">Admin portal + role-based access control</h3>
-                    <pre class="code-block"><code>services.AddAuthorization(options =&gt;
-{
-    options.AddPolicy("AdminOnly", policy =&gt;
+                    <pre class="code-block"><code>builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("ManageRoles", policy =&gt;
         policy.RequireRole("Admin", "ComplianceLead"));
-});
 
-[Authorize(Policy = "AdminOnly")]
 [HttpPut("users/{userId}/roles")]
-public async Task&lt;IActionResult&gt; UpdateRoles(string userId, RoleUpdateRequest request)
-    =&gt; Ok(await _roleService.UpdateRolesAsync(userId, request));</code></pre>
+[Authorize(Policy = "ManageRoles")]
+public async Task&lt;IActionResult&gt; UpdateRoles(
+    string userId, RoleUpdateRequest request, CancellationToken ct)
+{
+    // Nobody changes their own access, whatever their role
+    if (userId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+    {
+        return Forbid();
+    }
+
+    return Ok(await _roles.UpdateAsync(userId, request, ct));
+}</code></pre>
                     <ul class="achievement-list">
                         <li>RBAC enforced at endpoint and UI layers.</li>
                         <li>Admin portal surfaces role assignments, permissions, and escalation contacts.</li>
@@ -442,25 +513,28 @@ public async Task&lt;IActionResult&gt; UpdateRoles(string userId, RoleUpdateRequ
 
                 <article class="card" data-showcase-tag="enterprise">
                     <h3 class="card-title">Dynamic form builder + scoring logic</h3>
-                    <pre class="code-block"><code>{
+                    <pre class="code-block"><code id="scorecardJson">{
   "formId": "qa-scorecard-v4",
   "sections": [
     {
       "title": "Call flow adherence",
       "questions": [
         { "id": "greeting", "type": "yesNo", "weight": 10 },
-        { "id": "disclosures", "type": "yesNo", "weight": 15 }
+        { "id": "disclosures", "type": "yesNo", "weight": 20 },
+        { "id": "verification", "type": "yesNo", "weight": 15 }
       ]
     },
     {
       "title": "Customer experience",
       "questions": [
         { "id": "empathy", "type": "rating", "max": 5, "weight": 20 },
+        { "id": "clarity", "type": "rating", "max": 5, "weight": 15 },
         { "id": "resolution", "type": "rating", "max": 5, "weight": 20 }
       ]
     }
   ]
 }</code></pre>
+                    <form class="try-panel" id="scorecard" aria-label="Scorecard built from the JSON above" hidden></form>
                     <ul class="achievement-list">
                         <li>Form definitions stored as JSON to enable rapid updates.</li>
                         <li>Weighted scoring logic calculates overall QA scores.</li>
@@ -473,26 +547,32 @@ public async Task&lt;IActionResult&gt; UpdateRoles(string userId, RoleUpdateRequ
                 <article class="card" data-showcase-tag="enterprise,security">
                     <h3 class="card-title">Audit log (who changed what and when)</h3>
                     <pre class="code-block"><code>INSERT INTO AuditLog (
-    EntityType, EntityId, Action, ChangedBy, ChangedUtc, DetailJson)
+    EntityType, EntityId, Action,
+    ChangedBy, ChangedUtc, DetailJson)
 VALUES (
-    'QaScoreForm', 'qa-scorecard-v4', 'UPDATE', @userId, SYSUTCDATETIME(), @detailJson);</code></pre>
+    'QaScoreForm', 'qa-scorecard-v4', 'UPDATE',
+    @userId, SYSUTCDATETIME(), @detailJson);</code></pre>
                     <p>Recent audit trail entries:</p>
-                    <pre class="code-block"><code data-audit-log>
-[2025-01-08 09:02] jlee updated form qa-scorecard-v4 (sections=2, questions=6)
+                    <pre class="code-block" data-no-copy><code>[2025-01-08 09:02] jlee updated form qa-scorecard-v4 (sections=2, questions=6)
 [2025-01-08 09:11] kpatel updated role compliance_lead (added audit.write)
 [2025-01-08 09:21] mrobinson toggled feature flag new-qa-dashboard ON</code></pre>
                 </article>
 
                 <article class="card" data-showcase-tag="enterprise,devops">
                     <h3 class="card-title">Feature flags + config driven behavior</h3>
-                    <pre class="code-block"><code>public sealed class FeatureFlagService
+                    <pre class="code-block"><code>public sealed class FeatureFlagOptions
 {
-    private readonly IDictionary&lt;string, bool&gt; _flags;
+    public Dictionary&lt;string, bool&gt; Flags { get; init; } = [];
+}
 
-    public FeatureFlagService(IOptions&lt;FeatureFlagOptions&gt; options)
-        =&gt; _flags = options.Value.Flags;
-
-    public bool IsEnabled(string name) =&gt; _flags.TryGetValue(name, out var isOn) &amp;&amp; isOn;
+public sealed class FeatureFlagService(
+    IOptionsMonitor&lt;FeatureFlagOptions&gt; options)
+{
+    // CurrentValue follows config changes without a restart.
+    // A flag nobody defined is off.
+    public bool IsEnabled(string name)
+        =&gt; options.CurrentValue.Flags.TryGetValue(name, out var on)
+           &amp;&amp; on;
 }</code></pre>
                     <ul class="achievement-list">
                         <li>Flags scoped by environment and business unit.</li>
@@ -518,7 +598,11 @@ VALUES (
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -528,9 +612,15 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - run: dotnet restore
-      - run: dotnet build --configuration Release
-      - run: dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=lcov
-      - run: dotnet format --verify-no-changes</code></pre>
+      - run: dotnet format --verify-no-changes --no-restore
+      - run: dotnet build --no-restore --configuration Release
+      # Fails the build when line coverage is under 85%
+      - run: &gt;
+          dotnet test --no-build --configuration Release
+          /p:CollectCoverage=true
+          /p:CoverletOutputFormat=lcov
+          /p:Threshold=85
+          /p:ThresholdType=line</code></pre>
                 </article>
 
                 <article class="card" data-showcase-tag="devops">
@@ -583,33 +673,48 @@ jobs:
             <div class="grid two-cols">
                 <article class="card" data-showcase-tag="security">
                     <h3 class="card-title">Authorization checks and least privilege</h3>
-                    <pre class="code-block"><code>services.AddAuthorization(options =&gt;
-{
-    options.AddPolicy("QaRead", policy =&gt;
-        policy.RequireClaim("permission", "qa.read"));
+                    <pre class="code-block"><code>builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("QaRead", policy =&gt;
+        policy.RequireClaim("permission", "qa.read"))
+    .AddPolicy("QaWrite", policy =&gt;
+        policy.RequireClaim("permission", "qa.write"))
+    // Anything without its own policy still needs a login
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build());
 
-    options.AddPolicy("QaWrite", policy =&gt;
-        policy.RequireClaim("permission", "qa.write"));
-});
-
+[HttpGet]
 [Authorize(Policy = "QaRead")]
-[HttpGet("qa-scores")]
-public Task&lt;IActionResult&gt; GetScores() =&gt; _service.FetchAllAsync();</code></pre>
+public async Task&lt;ActionResult&lt;IReadOnlyList&lt;QaScore&gt;&gt;&gt; GetScores(
+    CancellationToken ct,
+    [FromQuery, Range(1, 10_000)] int page = 1,
+    [FromQuery, Range(1, 100)] int pageSize = 50)
+    =&gt; Ok(await _service.ListAsync(page, pageSize, ct));</code></pre>
                 </article>
 
                 <article class="card" data-showcase-tag="security">
                     <h3 class="card-title">Secure logging + data masking</h3>
-                    <pre class="code-block"><code>public static string MaskSsn(string ssn)
-    =&gt; ssn?.Length == 9 ? $"***-**-{ssn[^4..]}" : "***-**-****";
+                    <pre class="code-block"><code>public static class Mask
+{
+    public static string Ssn(string? ssn)
+        =&gt; ssn is { Length: 9 }
+            ? $"***-**-{ssn[^4..]}"
+            : "***-**-****";
+
+    public static string Account(string? account)
+        =&gt; account is { Length: &gt;= 10 }
+            ? $"****-{account[^4..]}"
+            : "****";
+}
 
 _logger.LogInformation(
     "Account lookup {Account} requested by {User}",
-    MaskAccount(request.AccountNumber),
+    Mask.Account(request.AccountNumber),
     userId);</code></pre>
                     <pre class="code-block"><code>SELECT
-    AccountNumber,
-    CONCAT('***-**-', RIGHT(Ssn, 4)) AS MaskedSsn,
-    DateOfBirth
+    CONCAT('****-', RIGHT(AccountNumber, 4)) AS Account,
+    CONCAT('***-**-', RIGHT(Ssn, 4))         AS MaskedSsn,
+    YEAR(DateOfBirth)                        AS BirthYear
 FROM Customers;</code></pre>
                 </article>
             </div>
@@ -628,15 +733,22 @@ FROM Customers;</code></pre>
 
                 <article class="card" data-showcase-tag="security">
                     <h3 class="card-title">Input validation guardrails</h3>
-                    <pre class="code-block"><code>if (!Regex.IsMatch(request.AccountNumber, @"^[0-9A-Z]+$"))
+                    <pre class="code-block"><code>var account = request.AccountNumber ?? "";
+
+if (!Regex.IsMatch(account, @"^[0-9A-Z]{10,20}\z"))
 {
-    return BadRequest(new { error = "Invalid account number format." });
+    ModelState.AddModelError(nameof(request.AccountNumber),
+        "Use 10 to 20 digits or capital letters.");
 }
 
-if (request.Score &lt; 0 || request.Score &gt; 100)
+if (request.Score is &lt; 0 or &gt; 100)
 {
-    return BadRequest(new { error = "Score must be between 0 and 100." });
-}</code></pre>
+    ModelState.AddModelError(nameof(request.Score),
+        "Score must be between 0 and 100.");
+}
+
+// Reports every problem at once, in the standard shape
+if (!ModelState.IsValid) return ValidationProblem(ModelState);</code></pre>
                 </article>
             </div>
         </section>
@@ -647,6 +759,46 @@ if (request.Score &lt; 0 || request.Score &gt; 100)
         <p>Additional technical deep dives for hiring managers and engineering leaders.</p>
     </footer>
     <script src="../assets/script.js"></script>
+<script>
+// Builds the scorecard from the JSON printed on the page, so the two cannot differ
+(function () {
+    const form = document.getElementById('scorecard');
+    const definition = JSON.parse(document.getElementById('scorecardJson').textContent);
+    const questions = definition.sections.flatMap((s) => s.questions);
+    const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+    form.append(make('p', { className: 'try-panel__title', textContent: `Rendered from ${definition.formId}` }));
+    for (const section of definition.sections) {
+        const group = make('fieldset', { className: 'try-panel__group' });
+        group.append(make('legend', { textContent: section.title }));
+        for (const q of section.questions) {
+            const row = make('div', { className: 'try-panel__row' });
+            const label = make('label', { htmlFor: `q-${q.id}`, textContent: `${q.id} (${q.weight})` });
+            const field = make('select', { id: `q-${q.id}`, name: q.id });
+            const options = q.type === 'yesNo'
+                ? [['Yes', 1], ['No', 0]]
+                : Array.from({ length: q.max }, (_, i) => [`${q.max - i} of ${q.max}`, (q.max - i) / q.max]);
+            options.forEach(([text, value]) => field.append(make('option', { textContent: text, value })));
+            row.append(label, field);
+            group.append(row);
+        }
+        form.append(group);
+    }
+    const total = make('output', { className: 'try-panel__result', name: 'total' });
+    form.append(total);
+
+    const score = () => {
+        const points = questions.reduce((sum, q) => sum + q.weight * Number(form.elements[q.id].value), 0);
+        const possible = questions.reduce((sum, q) => sum + q.weight, 0);
+        total.textContent = `Score: ${Math.round(points)} of ${possible}`;
+    };
+    form.addEventListener('change', score);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.hidden = false;
+    score();
+})();
+</script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

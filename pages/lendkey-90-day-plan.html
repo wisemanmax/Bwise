@@ -219,7 +219,7 @@
     @media (min-width:780px){.dash-mock__body{grid-template-columns:1.35fr 1fr}}
     .dash-mock__col{display:flex;flex-direction:column;gap:.85rem}
     .dash-mock__panel{background:#fff;border:1px solid rgba(20,21,26,.08);border-radius:10px;padding:.9rem 1rem}
-    .dash-mock__panel h5{margin:0 0 .1rem;font-size:.82rem;font-weight:700;color:#14151a;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    .dash-mock__panel h3{margin:0 0 .1rem;font-size:.82rem;font-weight:700;color:#14151a;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
     .dash-mock__panel-sub{font-size:.7rem;color:#6e6d70;margin:0 0 .65rem}
     .dash-mock__panel-chart{width:100%;height:108px;display:block}
     .dash-mock__row{display:flex;align-items:center;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed rgba(20,21,26,.07);font-size:.78rem;color:#14151a;gap:.6rem}
@@ -235,7 +235,7 @@
     .dash-mock__kpi-row strong{font-size:1rem;color:#14151a;font-weight:700}
     .dm-delta-up{color:#047857;font-size:.7rem;font-weight:700;margin-left:.35rem}
     .dm-delta-down{color:#b91c1c;font-size:.7rem;font-weight:700;margin-left:.35rem}
-    .dash-mock{background:#14151a;border-color:rgba(160,158,150,.18);box-shadow:0 14px 36px rgba(0,0,0,.45)}.dash-mock__chrome{background:linear-gradient(180deg,rgba(160,158,150,.12),rgba(160,158,150,.06));border-bottom-color:rgba(160,158,150,.18)}.dash-mock__url{background:rgba(20,21,26,.7);color:#a09e96;border-color:rgba(160,158,150,.18)}.dash-mock__body{background:rgba(160,158,150,.04)}.dash-mock__panel{background:#14151a;border-color:rgba(160,158,150,.18)}.dash-mock__panel h5{color:#eceae3}.dash-mock__panel-sub{color:#a09e96}.dash-mock__row{color:#eceae3;border-bottom-color:rgba(160,158,150,.12)}.dash-mock__row strong.dm-agent{color:#ffb59b}.dash-mock__kpi-row strong{color:#eceae3}
+    .dash-mock{background:#14151a;border-color:rgba(160,158,150,.18);box-shadow:0 14px 36px rgba(0,0,0,.45)}.dash-mock__chrome{background:linear-gradient(180deg,rgba(160,158,150,.12),rgba(160,158,150,.06));border-bottom-color:rgba(160,158,150,.18)}.dash-mock__url{background:rgba(20,21,26,.7);color:#a09e96;border-color:rgba(160,158,150,.18)}.dash-mock__body{background:rgba(160,158,150,.04)}.dash-mock__panel{background:#14151a;border-color:rgba(160,158,150,.18)}.dash-mock__panel h3{color:#eceae3}.dash-mock__panel-sub{color:#a09e96}.dash-mock__row{color:#eceae3;border-bottom-color:rgba(160,158,150,.12)}.dash-mock__row strong.dm-agent{color:#ffb59b}.dash-mock__kpi-row strong{color:#eceae3}
   
     /* Status text on the dark cards (the shades above were picked for white) */
     .viz-card__delta--up,.map-table .pill,.agent-card__status,.dash-mock__live,.dash-mock__row-status,.dm-delta-up{color:#6ee7b7}
@@ -248,6 +248,38 @@
     .gantt__scale-axis span:nth-child(1){color:#7dd3fc}
     .gantt__scale-axis span:nth-child(2){color:#6ee7b7}
     .gantt__scale-axis span:nth-child(3){color:#fcd34d}
+
+    /* Small headings and chart text: the display face is unreadable at this size */
+    .viz-card__title,.phase-card h4,.dash-mock__panel h3{font-family:var(--font-body);letter-spacing:0}
+    .viz-card__title,.phase-card h4{text-transform:none;font-size:.875rem}
+    .viz-card__chart text,.dash-mock__panel-chart text{fill:#d6d4cc;font:500 11px var(--font-body)}
+    .dash-mock__panel-chart text{font-size:10px}
+    .viz-card__chart line,.dash-mock__panel-chart line{opacity:.3}
+    .viz-card__sub,.hero-stat__sub{font-size:.8rem;color:#b9b7af}
+    .viz-card__chart{margin-top:auto}
+    .dash-mock__axis{display:flex;justify-content:space-between;margin-top:.35rem;color:#b9b7af;font-size:.7rem}
+    .gantt__bar--ghost{color:#ffd3c2}
+    .kpi-grid--six{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+    @media (min-width:540px) and (max-width:768px){.container .kpi-grid{grid-template-columns:1fr 1fr!important}}
+    @media (max-width:640px){
+      .map-table tr{padding:1rem 1.25rem;border-bottom-color:rgba(160,158,150,.18)}
+      .map-table td::before{color:#b9b7af}
+    }
+
+    /* Printed as a leave-behind: ink on paper, cards kept whole */
+    @media print{
+      main,main *{color:#111!important}
+      .phase-card,.risk-card,.viz-card,.agent-card,.gantt,.dash-mock,.dash-mock__chrome,.dash-mock__url,.dash-mock__body,.dash-mock__panel,.timeline-block,.principle-list li,.hero-stat,.kpi-card,.cowork-bridge,.phase-card__exits,.agent-card__metric,.agent-card__route,.meta-row span{background:#fff!important;border-color:#bbb!important;box-shadow:none!important}
+      .kpi-grid{grid-template-columns:1fr 1fr!important}
+      .risk-card,.viz-card,.agent-card,.dash-mock__panel,.kpi-card,.hero-stat,.gantt,.principle-list li{break-inside:avoid}
+      /* A phase runs longer than a page, so it may split and stack */
+      .phase-grid{grid-template-columns:1fr}
+      .phase-card{break-inside:auto;page-break-inside:auto}
+      .viz-card__chart text,.dash-mock__panel-chart text{fill:#111}
+      .viz-card__chart,.gantt__bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .agent-card__status,.dash-mock__live{display:none}
+      .gantt__scale,.gantt__row{min-width:0}
+    }
   </style>
 </head>
 <body>
@@ -334,6 +366,23 @@
     </div>
   </section>
 
+  <nav class="page-toc" aria-label="On this page">
+    <ol>
+      <li><a href="#shape-title">90 days</a></li>
+      <li><a href="#viz-title">Targets</a></li>
+      <li><a href="#role-title">The role</a></li>
+      <li><a href="#principles-title">Principles</a></li>
+      <li><a href="#phases-title">Phases</a></li>
+      <li><a href="#jd-map-title">Role mapped</a></li>
+      <li><a href="#agents-title">Automation</a></li>
+      <li><a href="#risks-title">Risks</a></li>
+      <li><a href="#metrics-title">Success metrics</a></li>
+      <li><a href="#checklist-title">Deliverables</a></li>
+      <li><a href="#dashmock-title">Day 90 view</a></li>
+      <li><a href="#fit-title">Why LendKey</a></li>
+    </ol>
+  </nav>
+
   <!-- ============================================================
        HEADLINE — the 90-day shape in one screen
        ============================================================ -->
@@ -412,23 +461,15 @@
           <h3 class="viz-card__title">Time-to-insight</h3>
         </div>
         <div class="viz-card__metric-row">
-          <span class="viz-card__metric">−94%</span>
+          <span class="viz-card__metric">−95%</span>
           <span class="viz-card__delta viz-card__delta--down">5h → 15m</span>
         </div>
         <p class="viz-card__sub">Median time from question to answer for a self-serve user</p>
-        <svg class="viz-card__chart" viewBox="0 0 320 120" role="img" aria-label="Time-to-insight collapses across each 30-day phase">
-          <text x="0" y="13" font-size="9" fill="#6e6d70" font-weight="600">Baseline</text>
-          <rect x="62" y="4" width="238" height="14" rx="3" fill="#ef4444" opacity=".75"/>
-          <text x="305" y="14" font-size="9" fill="#14151a" text-anchor="end" font-weight="600">~5 hrs</text>
-          <text x="0" y="43" font-size="9" fill="#6e6d70" font-weight="600">After Phase 1</text>
-          <rect x="62" y="34" width="118" height="14" rx="3" fill="#f59e0b" opacity=".85"/>
-          <text x="186" y="44" font-size="9" fill="#14151a" font-weight="600">~2 hrs</text>
-          <text x="0" y="73" font-size="9" fill="#6e6d70" font-weight="600">After Phase 2</text>
-          <rect x="62" y="64" width="52" height="14" rx="3" fill="#0ea5e9" opacity=".9"/>
-          <text x="121" y="74" font-size="9" fill="#14151a" font-weight="600">~45 min</text>
-          <text x="0" y="103" font-size="9" fill="#6e6d70" font-weight="600">After Phase 3</text>
-          <rect x="62" y="94" width="22" height="14" rx="3" fill="#10b981"/>
-          <text x="91" y="104" font-size="9" fill="#14151a" font-weight="600">&lt;15 min</text>
+        <svg class="viz-card__chart" viewBox="0 0 240 120" role="img" aria-label="Time to insight by phase: about 5 hours at baseline, 2 hours after phase 1, 45 minutes after phase 2, under 15 minutes after phase 3">
+          <text x="0" y="16">Baseline</text><rect x="58" y="4" width="90" height="16" rx="3" fill="#ef4444"/><text x="155" y="16">about 5 hours</text>
+          <text x="0" y="46">Phase 1</text><rect x="58" y="34" width="36" height="16" rx="3" fill="#f59e0b"/><text x="101" y="46">about 2 hours</text>
+          <text x="0" y="76">Phase 2</text><rect x="58" y="64" width="13.5" height="16" rx="3" fill="#0ea5e9"/><text x="78.5" y="76">about 45 min</text>
+          <text x="0" y="106">Phase 3</text><rect x="58" y="94" width="4.5" height="16" rx="3" fill="#10b981"/><text x="69.5" y="106">under 15 min</text>
         </svg>
       </article>
 
@@ -442,21 +483,14 @@
           <span class="viz-card__delta viz-card__delta--up">+ MTTD 4m</span>
         </div>
         <p class="viz-card__sub">Sigma + Databricks job uptime · agent-routed pages</p>
-        <svg class="viz-card__chart" viewBox="0 0 320 120" role="img" aria-label="Pipeline reliability donut at 99.6 percent">
-          <circle cx="80" cy="60" r="44" fill="none" stroke="#eceae3" stroke-width="14"/>
-          <circle cx="80" cy="60" r="44" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="275.4 276" stroke-linecap="round" transform="rotate(-90 80 60)"/>
-          <text x="80" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#14151a">99.6%</text>
-          <text x="80" y="74" text-anchor="middle" font-size="8" fill="#6e6d70" font-weight="600">uptime</text>
-          <g font-size="9" fill="#55545a" font-weight="600">
-            <rect x="156" y="22" width="9" height="9" rx="2" fill="#10b981"/>
-            <text x="172" y="30">Healthy · 7 jobs</text>
-            <rect x="156" y="42" width="9" height="9" rx="2" fill="#f59e0b"/>
-            <text x="172" y="50">Lagging · 1 job</text>
-            <rect x="156" y="62" width="9" height="9" rx="2" fill="#ef4444" opacity=".4"/>
-            <text x="172" y="70">Failed · 0 jobs</text>
-            <rect x="156" y="82" width="9" height="9" rx="2" fill="#4338ca"/>
-            <text x="172" y="90">Auto-paged · 14</text>
-          </g>
+        <svg class="viz-card__chart" viewBox="0 0 240 120" role="img" aria-label="Job uptime target 99.6 percent. Of 7 critical jobs: 6 healthy, 1 lagging, 0 failed. 14 pages routed automatically.">
+          <circle cx="54" cy="60" r="42" fill="none" stroke="#3a3b42" stroke-width="13"/>
+          <circle cx="54" cy="60" r="42" fill="none" stroke="#10b981" stroke-width="13" stroke-dasharray="262.8 263.9" transform="rotate(-90 54 60)"/>
+          <text x="54" y="64" text-anchor="middle">uptime</text>
+          <rect x="122" y="17" width="10" height="10" rx="2" fill="#10b981"/><text x="139" y="26">6 jobs healthy</text>
+          <rect x="122" y="41" width="10" height="10" rx="2" fill="#f59e0b"/><text x="139" y="50">1 job lagging</text>
+          <rect x="122" y="65" width="10" height="10" rx="2" fill="#ef4444"/><text x="139" y="74">0 jobs failed</text>
+          <rect x="122" y="89" width="10" height="10" rx="2" fill="#8f8e87"/><text x="139" y="98">14 auto-paged</text>
         </svg>
       </article>
 
@@ -467,36 +501,25 @@
         </div>
         <div class="viz-card__metric-row">
           <span class="viz-card__metric">312</span>
-          <span class="viz-card__delta viz-card__delta--up">+ 4× WoW</span>
+          <span class="viz-card__delta viz-card__delta--up">4× week 1</span>
         </div>
         <p class="viz-card__sub">Active weekly users · 12-week ramp · day 90 target</p>
-        <svg class="viz-card__chart" viewBox="0 0 320 120" role="img" aria-label="Adoption column chart growing weekly over 12 weeks">
-          <defs>
-            <linearGradient id="adoptBar" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stop-color="#ff8a63"/>
-              <stop offset="100%" stop-color="#ff6a3d"/>
-            </linearGradient>
-          </defs>
-          <line x1="0" y1="30" x2="320" y2="30" stroke="#eceae3" stroke-dasharray="2 4"/>
-          <line x1="0" y1="60" x2="320" y2="60" stroke="#eceae3" stroke-dasharray="2 4"/>
-          <line x1="0" y1="90" x2="320" y2="90" stroke="#eceae3" stroke-dasharray="2 4"/>
-          <g fill="url(#adoptBar)">
-            <rect x="6"   y="100" width="18" height="14" rx="2" opacity=".4"/>
-            <rect x="32"  y="96"  width="18" height="18" rx="2" opacity=".45"/>
-            <rect x="58"  y="90"  width="18" height="24" rx="2" opacity=".5"/>
-            <rect x="84"  y="82"  width="18" height="32" rx="2" opacity=".55"/>
-            <rect x="110" y="74"  width="18" height="40" rx="2" opacity=".62"/>
-            <rect x="136" y="64"  width="18" height="50" rx="2" opacity=".7"/>
-            <rect x="162" y="56"  width="18" height="58" rx="2" opacity=".77"/>
-            <rect x="188" y="46"  width="18" height="68" rx="2" opacity=".84"/>
-            <rect x="214" y="38"  width="18" height="76" rx="2" opacity=".9"/>
-            <rect x="240" y="28"  width="18" height="86" rx="2" opacity=".95"/>
-            <rect x="266" y="20"  width="18" height="94" rx="2"/>
-            <rect x="292" y="12"  width="18" height="102" rx="2"/>
-          </g>
-          <text x="15" y="119" font-size="8" fill="#a09e96" text-anchor="middle">W1</text>
-          <text x="171" y="119" font-size="8" fill="#a09e96" text-anchor="middle">W6</text>
-          <text x="301" y="119" font-size="8" fill="#a09e96" text-anchor="middle">W12</text>
+        <svg class="viz-card__chart" viewBox="0 0 240 120" role="img" aria-label="Weekly active users, target ramp: 78 in week 1, 152 in week 6, 312 in week 12">
+          <rect x="2" y="80.0" width="15" height="22.0" rx="2" fill="#ff6a3d" opacity="0.55"/>
+          <rect x="22" y="76.6" width="15" height="25.4" rx="2" fill="#ff6a3d" opacity="0.59"/>
+          <rect x="42" y="72.7" width="15" height="29.3" rx="2" fill="#ff6a3d" opacity="0.63"/>
+          <rect x="62" y="68.7" width="15" height="33.3" rx="2" fill="#ff6a3d" opacity="0.67"/>
+          <rect x="82" y="64.2" width="15" height="37.8" rx="2" fill="#ff6a3d" opacity="0.71"/>
+          <rect x="102" y="59.1" width="15" height="42.9" rx="2" fill="#ff6a3d" opacity="0.75"/>
+          <rect x="122" y="53.8" width="15" height="48.2" rx="2" fill="#ff6a3d" opacity="0.80"/>
+          <rect x="142" y="47.6" width="15" height="54.4" rx="2" fill="#ff6a3d" opacity="0.84"/>
+          <rect x="162" y="41.1" width="15" height="60.9" rx="2" fill="#ff6a3d" opacity="0.88"/>
+          <rect x="182" y="32.9" width="15" height="69.1" rx="2" fill="#ff6a3d" opacity="0.92"/>
+          <rect x="202" y="23.3" width="15" height="78.7" rx="2" fill="#ff6a3d" opacity="0.96"/>
+          <rect x="222" y="14.0" width="15" height="88.0" rx="2" fill="#ff6a3d" opacity="1.00"/>
+          <text x="9.5" y="116" text-anchor="middle">W1</text>
+          <text x="109.5" y="116" text-anchor="middle">W6</text>
+          <text x="229.5" y="116" text-anchor="middle">W12</text>
         </svg>
       </article>
 
@@ -510,7 +533,7 @@
     <div class="section-header">
       <h2 id="role-title" class="section-title">How I'm reading the role</h2>
       <p class="section-subtitle">
-        Three things are true at once, and the plan is shaped around them.
+        Four things are true at once, and the plan is shaped around them.
       </p>
     </div>
     <div class="kpi-grid">
@@ -854,7 +877,7 @@
         Each line from the "What You'll Do" section of the role, mapped to where it lives in the 90 days and what existing experience I bring to it. Pill colors show fit posture.
       </p>
     </div>
-    <article class="experience-card" style="padding:0;overflow:hidden;">
+    <article class="experience-card">
       <table class="map-table">
         <thead>
           <tr>
@@ -1191,7 +1214,7 @@
         I'd prefer to be measured on outcomes, not activity. Six numbers, with a clear definition for each.
       </p>
     </div>
-    <div class="kpi-grid">
+    <div class="kpi-grid kpi-grid--six">
       <div class="kpi-card">
         <div class="kpi-card__number">3–5</div>
         <div class="kpi-card__label">Reports migrated to Sigma in Phase 2</div>
@@ -1238,7 +1261,7 @@
     <div class="grid two-cols">
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Documents &amp; artifacts</div>
+          <h3 class="card-title">Documents &amp; artifacts</h3>
           <div class="card-date">By day 90</div>
         </div>
         <div class="card-content">
@@ -1256,7 +1279,7 @@
       </article>
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Built &amp; shipped</div>
+          <h3 class="card-title">Built &amp; shipped</h3>
           <div class="card-date">By day 90</div>
         </div>
         <div class="card-content">
@@ -1290,14 +1313,14 @@
       <div class="dash-mock__chrome">
         <div class="dash-mock__dots" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="dash-mock__url">analytics.lendkey.internal/sigma-control · day 90</div>
-        <span class="dash-mock__live">Live</span>
+        <span class="dash-mock__live">Sample data</span>
       </div>
       <div class="dash-mock__body">
 
         <!-- LEFT COLUMN -->
         <div class="dash-mock__col">
           <div class="dash-mock__panel">
-            <h5>Migration burn-up <span class="dash-mock__pill">on track</span></h5>
+            <h3>Migration burn-up <span class="dash-mock__pill">on track</span></h3>
             <p class="dash-mock__panel-sub">Reports migrated to Sigma · actual vs planned · last 90 days</p>
             <svg class="dash-mock__panel-chart" viewBox="0 0 320 108" preserveAspectRatio="none" aria-hidden="true">
               <defs>
@@ -1315,15 +1338,12 @@
               <path d="M0,100 L40,96 L80,88 L107,78 L140,64 L180,50 L220,34 L260,22 L300,14 L320,8 L320,108 L0,108 Z" fill="url(#dmFill)"/>
               <polyline points="0,100 40,96 80,88 107,78 140,64 180,50 220,34 260,22 300,14 320,8" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linejoin="round"/>
               <circle cx="320" cy="8" r="3.5" fill="#10b981"/>
-              <text x="6" y="103" font-size="7" fill="#a09e96">Day 1</text>
-              <text x="100" y="103" font-size="7" fill="#a09e96">Day 30</text>
-              <text x="206" y="103" font-size="7" fill="#a09e96">Day 60</text>
-              <text x="295" y="103" font-size="7" fill="#a09e96">Day 90</text>
             </svg>
+            <div class="dash-mock__axis" aria-hidden="true"><span>Day 1</span><span>Day 30</span><span>Day 60</span><span>Day 90</span></div>
           </div>
 
           <div class="dash-mock__panel">
-            <h5>Live agent activity <span class="dash-mock__pill dash-mock__pill--info">last 10m</span></h5>
+            <h3>Live agent activity <span class="dash-mock__pill dash-mock__pill--info">last 10m</span></h3>
             <p class="dash-mock__panel-sub">Autonomous decisions · routed, held, or passed · linked to audit log</p>
             <div class="dash-mock__row">
               <span><strong class="dm-agent">Migration Buddy</strong> · parallel-run on Loan Performance Q1 · Δ &lt; 0.01%</span>
@@ -1351,34 +1371,21 @@
         <!-- RIGHT COLUMN -->
         <div class="dash-mock__col">
           <div class="dash-mock__panel">
-            <h5>Pipeline health <span class="dash-mock__pill dash-mock__pill--info">live</span></h5>
+            <h3>Pipeline health <span class="dash-mock__pill dash-mock__pill--info">live</span></h3>
             <p class="dash-mock__panel-sub">7 critical jobs · last 24h · agent-routed pages</p>
-            <svg class="dash-mock__panel-chart" viewBox="0 0 220 108" aria-hidden="true">
-              <g font-family="sans-serif">
-                <text x="0" y="14" font-size="8" fill="#6e6d70" font-weight="600">credit_facts</text>
-                <rect x="80" y="6" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="6" width="124" height="10" rx="2" fill="#10b981"/>
-                <text x="0" y="30" font-size="8" fill="#6e6d70" font-weight="600">loan_perf</text>
-                <rect x="80" y="22" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="22" width="130" height="10" rx="2" fill="#10b981"/>
-                <text x="0" y="46" font-size="8" fill="#6e6d70" font-weight="600">lender_recon</text>
-                <rect x="80" y="38" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="38" width="128" height="10" rx="2" fill="#10b981"/>
-                <text x="0" y="62" font-size="8" fill="#6e6d70" font-weight="600">taktile_log</text>
-                <rect x="80" y="54" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="54" width="118" height="10" rx="2" fill="#f59e0b"/>
-                <text x="0" y="78" font-size="8" fill="#6e6d70" font-weight="600">app_events</text>
-                <rect x="80" y="70" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="70" width="130" height="10" rx="2" fill="#10b981"/>
-                <text x="0" y="94" font-size="8" fill="#6e6d70" font-weight="600">compliance</text>
-                <rect x="80" y="86" width="130" height="10" rx="2" fill="#eceae3"/>
-                <rect x="80" y="86" width="126" height="10" rx="2" fill="#10b981"/>
-              </g>
+            <svg class="dash-mock__panel-chart" viewBox="0 0 240 108" aria-hidden="true">
+              <text x="0" y="11">credit_facts</text><rect x="88" y="2" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="2" width="142.5" height="9" rx="2" fill="#10b981"/>
+              <text x="0" y="26">loan_perf</text><rect x="88" y="17" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="17" width="150" height="9" rx="2" fill="#10b981"/>
+              <text x="0" y="41">lender_recon</text><rect x="88" y="32" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="32" width="147" height="9" rx="2" fill="#10b981"/>
+              <text x="0" y="56">taktile_log</text><rect x="88" y="47" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="47" width="136.5" height="9" rx="2" fill="#f59e0b"/>
+              <text x="0" y="71">app_events</text><rect x="88" y="62" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="62" width="150" height="9" rx="2" fill="#10b981"/>
+              <text x="0" y="86">compliance</text><rect x="88" y="77" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="77" width="145.5" height="9" rx="2" fill="#10b981"/>
+              <text x="0" y="101">sigma_refresh</text><rect x="88" y="92" width="150" height="9" rx="2" fill="#3a3b42"/><rect x="88" y="92" width="150" height="9" rx="2" fill="#10b981"/>
             </svg>
           </div>
 
           <div class="dash-mock__panel">
-            <h5>Adoption · week 12 <span class="dash-mock__pill">+ 18% WoW</span></h5>
+            <h3>Adoption · week 12 <span class="dash-mock__pill">+ 12% WoW</span></h3>
             <p class="dash-mock__panel-sub">Auto-digested every Monday by Adoption Tracker</p>
             <div class="dash-mock__row">
               <span>Active weekly users</span>
@@ -1424,7 +1431,7 @@
     <div class="grid two-cols">
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Mission alignment</div>
+          <h3 class="card-title">Mission alignment</h3>
         </div>
         <div class="card-content">
           <p>LendKey's model — community banks and credit unions reaching national markets through a digital platform — is exactly the kind of mission-aligned fintech where I've spent the last seven years. Federally regulated student lending at Sallie Mae taught me what it costs to get reporting wrong in this environment, and what it earns to get it right.</p>
@@ -1432,7 +1439,7 @@
       </article>
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Operating style</div>
+          <h3 class="card-title">Operating style</h3>
         </div>
         <div class="card-content">
           <p>I work the way the JD describes the role: independently, against competing priorities, with stakeholders rather than just tickets. The portfolio is a record of that — case studies that show problem framing and tradeoffs, not just screenshots; full-stack work shipped end-to-end; adoption treated as a real deliverable.</p>
@@ -1440,7 +1447,7 @@
       </article>
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Honest about ramp areas</div>
+          <h3 class="card-title">Honest about ramp areas</h3>
         </div>
         <div class="card-content">
           <p>Sigma and Taktile are new to me; Databricks SQL is adjacent to my deep Snowflake background. The plan treats these as ramp areas with explicit structure — certification, shadowing, co-ownership — rather than pretending the transfer is zero-cost.</p>
@@ -1448,7 +1455,7 @@
       </article>
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">What I'd want from LendKey</div>
+          <h3 class="card-title">What I'd want from LendKey</h3>
         </div>
         <div class="card-content">
           <ul class="achievement-list">
@@ -1501,6 +1508,7 @@
     });
   }
 </script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

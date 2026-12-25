@@ -53,17 +53,17 @@
     .theme-btn {
         padding: var(--space-sm) var(--space-md);
         border-radius: var(--radius-sm);
-        border: 1px solid rgba(255,255,255,0.3);
-        background: rgba(255,255,255,0.1);
-        color: rgba(255,255,255,0.9);
+        border: 1px solid rgba(20,21,26,0.45);
+        background: transparent;
+        color: #14151a;
         font-size: var(--text-sm);
         font-weight: 600;
         cursor: pointer;
         transition: all var(--transition-fast);
     }
 
-    .theme-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); }
-    .theme-btn.active { background: var(--white); color: var(--primary); border-color: var(--white); }
+    .theme-btn:hover { background: rgba(20,21,26,0.12); }
+    .theme-btn.active, .theme-btn.active:hover { background: var(--white); color: var(--primary); border-color: var(--white); }
 
     .token-body {
         display: grid;
@@ -133,39 +133,36 @@
         transition: background var(--transition);
     }
 
+    .token-preview-area { background: var(--background); }
+
     .preview-card {
-        background: var(--white);
-        border-radius: var(--radius-lg);
-        padding: var(--space-xl);
-        box-shadow: var(--shadow-soft);
-        border: 1px solid rgba(255,106,61,0.15);
-        transition: all var(--transition);
+        background: color-mix(in srgb, var(--primary) 6%, var(--background));
+        border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+        border-radius: var(--radius);
+        padding: var(--padding);
+        color: var(--on-background);
     }
 
-    .preview-card h3 { font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-sm); color: var(--text-main); }
-    .preview-card p { color: var(--text-muted); margin-bottom: var(--space-lg); line-height: 1.6; }
+    .preview-card h3 { font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-sm); color: inherit; }
+    .preview-card p { margin-bottom: var(--space-lg); line-height: 1.6; color: inherit; }
 
     .preview-buttons { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
 
     .preview-btn {
         padding: var(--space-sm) var(--space-lg);
-        border-radius: var(--radius-sm);
+        border-radius: calc(var(--radius) / 2);
         font-weight: 600;
         font-size: var(--text-sm);
         cursor: pointer;
-        transition: all var(--transition-fast);
-        border: none;
+        transition: transform var(--transition-fast);
+        border: 2px solid var(--primary);
     }
 
-    .preview-btn-primary {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-alt) 100%);
-        color: var(--white);
-    }
+    .preview-btn-primary { background: var(--primary); color: var(--on-primary); }
+    .preview-btn-primary:hover { transform: translateY(-2px); }
 
-    .preview-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(255,106,61,0.4); }
-
-    .preview-btn-secondary { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
-    .preview-btn-secondary:hover { background: var(--primary); color: var(--white); }
+    .preview-btn-secondary { background: transparent; color: var(--on-background); }
+    .preview-btn-secondary:hover { background: var(--primary); color: var(--on-primary); }
 
     .preview-badges { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
 
@@ -176,8 +173,11 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.03em;
-        transition: all var(--transition);
+        border: 2px solid var(--accent);
+        color: var(--on-background);
     }
+
+    .preview-badge--primary { border-color: var(--primary); }
 
     /* ============================================================================
        ANIMATION SHOWCASE
@@ -208,17 +208,6 @@
         gap: var(--space-sm);
     }
 
-    .animation-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: var(--radius-sm);
-        background: linear-gradient(135deg, rgba(255,106,61,0.12), rgba(255,138,99,0.12));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.125rem;
-    }
-
     .animation-title { font-size: var(--text-base); font-weight: 700; margin: 0; color: var(--text-main); }
 
     .animation-demo {
@@ -231,8 +220,10 @@
     }
 
     .demo-hover-scale {
-        width: 100px;
-        height: 100px;
+        width: 110px;
+        height: 110px;
+        border: 0;
+        font-family: inherit;
         background: linear-gradient(135deg, var(--primary) 0%, var(--primary-alt) 100%);
         border-radius: var(--radius-md);
         display: flex;
@@ -245,7 +236,7 @@
         cursor: pointer;
     }
 
-    .demo-hover-scale:hover { transform: scale(1.15); }
+    .demo-hover-scale:hover, .demo-hover-scale:focus-visible { transform: scale(1.15); }
 
     .demo-pulse {
         width: 80px;
@@ -304,20 +295,25 @@
     .demo-gradient {
         width: 140px;
         height: 70px;
-        background: linear-gradient(135deg, var(--primary), var(--primary-alt), #ec4899, var(--warning));
+        background: linear-gradient(135deg, #ff6a3d, #ff8a63, #ec4899, #f39c12);
         background-size: 300% 300%;
         border-radius: var(--radius-md);
         animation: demoGradient 4s ease infinite;
     }
+
+    .motion-toggle { margin-bottom: var(--space-md); }
+    .is-paused .animation-demo * { animation-play-state: paused; }
 
     @keyframes demoGradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
     .animation-code {
         background: #0f172a;
         padding: var(--space-md);
-        max-height: 160px;
+        max-height: 260px;
         overflow: auto;
     }
+
+    .token-code { max-height: none; }
 
     .animation-code pre {
         margin: 0;
@@ -395,6 +391,12 @@
         transition: all var(--transition);
     }
 
+    @media (max-width: 600px) {
+        .flex-demo-container { gap: var(--space-xs); padding: var(--space-sm); }
+        .flex-demo-container .flex-item { min-width: 0; padding: var(--space-sm); }
+        .layout-demo-area { padding: var(--space-md); }
+    }
+
     .flex-demo-container.flex-row { flex-direction: row; }
     .flex-demo-container.flex-column { flex-direction: column; }
     .flex-demo-container.justify-center { justify-content: center; }
@@ -437,7 +439,7 @@
         text-align: center;
     }
 
-    .grid-item:nth-child(even) { background: linear-gradient(135deg, var(--accent), #1d4ed8); }
+    .grid-item:nth-child(even) { background: var(--accent); }
 
     /* ============================================================================
        COMPONENT GALLERY
@@ -446,7 +448,7 @@
 
     .component-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
         gap: var(--space-lg);
     }
 
@@ -529,7 +531,8 @@
     .card-gallery { width: 100%; max-width: 240px; }
 
     .gallery-card {
-        background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9));
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(18px);
         border-radius: var(--radius-md);
         padding: var(--space-lg);
         color: #f8fafc;
@@ -543,7 +546,7 @@
     .component-code {
         background: #0f172a;
         padding: var(--space-md);
-        max-height: 140px;
+        max-height: 260px;
         overflow: auto;
     }
 
@@ -558,6 +561,9 @@
     .component-code .sel { color: #fbbf24; }
     .component-code .prop { color: #67e8f9; }
     .component-code .val { color: #86efac; }
+    .component-code .kw { color: #c084fc; }
+    .component-code .num, .animation-code .sel { color: #fbbf24; }
+    .animation-code .note { color: #a3b1c6; }
 
     .stacked-section { margin-top: var(--space-3xl); }
 </style>
@@ -625,15 +631,15 @@
     <section aria-labelledby="token-title">
         <div class="section-header">
             <h2 id="token-title" class="section-title">Design Token Playground</h2>
-            <p class="section-subtitle">Experiment with design tokens in real-time. See how changing colors, spacing, and radius affects components.</p>
+            <p class="section-subtitle">Five custom properties drive everything in the preview. Change one and the matching line of CSS changes with it.</p>
         </div>
         <div class="token-playground">
             <div class="token-header">
                 <div class="token-title">Live Token Editor</div>
                 <div class="theme-switcher">
-                    <button class="theme-btn active" data-theme="light">Light</button>
-                    <button class="theme-btn" data-theme="dark">Dark</button>
-                    <button class="theme-btn" data-theme="brand">Brand</button>
+                    <button type="button" class="theme-btn active" aria-pressed="true" data-theme="light">Light</button>
+                    <button type="button" class="theme-btn" aria-pressed="false" data-theme="dark">Dark</button>
+                    <button type="button" class="theme-btn" aria-pressed="false" data-theme="brand">Brand</button>
                 </div>
             </div>
             <div class="token-body">
@@ -656,22 +662,39 @@
                         </div>
                     </div>
                 </div>
-                <div class="token-preview-area" id="tokenPreviewArea">
-                    <div class="preview-card" id="previewCard">
+                <div class="token-preview-area" id="tokenPreviewArea" role="group" aria-label="Live preview, sample components">
+                    <div class="preview-card">
                         <h3>Token-Driven Card</h3>
-                        <p>This card updates in real-time as you adjust the design tokens. Try changing colors and spacing!</p>
+                        <p>The colors, corners and padding here all read from tokens. No component rule changes.</p>
                         <div class="preview-buttons">
-                            <button class="preview-btn preview-btn-primary" id="previewBtnPrimary">Primary Action</button>
-                            <button class="preview-btn preview-btn-secondary" id="previewBtnSecondary">Secondary</button>
+                            <button type="button" class="preview-btn preview-btn-primary">Primary Action</button>
+                            <button type="button" class="preview-btn preview-btn-secondary">Secondary</button>
                         </div>
                     </div>
                     <div class="preview-badges">
-                        <span class="preview-badge" id="previewBadge1">Active</span>
-                        <span class="preview-badge" id="previewBadge2">Pending</span>
-                        <span class="preview-badge" id="previewBadge3">Complete</span>
+                        <span class="preview-badge">Active</span>
+                        <span class="preview-badge preview-badge--primary">Pending</span>
+                        <span class="preview-badge">Complete</span>
                     </div>
                 </div>
             </div>
+            <div class="animation-code token-code"><pre><code id="tokenCode"><span class="sel">:root</span> {
+    <span class="prop">--primary:</span> #a92f0b;
+    <span class="prop">--accent:</span> #0f5a34;
+    <span class="prop">--background:</span> #f4f1ea;
+    <span class="prop">--radius:</span> <span class="num">15px</span>;
+    <span class="prop">--padding:</span> <span class="num">24px</span>;
+}
+
+<span class="sel">.card</span> {
+    <span class="prop">padding:</span> var(--padding);
+    <span class="prop">border-radius:</span> var(--radius);
+}
+
+<span class="sel">.button</span> {
+    <span class="prop">background:</span> var(--primary);
+    <span class="prop">border-radius:</span> calc(var(--radius) / <span class="num">2</span>);
+}</code></pre></div>
         </div>
     </section>
 
@@ -679,56 +702,107 @@
     <section class="animation-section" aria-labelledby="animation-title">
         <div class="section-header">
             <h2 id="animation-title" class="section-title">Animation Library</h2>
-            <p class="section-subtitle">Production-ready CSS animations for micro-interactions and UI feedback.</p>
+            <p class="section-subtitle">Production-ready CSS animations for micro-interactions and UI feedback. Each sample runs exactly the code under it.</p>
         </div>
-        <div class="animation-grid">
+        <button type="button" class="layout-control-btn motion-toggle" id="motionToggle" aria-pressed="false" hidden>Pause animations</button>
+        <div class="animation-grid" id="animationGrid">
             <article class="animation-card">
-                <div class="animation-header"><div class="animation-icon">📏</div><h3 class="animation-title">Hover Scale</h3></div>
-                <div class="animation-demo"><div class="demo-hover-scale">Hover me</div></div>
-                <div class="animation-code"><pre><code><span class="kw">transform:</span> <span class="val">scale</span>(<span class="num">1.15</span>);
+                <div class="animation-header"><h3 class="animation-title">Hover Scale</h3></div>
+                <div class="animation-demo"><button type="button" class="demo-hover-scale">Hover or focus me</button></div>
+                <div class="animation-code"><pre><code><span class="sel">.tile</span> {
+    <span class="prop">transition:</span> transform <span class="num">0.3s</span>
+        cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-<span class="kw">transition:</span> <span class="num">0.3s</span> <span class="val">cubic-bezier</span>(<span class="num">0.34, 1.56, 0.64, 1</span>);</code></pre></div>
-</article>
-<article class="animation-card">
-<div class="animation-header"><div class="animation-icon">💚</div><h3 class="animation-title">Pulse</h3></div>
-<div class="animation-demo"><div class="demo-pulse"></div></div>
-<div class="animation-code"><pre><code><span class="kw">@keyframes</span> pulse {
-<span class="num">0%</span>, <span class="num">100%</span> { <span class="prop">transform:</span> <span class="val">scale</span>(<span class="num">1</span>); }
-<span class="num">50%</span> { <span class="prop">transform:</span> <span class="val">scale</span>(<span class="num">1.05</span>); }
+<span class="sel">.tile:hover,</span>
+<span class="sel">.tile:focus-visible</span> {
+    <span class="prop">transform:</span> scale(<span class="num">1.15</span>);
 }</code></pre></div>
-</article>
-<article class="animation-card">
-<div class="animation-header"><div class="animation-icon">➡️</div><h3 class="animation-title">Slide In</h3></div>
-<div class="animation-demo"><div class="demo-slide-container"><div class="demo-slide-item">Slide</div></div></div>
-<div class="animation-code"><pre><code><span class="kw">@keyframes</span> slideIn {
-<span class="num">from</span> { <span class="prop">transform:</span> <span class="val">translateX</span>(<span class="num">-100%</span>); }
-<span class="num">to</span> { <span class="prop">transform:</span> <span class="val">translateX</span>(<span class="num">0</span>); }
+            </article>
+            <article class="animation-card">
+                <div class="animation-header"><h3 class="animation-title">Pulse</h3></div>
+                <div class="animation-demo"><div class="demo-pulse"></div></div>
+                <div class="animation-code"><pre><code><span class="sel">.pulse</span> {
+    <span class="prop">animation:</span> pulse <span class="num">2s</span> ease-in-out infinite;
+}
+
+<span class="kw">@keyframes pulse</span> {
+<span class="sel">    0%, 100%</span> {
+        <span class="prop">transform:</span> scale(<span class="num">1</span>);
+        <span class="prop">box-shadow:</span> <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> rgba(<span class="num">39</span>, <span class="num">174</span>, <span class="num">96</span>, <span class="num">0.4</span>);
+    }
+<span class="sel">    50%</span> {
+        <span class="prop">transform:</span> scale(<span class="num">1.05</span>);
+        <span class="prop">box-shadow:</span> <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> <span class="num">20px</span> rgba(<span class="num">39</span>, <span class="num">174</span>, <span class="num">96</span>, <span class="num">0</span>);
+    }
 }</code></pre></div>
-</article>
-<article class="animation-card">
-<div class="animation-header"><div class="animation-icon">🔄</div><h3 class="animation-title">Rotate</h3></div>
-<div class="animation-demo"><div class="demo-rotate"></div></div>
-<div class="animation-code"><pre><code><span class="kw">@keyframes</span> rotate {
-<span class="num">from</span> { <span class="prop">transform:</span> <span class="val">rotate</span>(<span class="num">0deg</span>); }
-<span class="num">to</span> { <span class="prop">transform:</span> <span class="val">rotate</span>(<span class="num">360deg</span>); }
+            </article>
+            <article class="animation-card">
+                <div class="animation-header"><h3 class="animation-title">Slide In</h3></div>
+                <div class="animation-demo"><div class="demo-slide-container"><div class="demo-slide-item">Slide</div></div></div>
+                <div class="animation-code"><pre><code><span class="sel">.slide</span> {
+    <span class="prop">animation:</span> slide <span class="num">3s</span> ease-in-out infinite;
+}
+
+<span class="note">/* In, hold, and back out again */</span>
+<span class="kw">@keyframes slide</span> {
+<span class="sel">    0%, 100%</span> {
+        <span class="prop">transform:</span> translateX(<span class="num">-100%</span>);
+        <span class="prop">opacity:</span> <span class="num">0</span>;
+    }
+<span class="sel">    20%, 80%</span> {
+        <span class="prop">transform:</span> translateX(<span class="num">0</span>);
+        <span class="prop">opacity:</span> <span class="num">1</span>;
+    }
 }</code></pre></div>
-</article>
-<article class="animation-card">
-<div class="animation-header"><div class="animation-icon">⬆️</div><h3 class="animation-title">Bounce</h3></div>
-<div class="animation-demo"><div class="demo-bounce"></div></div>
-<div class="animation-code"><pre><code><span class="kw">@keyframes</span> bounce {
-<span class="num">0%</span>, <span class="num">100%</span> { <span class="prop">transform:</span> <span class="val">translateY</span>(<span class="num">0</span>); }
-<span class="num">50%</span> { <span class="prop">transform:</span> <span class="val">translateY</span>(<span class="num">-30px</span>); }
+            </article>
+            <article class="animation-card">
+                <div class="animation-header"><h3 class="animation-title">Rotate</h3></div>
+                <div class="animation-demo"><div class="demo-rotate"></div></div>
+                <div class="animation-code"><pre><code><span class="sel">.rotate</span> {
+    <span class="prop">animation:</span> rotate <span class="num">4s</span> linear infinite;
+}
+
+<span class="kw">@keyframes rotate</span> {
+<span class="sel">    to</span> {
+        <span class="prop">transform:</span> rotate(<span class="num">360deg</span>);
+    }
 }</code></pre></div>
-</article>
-<article class="animation-card">
-<div class="animation-header"><div class="animation-icon">🌈</div><h3 class="animation-title">Gradient Shift</h3></div>
-<div class="animation-demo"><div class="demo-gradient"></div></div>
-<div class="animation-code"><pre><code><span class="prop">background-size:</span> <span class="num">300% 300%</span>;
-<span class="kw">animation:</span> <span class="val">gradientShift</span> <span class="num">4s</span> <span class="val">ease infinite</span>;</code></pre></div>
-</article>
-</div>
-</section>
+            </article>
+            <article class="animation-card">
+                <div class="animation-header"><h3 class="animation-title">Bounce</h3></div>
+                <div class="animation-demo"><div class="demo-bounce"></div></div>
+                <div class="animation-code"><pre><code><span class="sel">.bounce</span> {
+    <span class="prop">animation:</span> bounce <span class="num">1s</span> ease-in-out infinite;
+}
+
+<span class="kw">@keyframes bounce</span> {
+<span class="sel">    50%</span> {
+        <span class="prop">transform:</span> translateY(<span class="num">-30px</span>);
+    }
+}</code></pre></div>
+            </article>
+            <article class="animation-card">
+                <div class="animation-header"><h3 class="animation-title">Gradient Shift</h3></div>
+                <div class="animation-demo"><div class="demo-gradient"></div></div>
+                <div class="animation-code"><pre><code><span class="sel">.gradient</span> {
+    <span class="prop">background:</span> linear-gradient(<span class="num">135deg</span>,
+        #ff6a3d, #ff8a63, #ec4899, #f39c12);
+    <span class="prop">background-size:</span> <span class="num">300%</span> <span class="num">300%</span>;
+    <span class="prop">animation:</span> gradient-shift <span class="num">4s</span> ease infinite;
+}
+
+<span class="kw">@keyframes gradient-shift</span> {
+<span class="sel">    0%, 100%</span> {
+        <span class="prop">background-position:</span> <span class="num">0%</span> <span class="num">50%</span>;
+    }
+<span class="sel">    50%</span> {
+        <span class="prop">background-position:</span> <span class="num">100%</span> <span class="num">50%</span>;
+    }
+}</code></pre></div>
+            </article>
+        </div>
+    </section>
 
     <!-- Layout Patterns -->
     <section class="layout-section" aria-labelledby="layout-title">
@@ -739,12 +813,12 @@
         <div class="layout-demos">
             <div class="layout-demo-card">
                 <div class="layout-demo-header">
-                    <h3 class="layout-demo-title">📦 Flexbox</h3>
+                    <h3 class="layout-demo-title">Flexbox</h3>
                     <div class="layout-demo-controls">
-                        <button class="layout-control-btn active" data-flex="row">Row</button>
-                        <button class="layout-control-btn" data-flex="column">Column</button>
-                        <button class="layout-control-btn" data-flex="center">Center</button>
-                        <button class="layout-control-btn" data-flex="between">Space Between</button>
+                        <button type="button" class="layout-control-btn active" aria-pressed="true" data-flex="row">Row</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-flex="column">Column</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-flex="center">Center</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-flex="between">Space Between</button>
                     </div>
                 </div>
                 <div class="layout-demo-area">
@@ -754,15 +828,19 @@
                         <div class="flex-item">Item 3</div>
                     </div>
                 </div>
+                <div class="component-code"><pre><code id="flexCode"><span class="sel">.row</span> {
+    <span class="prop">display:</span> flex;
+    <span class="prop">gap:</span> <span class="num">1rem</span>;
+}</code></pre></div>
             </div>
             <div class="layout-demo-card">
                 <div class="layout-demo-header">
-                    <h3 class="layout-demo-title">🔲 CSS Grid</h3>
+                    <h3 class="layout-demo-title">CSS Grid</h3>
                     <div class="layout-demo-controls">
-                        <button class="layout-control-btn active" data-grid="2">2 Cols</button>
-                        <button class="layout-control-btn" data-grid="3">3 Cols</button>
-                        <button class="layout-control-btn" data-grid="4">4 Cols</button>
-                        <button class="layout-control-btn" data-grid="auto">Auto-fit</button>
+                        <button type="button" class="layout-control-btn active" aria-pressed="true" data-grid="2">2 Cols</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-grid="3">3 Cols</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-grid="4">4 Cols</button>
+                        <button type="button" class="layout-control-btn" aria-pressed="false" data-grid="auto">Auto-fit</button>
                     </div>
                 </div>
                 <div class="layout-demo-area">
@@ -775,6 +853,11 @@
                         <div class="grid-item">6</div>
                     </div>
                 </div>
+                <div class="component-code"><pre><code id="gridCode"><span class="sel">.grid</span> {
+    <span class="prop">display:</span> grid;
+    <span class="prop">grid-template-columns:</span> repeat(<span class="num">2</span>, <span class="num">1fr</span>);
+    <span class="prop">gap:</span> <span class="num">1rem</span>;
+}</code></pre></div>
             </div>
         </div>
     </section>
@@ -783,26 +866,42 @@
     <section class="component-section" aria-labelledby="component-title">
         <div class="section-header">
             <h2 id="component-title" class="section-title">Component Gallery</h2>
-            <p class="section-subtitle">Reusable CSS patterns for buttons, badges, inputs, and cards.</p>
+            <p class="section-subtitle">Reusable CSS patterns for buttons, badges, inputs, and cards. The controls are samples: they show their hover and focus styles and do nothing else.</p>
         </div>
         <div class="component-grid">
             <article class="component-card">
-                <div class="component-header"><h3 class="component-title">🔘 Buttons</h3></div>
+                <div class="component-header"><h3 class="component-title">Buttons</h3></div>
                 <div class="component-preview">
                     <div class="button-gallery">
-                        <button class="gallery-btn gallery-btn-solid">Solid</button>
-                        <button class="gallery-btn gallery-btn-outline">Outline</button>
-                        <button class="gallery-btn gallery-btn-ghost">Ghost</button>
+                        <button type="button" class="gallery-btn gallery-btn-solid">Solid</button>
+                        <button type="button" class="gallery-btn gallery-btn-outline">Outline</button>
+                        <button type="button" class="gallery-btn gallery-btn-ghost">Ghost</button>
                     </div>
                 </div>
                 <div class="component-code"><pre><code><span class="sel">.btn-solid</span> {
+    <span class="prop">background:</span> linear-gradient(<span class="num">135deg</span>,
+        var(--primary), var(--primary-alt));
+    <span class="prop">color:</span> #14151a;
+}
 
-<span class="prop">background:</span> <span class="val">linear-gradient</span>(135deg, var(--primary), var(--primary-alt));
-<span class="prop">box-shadow:</span> 0 5px 16px rgba(255,106,61,0.4);
+<span class="sel">.btn-solid:hover</span> {
+    <span class="prop">transform:</span> translateY(<span class="num">-2px</span>);
+    <span class="prop">box-shadow:</span> <span class="num">0</span> <span class="num">5px</span> <span class="num">16px</span> rgba(<span class="num">255</span>, <span class="num">106</span>, <span class="num">61</span>, <span class="num">0.4</span>);
+}
+
+<span class="sel">.btn-outline</span> {
+    <span class="prop">border:</span> <span class="num">2px</span> solid var(--primary);
+    <span class="prop">background:</span> transparent;
+    <span class="prop">color:</span> var(--primary);
+}
+
+<span class="sel">.btn-ghost</span> {
+    <span class="prop">background:</span> rgba(<span class="num">255</span>, <span class="num">106</span>, <span class="num">61</span>, <span class="num">0.1</span>);
+    <span class="prop">color:</span> var(--primary);
 }</code></pre></div>
 </article>
 <article class="component-card">
-<div class="component-header"><h3 class="component-title">🏷️ Badges</h3></div>
+<div class="component-header"><h3 class="component-title">Badges</h3></div>
 <div class="component-preview">
 <div class="badge-gallery">
 <span class="gallery-badge gallery-badge-success">Success</span>
@@ -812,13 +911,13 @@
 </div>
 </div>
 <div class="component-code"><pre><code><span class="sel">.badge-success</span> {
-<span class="prop">background:</span> rgba(39,174,96,0.12);
-<span class="prop">color:</span> var(--success);
-<span class="prop">border:</span> 1px solid rgba(39,174,96,0.3);
+    <span class="prop">background:</span> rgba(<span class="num">39</span>, <span class="num">174</span>, <span class="num">96</span>, <span class="num">0.12</span>);
+    <span class="prop">color:</span> var(--success);
+    <span class="prop">border:</span> <span class="num">1px</span> solid rgba(<span class="num">39</span>, <span class="num">174</span>, <span class="num">96</span>, <span class="num">0.3</span>);
 }</code></pre></div>
 </article>
 <article class="component-card">
-<div class="component-header"><h3 class="component-title">📝 Inputs</h3></div>
+<div class="component-header"><h3 class="component-title">Inputs</h3></div>
 <div class="component-preview">
 <div class="input-gallery">
 <input class="gallery-input" type="text" aria-label="Default input" placeholder="Default input">
@@ -826,12 +925,16 @@
 </div>
 </div>
 <div class="component-code"><pre><code><span class="sel">.input:focus</span> {
-<span class="prop">border-color:</span> var(--accent);
-<span class="prop">box-shadow:</span> var(--shadow-focus);
+    <span class="prop">border-color:</span> var(--accent);
+    <span class="prop">box-shadow:</span> var(--shadow-focus);
+}
+
+<span class="sel">.input[aria-invalid="true"]</span> {
+    <span class="prop">border-color:</span> var(--error);
 }</code></pre></div>
 </article>
 <article class="component-card">
-<div class="component-header"><h3 class="component-title">🃏 Glass Card</h3></div>
+<div class="component-header"><h3 class="component-title">Glass Card</h3></div>
 <div class="component-preview">
 <div class="card-gallery">
 <div class="gallery-card">
@@ -841,9 +944,9 @@
 </div>
 </div>
 <div class="component-code"><pre><code><span class="sel">.glass-card</span> {
-<span class="prop">background:</span> rgba(15,23,42,0.9);
-<span class="prop">backdrop-filter:</span> blur(18px);
-<span class="prop">border:</span> 1px solid rgba(148,163,184,0.2);
+    <span class="prop">background:</span> rgba(<span class="num">15</span>, <span class="num">23</span>, <span class="num">42</span>, <span class="num">0.55</span>);
+    <span class="prop">backdrop-filter:</span> blur(<span class="num">18px</span>);
+    <span class="prop">border:</span> <span class="num">1px</span> solid rgba(<span class="num">148</span>, <span class="num">163</span>, <span class="num">184</span>, <span class="num">0.2</span>);
 }</code></pre></div>
 </article>
 </div>
@@ -874,20 +977,20 @@
                         </div>
                     </div>
                     <pre class="code-block"><code>:root {
---bg: #f8f9fa;
---primary: #c4380f;
---primary-alt: #ff8a63;
---accent: #3498db;
---text-main: #2c3e50;
---radius-lg: 20px;
---shadow-soft: 0 5px 20px rgba(0,0,0,0.08);
-
+    --bg: #0c0d10;
+    --bg-elevated: #14151a;
+    --primary: #ff6a3d;
+    --primary-alt: #ff8a63;
+    --text-main: #eceae3;
+    --radius-lg: 20px;
+    --shadow-soft: 0 8px 30px rgba(4, 4, 6, 0.45);
 }
 
 .card {
-background: var(--white);
-border-radius: var(--radius-lg);
-box-shadow: var(--shadow-soft);
+    background: var(--bg-elevated);
+    color: var(--text-main);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
 }</code></pre>
 </div>
 </article>
@@ -903,21 +1006,24 @@ box-shadow: var(--shadow-soft);
 </div>
 </div>
 <pre class="code-block"><code>.stack {
-display: flex;
-flex-direction: column;
-gap: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
 }
 
 .cluster {
-display: flex;
-flex-wrap: wrap;
-gap: var(--space-sm) var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
 }
 
-.grid.two-cols {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: var(--space-lg);
+/* As many equal columns as fit, never wider
+   than the screen */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-lg);
 }</code></pre>
 </div>
 </article>
@@ -935,138 +1041,118 @@ gap: var(--space-lg);
 <script>
     document.documentElement.classList.add('js-enabled');
 
-    // Token Playground
-    const primaryColor = document.getElementById('primaryColor');
-    const accentColor = document.getElementById('accentColor');
-    const bgColor = document.getElementById('bgColor');
-    const radiusSlider = document.getElementById('radiusSlider');
-    const paddingSlider = document.getElementById('paddingSlider');
-    const radiusValue = document.getElementById('radiusValue');
-    const paddingValue = document.getElementById('paddingValue');
-    const previewArea = document.getElementById('tokenPreviewArea');
-    const previewCard = document.getElementById('previewCard');
-    const previewBtnPrimary = document.getElementById('previewBtnPrimary');
-    const previewBtnSecondary = document.getElementById('previewBtnSecondary');
-    const previewBadge1 = document.getElementById('previewBadge1');
-    const previewBadge2 = document.getElementById('previewBadge2');
-    const previewBadge3 = document.getElementById('previewBadge3');
-
-    function updateTokenPreview() {
-        const primary = primaryColor.value;
-        const accent = accentColor.value;
-        const bg = bgColor.value;
-        const radius = radiusSlider.value + 'px';
-        const padding = paddingSlider.value + 'px';
-
-        radiusValue.textContent = radius;
-        paddingValue.textContent = padding;
-
-        // Pick readable text for whatever background is chosen
-        const [r, g, b] = [1, 3, 5].map(i => parseInt(bg.slice(i, i + 2), 16));
-        const light = (r * 299 + g * 587 + b * 114) / 1000 > 140;
-        previewCard.querySelector('h3').style.color = light ? '#15151a' : '#f4f1ea';
-        previewCard.querySelector('p').style.color = light ? '#45454b' : '#c9c7bf';
-
-        previewArea.style.background = bg;
-        previewCard.style.background = `linear-gradient(145deg, ${primary}12, ${primary}06)`;
-        previewCard.style.border = `1px solid ${primary}25`;
-        previewCard.style.borderRadius = radius;
-        previewCard.style.padding = padding;
-
-        previewBtnPrimary.style.background = `linear-gradient(135deg, ${primary}, ${primary}cc)`;
-        previewBtnPrimary.style.borderRadius = `calc(${radius} / 2)`;
-
-        previewBtnSecondary.style.borderColor = primary;
-        previewBtnSecondary.style.color = primary;
-        previewBtnSecondary.style.borderRadius = `calc(${radius} / 2)`;
-
-        previewBadge1.style.background = `${accent}20`;
-        previewBadge1.style.color = accent;
-        previewBadge1.style.borderRadius = radius;
-
-        previewBadge2.style.background = `${primary}20`;
-        previewBadge2.style.color = primary;
-        previewBadge2.style.borderRadius = radius;
-
-        previewBadge3.style.background = `${accent}20`;
-        previewBadge3.style.color = accent;
-        previewBadge3.style.borderRadius = radius;
-    }
-
-    [primaryColor, accentColor, bgColor, radiusSlider, paddingSlider].forEach(el => {
-        el?.addEventListener('input', updateTokenPreview);
-    });
-
-    // Theme Presets
-    const themePresets = {
-        light: { primary: '#a92f0b', accent: '#0f5a34', bg: '#f4f1ea' },
-        dark: { primary: '#818cf8', accent: '#4ade80', bg: '#1e293b' },
-        brand: { primary: '#f59e0b', accent: '#ec4899', bg: '#0f172a' }
+    // ---- Token editor: the page sets custom properties, the stylesheet does the rest
+    const area = document.getElementById('tokenPreviewArea');
+    const tokenCode = document.getElementById('tokenCode');
+    const inputs = {
+        '--primary': document.getElementById('primaryColor'),
+        '--accent': document.getElementById('accentColor'),
+        '--background': document.getElementById('bgColor'),
+        '--radius': document.getElementById('radiusSlider'),
+        '--padding': document.getElementById('paddingSlider')
     };
 
-    document.querySelectorAll('.theme-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const theme = themePresets[btn.dataset.theme];
-            if (theme) {
-                primaryColor.value = theme.primary;
-                accentColor.value = theme.accent;
-                bgColor.value = theme.bg;
-                updateTokenPreview();
+    // Black or white text, whichever has more contrast with the color behind it
+    function readableOn(hex) {
+        const [r, g, b] = [1, 3, 5].map((i) => {
+            const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return luminance > 0.179 ? '#000000' : '#ffffff';
+    }
+
+    function applyTokens() {
+        for (const [name, input] of Object.entries(inputs)) {
+            const value = input.type === 'range' ? input.value + 'px' : input.value;
+            area.style.setProperty(name, value);
+            const line = Array.from(tokenCode.querySelectorAll('.prop')).find((p) => p.textContent === name + ':');
+            const old = line.nextSibling.nodeType === Node.TEXT_NODE && line.nextSibling.textContent.trim()
+                ? line.nextSibling : line.nextElementSibling;
+            if (old.nodeType === Node.TEXT_NODE) old.textContent = old.textContent.replace(/#[0-9a-f]{6}/i, value);
+            else old.textContent = value;
+        }
+        area.style.setProperty('--on-primary', readableOn(inputs['--primary'].value));
+        area.style.setProperty('--on-background', readableOn(inputs['--background'].value));
+        document.getElementById('radiusValue').textContent = inputs['--radius'].value + 'px';
+        document.getElementById('paddingValue').textContent = inputs['--padding'].value + 'px';
+    }
+
+    function press(buttons, chosen) {
+        buttons.forEach((b) => {
+            b.classList.toggle('active', b === chosen);
+            b.setAttribute('aria-pressed', String(b === chosen));
+        });
+    }
+
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    Object.values(inputs).forEach((input) => input.addEventListener('input', () => {
+        if (input.type === 'color') press(themeButtons, null);
+        applyTokens();
+    }));
+
+    const themes = {
+        light: { '--primary': '#a92f0b', '--accent': '#0f5a34', '--background': '#f4f1ea' },
+        dark: { '--primary': '#818cf8', '--accent': '#4ade80', '--background': '#1e293b' },
+        brand: { '--primary': '#f59e0b', '--accent': '#ec4899', '--background': '#0f172a' }
+    };
+    themeButtons.forEach((btn) => btn.addEventListener('click', () => {
+        press(themeButtons, btn);
+        for (const [name, value] of Object.entries(themes[btn.dataset.theme])) inputs[name].value = value;
+        applyTokens();
+    }));
+
+    // ---- Layout demos: the declarations shown are the ones applied
+    function layoutDemo(attr, target, code, selector, options) {
+        const buttons = document.querySelectorAll(`[data-${attr}]`);
+        const show = (btn) => {
+            press(buttons, btn);
+            const rules = options[btn.dataset[attr]];
+            target.className = target.className.split(' ')[0];
+            target.style.cssText = Object.entries(rules).map(([p, v]) => `${p}: ${v}`).join(';');
+            code.replaceChildren();
+            const add = (text, cls) => {
+                const part = document.createElement('span');
+                if (cls) part.className = cls;
+                part.textContent = text;
+                code.append(part);
+            };
+            add(selector, 'sel');
+            add(' {\n');
+            for (const [p, v] of Object.entries({ ...rules, gap: '1rem' })) {
+                add(`    ${p}:`, 'prop');
+                add(` ${v};\n`);
             }
-        });
+            add('}');
+        };
+        buttons.forEach((btn) => btn.addEventListener('click', () => show(btn)));
+    }
+
+    layoutDemo('flex', document.getElementById('flexDemo'), document.getElementById('flexCode'), '.row', {
+        row: { display: 'flex' },
+        column: { display: 'flex', 'flex-direction': 'column' },
+        center: { display: 'flex', 'justify-content': 'center', 'align-items': 'center' },
+        between: { display: 'flex', 'justify-content': 'space-between' }
+    });
+    layoutDemo('grid', document.getElementById('gridDemo'), document.getElementById('gridCode'), '.grid', {
+        2: { display: 'grid', 'grid-template-columns': 'repeat(2, 1fr)' },
+        3: { display: 'grid', 'grid-template-columns': 'repeat(3, 1fr)' },
+        4: { display: 'grid', 'grid-template-columns': 'repeat(4, 1fr)' },
+        auto: { display: 'grid', 'grid-template-columns': 'repeat(auto-fit, minmax(80px, 1fr))' }
     });
 
-    // Flexbox Demo
-    const flexDemo = document.getElementById('flexDemo');
-    document.querySelectorAll('[data-flex]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('[data-flex]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            flexDemo.className = 'flex-demo-container';
-            switch(btn.dataset.flex) {
-                case 'row': flexDemo.classList.add('flex-row'); break;
-                case 'column': flexDemo.classList.add('flex-column'); break;
-                case 'center': flexDemo.classList.add('flex-row', 'justify-center', 'align-center'); break;
-                case 'between': flexDemo.classList.add('flex-row', 'justify-between'); break;
-            }
-        });
+    // ---- Moving samples can be stopped; with reduced motion they never start
+    const motionToggle = document.getElementById('motionToggle');
+    motionToggle.hidden = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    motionToggle.addEventListener('click', () => {
+        const paused = document.getElementById('animationGrid').classList.toggle('is-paused');
+        motionToggle.setAttribute('aria-pressed', String(paused));
     });
 
-    // Grid Demo
-    const gridDemo = document.getElementById('gridDemo');
-    document.querySelectorAll('[data-grid]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('[data-grid]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            gridDemo.className = 'grid-demo-container';
-            gridDemo.classList.add('grid-' + btn.dataset.grid);
-        });
-    });
-
-    // Scroll Animations
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    if (!calm) document.querySelectorAll('.animation-card, .layout-demo-card, .component-card').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        scrollObserver.observe(el);
-    });
-
-    // Initialize
-    updateTokenPreview();
+    applyTokens();
 </script>
 
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

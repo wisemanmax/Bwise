@@ -75,6 +75,17 @@
       </div>
     </section>
 
+    <nav class="page-toc" aria-label="On this page">
+      <ol>
+        <li><a href="#what-title">What it is</a></li>
+        <li><a href="#ecosystem-title">Five apps</a></li>
+        <li><a href="#design-title">System design</a></li>
+        <li><a href="#reliability-title">Reliability and privacy</a></li>
+        <li><a href="#stack-title">Stack</a></li>
+        <li><a href="#verify-title">Verify it</a></li>
+      </ol>
+    </nav>
+
     <section class="container" aria-labelledby="what-title">
       <div class="section-header">
         <h2 id="what-title" class="section-title">What it is</h2>
@@ -85,7 +96,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">The app</div>
+            <h3 class="card-title">The app</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -99,7 +110,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Built for the gym floor</div>
+            <h3 class="card-title">Built for the gym floor</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -120,26 +131,24 @@
           IronLog is the first of five apps that share an account. Each is its own installable PWA on its own subdomain.
         </p>
       </div>
-      <article class="experience-card" style="padding:0;overflow:hidden;">
-        <div style="overflow-x:auto;">
-        <table class="evidence-table" style="width:100%;border-collapse:collapse;font-size:.95rem;">
+      <article class="experience-card">
+        <table class="evidence-table">
           <thead>
-            <tr><th scope="col" style="text-align:left;padding:.75rem 1rem;">App</th><th scope="col" style="text-align:left;padding:.75rem 1rem;">What it tracks</th><th scope="col" style="text-align:left;padding:.75rem 1rem;">Address</th></tr>
+            <tr><th scope="col">App</th><th scope="col">What it tracks</th><th scope="col">Address</th></tr>
           </thead>
           <tbody>
-            <tr><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><strong>IronLog</strong></td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);">Workouts, body metrics, progress photos</td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><a href="https://ironlog.space" target="_blank" rel="noopener noreferrer">ironlog.space ↗</a></td></tr>
-            <tr><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><strong>NutritionLog</strong></td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);">Nutrition and macros, with barcode scanning</td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><a href="https://nutrition.ironlog.space" target="_blank" rel="noopener noreferrer">nutrition.ironlog.space ↗</a></td></tr>
-            <tr><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><strong>FinanceLog</strong></td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);">Personal finance and budgets</td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><a href="https://financelog.ironlog.space" target="_blank" rel="noopener noreferrer">financelog.ironlog.space ↗</a></td></tr>
-            <tr><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><strong>TherapyLog</strong></td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);">Mood and mental health</td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><a href="https://therapylog.ironlog.space" target="_blank" rel="noopener noreferrer">therapylog.ironlog.space ↗</a></td></tr>
-            <tr><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><strong>ReminderLog</strong></td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);">Reminders and tasks</td><td style="padding:.75rem 1rem;border-top:1px solid rgba(160,158,150,.18);"><a href="https://reminderlog.ironlog.space" target="_blank" rel="noopener noreferrer">reminderlog.ironlog.space ↗</a></td></tr>
+            <tr><th scope="row">IronLog</th><td data-label="Tracks">Workouts, body metrics, progress photos</td><td data-label="Address"><a href="https://ironlog.space" target="_blank" rel="noopener noreferrer">ironlog.space ↗</a></td></tr>
+            <tr><th scope="row">NutritionLog</th><td data-label="Tracks">Nutrition and macros, with barcode scanning</td><td data-label="Address"><a href="https://nutrition.ironlog.space" target="_blank" rel="noopener noreferrer">nutrition.ironlog.space ↗</a></td></tr>
+            <tr><th scope="row">FinanceLog</th><td data-label="Tracks">Personal finance and budgets</td><td data-label="Address"><a href="https://financelog.ironlog.space" target="_blank" rel="noopener noreferrer">financelog.ironlog.space ↗</a></td></tr>
+            <tr><th scope="row">TherapyLog</th><td data-label="Tracks">Mood and mental health</td><td data-label="Address"><a href="https://therapylog.ironlog.space" target="_blank" rel="noopener noreferrer">therapylog.ironlog.space ↗</a></td></tr>
+            <tr><th scope="row">ReminderLog</th><td data-label="Tracks">Reminders and tasks</td><td data-label="Address"><a href="https://reminderlog.ironlog.space" target="_blank" rel="noopener noreferrer">reminderlog.ironlog.space ↗</a></td></tr>
           </tbody>
         </table>
-        </div>
       </article>
-      <div class="grid two-cols" style="margin-top:var(--space-xl);">
+      <div class="grid two-cols" style="margin-top:var(--space-lg);">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">How single sign-on works</div>
+            <h3 class="card-title">How single sign-on works</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -152,7 +161,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Why separate apps</div>
+            <h3 class="card-title">Why separate apps</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -173,30 +182,47 @@
           Static front-ends, one small API, one database. The API is the only thing that talks to the database.
         </p>
       </div>
-      <article class="experience-card">
-        <div class="card-header">
-          <div class="card-title">Topology</div>
-        </div>
-        <div class="card-content">
-          <pre style="white-space:pre;overflow-x:auto;font:0.85rem/1.4 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(255,255,255,0.04);padding:1rem;border-radius:8px;margin:0;">
-  IronLog   NutritionLog   FinanceLog   TherapyLog   ReminderLog
-  React + Vite PWAs · static hosting · one subdomain each
-      │           │             │            │            │
-      └───────────┴──────┬──────┴────────────┴────────────┘
-                         │  session token
-                ┌────────▼─────────┐
-                │   Shared API     │   serverless functions
-                │   auth · sync    │   push · photos · social
-                └───┬──────────┬───┘
-                    │          │
-        ┌───────────▼───┐   ┌──▼─────────────┐
-        │   Supabase    │   │  Cloudflare R2 │
-        │   Postgres    │   │  photos, video │
-        │   + RLS       │   │  signed URLs   │
-        └───────────────┘   └────────────────┘
-          </pre>
-        </div>
-      </article>
+      <figure class="flow">
+          <svg class="flow__wide" viewBox="0 0 924 332" role="img" aria-label="Topology: five React and Vite apps, each on its own subdomain, call one shared API of serverless functions with a session token. Only that API reaches Supabase Postgres with row-level security, and Cloudflare R2, which stores photos and video behind signed URLs.">
+            <defs><marker id="il-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+            <g><rect x="2" y="2" width="168" height="46" rx="10"/><text x="86" y="30">IronLog</text></g>
+            <path d="M86 48V72"/>
+            <g><rect x="190" y="2" width="168" height="46" rx="10"/><text x="274" y="30">NutritionLog</text></g>
+            <path d="M274 48V72"/>
+            <g><rect x="378" y="2" width="168" height="46" rx="10"/><text x="462" y="30">FinanceLog</text></g>
+            <path d="M462 48V72"/>
+            <g><rect x="566" y="2" width="168" height="46" rx="10"/><text x="650" y="30">TherapyLog</text></g>
+            <path d="M650 48V72"/>
+            <g><rect x="754" y="2" width="168" height="46" rx="10"/><text x="838" y="30">ReminderLog</text></g>
+            <path d="M838 48V72"/>
+            <path d="M86 72H838"/>
+            <path d="M462 72V124" marker-end="url(#il-a)"/>
+            <text class="sub" x="474" y="102" style="text-anchor:start">session token</text>
+            <text class="sub" x="922" y="96" style="text-anchor:end">React + Vite PWAs, one subdomain each</text>
+            <g class="is-key"><rect x="312" y="128" width="300" height="72" rx="10"/><text x="462" y="152">Shared API</text><text class="sub" x="462" y="169">serverless functions</text><text class="sub" x="462" y="186">auth, sync, push, photos, social</text></g>
+            <path d="M400 200V226H262V252" marker-end="url(#il-a)"/>
+            <path d="M524 200V226H662V252" marker-end="url(#il-a)"/>
+            <g><rect x="152" y="256" width="220" height="74" rx="10"/><text x="262" y="289.5">Supabase Postgres</text><text class="sub" x="262" y="306.5">row-level security</text></g>
+            <g><rect x="552" y="256" width="220" height="74" rx="10"/><text x="662" y="281">Cloudflare R2</text><text class="sub" x="662" y="298">photos and video</text><text class="sub" x="662" y="315">signed URLs</text></g>
+          </svg>
+          <svg class="flow__tall" viewBox="0 0 340 330" role="img" aria-label="Topology: five React and Vite apps, each on its own subdomain, call one shared API of serverless functions with a session token. Only that API reaches Supabase Postgres with row-level security, and Cloudflare R2, which stores photos and video behind signed URLs.">
+            <defs><marker id="il-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+            <g><rect x="2" y="2" width="104" height="36" rx="10"/><text style="font-size:13px" x="54" y="25">IronLog</text></g>
+            <g><rect x="118" y="2" width="104" height="36" rx="10"/><text style="font-size:13px" x="170" y="25">NutritionLog</text></g>
+            <g><rect x="234" y="2" width="104" height="36" rx="10"/><text style="font-size:13px" x="286" y="25">FinanceLog</text></g>
+            <g><rect x="60" y="48" width="104" height="36" rx="10"/><text style="font-size:13px" x="112" y="71">TherapyLog</text></g>
+            <g><rect x="176" y="48" width="104" height="36" rx="10"/><text style="font-size:13px" x="228" y="71">ReminderLog</text></g>
+            <text class="sub" x="170" y="106">React + Vite PWAs, one subdomain each</text>
+            <path d="M170 114V146" marker-end="url(#il-b)"/>
+            <text class="sub" x="180" y="134" style="text-anchor:start">session token</text>
+            <g class="is-key"><rect x="45" y="150" width="250" height="72" rx="10"/><text x="170" y="174">Shared API</text><text class="sub" x="170" y="191">serverless functions</text><text class="sub" x="170" y="208">auth, sync, push, photos, social</text></g>
+            <path d="M120 222V250" marker-end="url(#il-b)"/>
+            <path d="M220 222V250" marker-end="url(#il-b)"/>
+            <g><rect x="2" y="254" width="162" height="74" rx="10"/><text x="83" y="287.5">Supabase Postgres</text><text class="sub" x="83" y="304.5">row-level security</text></g>
+            <g><rect x="176" y="254" width="162" height="74" rx="10"/><text x="257" y="279">Cloudflare R2</text><text class="sub" x="257" y="296">photos and video</text><text class="sub" x="257" y="313">signed URLs</text></g>
+          </svg>
+          <figcaption>The front ends are static files. Every read and write goes through the shared API.</figcaption>
+      </figure>
     </section>
 
     <section class="container" aria-labelledby="reliability-title">
@@ -209,7 +235,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Row-level security on every user table</div>
+            <h3 class="card-title">Row-level security on every user table</h3>
             <div class="card-date">Database</div>
           </div>
           <div class="card-content">
@@ -223,7 +249,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Hashed PINs with lockout</div>
+            <h3 class="card-title">Hashed PINs with lockout</h3>
             <div class="card-date">Sign-in</div>
           </div>
           <div class="card-content">
@@ -236,7 +262,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">An offline sync queue that replays on reconnect</div>
+            <h3 class="card-title">An offline sync queue that replays on reconnect</h3>
             <div class="card-date">Offline</div>
           </div>
           <div class="card-content">
@@ -250,7 +276,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">An admin dashboard that strips personal data</div>
+            <h3 class="card-title">An admin dashboard that strips personal data</h3>
             <div class="card-date">Admin</div>
           </div>
           <div class="card-content">
@@ -276,7 +302,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Front-end</div>
+            <h3 class="card-title">Front-end</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -289,7 +315,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Back-end</div>
+            <h3 class="card-title">Back-end</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -314,7 +340,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Try it</div>
+            <h3 class="card-title">Try it</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -327,7 +353,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Not claimed</div>
+            <h3 class="card-title">Not claimed</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -350,6 +376,7 @@
   </footer>
 
   <script src="../assets/script.js"></script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

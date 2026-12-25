@@ -69,6 +69,7 @@
                 <p class="section-subtitle">
                     A visual blueprint of a mocked API ecosystem: endpoint groups, auth gates, validation layers,
                     job orchestration, and audit trails expressed as UI panels instead of code.
+                    <a href="#try-title">Send it a request</a> to see the gates work.
                 </p>
             </div>
 
@@ -81,10 +82,10 @@
                         </p>
                     </div>
                     <div class="demo-controls" aria-label="API showcase filters">
-                        <button class="demo-btn active" data-view="core" aria-pressed="true">Core API</button>
-                        <button class="demo-btn" data-view="jobs" aria-pressed="false">Jobs</button>
-                        <button class="demo-btn" data-view="security" aria-pressed="false">Security</button>
-                        <button class="demo-btn" data-view="quality" aria-pressed="false">Quality</button>
+                        <button type="button" class="demo-btn active" data-view="core" aria-pressed="true">Core API</button>
+                        <button type="button" class="demo-btn" data-view="jobs" aria-pressed="false">Jobs</button>
+                        <button type="button" class="demo-btn" data-view="security" aria-pressed="false">Security</button>
+                        <button type="button" class="demo-btn" data-view="quality" aria-pressed="false">Quality</button>
                     </div>
                 </div>
 
@@ -213,6 +214,68 @@
             </div>
         </section>
 
+        <section aria-labelledby="try-title" class="stacked-section">
+            <div class="section-header">
+                <h2 id="try-title" class="section-title">Send a request</h2>
+                <p class="section-subtitle">
+                    A mock that runs on this page. No server is called, the data is made up, and reloading resets it.
+                </p>
+            </div>
+            <div class="grid two-cols api-try">
+                <form class="card try-panel" id="apiForm" hidden>
+                    <h3 class="card-title">Request</h3>
+                    <div class="demo-controls" role="group" aria-label="Example requests">
+                        <button type="button" class="demo-btn" data-example="created">Valid score</button>
+                        <button type="button" class="demo-btn" data-example="invalid">Bad fields</button>
+                        <button type="button" class="demo-btn" data-example="forbidden">Wrong role</button>
+                    </div>
+                    <div class="try-panel__row">
+                        <label for="apiRole">Signed in as</label>
+                        <select id="apiRole" name="role">
+                            <option value="viewer">Viewer: qa.read, audit.read</option>
+                            <option value="reviewer" selected>Reviewer: viewer + qa.write</option>
+                            <option value="lead">Compliance lead: reviewer + audit.write</option>
+                        </select>
+                    </div>
+                    <div class="try-panel__row">
+                        <label for="apiEndpoint">Endpoint</label>
+                        <select id="apiEndpoint" name="endpoint">
+                            <option>GET /v1/qa-scores</option>
+                            <option selected>POST /v1/qa-scores</option>
+                            <option>PUT /v1/qa-scores/{id}</option>
+                            <option>GET /v1/audits</option>
+                            <option>POST /v1/audits</option>
+                        </select>
+                    </div>
+                    <div class="try-panel__row" id="apiIdRow" hidden>
+                        <label for="apiId">id</label>
+                        <select id="apiId" name="id"></select>
+                    </div>
+                    <div class="try-panel__row try-panel__row--stack" id="apiBodyRow">
+                        <label for="apiBody">JSON body</label>
+                        <textarea id="apiBody" name="body" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send request</button>
+                </form>
+                <div class="card">
+                    <h3 class="card-title" id="apiHead">Sample response</h3>
+                    <p class="api-status" role="status"><strong id="apiStatus">201 Created</strong> <span id="apiSummary">POST /v1/qa-scores, sent by a reviewer.</span></p>
+                    <ol class="api-trace" id="apiTrace" hidden></ol>
+                    <pre class="code-block"><code id="apiResponse">{
+  "data": {
+    "id": 1042,
+    "account": "****-4471",
+    "agentId": "A102",
+    "score": 95,
+    "category": "Empathy"
+  },
+  "auditId": "aud-3108",
+  "traceId": "sample"
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
         <section aria-labelledby="config-jobs-title" class="stacked-section">
             <div class="section-header">
                 <h2 id="config-jobs-title" class="section-title">Secure configuration + background jobs</h2>
@@ -335,8 +398,8 @@
                     <div class="quality-bars">
                         <div class="quality-row">
                             <span>Unit tests</span>
-                            <div class="quality-bar"><span style="width: 92%"></span></div>
-                            <strong>92%</strong>
+                            <div class="quality-bar"><span style="width: 93%"></span></div>
+                            <strong>93%</strong>
                         </div>
                         <div class="quality-row">
                             <span>Integration</span>
@@ -465,6 +528,167 @@
         <p>Mocked API blueprint demonstrating backend, security, and compliance patterns.</p>
     </footer>
     <script src="../assets/script.js"></script>
+<script>
+// The mock API: every rule described on this page, applied to data held in memory
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const form = $('apiForm');
+    const categories = ['Greeting', 'Disclosures', 'Empathy', 'Resolution'];
+    const viewer = ['qa.read', 'audit.read'];
+    const roles = {
+        viewer,
+        reviewer: [...viewer, 'qa.write'],
+        lead: [...viewer, 'qa.write', 'audit.write']
+    };
+    const needs = {
+        'GET /v1/qa-scores': 'qa.read',
+        'POST /v1/qa-scores': 'qa.write',
+        'PUT /v1/qa-scores/{id}': 'qa.write',
+        'GET /v1/audits': 'audit.read',
+        'POST /v1/audits': 'audit.write'
+    };
+    const scores = [
+        { id: 1039, accountNumber: 'PSL0098814471', agentId: 'A102', score: 91, category: 'Empathy' },
+        { id: 1040, accountNumber: 'PSL0098817703', agentId: 'A117', score: 78, category: 'Disclosures' },
+        { id: 1041, accountNumber: 'REF0055120268', agentId: 'A102', score: 96, category: 'Resolution' }
+    ];
+    const audits = [
+        { id: 'aud-3107', entity: 'qa-score/1041', action: 'CREATE', by: 'reviewer' }
+    ];
+    const good = { accountNumber: 'PSL0098814471', agentId: 'A102', score: 95, category: 'Empathy' };
+    const entry = { entity: 'qa-score/1040', action: 'REVIEWED', note: 'Disclosure confirmed on the recording' };
+
+    const mask = (account) => `****-${account.slice(-4)}`;
+    const view = ({ accountNumber, ...rest }) => ({ ...rest, account: mask(accountNumber) });
+    const trace = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+    function audit(entity, action, by, note) {
+        const id = `aud-${3107 + audits.length}`;
+        audits.push({ id, entity, action, by, ...(note ? { note } : {}) });
+        return id;
+    }
+
+    function checkScore(body) {
+        const fields = {};
+        if (!/^[0-9A-Z]{10,20}$/.test(typeof body.accountNumber === 'string' ? body.accountNumber : '')) {
+            fields.accountNumber = 'Use 10 to 20 digits or capital letters.';
+        }
+        if (typeof body.agentId !== 'string' || !body.agentId.trim()) fields.agentId = 'Required.';
+        if (typeof body.score !== 'number' || body.score < 0 || body.score > 100) fields.score = 'Send a number from 0 to 100.';
+        if (!categories.includes(body.category)) fields.category = `Use one of: ${categories.join(', ')}.`;
+        return fields;
+    }
+
+    function checkEntry(body) {
+        const fields = {};
+        for (const name of ['entity', 'action']) {
+            if (typeof body[name] !== 'string' || !body[name].trim()) fields[name] = 'Required.';
+        }
+        return fields;
+    }
+
+    function handle({ role, endpoint, id, text }) {
+        const traceId = trace();
+        const steps = [];
+        const fail = (status, code, message, retry, fields) => ({
+            status, steps, body: { error: { code, message, ...(fields ? { fields } : {}), retry }, traceId }
+        });
+        const need = needs[endpoint];
+        if (!roles[role].includes(need)) {
+            steps.push(['Auth policy', `stopped here, ${need} is missing`, true]);
+            return fail('403 Forbidden', 'forbidden', `This request needs ${need}.`, 'Do not retry with the same role.');
+        }
+        steps.push(['Auth policy', `${need} found`]);
+
+        if (endpoint.startsWith('GET')) {
+            const list = endpoint.endsWith('audits') ? audits : scores.map(view);
+            steps.push(['Input validation', 'no body to check']);
+            return { status: '200 OK', steps, body: { data: list, page: 1, pageSize: 25, total: list.length, traceId } };
+        }
+
+        let body;
+        try { body = JSON.parse(text); } catch { body = null; }
+        if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+            steps.push(['Input validation', 'stopped here, the body is not a JSON object', true]);
+            return fail('400 Bad Request', 'invalid_json', 'The body is not a JSON object.', 'Correct the body, then send again.');
+        }
+        const isAudit = endpoint.endsWith('audits');
+        const fields = isAudit ? checkEntry(body) : checkScore(body);
+        const wrong = Object.keys(fields).length;
+        if (wrong) {
+            steps.push(['Input validation', `stopped here, ${wrong} field${wrong === 1 ? '' : 's'} rejected`, true]);
+            return fail('400 Bad Request', 'validation_failed', 'Some fields were rejected.', 'Correct the fields, then send again.', fields);
+        }
+        steps.push(['Input validation', 'all fields accepted']);
+
+        if (isAudit) {
+            const auditId = audit(body.entity.trim(), body.action.trim(), role, typeof body.note === 'string' ? body.note : '');
+            return { status: '201 Created', steps, body: { data: audits.find((a) => a.id === auditId), traceId } };
+        }
+        const values = { accountNumber: body.accountNumber, agentId: body.agentId.trim(), score: body.score, category: body.category };
+        const updating = endpoint.startsWith('PUT');
+        const saved = updating ? scores.find((s) => s.id === id) : { id: scores[scores.length - 1].id + 1 };
+        Object.assign(saved, values);
+        if (!updating) scores.push(saved);
+        const auditId = audit(`qa-score/${saved.id}`, updating ? 'UPDATE' : 'CREATE', role);
+        steps.push(['Logging + masking', `${auditId} written, account shown as ${mask(saved.accountNumber)}`]);
+        return { status: updating ? '200 OK' : '201 Created', steps, body: { data: view(saved), auditId, traceId } };
+    }
+
+    function send() {
+        const endpoint = form.elements.endpoint.value;
+        const id = Number(form.elements.id.value);
+        const result = handle({ role: form.elements.role.value, endpoint, id, text: form.elements.body.value });
+        const path = endpoint.replace('{id}', id);
+        $('apiHead').textContent = 'Mock response';
+        $('apiStatus').textContent = result.status;
+        $('apiStatus').parentElement.classList.toggle('is-error', Boolean(result.body.error));
+        $('apiSummary').textContent = `${path}, sent by the ${form.elements.role.selectedOptions[0].text.split(':')[0].toLowerCase()}.`;
+        $('apiTrace').hidden = false;
+        $('apiTrace').replaceChildren(...result.steps.map(([name, text, stop]) => {
+            const li = document.createElement('li');
+            li.className = stop ? 'is-stop' : '';
+            li.textContent = `${name}: ${text}`;
+            return li;
+        }));
+        $('apiResponse').textContent = JSON.stringify(result.body, null, 2);
+        const chosen = form.elements.id.value;
+        listIds(chosen);
+    }
+
+    function listIds(chosen) {
+        form.elements.id.replaceChildren(...scores.map((s) => new Option(s.id, s.id, false, String(s.id) === chosen)));
+    }
+
+    function fitEndpoint() {
+        const endpoint = form.elements.endpoint.value;
+        $('apiIdRow').hidden = !endpoint.startsWith('PUT');
+        $('apiBodyRow').hidden = endpoint.startsWith('GET');
+        form.elements.body.value = JSON.stringify(endpoint.endsWith('audits') ? entry : good, null, 2);
+    }
+
+    const examples = {
+        created: ['reviewer', good],
+        invalid: ['reviewer', { ...good, accountNumber: 'psl-4471', score: 140, category: 'Vibes' }],
+        forbidden: ['viewer', good]
+    };
+    form.querySelectorAll('[data-example]').forEach((btn) => btn.addEventListener('click', () => {
+        const [role, body] = examples[btn.dataset.example];
+        form.elements.role.value = role;
+        form.elements.endpoint.value = 'POST /v1/qa-scores';
+        fitEndpoint();
+        form.elements.body.value = JSON.stringify(body, null, 2);
+        send();
+    }));
+    form.elements.endpoint.addEventListener('change', fitEndpoint);
+    form.addEventListener('submit', (e) => { e.preventDefault(); send(); });
+
+    listIds();
+    fitEndpoint();
+    form.hidden = false;
+})();
+</script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

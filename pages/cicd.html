@@ -81,10 +81,10 @@
                         </p>
                     </div>
                     <div class="demo-controls" aria-label="DevOps focus controls">
-                        <button class="demo-btn active" data-view="ci" aria-pressed="true">CI</button>
-                        <button class="demo-btn" data-view="quality" aria-pressed="false">Quality</button>
-                        <button class="demo-btn" data-view="deploy" aria-pressed="false">Deploy</button>
-                        <button class="demo-btn" data-view="release" aria-pressed="false">Release</button>
+                        <button type="button" class="demo-btn active" data-view="ci" aria-pressed="true">CI</button>
+                        <button type="button" class="demo-btn" data-view="quality" aria-pressed="false">Quality</button>
+                        <button type="button" class="demo-btn" data-view="deploy" aria-pressed="false">Deploy</button>
+                        <button type="button" class="demo-btn" data-view="release" aria-pressed="false">Release</button>
                     </div>
                 </div>
 
@@ -231,6 +231,26 @@
                     </div>
                 </article>
             </div>
+
+            <article class="card" id="merge-gate" hidden>
+                <h3 class="card-title">Try the merge gate</h3>
+                <p>Six checks decide whether a pull request can merge. Fail one and see what the author would be told.</p>
+                <form class="try-panel" id="gateForm">
+                    <fieldset class="try-panel__group">
+                        <legend>Checks that passed</legend>
+                        <label class="try-panel__check"><input type="checkbox" name="unit" checked> Unit tests</label>
+                        <label class="try-panel__check"><input type="checkbox" name="integration" checked> Integration tests</label>
+                        <label class="try-panel__check"><input type="checkbox" name="lint" checked> Lint and format</label>
+                        <label class="try-panel__check"><input type="checkbox" name="secrets" checked> Secret scan</label>
+                        <label class="try-panel__check"><input type="checkbox" name="audit" checked> Dependency audit</label>
+                    </fieldset>
+                    <div class="try-panel__row">
+                        <label for="gateCoverage">Coverage <output id="gateCoverageValue">93%</output></label>
+                        <input type="range" id="gateCoverage" min="60" max="100" value="93">
+                    </div>
+                    <div class="try-panel__result" id="gateResult" role="status">Merge allowed. 6 of 6 gates passed.</div>
+                </form>
+            </article>
         </section>
 
         <section aria-labelledby="quality-title" class="stacked-section">
@@ -459,7 +479,7 @@
                         </div>
                         <div class="env-ladder__step env-ladder__step--ok">
                             <strong>Staging</strong>
-                            <span>Smoke tests + UAT signoff · masked data</span>
+                            <span>Smoke + integration tests · masked data</span>
                         </div>
                         <div class="env-ladder__step env-ladder__step--gated">
                             <strong>UAT</strong>
@@ -499,22 +519,22 @@
                 </article>
 
                 <article class="card">
-                    <h3 class="card-title">DORA metrics</h3>
+                    <h3 class="card-title">DORA metrics, sample figures</h3>
                     <div class="dora-grid">
                         <div class="dora-tile">
                             <span class="dora-tile__label">Deployment frequency</span>
-                            <strong class="dora-tile__value">12 / week</strong>
-                            <span class="dora-tile__band dora-tile__band--elite">Elite</span>
+                            <strong class="dora-tile__value">Weekly</strong>
+                            <span class="dora-tile__band dora-tile__band--high">High</span>
                         </div>
                         <div class="dora-tile">
                             <span class="dora-tile__label">Lead time for changes</span>
-                            <strong class="dora-tile__value">2.3 hrs</strong>
-                            <span class="dora-tile__band dora-tile__band--elite">Elite</span>
+                            <strong class="dora-tile__value">2.3 days</strong>
+                            <span class="dora-tile__band dora-tile__band--high">High</span>
                         </div>
                         <div class="dora-tile">
                             <span class="dora-tile__label">Change failure rate</span>
                             <strong class="dora-tile__value">3.1%</strong>
-                            <span class="dora-tile__band dora-tile__band--high">High</span>
+                            <span class="dora-tile__band dora-tile__band--elite">Elite</span>
                         </div>
                         <div class="dora-tile">
                             <span class="dora-tile__label">Mean time to restore</span>
@@ -632,6 +652,43 @@
         <p>CI/CD blueprint showcasing build, quality, and release governance.</p>
     </footer>
     <script src="../assets/script.js"></script>
+<script>
+(function () {
+    const form = document.getElementById('gateForm');
+    const coverage = document.getElementById('gateCoverage');
+    const result = document.getElementById('gateResult');
+    const minimum = 85;
+    const reasons = {
+        unit: 'Unit tests failed. Fix them before asking for review.',
+        integration: 'Integration tests failed against the API, database or jobs.',
+        lint: 'Lint failed. Run the formatter and push again.',
+        secrets: 'A secret was found in the change. Rotate it, then remove it from the history.',
+        audit: 'A dependency has a known critical vulnerability. Upgrade it.'
+    };
+
+    function check() {
+        const value = Number(coverage.value);
+        const failed = Object.keys(reasons).filter((name) => !form.elements[name].checked).map((name) => reasons[name]);
+        if (value < minimum) failed.push(`Coverage is ${value}%, ${minimum - value} points under the ${minimum}% minimum.`);
+        document.getElementById('gateCoverageValue').textContent = `${value}%`;
+        const lead = document.createElement('strong');
+        lead.textContent = `${failed.length ? 'Merge blocked' : 'Merge allowed'}. ${6 - failed.length} of 6 gates passed.`;
+        const list = document.createElement('ul');
+        failed.forEach((text) => {
+            const item = document.createElement('li');
+            item.textContent = text;
+            list.append(item);
+        });
+        result.classList.toggle('is-blocked', failed.length > 0);
+        result.replaceChildren(lead, ...(failed.length ? [list] : []));
+    }
+
+    form.addEventListener('input', check);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('merge-gate').hidden = false;
+    check();
+})();
+</script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>
