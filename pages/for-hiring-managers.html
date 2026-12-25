@@ -30,20 +30,24 @@
 .demo-back{background:rgba(20,21,26,.94);border-bottom-color:rgba(160,158,150,.18);color:#eceae3}.demo-back a{color:#eceae3}.demo-back a:hover,.demo-back a:focus-visible{background:rgba(160,158,150,.18)}.demo-back__sub{color:#a09e96;border-inline-start-color:rgba(160,158,150,.3)}
 @media print{.demo-back{display:none}}
 
-.evidence-table{width:100%;border-collapse:collapse;margin:0;font-size:.95rem}
-.evidence-table th,.evidence-table td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid rgba(20,21,26,.08)}
-.evidence-table th{font-weight:600;background:rgba(20,21,26,.03);color:#14151a}
-.evidence-table tbody tr:hover{background:rgba(255,106,61,.04)}
-.evidence-table code{font-size:.85em;background:rgba(20,21,26,.06);padding:.1rem .35rem;border-radius:4px}
-.evidence-table th,.evidence-table td{border-bottom-color:rgba(160,158,150,.18);color:#eceae3}.evidence-table th{background:rgba(160,158,150,.08);color:#eceae3}.evidence-table tbody tr:hover{background:rgba(255,106,61,.12)}.evidence-table code{background:rgba(160,158,150,.18)}
-@media (max-width:640px){.evidence-table thead{display:none}.evidence-table tr{display:block;padding:.85rem 0;border-bottom:1px solid rgba(20,21,26,.08)}.evidence-table td{display:block;padding:.25rem 0;border:0}.evidence-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#6e6d70;margin-bottom:.15rem}}
-
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:0}
 .kpi-card{background:linear-gradient(135deg,rgba(255,106,61,.08),rgba(255,138,99,.08));border:1px solid rgba(255,106,61,.2);border-radius:12px;padding:1.25rem}
 .kpi-card__number{font-size:2rem;font-weight:700;color:#ff6a3d;line-height:1.1;margin-bottom:.25rem}
 .kpi-card__label{font-size:.85rem;font-weight:600;color:#14151a;margin-bottom:.5rem}
 .kpi-card__note{font-size:.78rem;color:#6e6d70;line-height:1.4}
-.kpi-card__label{color:#eceae3}.kpi-card__note{color:#a09e96}
+.kpi-card__label{color:#eceae3}.kpi-card__note{color:#b9b7af}
+@media (min-width:540px) and (max-width:768px){.container .kpi-grid{grid-template-columns:1fr 1fr!important}}
+[data-print]{cursor:pointer;font-family:inherit}
+[data-print][hidden]{display:none}
+@media print{
+  .kpi-grid{grid-template-columns:repeat(4,1fr)!important;gap:.6rem}
+  .kpi-card{padding:.7rem}
+  .kpi-card__number{font-size:1.4rem;color:#a92f0b}
+  .kpi-card__label,.kpi-card__note{color:#111}
+  /* On paper a link is only useful with its address */
+  .evidence-table a[href^="http"]::after{content:" (" attr(href) ")"}
+  .evidence-table a[href*=".html"]:not([href^="http"])::after{content:" (byheir.com/pages/" attr(href) ")"}
+}
 </style>
 </head>
 <body>
@@ -80,9 +84,19 @@
         <div class="hero-cta-row">
           <a class="hero-cta hero-cta--primary" href="../assets/byheir-wise-resume.pdf" download><span aria-hidden="true">↓</span> Download resume</a>
           <a class="hero-cta hero-cta--ghost" href="mailto:byheirw@gmail.com">Email me</a>
+          <button class="hero-cta hero-cta--ghost" type="button" data-print hidden>Print this page</button>
         </div>
       </div>
     </section>
+
+    <nav class="page-toc" aria-label="On this page">
+      <ol>
+        <li><a href="#quickscan-title">30 seconds</a></li>
+        <li><a href="#map-title">Resume to evidence</a></li>
+        <li><a href="#methodology-title">How numbers were measured</a></li>
+        <li><a href="#verify-title">Check it, or ask me</a></li>
+      </ol>
+    </nav>
 
     <section class="container" aria-labelledby="quickscan-title">
       <div class="section-header">
@@ -100,27 +114,27 @@
         <div class="kpi-card">
           <div class="kpi-card__number">16</div>
           <div class="kpi-card__label">LLM agents in one autonomous pipeline</div>
-          <div class="kpi-card__note">Cowork: role-specialized agents across 5 parallel lanes, running 24/7. <a href="cowork.html">Case study →</a></div>
+          <div class="kpi-card__note">Cowork: role-specialized agents across 5 parallel lanes, built to run 24/7. Currently offline. <a href="cowork.html">Case study →</a></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-card__number">0%</div>
           <div class="kpi-card__label">Auto-approved changes reverted</div>
-          <div class="kpi-card__note">Across Cowork&rsquo;s controlled ramp, with every decision&rsquo;s rationale logged. Methodology below.</div>
+          <div class="kpi-card__note">Across Cowork&rsquo;s controlled ramp, with every decision&rsquo;s rationale logged. <a href="#how-reverts">How it was measured ↓</a></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-card__number">9.2% → 30%+</div>
           <div class="kpi-card__label">Productive capacity recovered</div>
-          <div class="kpi-card__note">After 8 ranked fixes from a failure audit of the pipeline&rsquo;s own logs. Methodology below.</div>
+          <div class="kpi-card__note">After 8 ranked fixes from a failure audit of the pipeline&rsquo;s own logs. <a href="#how-capacity">How it was measured ↓</a></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-card__number">60%</div>
           <div class="kpi-card__label">Reduction in manual reporting effort</div>
-          <div class="kpi-card__note">AI-powered documentation and test-automation tooling plus a SAS-to-Python conversion pipeline. Methodology below.</div>
+          <div class="kpi-card__note">AI-powered documentation and test-automation tooling plus a SAS-to-Python conversion pipeline. <a href="#how-60">How it was measured ↓</a></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-card__number">1,000+</div>
           <div class="kpi-card__label">Business users served</div>
-          <div class="kpi-card__note">Power BI and Snowflake reporting backed by shared metric definitions, data-quality gates and change controls.</div>
+          <div class="kpi-card__note">Power BI and Snowflake reporting backed by shared metric definitions, data-quality gates and change controls. <a href="#how-users">What is counted ↓</a></div>
         </div>
         <div class="kpi-card">
           <div class="kpi-card__number">~1,000</div>
@@ -143,7 +157,7 @@
         </p>
       </div>
 
-      <article class="experience-card" style="padding:0;overflow:hidden;">
+      <article class="experience-card">
         <table class="evidence-table">
           <thead>
             <tr>
@@ -152,21 +166,22 @@
             </tr>
           </thead>
           <tbody>
+            <tr class="evidence-table__group"><th scope="rowgroup" colspan="2">AI and automation work · WiseForge</th></tr>
             <tr>
-              <td data-label="Claim">Built and operate a 24/7 pipeline of 16 role-specialized LLM agents across 5 parallel lanes on Claude Code and the OpenAI API.</td>
-              <td data-label="Verify"><a href="cowork.html">Cowork case study</a> · <a href="https://automation.byheir.com" target="_blank" rel="noopener noreferrer">live dashboard ↗</a></td>
+              <td data-label="Claim">Built and ran a 24/7 pipeline of 16 role-specialized LLM agents across 5 parallel lanes on Claude Code and the OpenAI API.</td>
+              <td data-label="Verify"><a href="cowork.html">Cowork case study</a> · <a href="https://github.com/wisemanmax/echobound" target="_blank" rel="noopener noreferrer">source ↗</a> (the pipeline is currently offline)</td>
             </tr>
             <tr>
               <td data-label="Claim">Designed the control layer: 3 reviewer agents vote independently; a change ships only with unanimous approval, passing checks and room under a daily cap; an emergency stop freezes it after 2 human reversals in 24 hours.</td>
-              <td data-label="Verify"><a href="cowork.html">Cowork case study</a> — auto-gate, daily cap and emergency-stop sections.</td>
+              <td data-label="Verify"><a href="cowork.html#auto-gate">Cowork: how the auto-gate works</a> — votes, daily cap and emergency stop.</td>
             </tr>
             <tr>
               <td data-label="Claim">0% of auto-approved changes were reverted during the controlled ramp, with every decision&rsquo;s rationale logged for audit.</td>
-              <td data-label="Verify"><a href="cowork.html">Cowork case study</a> — &ldquo;Auto-gate revert rate&rdquo;, with what is not claimed. Methodology below.</td>
+              <td data-label="Verify"><a href="cowork.html#revert-rate">Cowork: auto-gate revert rate</a>, with what is not claimed · <a href="#how-reverts">how it was measured ↓</a></td>
             </tr>
             <tr>
               <td data-label="Claim">Classified recurring failures from structured logs, then ranked and shipped 8 fixes, lifting productive capacity from 9.2% to 30%+.</td>
-              <td data-label="Verify"><a href="cowork.html">Cowork case study</a> — &ldquo;Capacity utilization recovered&rdquo;. Methodology below.</td>
+              <td data-label="Verify"><a href="cowork.html#capacity">Cowork: capacity recovered</a> · <a href="#how-capacity">how it was measured ↓</a></td>
             </tr>
             <tr>
               <td data-label="Claim">LoanOps Agent Control Plane: a guardrails engine blocks forbidden actions, every recommendation cites the policy behind it, and high-impact steps require human approval, with a tamper-evident audit timeline.</td>
@@ -184,9 +199,12 @@
               <td data-label="Claim">The Builder: multi-stage generation, multi-pass model review, automated fixes and deployment, with structured outputs and audit logging across model providers.</td>
               <td data-label="Verify"><a href="the-builder.html">The Builder case study</a> · <a href="https://github.com/wisemanmax/Builder" target="_blank" rel="noopener noreferrer">source ↗</a></td>
             </tr>
+          </tbody>
+          <tbody>
+            <tr class="evidence-table__group"><th scope="rowgroup" colspan="2">LendKey and Sallie Mae Bank</th></tr>
             <tr>
               <td data-label="Claim">LendKey: own the roadmap for migrating 35+ lender reports from SQL Server/SSRS to Databricks and Sigma for 200+ lenders; retired 15 legacy reports so far; self-service access saves about 20 hours a week.</td>
-              <td data-label="Verify">Internal system at a regulated lender, so there is no public artifact. My plan for the role: <a href="lendkey-90-day-plan.html">LendKey 90-day plan</a>.</td>
+              <td data-label="Verify">Internal system at a regulated lender, so there is no public artifact.</td>
             </tr>
             <tr>
               <td data-label="Claim">Sallie Mae: built internal tools across five operating departments that replaced manual call QA, infraction grading and fraud case tracking, saving each department about 4 hours a day.</td>
@@ -198,11 +216,11 @@
             </tr>
             <tr>
               <td data-label="Claim">Built AI-powered documentation and test-automation tooling and a SAS-to-Python conversion pipeline on AWS Lambda and S3, cutting manual reporting effort 60%.</td>
-              <td data-label="Verify"><a href="sas-jobs.html">SAS jobs</a>. Methodology for the 60% is in the section below.</td>
+              <td data-label="Verify"><a href="sas-jobs.html">SAS jobs</a> · <a href="#how-60">how the 60% was measured ↓</a></td>
             </tr>
             <tr>
               <td data-label="Claim">Served 1,000+ business users with Power BI and Snowflake reporting backed by shared metric definitions, automated data-quality gates and change controls.</td>
-              <td data-label="Verify"><a href="power-bi-dashboards.html">Power BI Dashboards</a> · <a href="sql-playground-case-study.html">SQL Playground case study</a> · <a href="case-study.html">Operations Command Center</a> (KPI definitions).</td>
+              <td data-label="Verify"><a href="power-bi-dashboards.html">Power BI Dashboards</a> · <a href="sql-playground-case-study.html">SQL Playground case study</a> · <a href="case-study.html">Operations Command Center</a> (KPI definitions) · <a href="#how-users">what is counted ↓</a></td>
             </tr>
             <tr>
               <td data-label="Claim">Led and mentored 4–6 engineers and analysts while staying hands-on in the code.</td>
@@ -221,9 +239,9 @@
         </p>
       </div>
       <div class="grid two-cols">
-        <article class="experience-card">
+        <article class="experience-card" id="how-60">
           <div class="card-header">
-            <div class="card-title">60% reduction in manual reporting effort</div>
+            <h3 class="card-title">60% reduction in manual reporting effort</h3>
             <div class="card-date">Methodology</div>
           </div>
           <div class="card-content">
@@ -236,9 +254,9 @@
             </ul>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" id="how-users">
           <div class="card-header">
-            <div class="card-title">1,000+ business users supported</div>
+            <h3 class="card-title">1,000+ business users supported</h3>
             <div class="card-date">Methodology</div>
           </div>
           <div class="card-content">
@@ -249,9 +267,9 @@
             </ul>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" id="how-reverts">
           <div class="card-header">
-            <div class="card-title">0% of auto-approved changes reverted</div>
+            <h3 class="card-title">0% of auto-approved changes reverted</h3>
             <div class="card-date">Methodology</div>
           </div>
           <div class="card-content">
@@ -260,13 +278,13 @@
               <li><strong>How measured:</strong> a persistent log of every automatic decision, cross-referenced against reverts in the git history.</li>
               <li><strong>Result:</strong> 0% across the controlled ramp, which ran under a deliberately small daily cap.</li>
               <li><strong>Not claimed:</strong> bug-free output — only that no automatic merge had to be reverted inside the cap.</li>
-              <li><strong>Where to see it:</strong> <a href="cowork.html">Cowork case study</a>.</li>
+              <li><strong>Where to see it:</strong> <a href="cowork.html#revert-rate">Cowork: auto-gate revert rate</a>.</li>
             </ul>
           </div>
         </article>
-        <article class="experience-card">
+        <article class="experience-card" id="how-capacity">
           <div class="card-header">
-            <div class="card-title">Productive capacity: 9.2% → 30%+</div>
+            <h3 class="card-title">Productive capacity: 9.2% → 30%+</h3>
             <div class="card-date">Methodology</div>
           </div>
           <div class="card-content">
@@ -275,7 +293,7 @@
               <li><strong>How measured:</strong> an audit of the pipeline&rsquo;s own structured event logs over a fixed window.</li>
               <li><strong>Mechanism:</strong> recurring failures were classified (agents looping on one task, lanes idle with work available, lost state that broke escalation), then 8 fixes were ranked and shipped.</li>
               <li><strong>Not claimed:</strong> better code quality, throughput per dollar, or parity with a human team — those are separate effects.</li>
-              <li><strong>Caveats:</strong> single-machine pipeline; internal numbers. Details in the <a href="cowork.html">Cowork case study</a>.</li>
+              <li><strong>Caveats:</strong> single-machine pipeline; internal numbers. Details in <a href="cowork.html#capacity">Cowork: capacity recovered</a>.</li>
             </ul>
           </div>
         </article>
@@ -318,19 +336,20 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Inspect the work</div>
+            <h3 class="card-title">Inspect the work</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
+              <li>Short on time? <a href="watch.html">Watch the 99-second film</a> of the demos being used.</li>
               <li>Open any case study above — they include problem framing, decisions, tradeoffs, and stack rationale, not just screenshots.</li>
               <li>Try the live demos: <a href="sql-playground.html">SQL Playground</a> runs real SQL in your browser; <a href="refi-intelligence.html">Refi Intelligence</a> renders 5,000 synthetic apps with cohort + funnel analytics.</li>
-              <li>Visit external apps in production: <a href="https://www.wiseforge.dev" target="_blank" rel="noopener noreferrer">wiseforge.dev ↗</a>, <a href="https://automation.byheir.com" target="_blank" rel="noopener noreferrer">automation.byheir.com ↗</a>, <a href="https://ironlog.space" target="_blank" rel="noopener noreferrer">ironlog.space ↗</a>, <a href="https://partnerpulse.byheir.com" target="_blank" rel="noopener noreferrer">partnerpulse.byheir.com ↗</a>.</li>
+              <li>Visit external apps in production: <a href="https://www.wiseforge.dev" target="_blank" rel="noopener noreferrer">wiseforge.dev ↗</a>, <a href="https://ironlog.space" target="_blank" rel="noopener noreferrer">ironlog.space ↗</a>, <a href="https://partnerpulse.byheir.com" target="_blank" rel="noopener noreferrer">partnerpulse.byheir.com ↗</a>.</li>
             </ul>
           </div>
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Talk to me</div>
+            <h3 class="card-title">Talk to me</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -352,6 +371,14 @@
   </footer>
 
   <script src="../assets/script.js"></script>
+  <script>
+    (function () {
+      var btn = document.querySelector('[data-print]');
+      btn.hidden = false;
+      btn.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

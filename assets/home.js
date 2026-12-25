@@ -26,12 +26,21 @@
     var next = theme === 'light' ? 'dark' : 'light';
     if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#0c0d10');
     toggles.forEach(function (btn) {
-      if (btn.hasAttribute('aria-pressed')) {
-        btn.setAttribute('aria-pressed', String(theme === 'light'));
-        btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-      }
+      if (btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
     });
   }
+
+  // The choice may have changed in another tab, or while this page sat in the
+  // back/forward cache
+  function readTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') return;
+    root.setAttribute('data-theme', saved);
+    syncTheme();
+  }
+  window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) readTheme(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) readTheme(); });
 
   toggles.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -140,6 +149,7 @@
           card.style.setProperty('--delay', '0ms');
         }
       });
+      gallery.scrollLeft = 0;
       if (status) status.textContent = visible + ' project' + (visible === 1 ? '' : 's') + ' shown';
     });
   }

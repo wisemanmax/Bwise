@@ -1,0 +1,217 @@
+<!doctype html><meta charset="utf-8" /><title>film</title><meta name="robots" content="noindex" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #08090b;
+    overflow: hidden;
+  }
+  #stage {
+    position: relative;
+    overflow: hidden;
+    background: #0a0b0e;
+    color: #eceae3;
+    font-family: Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage > * {
+    position: absolute;
+  }
+  .full {
+    inset: 0;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    left: 0;
+    top: 0;
+    width: 1400px;
+    height: 1400px;
+    margin: -700px 0 0 -700px;
+  }
+  #floor {
+    left: -50%;
+    right: -50%;
+    bottom: -10%;
+    height: 60%;
+    transform-origin: 50% 0;
+    background-image:
+      linear-gradient(rgba(236, 234, 227, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(236, 234, 227, 0.1) 1px, transparent 1px);
+    background-size: 120px 120px;
+    -webkit-mask-image: linear-gradient(transparent, #000 30%, transparent 95%);
+  }
+  .fr {
+    left: 0;
+    top: 0;
+    border-radius: 14px;
+    background: #0c0d10;
+    box-shadow:
+      0 0 0 1px rgba(236, 234, 227, 0.16),
+      0 70px 140px -20px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+  }
+  .fr .bar {
+    height: 40px;
+    background: #15161b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(236, 234, 227, 0.1);
+    font: 500 14px 'JetBrains Mono';
+    color: #a5a39b;
+  }
+  .fr .bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(236, 234, 227, 0.22);
+  }
+  .fr .bar span {
+    margin-left: 12px;
+  }
+  .fr canvas,
+  .fr img {
+    display: block;
+  }
+  .fr .sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.13) 50%, transparent 60%);
+    pointer-events: none;
+  }
+  .fr svg.ov {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .ph {
+    border-radius: 58px;
+    padding: 0;
+    background: #000;
+    box-shadow:
+      0 0 0 10px #111216,
+      0 0 0 12px rgba(236, 234, 227, 0.28),
+      0 80px 150px -10px rgba(0, 0, 0, 0.7);
+  }
+  .ph svg.ov {
+    top: 0;
+  }
+  .cap {
+    white-space: nowrap;
+  }
+  .cap .k {
+    font: 500 22px/1 'JetBrains Mono';
+    letter-spacing: 0.06em;
+    color: #ff8a63;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .cap .k::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff6a3d;
+    box-shadow: 0 0 24px #ff6a3d;
+  }
+  .cap .l {
+    display: block;
+    font-family: 'Instrument Serif';
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  .cap .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.04em 0.06em 0.16em 0;
+    margin-right: 0.17em;
+    margin-bottom: -0.12em;
+  }
+  .cap .w > b {
+    display: inline-block;
+    font-weight: 400;
+    will-change: transform;
+  }
+  .cap em {
+    color: #ff6a3d;
+    font-style: italic;
+  }
+  .cap .sb {
+    font: 500 25px/1.75 'JetBrains Mono';
+    color: #cfccc3;
+  }
+  .cap.lt em {
+    color: #fff;
+  }
+  #hud {
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 34px 40px;
+    display: flex;
+    justify-content: space-between;
+    font: 500 19px 'JetBrains Mono';
+    color: #eceae3;
+  }
+  #hud > span {
+    background: rgba(10, 11, 14, 0.72);
+    border: 1px solid rgba(236, 234, 227, 0.16);
+    border-radius: 99px;
+    padding: 11px 22px;
+  }
+  #hud b {
+    font-weight: 500;
+    color: #fff;
+  }
+  #hud .d {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff6a3d;
+    margin-right: 14px;
+  }
+  .giant {
+    font-family: 'Instrument Serif';
+    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: rgba(255, 255, 255, 0.17);
+    left: 0;
+    top: 0;
+  }
+  .tile {
+    position: absolute;
+    width: 640px;
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(236, 234, 227, 0.18),
+      0 30px 60px rgba(0, 0, 0, 0.6);
+    backface-visibility: hidden;
+  }
+  .tile img {
+    width: 640px;
+    height: 400px;
+    display: block;
+  }
+</style>
+<div id="stage"></div>
+<script src="lib.js"></script>
+<script src="film.js"></script>

@@ -154,9 +154,8 @@
     .stat-card__details {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
       padding-top: 15px; border-top: 1px solid #f0f0f0;
-      opacity: 0; max-height: 0; overflow: hidden; transition: all 0.4s;
+      margin-top: 15px;
     }
-    .stat-card:hover .stat-card__details { opacity: 1; max-height: 200px; margin-top: 15px; }
     .detail-item { display: flex; flex-direction: column; gap: 5px; }
     .detail-item__label {
       font-size: 12px; color: var(--text-light);
@@ -447,8 +446,8 @@
     <div class="page-header">
       <h1 class="page-header__title">Fraud & <strong>Risk</strong></h1>
       <p class="page-header__subtitle">
-        Advanced fraud detection and prevention platform with AI-powered risk monitoring, investigation workflows,
-        and real-time alerting. Protect your business with comprehensive identity verification and network analysis.
+        One place for a lending fraud team: live scoring, alerts, cases, identity checks, linked accounts and block lists.
+        Six working demos on sample data.
       </p>
       <div class="page-header__meta">
         <div class="meta-item"><i class="fas fa-calendar"></i> Last Updated: Dec 19, 2025 10:23 AM</div>
@@ -472,7 +471,7 @@
       <div class="stat-card">
         <div class="stat-card__header">
           <div class="stat-card__icon red"><i class="fas fa-exclamation-circle"></i></div>
-          <div class="stat-card__trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+          <div class="stat-card__trend is-watch"><i class="fas fa-arrow-up"></i> 12%</div>
         </div>
         <div class="stat-card__value">127</div>
         <div class="stat-card__label">Cases Under Review</div>
@@ -499,7 +498,7 @@
       <div class="stat-card">
         <div class="stat-card__header">
           <div class="stat-card__icon green"><i class="fas fa-shield-alt"></i></div>
-          <div class="stat-card__trend down"><i class="fas fa-arrow-down"></i> 0.3%</div>
+          <div class="stat-card__trend is-good"><i class="fas fa-arrow-down"></i> 0.3%</div>
         </div>
         <div class="stat-card__value">0.8%</div>
         <div class="stat-card__label">Fraud Rate (MTD)</div>
@@ -553,7 +552,7 @@
       <div class="stat-card">
         <div class="stat-card__header">
           <div class="stat-card__icon blue"><i class="fas fa-clock"></i></div>
-          <div class="stat-card__trend down"><i class="fas fa-arrow-down"></i> 8%</div>
+          <div class="stat-card__trend is-good"><i class="fas fa-arrow-down"></i> 8%</div>
         </div>
         <div class="stat-card__value">4.2hrs</div>
         <div class="stat-card__label">Avg Investigation Time</div>
@@ -613,11 +612,11 @@
         <div class="stat-card__label">Detection Accuracy</div>
         <div class="stat-card__details">
           <div class="detail-item">
-            <span class="detail-item__label">True Positives</span>
+            <span class="detail-item__label">Correct Calls</span>
             <span class="detail-item__value">94.2%</span>
           </div>
           <div class="detail-item">
-            <span class="detail-item__label">False Positives</span>
+            <span class="detail-item__label">Wrong Calls</span>
             <span class="detail-item__value">5.8%</span>
           </div>
           <div class="detail-item">
@@ -659,13 +658,13 @@
             <div class="tool-card">
               <div class="tool-card__header">
                 <div class="tool-card__icon"><i class="fas fa-shield-alt"></i></div>
-                <span class="tool-card__badge">AI-Powered</span>
+                <span class="tool-card__badge">Live</span>
               </div>
               <h3 class="tool-card__title">
                 <a class="tool-card__link" href="fraud-real-time-monitoring.html">Real-Time Monitoring</a>
               </h3>
               <p class="tool-card__description">
-                AI-powered transaction monitoring with behavioral analytics and anomaly detection for instant threat identification.
+                See each transaction as it is scored, which signal fired, and whether it was allowed, checked or blocked.
               </p>
               <div class="tool-card__stats">
                 <div class="tool-stat"><i class="fas fa-eye"></i> 24/7 Monitoring</div>
@@ -673,7 +672,7 @@
               </div>
               <div class="tool-card__actions">
                 <a class="tool-action" href="fraud-real-time-monitoring.html">View Dashboard</a>
-                <a class="tool-action" href="fraud-real-time-monitoring.html">Configure</a>
+                <a class="tool-action" href="fraud-real-time-monitoring.html#records">Scored Events</a>
               </div>
             </div>
 
@@ -686,7 +685,7 @@
                 <a class="tool-card__link" href="fraud-investigation-portal.html">Investigation Portal</a>
               </h3>
               <p class="tool-card__description">
-                Comprehensive case management system for fraud investigations with evidence tracking and collaborative workflows.
+                All 127 open cases by type, owner, deadline and next step.
               </p>
               <div class="tool-card__stats">
                 <div class="tool-stat"><i class="fas fa-folder-open"></i> 127 Cases</div>
@@ -695,49 +694,49 @@
               <div class="tool-card__actions">
                 <a class="tool-action" href="fraud-investigation-portal.html">Open Portal</a>
                 <a class="tool-action" href="fraud-risk-new-case.html">New Case</a>
-                <a class="tool-action" href="fraud-risk-mock-review.html">Create Mock Review</a>
+                <a class="tool-action" href="fraud-risk-mock-review.html">Mock Review</a>
               </div>
             </div>
 
             <div class="tool-card">
               <div class="tool-card__header">
                 <div class="tool-card__icon"><i class="fas fa-fingerprint"></i></div>
-                <span class="tool-card__badge">Premium</span>
+                <span class="tool-card__badge">240 applicants</span>
               </div>
               <h3 class="tool-card__title">
                 <a class="tool-card__link" href="fraud-identity-verification.html">Identity Verification</a>
               </h3>
               <p class="tool-card__description">
-                Multi-factor authentication, device fingerprinting, biometric verification, and document validation tools.
+                Follow each applicant through document, face and watchlist checks to a decision.
               </p>
               <div class="tool-card__stats">
-                <div class="tool-stat"><i class="fas fa-check"></i> 98% Success</div>
+                <div class="tool-stat"><i class="fas fa-check"></i> 74% auto-approved</div>
                 <div class="tool-stat"><i class="fas fa-users"></i> 5 Methods</div>
               </div>
               <div class="tool-card__actions">
-                <a class="tool-action" href="fraud-identity-verification.html">Verify ID</a>
-                <a class="tool-action" href="fraud-identity-verification.html">Methods</a>
+                <a class="tool-action" href="fraud-identity-verification.html">Open Checks</a>
+                <a class="tool-action" href="fraud-identity-verification.html#records">Verification Log</a>
               </div>
             </div>
 
             <div class="tool-card">
               <div class="tool-card__header">
                 <div class="tool-card__icon"><i class="fas fa-network-wired"></i></div>
-                <span class="tool-card__badge">Advanced</span>
+                <span class="tool-card__badge">Interactive</span>
               </div>
               <h3 class="tool-card__title">
                 <a class="tool-card__link" href="fraud-link-analysis.html">Link Analysis</a>
               </h3>
               <p class="tool-card__description">
-                Network visualization to identify fraud rings and connected accounts using advanced graph algorithms.
+                Draw the accounts that share a device, payout account or IP address, and tell a ring from a household.
               </p>
               <div class="tool-card__stats">
-                <div class="tool-stat"><i class="fas fa-project-diagram"></i> 23 Networks</div>
-                <div class="tool-stat"><i class="fas fa-users"></i> 4,234 Nodes</div>
+                <div class="tool-stat"><i class="fas fa-project-diagram"></i> 9 networks</div>
+                <div class="tool-stat"><i class="fas fa-users"></i> 240 accounts</div>
               </div>
               <div class="tool-card__actions">
-                <a class="tool-action" href="fraud-link-analysis.html">View Networks</a>
-                <a class="tool-action" href="fraud-link-analysis.html">Analyze</a>
+                <a class="tool-action" href="fraud-link-analysis.html#network">View Networks</a>
+                <a class="tool-action" href="fraud-link-analysis.html#records">Accounts</a>
               </div>
             </div>
 
@@ -750,15 +749,15 @@
                 <a class="tool-card__link" href="fraud-block-lists.html">Block Lists</a>
               </h3>
               <p class="tool-card__description">
-                Manage blocked accounts, devices, IPs, and email domains with automated rules and syncing across systems.
+                Check an IP address, email, device or account against 342 entries and see why it is blocked.
               </p>
               <div class="tool-card__stats">
                 <div class="tool-stat"><i class="fas fa-list"></i> 342 Blocked</div>
                 <div class="tool-stat"><i class="fas fa-robot"></i> Auto-Sync</div>
               </div>
               <div class="tool-card__actions">
-                <a class="tool-action" href="fraud-block-lists.html">View Lists</a>
-                <a class="tool-action" href="fraud-block-lists.html">Add Entry</a>
+                <a class="tool-action" href="fraud-block-lists.html#records">View Lists</a>
+                <a class="tool-action" href="fraud-block-lists.html#check">Check a Value</a>
               </div>
             </div>
 
@@ -771,7 +770,7 @@
                 <a class="tool-card__link" href="fraud-alert-management.html">Alert Management</a>
               </h3>
               <p class="tool-card__description">
-                Configurable fraud alerts with priority scoring and automated escalation workflows for rapid response.
+                Move the alert line and see the fraud you would catch, miss, and spend analyst time on.
               </p>
               <div class="tool-card__stats">
                 <div class="tool-stat"><i class="fas fa-exclamation-triangle"></i> 8 Critical</div>
@@ -779,7 +778,7 @@
               </div>
               <div class="tool-card__actions">
                 <a class="tool-action" href="fraud-alert-management.html">View Alerts</a>
-                <a class="tool-action" href="fraud-alert-management.html">Configure</a>
+                <a class="tool-action" href="fraud-alert-management.html#alert-line">Set the Line</a>
               </div>
             </div>
           </div>
@@ -858,8 +857,8 @@
         <div id="investigations" class="tab-content">
           <h3 class="card-title">Active <strong>Investigations</strong></h3>
           <div class="chart-container">
-            <h3 class="chart-title">Investigation Status Distribution</h3>
-            <canvas id="investigationsChart"></canvas>
+            <h3 class="chart-title">Investigation Status (%)</h3>
+            <div class="chart-canvas"><canvas id="investigationsChart" role="img" aria-label="Investigation status: 31% active, 42% under review, 18% resolved, 9% closed"></canvas></div>
           </div>
           <table>
             <thead>
@@ -880,7 +879,7 @@
                 <td>Account Takeover</td>
                 <td><span class="badge danger">Critical</span></td>
                 <td>Dec 19, 09:23</td>
-                <td>1.2hrs</td>
+                <td>1.0hrs</td>
                 <td><span class="badge warning">Active</span></td>
               </tr>
               <tr>
@@ -889,7 +888,7 @@
                 <td>Fraud Ring</td>
                 <td><span class="badge danger">Critical</span></td>
                 <td>Dec 19, 07:45</td>
-                <td>3.4hrs</td>
+                <td>2.6hrs</td>
                 <td><span class="badge warning">Active</span></td>
               </tr>
               <tr>
@@ -898,7 +897,7 @@
                 <td>Identity Theft</td>
                 <td><span class="badge warning">High</span></td>
                 <td>Dec 18, 16:12</td>
-                <td>18.3hrs</td>
+                <td>18.2hrs</td>
                 <td><span class="badge info">Under Review</span></td>
               </tr>
             </tbody>
@@ -916,7 +915,7 @@
       tabs.forEach(tab => tab.classList.remove('active'));
       contents.forEach(content => content.classList.remove('active'));
       
-      event.target.classList.add('active');
+      event.currentTarget.classList.add('active');
       document.getElementById(tabId).classList.add('active');
     }
 
@@ -929,18 +928,21 @@
             labels: ['Active', 'Under Review', 'Resolved', 'Closed'],
             datasets: [{
               data: [31, 42, 18, 9],
-              backgroundColor: ['#e74c3c', '#e67e22', '#27ae60', '#95a5a6']
+              backgroundColor: ['#b42318', '#d98a3d', '#177a48', '#8d8a83']
             }]
           },
           options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: { legend: { position: 'bottom' } }
           }
         });
       }
     });
   </script>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/intake.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

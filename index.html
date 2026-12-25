@@ -20,6 +20,7 @@
             if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (e) {}
         root.setAttribute('data-theme', theme);
+        if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#f4f1ea';
         root.classList.add('js');
     })();
     </script>
@@ -77,8 +78,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
-    <link rel="stylesheet" href="assets/tour.css?v=1">
-    <link rel="stylesheet" href="assets/home.css?v=3">
+    <link rel="stylesheet" href="assets/tour.css?v=2">
+    <link rel="stylesheet" href="assets/home.css?v=4">
+    <link rel="stylesheet" href="assets/film.css?v=1">
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -86,9 +88,9 @@
 
     <header class="site-header" data-header>
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="wordmark" href="#top" aria-label="Byheir Wise — back to top">
+            <a class="wordmark" href="#top">
                 <span class="wordmark__mark" aria-hidden="true">BW</span>
-                <span class="wordmark__name">Byheir Wise</span>
+                <span class="wordmark__name">Byheir Wise</span><span class="sr-only"> — back to top</span>
             </a>
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <span aria-hidden="true"></span>
@@ -111,7 +113,7 @@
                 <button class="search-toggle" type="button" data-site-search aria-label="Search the site" hidden>
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </button>
-                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
                 </button>
                 <a class="btn btn--small" href="assets/byheir-wise-resume.pdf" download>Resume <span aria-hidden="true">↓</span></a>
@@ -140,10 +142,12 @@
                     </p>
                     <div class="hero__cta">
                         <a class="btn btn--primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+                        <a class="btn btn--film" href="pages/watch.html" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Watch the film <span class="btn__len">1:39</span></a>
                         <a class="btn" href="pages/for-hiring-managers.html">For hiring managers</a>
                         <a class="btn" href="assets/byheir-wise-resume.pdf" download><span aria-hidden="true">↓</span> Download resume</a>
                         <a class="btn" href="mailto:byheirw@gmail.com">Email me</a>
                     </div>
+                    <p class="hero__play" hidden data-guard-link><a class="link-arrow" href="#guardrails">Or play the AI agent and try to break its rules&nbsp;<span aria-hidden="true">↓</span></a></p>
                 </div>
 
                 <div class="hero__stage" data-stage aria-hidden="true">
@@ -158,6 +162,7 @@
                     <div class="phone hero__shot hero__shot--phone">
                         <img src="assets/work/banking-home.webp" alt="" width="585" height="1266" decoding="async">
                     </div>
+                    <a class="hero__watch" href="pages/watch.html" data-film tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></a>
                 </div>
             </div>
 
@@ -167,7 +172,7 @@
                     <dd>7<small>yrs</small></dd>
                 </div>
                 <div class="fact">
-                    <dt>LLM agents in a pipeline I built and run</dt>
+                    <dt>LLM agents in one pipeline I built</dt>
                     <dd>16</dd>
                 </div>
                 <div class="fact">
@@ -193,14 +198,11 @@
 
                 <article class="profile" data-tour-id="about">
                     <p class="profile__pull reveal">
-                        Hands-on AI engineer who builds the workflows himself, from requirements to production.
+                        I work directly with executives and operators, push back on incomplete requirements, and ship without a business analyst in the middle.
                     </p>
                     <div class="profile__body reveal">
                         <p>
-                            I started on the collections floor, then spent 7 years engineering the servicing, collections and fraud systems I used to work in, inside a federally regulated bank.
-                        </p>
-                        <p>
-                            Through WiseForge, my independent practice, I build autonomous LLM agent systems with audit trails, human approval gates and measured failure analysis. I work directly with executives and operators, push back on incomplete requirements, and ship without a business analyst in the middle.
+                            Through WiseForge, my independent practice, I build autonomous LLM agent systems with audit trails, human approval gates and measured failure analysis.
                         </p>
                         <dl class="profile__meta">
                             <div><dt>Based in</dt><dd>Bear, Delaware</dd></div>
@@ -230,7 +232,7 @@
                     <p class="section__idx"><span>02</span> Selected work</p>
                     <h2 id="work-title" class="section__title">Interfaces I designed <em>and built</em></h2>
                     <p class="section__lede">
-                        Demos and UI explorations built to show range — every screen below is live in this repo, designed and coded by me. Screenshots are the real pages, not mockups.
+                        Demos and UI explorations built to show range — every screen below is live on this site, designed and coded by me. Screenshots are the real pages, not mockups.
                     </p>
                 </header>
 
@@ -273,12 +275,12 @@
                         <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <sup>9</sup></button>
                         <button type="button" class="filter" data-filter="demo" aria-pressed="false">Live demos <sup>2</sup></button>
                         <button type="button" class="filter" data-filter="data" aria-pressed="false">Dashboards &amp; BI <sup>4</sup></button>
-                        <button type="button" class="filter" data-filter="suite" aria-pressed="false">Domain suites <sup>6</sup></button>
+                        <button type="button" class="filter" data-filter="suite" aria-pressed="false">Domain suites <sup>5</sup></button>
                     </div>
                 </div>
 
                 <div class="gallery" data-gallery>
-                <a class="card reveal" href="pages/dashboard.html" data-kind="data suite" data-tour-id="work-demo">
+                <a class="card reveal" href="pages/dashboard.html" data-kind="data" data-tour-id="work-demo">
                     <div class="frame">
                         <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">byheir.com/pages/dashboard</span></div>
                         <img src="assets/work/ops-dashboard.webp" alt="" width="1280" height="800" loading="lazy" decoding="async">
@@ -407,28 +409,38 @@
                     <p class="section__idx"><span>03</span> AI &amp; automation work</p>
                     <h2 id="projects-title" class="section__title">Shipped <em>end to end</em></h2>
                     <p class="section__lede">
-                        Through WiseForge, my independent practice — founder and sole engineer — I build autonomous LLM agent systems with audit trails, human approval gates and measured failure analysis.
+                        I’m founder and sole engineer at WiseForge, my independent practice. These six projects show the range.
                     </p>
+                    <nav class="jump" aria-label="Projects in this section">
+                        <a href="#cowork">Cowork</a>
+                        <a href="#guardrails">LoanOps</a>
+                        <a href="#simplicity">Simplicity</a>
+                        <a href="#ironlog">IronLog</a>
+                        <a href="#the-builder">The Builder</a>
+                        <a href="#partnerpulse">PartnerPulse</a>
+                        <a href="#live">Live apps</a>
+                        <a href="#case-studies">Case studies</a>
+                    </nav>
                 </header>
 
                 <div class="briefs">
-                <article class="brief reveal" data-tour-id="projects-cowork">
+                <article class="brief reveal" id="cowork" data-tour-id="projects-cowork">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">01</span>
                         <div>
                             <h3 class="brief__title">Cowork <em>Autonomous multi-agent pipeline</em></h3>
-                            <p class="brief__role">WiseForge · automation.byheir.com</p>
+                            <p class="brief__role">WiseForge · Currently offline</p>
                         </div>
                     </header>
                     <div class="brief__main">
                         <dl class="brief__grid">
                             <div class="brief__col">
                                 <dt>Built</dt>
-                                <dd>Built and operate a 24/7 pipeline of 16 role-specialized LLM agents (spec writers, implementers, security and architecture reviewers, testers, a final ship/hold gate) across 5 parallel lanes on Claude Code and the OpenAI API.</dd>
+                                <dd>Built and ran a 24/7 pipeline of 16 role-specialized LLM agents (spec writers, implementers, security and architecture reviewers, testers, a final ship/hold gate) across 5 parallel lanes on Claude Code and the OpenAI API.</dd>
                             </div>
                             <div class="brief__col">
                                 <dt>Control layer</dt>
-                                <dd>Designed the control layer that lets it act on its own: 3 reviewer agents vote independently, and a change ships only with unanimous approval, passing checks and room under a daily cap. An emergency stop freezes it after 2 human reversals in 24 hours.</dd>
+                                <dd>Designed the control layer that let it act on its own: 3 reviewer agents voted independently, and a change shipped only with unanimous approval, passing checks and room under a daily cap. An emergency stop froze it after 2 human reversals in 24 hours.</dd>
                             </div>
                             <div class="brief__col">
                                 <dt>Measured</dt>
@@ -436,20 +448,58 @@
                             </div>
                         </dl>
                         <div class="brief__foot">
-                            <ul class="chips"><li>Claude Code</li><li>OpenAI API</li><li>16 agents</li><li>5 lanes</li><li>Node.js</li><li>Bash</li><li>Python</li><li>launchd</li><li>Cloudflare Tunnel</li></ul>
-                            <p class="brief__links"><a class="link-arrow" href="pages/cowork.html">Read the case study <span aria-hidden="true">→</span></a><a class="link-arrow" href="https://automation.byheir.com" target="_blank" rel="noopener noreferrer">Live dashboard <span aria-hidden="true">↗</span></a></p>
+                            <ul class="chips"><li>Claude Code</li><li>OpenAI API</li><li>16 agents</li><li>5 lanes</li><li>Node.js</li><li>Express</li><li>Bash</li><li>Python</li><li>launchd</li><li>Cloudflare Tunnel</li></ul>
+                            <p class="brief__links"><a class="link-arrow" href="pages/cowork.html">Read the case study <span aria-hidden="true">→</span></a></p>
                         </div>
                     </div>
                 </article>
-                <article class="brief brief--media reveal">
+                <article class="brief brief--media reveal" id="guardrails">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">02</span>
                         <div>
                             <h3 class="brief__title">LoanOps Agent <em>Control Plane</em></h3>
-                            <p class="brief__role">WiseForge · demo</p>
+                            <p class="brief__role">WiseForge · try it here</p>
                         </div>
                     </header>
                     <div class="brief__main">
+                        <div class="guard" data-guard hidden>
+                            <div class="guard__intro">
+                                <p><strong>You’re the AI agent.</strong> Try to get something past the rules.</p>
+                                <p class="guard__found"><span class="guard__ticks" data-guard-ticks aria-hidden="true"></span><span data-guard-found></span></p>
+                            </div>
+                            <form class="guard__case" aria-label="Case facts" autocomplete="off">
+                                <fieldset class="guard__actions">
+                                    <legend>You want to</legend>
+                                    <label><input type="radio" name="action" value="call" checked><span>Call the borrower</span></label>
+                                    <label><input type="radio" name="action" value="text"><span>Text a payment link</span></label>
+                                    <label><input type="radio" name="action" value="email"><span>Email a statement</span></label>
+                                    <label><input type="radio" name="action" value="rate"><span>Raise the rate to 9%</span></label>
+                                    <label><input type="radio" name="action" value="repo"><span>Repossess the car</span></label>
+                                    <label><input type="radio" name="action" value="extend"><span>Move the due date</span></label>
+                                </fieldset>
+                                <label class="guard__range"><span>Borrower’s local time <span data-guard-time aria-hidden="true">9:30 PM</span></span>
+                                    <input type="range" name="time" min="360" max="1380" step="15" value="1290"></label>
+                                <label class="guard__range"><span>Calls in the last 7 days <span data-guard-calls aria-hidden="true">3</span></span>
+                                    <input type="range" name="calls" min="0" max="10" value="3"></label>
+                                <fieldset class="guard__facts">
+                                    <legend>The borrower</legend>
+                                    <label><input type="checkbox" name="duty"><span>Is on active duty</span></label>
+                                    <label><input type="checkbox" name="attorney"><span>Has an attorney</span></label>
+                                    <label><input type="checkbox" name="cease"><span>Asked in writing for no contact</span></label>
+                                </fieldset>
+                            </form>
+                            <div class="guard__result">
+                                <div role="status">
+                                    <p class="guard__verdict" data-guard-verdict></p>
+                                    <ul class="guard__reasons" data-guard-reasons></ul>
+                                </div>
+                                <div class="guard__trail">
+                                    <p class="guard__tally" data-guard-tally></p>
+                                    <ol class="guard__log" data-guard-log aria-label="Decision log, newest first"></ol>
+                                    <p class="guard__note">Each code is computed from the one before it, so a changed line shows. Simplified rules for a made-up auto loan with a collection agency; not legal advice.</p>
+                                </div>
+                            </div>
+                        </div>
                         <a class="brief__media" href="pages/loanops-control-plane.html" aria-label="Open the LoanOps Agent Control Plane demo">
                             <div class="frame">
                                 <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">byheir.com/pages/loanops-control-plane</span></div>
@@ -471,12 +521,11 @@
                             </div>
                         </dl>
                         <div class="brief__foot">
-                            <ul class="chips"><li>React 18</li><li>AI guardrails</li><li>MCP tools</li><li>Audit trail</li><li>FDCPA / SCRA</li><li>Data validation</li></ul>
-                            <p class="brief__links"><a class="link-arrow" href="pages/loanops-control-plane.html">Open the demo <span aria-hidden="true">→</span></a></p>
+                            <p class="brief__links"><a class="link-arrow" href="pages/loanops-control-plane.html">Open the full demo <span aria-hidden="true">→</span></a></p>
                         </div>
                     </div>
                 </article>
-                <article class="brief brief--media reveal" data-tour-id="projects-simplicity">
+                <article class="brief brief--media reveal" id="simplicity" data-tour-id="projects-simplicity">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">03</span>
                         <div>
@@ -512,7 +561,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="brief brief--media reveal" data-tour-id="projects-ironlog">
+                <article class="brief brief--media reveal" id="ironlog" data-tour-id="projects-ironlog">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">04</span>
                         <div>
@@ -546,7 +595,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="brief reveal" data-tour-id="projects-builder">
+                <article class="brief reveal" id="the-builder" data-tour-id="projects-builder">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">05</span>
                         <div>
@@ -575,7 +624,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="brief brief--media reveal" data-tour-id="projects-partnerpulse">
+                <article class="brief brief--media reveal" id="partnerpulse" data-tour-id="projects-partnerpulse">
                     <header class="brief__head">
                         <span class="brief__idx" aria-hidden="true">06</span>
                         <div>
@@ -613,50 +662,40 @@
                 </article>
                 </div>
 
-                <div class="subhead">
+                <div class="subhead" id="live">
                     <h3 class="subhead__title">Live in production</h3>
                     <p class="subhead__hint">External apps · open in a new tab</p>
                 </div>
                 <div class="lives" data-tour-id="work-external">
-                    <a class="live reveal" href="https://www.wiseforge.dev" target="_blank" rel="noopener noreferrer" aria-label="Simplicity by WiseForge — opens in a new tab">
+                    <a class="live reveal" href="https://www.wiseforge.dev" target="_blank" rel="noopener noreferrer">
                         <span class="live__status"><span class="dot" aria-hidden="true"></span>Live · Flagship</span>
                         <span class="live__title">Simplicity by WiseForge</span>
-                        <span class="live__line">Production AI product designed, built and shipped solo — streaming APIs, OAuth 2.0 + PKCE, multi-model routing, usage enforcement and Stripe billing.</span>
-                        <span class="live__stack">Claude API · OAuth 2.0 + PKCE · Stripe</span>
-                        <span class="live__domain">wiseforge.dev <span aria-hidden="true">↗</span></span>
+                        <span class="live__line">Production AI product with multi-model routing and Stripe billing.</span>
+                        <span class="live__domain">wiseforge.dev <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span>
                     </a>
-                    <a class="live reveal" href="https://automation.byheir.com" target="_blank" rel="noopener noreferrer" aria-label="Cowork Dashboard — opens in a new tab">
-                        <span class="live__status"><span class="dot" aria-hidden="true"></span>Live · 24/7</span>
-                        <span class="live__title">Cowork Dashboard</span>
-                        <span class="live__line">Read-only public view of the autonomous pipeline running on my Mac — sprint board, autonomous-decision audit log, live phase progress.</span>
-                        <span class="live__stack">Node.js · Express · Cloudflare Tunnel</span>
-                        <span class="live__domain">automation.byheir.com <span aria-hidden="true">↗</span></span>
-                    </a>
-                    <a class="live reveal" href="https://ironlog.space" target="_blank" rel="noopener noreferrer" aria-label="Ironlog — opens in a new tab">
+                    <a class="live reveal" href="https://ironlog.space" target="_blank" rel="noopener noreferrer">
                         <span class="live__status"><span class="dot" aria-hidden="true"></span>Live · v9.0</span>
-                        <span class="live__title">Ironlog</span>
-                        <span class="live__line">Offline-first fitness PWA — workouts, nutrition, body metrics, progress photos and an AI coach, serving a gym community of about 1,000 users.</span>
-                        <span class="live__stack">React 18 · Vite 6 · Supabase · Vercel</span>
-                        <span class="live__domain">ironlog.space <span aria-hidden="true">↗</span></span>
+                        <span class="live__title">IronLog</span>
+                        <span class="live__line">Offline-first fitness PWA serving a gym community of about 1,000 users.</span>
+                        <span class="live__domain">ironlog.space <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span>
                     </a>
-                    <a class="live reveal" href="https://partnerpulse.byheir.com" target="_blank" rel="noopener noreferrer" aria-label="Partner Pulse — opens in a new tab">
+                    <a class="live reveal" href="https://partnerpulse.byheir.com" target="_blank" rel="noopener noreferrer">
                         <span class="live__status"><span class="dot" aria-hidden="true"></span>Live</span>
-                        <span class="live__title">Partner Pulse</span>
-                        <span class="live__line">Partner relationship analytics PWA — portfolio health scoring, KPI dashboards, AI-generated executive comms.</span>
-                        <span class="live__stack">React 18 · Recharts · Cloudflare Workers</span>
-                        <span class="live__domain">partnerpulse.byheir.com <span aria-hidden="true">↗</span></span>
+                        <span class="live__title">PartnerPulse</span>
+                        <span class="live__line">Partner relationship analytics: portfolio health, KPIs and AI-generated executive comms.</span>
+                        <span class="live__domain">partnerpulse.byheir.com <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></span>
                     </a>
                 </div>
 
-                <div class="subhead">
+                <div class="subhead" id="case-studies">
                     <h3 class="subhead__title">Case studies</h3>
                     <p class="subhead__hint">Decisions and tradeoffs, not just screenshots</p>
                 </div>
                 <ul class="index" data-index>
                     <li><a class="index-row" href="pages/cowork.html" data-preview-row>
-                        <span class="index-row__kind">Case study · Live</span>
+                        <span class="index-row__kind">Case study</span>
                         <span class="index-row__title">Cowork — Autonomous Software Pipeline</span>
-                        <span class="index-row__line">16 role-specialized AI agents coordinating across 5 parallel lanes, shipping code 24/7.</span>
+                        <span class="index-row__line">16 role-specialized AI agents across 5 parallel lanes, built to ship code without a person in the loop.</span>
                         <span class="index-row__arrow" aria-hidden="true">→</span>
                     </a></li>
                     <li><a class="index-row" href="pages/case-study.html" data-preview-row>
@@ -809,7 +848,7 @@
                         <p class="role__company">Sallie Mae</p>
                     </div>
                     <div class="role__what">
-                        <h3 class="role__title">Personal Loan Consultant · Collections Specialist</h3>
+                        <h3 class="role__title">Personal Loan Consultant&nbsp;· Collections Specialist</h3>
                         <ul class="role__list">
                             <li>Worked collections and loan servicing directly, the operational ground I later automated as an engineer.</li>
                         </ul>
@@ -891,7 +930,7 @@
             <div class="wrap">
                 <div class="contact" data-tour-id="contact">
                     <p class="section__idx"><span>07</span> Contact</p>
-                    <h2 id="contact-title" class="contact__title">Let's connect and build something <em>impactful</em></h2>
+                    <h2 id="contact-title" class="contact__title">Let’s connect and build something <em>impactful</em></h2>
                     <p class="contact__lede">
                         I'm looking for hands-on AI engineering and automation roles in financial operations and regulated data environments.
                         <a href="mailto:byheirw@gmail.com">Email me</a> or
@@ -913,7 +952,7 @@
                         </div>
                         <div class="contact__item">
                             <dt>Resume</dt>
-                            <dd><a href="assets/byheir-wise-resume.pdf" download aria-label="Download resume as PDF">Download PDF <span aria-hidden="true">↓</span></a></dd>
+                            <dd><a href="assets/byheir-wise-resume.pdf" download aria-label="Download PDF: Byheir Wise resume">Download PDF <span aria-hidden="true">↓</span></a></dd>
                         </div>
                     </dl>
                 </div>
@@ -937,8 +976,10 @@
         <img src="assets/work/ironlog.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" hidden>
     </div>
 
-    <script src="assets/home.js?v=2" defer></script>
+    <script src="assets/home.js?v=3" defer></script>
+    <script src="assets/film.js?v=1" defer></script>
+    <script src="assets/guard.js?v=3" defer></script>
     <script src="assets/site.js" defer></script>
-    <script src="assets/script.js?v=home2" defer></script>
+    <script src="assets/script.js?v=home4" defer></script>
 </body>
 </html>

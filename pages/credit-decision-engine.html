@@ -34,6 +34,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<style>
+/* Score histogram: one bar per 20 points, coloured by where the cutoffs put it */
+.hist { display: flex; align-items: flex-end; gap: 3px; height: 190px; margin-bottom: 38px; border-bottom: 1px solid var(--s-line-strong); }
+.hist__bar { position: relative; flex: 1 1 0; min-width: 0; border-radius: 3px 3px 0 0; background: #b9b5aa; transition: background-color .15s ease; }
+.hist__bar.approve { background: #136a3d; }
+.hist__bar.review { background: #d08a3c; }
+.hist__bar span { position: absolute; top: calc(100% + 8px); left: 0; color: var(--s-ink-3); font: 500 10.5px/1 var(--s-mono); }
+.hist-key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: #b9b5aa; }
+.hist-key.approve { background: #136a3d; }
+.hist-key.review { background: #d08a3c; }
+</style>
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -65,7 +76,7 @@
       <div class="hero__meta">
         <div class="hero__meta-item"><i class="fas fa-robot"></i> Auto-decision rate: 82%</div>
         <div class="hero__meta-item"><i class="fas fa-stopwatch"></i> Avg decision time: 2.1 min</div>
-        <div class="hero__meta-item"><i class="fas fa-layer-group"></i> Models active: 6</div>
+        <div class="hero__meta-item"><i class="fas fa-layer-group"></i> Models: 3 active, 1 pilot</div>
       </div>
     </section>
 
@@ -73,29 +84,64 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Applications Scored</div>
-        <div class="kpi-value">9,841</div>
+        <div class="kpi-value">10,002</div>
         <div class="kpi-meta"><i class="fas fa-arrow-up"></i> +4.5% vs last week</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Auto Approvals</div>
-        <div class="kpi-value">6,984</div>
-        <div class="kpi-meta"><i class="fas fa-check-circle"></i> 71% approval</div>
+        <div class="kpi-value">6,342</div>
+        <div class="kpi-meta"><i class="fas fa-check-circle"></i> 63% of applications</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Manual Referrals</div>
-        <div class="kpi-value">1,487</div>
-        <div class="kpi-meta"><i class="fas fa-user-clock"></i> 15% review</div>
+        <div class="kpi-label">Manual Review</div>
+        <div class="kpi-value">1,768</div>
+        <div class="kpi-meta"><i class="fas fa-user-clock"></i> 18% of applications</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Declines</div>
-        <div class="kpi-value">1,370</div>
-        <div class="kpi-meta"><i class="fas fa-ban"></i> 14% decline</div>
+        <div class="kpi-label">Auto Declines</div>
+        <div class="kpi-value">1,892</div>
+        <div class="kpi-meta"><i class="fas fa-ban"></i> 19% of applications</div>
       </div>
     </section>
+
+    <section class="card lab" id="cutoffs" aria-labelledby="cutoffsTitle" hidden>
+      <h2 class="card-title" id="cutoffsTitle">Move the cutoffs</h2>
+      <p class="lab__intro">
+        The engine sorts applications by score: approve above one line, decline below another, and send the middle to an
+        underwriter. Move either line to see what it does to this week's 10,002 sample applications.
+      </p>
+      <div class="lab__body">
+        <div class="lab__controls">
+          <div class="lab__field">
+            <label for="approveAt">Approve at or above <output id="approveOut" for="approveAt">680</output></label>
+            <input type="range" id="approveAt" min="560" max="820" step="20" value="680">
+          </div>
+          <div class="lab__field">
+            <label for="declineBelow">Decline below <output id="declineOut" for="declineBelow">640</output></label>
+            <input type="range" id="declineBelow" min="560" max="820" step="20" value="640">
+            <p class="lab__hint">640 is the minimum FICO for Core Lending in <a href="credit-policy-management.html">Policy Management</a>.</p>
+          </div>
+          <div><button class="btn btn-secondary" type="button" id="cutoffsReset">Back to current cutoffs</button></div>
+        </div>
+        <div class="lab__result">
+          <p class="lab__verdict" id="cutoffsVerdict" role="status"></p>
+          <div class="hist" id="hist" aria-hidden="true"></div>
+          <dl class="lab__facts" id="cutoffsFacts"></dl>
+          <p class="lab__hint" id="cutoffsRecent"></p>
+        </div>
+      </div>
+      <p class="lab__note">
+        Score only: income, debt-to-income and fraud checks come after, so a good score can still be stopped. Expected
+        default uses this sample's 90+ day rate for each score band. Before a real cutoff moves, the change also needs a
+        fair-lending test under ECOA.
+      </p>
+    </section>
+    <script>document.getElementById('cutoffs').hidden = false;</script>
 
     <section class="grid">
       <div class="card">
         <div class="card-title">Model Stack</div>
+        <p class="card-subtitle">In production</p>
         <ul class="list">
           <li class="list-item">
             <span>Prime scorecard</span>
@@ -163,7 +209,7 @@
 
     <section class="card" style="margin-top: 24px;">
       <div class="card-title">Recent Decisions</div>
-      <table class="table">
+      <table class="table" id="recentDecisions">
         <thead>
           <tr>
             <th>Application</th>
@@ -206,6 +252,104 @@
       </table>
     </section>
   </main>
+<script>
+(function () {
+  // Score band, applications this week, 90+ day default rate (%). The bands add
+  // up to the credit tiers on the Credit & Underwriting hub.
+  var BANDS = [
+    [540, 174, 14.5], [560, 231, 10.8], [580, 428, 6.9], [600, 506, 5.7], [620, 553, 5.0],
+    [640, 801, 4.4], [660, 967, 3.6], [680, 1046, 2.9], [700, 1062, 2.3], [720, 1102, 1.8],
+    [740, 1034, 1.3], [760, 864, 1.0], [780, 640, 0.9], [800, 402, 0.7], [820, 192, 0.6]
+  ];
+  var CURRENT = { approve: 680, decline: 640 };
+  var MINUTES = 8.5; // average manual review, as shown in the review queue
+
+  var $ = function (id) { return document.getElementById(id); };
+  var approve = $('approveAt'), decline = $('declineBelow');
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var total = BANDS.reduce(function (sum, b) { return sum + b[1]; }, 0);
+  var tallest = Math.max.apply(null, BANDS.map(function (b) { return b[1]; }));
+
+  BANDS.forEach(function (b, i) {
+    var bar = document.createElement('div');
+    bar.className = 'hist__bar';
+    bar.style.height = b[1] / tallest * 100 + '%';
+    if (i === 0 || b[0] % 60 === 40) bar.innerHTML = '<span>' + (i ? b[0] : '&lt;560') + '</span>';
+    $('hist').appendChild(bar);
+  });
+
+  function outcome(score, cut) {
+    return score >= cut.approve ? 'approve' : score < cut.decline ? 'decline' : 'review';
+  }
+
+  function run(cut) {
+    var r = { approve: 0, review: 0, decline: 0, bad: 0 };
+    BANDS.forEach(function (b) {
+      var to = outcome(b[0], cut);
+      r[to] += b[1];
+      if (to === 'approve') r.bad += b[1] * b[2] / 100;
+    });
+    r.rate = r.approve ? r.bad / r.approve * 100 : 0;
+    r.hours = r.review * MINUTES / 60;
+    return r;
+  }
+
+  function change(diff, unit) { return fmt(Math.abs(diff)) + ' ' + (diff > 0 ? 'more ' : 'fewer ') + unit; }
+
+  var now = run(CURRENT);
+  var NAMES = { approve: 'approved', review: 'sent to manual review', decline: 'declined' };
+  var recent = Array.prototype.map.call(document.querySelectorAll('#recentDecisions tbody tr'), function (row) {
+    return { id: row.cells[0].textContent.trim(), score: +row.cells[2].textContent };
+  });
+
+  function render() {
+    var cut = { approve: +approve.value, decline: +decline.value };
+    var r = run(cut);
+    $('approveOut').value = cut.approve;
+    $('declineOut').value = cut.decline;
+    Array.prototype.forEach.call($('hist').children, function (bar, i) {
+      bar.className = 'hist__bar ' + outcome(BANDS[i][0], cut);
+    });
+
+    var same = cut.approve === CURRENT.approve && cut.decline === CURRENT.decline;
+    $('cutoffsReset').disabled = same;
+    var parts = [];
+    if (r.approve !== now.approve) parts.push(change(r.approve - now.approve, 'approvals'));
+    if (r.decline !== now.decline) parts.push(change(r.decline - now.decline, 'declines'));
+    if (r.review !== now.review) parts.push(change(r.hours - now.hours, 'underwriter hours'));
+    var verdict = same ? 'Current cutoffs: ' + Math.round((r.approve + r.decline) / total * 100) + '% of applications are decided without an underwriter.'
+      : 'Each week: ' + parts.join(', ') + '. Expected default on approvals ' +
+        (Math.abs(r.rate - now.rate) < 0.05 ? 'stays near ' + now.rate.toFixed(1) + '%.' : 'goes from ' + now.rate.toFixed(1) + '% to ' + r.rate.toFixed(1) + '%.');
+    $('cutoffsVerdict').textContent = verdict;
+    $('cutoffsVerdict').className = 'lab__verdict' + (same ? '' : r.rate > now.rate + 0.05 ? ' is-watch' : ' is-good');
+
+    var fact = function (key, label, value, small) {
+      return '<div><dt>' + (key ? '<i class="hist-key ' + key + '"></i>' : '') + label + '</dt><dd>' + value + '<small>' + small + '</small></dd></div>';
+    };
+    var pct = function (n) { return Math.round(n / total * 100) + '% of applications'; };
+    $('cutoffsFacts').innerHTML =
+      fact('approve', 'Approved', fmt(r.approve), pct(r.approve)) +
+      fact('review', 'Manual review', fmt(r.review), fmt(r.hours) + ' hours at ' + MINUTES + ' min each') +
+      fact('decline', 'Declined', fmt(r.decline), pct(r.decline) + ', each owed a notice') +
+      fact('', 'Expected default', r.rate.toFixed(1) + '%', 'of approvals, 90+ days late');
+
+    var moved = recent.filter(function (d) { return outcome(d.score, cut) !== outcome(d.score, CURRENT); });
+    $('cutoffsRecent').textContent = moved.length
+      ? 'From the recent decisions below: ' + moved.map(function (d) { return d.id + ' (' + d.score + ') would be ' + NAMES[outcome(d.score, cut)]; }).join('; ') + '.'
+      : 'None of the four recent decisions below would change.';
+  }
+
+  // The two lines cannot cross: whichever moves pushes the other along
+  approve.addEventListener('input', function () { if (+decline.value > +approve.value) decline.value = approve.value; render(); });
+  decline.addEventListener('input', function () { if (+approve.value < +decline.value) approve.value = decline.value; render(); });
+  $('cutoffsReset').addEventListener('click', function () {
+    approve.value = CURRENT.approve;
+    decline.value = CURRENT.decline;
+    render();
+  });
+  render();
+})();
+</script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

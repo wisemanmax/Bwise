@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Snowsight test harness — runs every TEMPLATE from pages/Snowsight against
- * the requested engine and prints a pass/fail summary.
+ * Snowsight test harness — runs every TEMPLATE from pages/Snowsight.html, plus
+ * the DIALECT cases below, against the requested engine and prints a pass/fail
+ * summary.
  *
  * Single source of truth: the translator, data generators, and TEMPLATES are
- * extracted directly from pages/Snowsight via vm.runInContext, so this
+ * extracted directly from pages/Snowsight.html via vm.runInContext, so this
  * harness can never drift from what the page actually ships. The translator
  * is called with the engine-specific target so the SQL each engine receives
  * matches what the browser would send.
@@ -38,14 +39,14 @@ if (ENGINE !== 'sqljs' && ENGINE !== 'duckdb') {
   process.exit(2);
 }
 
-// ---------- Extract translator + data + TEMPLATES from pages/Snowsight ----------
+// ---------- Extract translator + data + TEMPLATES from pages/Snowsight.html ----------
 
-const srcPath = path.join(__dirname, 'Snowsight');
+const srcPath = path.join(__dirname, 'Snowsight.html');
 const html = fs.readFileSync(srcPath, 'utf8');
 
 const scriptMatch = html.match(/<script>([\s\S]*?SNOWSIGHT CLONE - PART 1[\s\S]*?)<\/script>/);
 if (!scriptMatch) {
-  console.error('Could not locate PART 1 <script> block in pages/Snowsight.');
+  console.error('Could not locate PART 1 <script> block in pages/Snowsight.html.');
   process.exit(2);
 }
 
@@ -59,6 +60,8 @@ if (cutIdx > 0) scriptText = scriptText.slice(0, cutIdx);
 scriptText += `
 ;globalThis.TEMPLATES = TEMPLATES;
 ;globalThis.translateSnowflake = translateSnowflake;
+;globalThis.splitStatements = splitStatements;
+;globalThis.findStatementAtCursor = findStatementAtCursor;
 ;globalThis.generateTPCH = generateTPCH;
 ;globalThis.generateDemoDB = generateDemoDB;
 `;
@@ -73,9 +76,9 @@ sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(scriptText, sandbox, { filename: 'Snowsight (extracted)' });
 
-const { TEMPLATES, translateSnowflake, generateTPCH, generateDemoDB } = sandbox;
+const { TEMPLATES, translateSnowflake, splitStatements, findStatementAtCursor, generateTPCH, generateDemoDB } = sandbox;
 if (!TEMPLATES || !translateSnowflake || !generateTPCH || !generateDemoDB) {
-  console.error('Failed to extract required symbols from pages/Snowsight.');
+  console.error('Failed to extract required symbols from pages/Snowsight.html.');
   process.exit(2);
 }
 
@@ -114,6 +117,48 @@ const DEMO_COLS = {
   sales:        ['sale_id','employee_id','product','sale_date','amount','status'],
   variant_data: ['event_id','event_type','user_id','props']
 };
+
+// ---------- Dialect cases: Snowflake SQL and the value Snowflake returns ----------
+// [sql, expected first cell, engines?]
+const DIALECT = [
+  // Text and comments are never rewritten
+  [`SELECT 'CURRENT_DATE; NVL(a) x::int 7/2'`, 'CURRENT_DATE; NVL(a) x::int 7/2'],
+  [`-- QUALIFY, don't\nSELECT NVL(NULL, 'ok') -- trailing IFF(`, 'ok'],
+  [`SELECT 'It\\'s'`, "It's"],
+  // Casts
+  [`SELECT '2024-05-01'::DATE::VARCHAR`, '2024-05-01'],
+  [`SELECT SUM(o_custkey * 0)::INT + 1 FROM orders`, 1],
+  [`SELECT (1.6 + 0)::NUMBER`, 2],
+  [`SELECT CAST(12 AS VARCHAR) || '!'`, '12!'],
+  [`SELECT ROUND(MAX(o_orderdate)::DATE - MAX(o_orderdate)::DATE) FROM orders`, 0],
+  // Arithmetic and null helpers
+  [`SELECT 7 / 2`, 3.5],
+  [`SELECT DIV0(7, 0) + DIV0(7, 2)`, 3.5],
+  [`SELECT NVL(NVL(NULL, NULL), 'deep')`, 'deep'],
+  [`SELECT COUNT_IF(n_regionkey = 1) FROM nation`, 5],
+  [`SELECT LEFT('snowflake', 4) || RIGHT('snowflake', 5)`, 'snowflake'],
+  [`SELECT GREATEST(1, 3, 2) - LEAST(4, 2)`, 1],
+  // Dates
+  [`SELECT DATEADD('week', 1, '2024-01-01')`, '2024-01-08'],
+  [`SELECT DATEADD(quarter, 1, '2024-01-01')`, '2024-04-01'],
+  [`SELECT DATEDIFF('quarter', '2023-11-01', '2024-02-01')`, 1],
+  [`SELECT DATEDIFF('week', '2024-01-07', '2024-01-08')`, 1],
+  [`SELECT DATE_TRUNC('week', '2024-01-10')`, '2024-01-08'],
+  [`SELECT DATE_TRUNC('quarter', '2024-05-20')`, '2024-04-01'],
+  [`SELECT TO_VARCHAR('2024-05-20'::DATE, 'YYYY-MM')`, '2024-05'],
+  // Aggregates, windows, JSON
+  [`SELECT LISTAGG(r_name, ' > ') WITHIN GROUP (ORDER BY r_name DESC) FROM region WHERE r_regionkey < 2`, 'AMERICA > AFRICA'],
+  [`WITH top AS (SELECT n_name FROM nation QUALIFY ROW_NUMBER() OVER (ORDER BY n_name) = 1) SELECT n_name FROM top`, 'ALGERIA'],
+  [`SELECT COUNT(v.props:plan) FROM demo_db.public.variant_data v`, 80],
+  [`CREATE OR REPLACE TABLE tmp_t AS SELECT 5 AS x`, null, ['sqljs']]
+];
+// [worksheet text with | for the cursor, statement that Run should pick]
+const CURSOR = [
+  [`SELECT 1;|`, 'SELECT 1'],
+  [`SELECT 1; SELECT 2;\n-- done|`, 'SELECT 2'],
+  [`SELECT ';'|; SELECT 2`, "SELECT ';'"],
+  [`SELECT 1;\n|SELECT 2;`, 'SELECT 2']
+];
 
 // ---------- Engine adapters (Node-side) ----------
 
@@ -240,6 +285,34 @@ function normalizeDuck(v) {
       fail++;
     }
   }
+
+  let dialectPass = 0;
+  const check = (label, got, expected) => {
+    if (got === expected) { dialectPass++; return; }
+    console.log(`  FAIL  ${label}\n        got ${JSON.stringify(got)}, expected ${JSON.stringify(expected)}`);
+    failures.push({ id: 'dialect', error: label });
+    fail++;
+  };
+  for (const [sql, expected, engines] of DIALECT) {
+    if (engines && !engines.includes(ENGINE)) continue;
+    let got;
+    try {
+      const result = await adapter.exec(translateSnowflake(sql, ENGINE));
+      const last = result[result.length - 1];
+      got = last && last.values.length ? last.values[0][0] : null;
+      if (got && typeof got === 'object') got = String(got); // DuckDB DECIMAL
+      if (typeof expected === 'number') got = Number(got);
+    } catch (e) { got = `error: ${e.message.split('\n')[0]}`; }
+    check(sql, got, expected);
+  }
+  for (const [text, expected] of CURSOR) {
+    // Each text holds one "|" that marks where the cursor sits
+    const cursor = text.indexOf('|');
+    const sql = text.slice(0, cursor) + text.slice(cursor + 1);
+    check(`cursor: ${text}`, findStatementAtCursor(sql, cursor).sql.trim(), expected);
+  }
+  check('comment-only tail is not a statement', splitStatements("SELECT ';'; -- a; b\n/* c; */").length, 1);
+  console.log(`\n${dialectPass} dialect checks pass`);
 
   const total = TEMPLATES.length - skip;
   console.log(`\n${pass}/${total} templates pass on engine=${ENGINE}${skip ? ` (${skip} skipped)` : ''}`);

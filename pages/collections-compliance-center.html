@@ -301,7 +301,7 @@
     .alert-card.critical { border-left-color: var(--danger); }
     .alert-card.warning { border-left-color: var(--warning); }
     .alert-card.info { border-left-color: var(--primary); }
-    .alert-card.resolved { border-left-color: var(--success); opacity: 0.7; }
+    .alert-card.resolved { border-left-color: var(--success); background: var(--s-surface-2, #faf9f5); }
     .alert-card__header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px;
@@ -509,7 +509,7 @@
     <div class="header__title">Compliance Center</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="collections-toolkit.html">Tool Hub</a>
-      <a class="btn btn-primary" href="collections-toolkit-new-case.html"><i class="fas fa-plus"></i> Log Review</a>
+      <a class="btn btn-primary" href="collections-toolkit-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -524,10 +524,10 @@
           <i class="fas fa-shield-alt"></i> Compliance Score: 96.8%
         </div>
         <div class="hero__meta-item">
-          <i class="fas fa-clipboard-check"></i> Next Audit: Jan 4, 2026
+          <i class="fas fa-clipboard-check"></i> Next Audit: Jan 5, 2026
         </div>
         <div class="hero__meta-item">
-          <i class="fas fa-exclamation-triangle"></i> Active Alerts: 7
+          <i class="fas fa-exclamation-triangle"></i> Active Alerts: 5
         </div>
         <div class="hero__meta-item">
           <i class="fas fa-gavel"></i> Regulatory Updates: 2 pending
@@ -592,16 +592,16 @@
       </div>
       <div class="kpi-card danger">
         <div class="kpi-label">Active Violations</div>
-        <div class="kpi-value danger">7</div>
+        <div class="kpi-value danger">5</div>
         <div class="kpi-meta">
-          <i class="fas fa-flag danger"></i> 2 critical | 3 high | 2 medium
+          <i class="fas fa-flag danger"></i> 2 critical | 2 high | 1 medium
         </div>
       </div>
       <div class="kpi-card warning">
         <div class="kpi-label">Audit Coverage</div>
         <div class="kpi-value">91.4%</div>
         <div class="kpi-meta">
-          <i class="fas fa-check-circle"></i> 1,847 files sampled | 223 pending
+          <i class="fas fa-check-circle"></i> 1,847 files sampled | 174 pending
         </div>
       </div>
       <div class="kpi-card compliance">
@@ -636,7 +636,7 @@
             <span class="badge danger badge-pulse">Critical</span>
           </div>
           <div class="alert-card__description">
-            Account #4801-9231 requested cease communications on Dec 18. Response deadline exceeded by 48 hours. Immediate action required to prevent regulatory exposure.
+            Account #4801-9231 asked in writing on Dec 16 for contact to stop. Our 24-hour deadline to pause every channel passed two days ago and one campaign is still active.
           </div>
           <div class="alert-card__meta">
             <span class="alert-meta-item"><i class="fas fa-user"></i> Compliance Ops</span>
@@ -651,7 +651,7 @@
             <span class="badge danger badge-pulse">Critical</span>
           </div>
           <div class="alert-card__description">
-            Batch #B-2847 (142 accounts) missing initial validation notices. System error detected in correspondence queue. Legal review initiated.
+            Batch #B-2847 (142 accounts) went out without validation notices, which are due within five days of first contact. The mail queue failed. Legal is reviewing.
           </div>
           <div class="alert-card__meta">
             <span class="alert-meta-item"><i class="fas fa-user"></i> Legal Team</span>
@@ -666,7 +666,7 @@
             <span class="badge warning">High</span>
           </div>
           <div class="alert-card__description">
-            Agent ID #A-1147 exceeded 7-day contact limit on 3 accounts. Pattern indicates training gap in contact frequency rules.
+            Agent #A-1147 placed more than seven calls in seven days on 3 accounts. The pattern points to a training gap.
           </div>
           <div class="alert-card__meta">
             <span class="alert-meta-item"><i class="fas fa-user"></i> Supervisor Team</span>
@@ -715,7 +715,7 @@
           </div>
           <div class="alert-card__meta">
             <span class="alert-meta-item"><i class="fas fa-user"></i> Digital Team</span>
-            <span class="alert-meta-item"><i class="fas fa-check"></i> Resolved Dec 20</span>
+            <span class="alert-meta-item"><i class="fas fa-check"></i> Resolved Dec 18</span>
             <span class="alert-meta-item"><i class="fas fa-gavel"></i> CFPB Reg F</span>
           </div>
         </div>
@@ -738,11 +738,11 @@
           <div class="audit-timeline">
             <div class="audit-item complete">
               <div class="audit-item__title">Policy Attestation Review</div>
-              <div class="audit-item__date">Completed Dec 20</div>
+              <div class="audit-item__date">Completed Dec 19</div>
             </div>
             <div class="audit-item">
               <div class="audit-item__title">Random Call Sampling (500)</div>
-              <div class="audit-item__date">Dec 27 - In Progress</div>
+              <div class="audit-item__date">In progress, due Dec 29</div>
             </div>
             <div class="audit-item pending">
               <div class="audit-item__title">Supervisor Sign-Off</div>
@@ -750,7 +750,7 @@
             </div>
             <div class="audit-item pending">
               <div class="audit-item__title">Regulator Submission</div>
-              <div class="audit-item__date">Due Jan 4, 2026</div>
+              <div class="audit-item__date">Due Jan 5, 2026</div>
             </div>
           </div>
         </div>
@@ -898,8 +898,8 @@
 
     <div class="detail-grid">
       <div class="chart-card">
-        <div class="chart-title">Compliance Trend (90 Days)</div>
-        <canvas id="complianceChart" height="280"></canvas>
+        <div id="trend" class="chart-title">Compliance Trend (10 Weeks)</div>
+        <div class="chart-canvas"><canvas id="complianceChart" role="img" aria-label="Line chart: overall compliance score rises from 94.2% to 96.8% over ten weeks, against a 95% target."></canvas></div>
       </div>
 
       <div class="chart-card">
@@ -919,7 +919,7 @@
           </div>
           <div class="metric-row">
             <div class="metric-row__label">Cease & Desist</div>
-            <div class="metric-row__value" style="color: var(--success);">100%</div>
+            <div class="metric-row__value" style="color: var(--warning);">97.4%</div>
           </div>
           <div class="metric-row">
             <div class="metric-row__label">Contact Frequency</div>
@@ -930,7 +930,7 @@
     </div>
 
     <section class="table-container" style="margin-top: 30px;">
-      <table class="table">
+      <table class="table" id="cases">
         <thead>
           <tr>
             <th>Case ID</th>
@@ -952,7 +952,7 @@
             <td><span class="badge danger">Critical</span></td>
             <td><span class="badge warning">In Progress</span></td>
             <td>Legal review initiated</td>
-            <td>Dec 22</td>
+            <td>Dec 17</td>
           </tr>
           <tr>
             <td><strong>#CV-1019</strong></td>
@@ -982,7 +982,7 @@
             <td><span class="badge warning">High</span></td>
             <td><span class="badge info">Assigned</span></td>
             <td>Script revision pending</td>
-            <td>Dec 27</td>
+            <td>Dec 29</td>
           </tr>
           <tr>
             <td><strong>#CV-1013</strong></td>
@@ -992,7 +992,7 @@
             <td><span class="badge info">Medium</span></td>
             <td><span class="badge info">Assigned</span></td>
             <td>System update queued</td>
-            <td>Dec 28</td>
+            <td>Dec 30</td>
           </tr>
           <tr>
             <td><strong>#CV-1011</strong></td>
@@ -1049,7 +1049,7 @@
 
       <div class="card">
         <div class="card-title">Pending Regulatory Changes</div>
-        <div class="card-subtitle">Upcoming requirements</div>
+        <div class="card-subtitle">Sample entries, not real rule changes</div>
         <ul class="list">
           <li class="list-item">
             <span>CFPB Electronic Communication Update</span>
@@ -1057,7 +1057,7 @@
           </li>
           <li class="list-item">
             <span>California RFDCPA Amendment</span>
-            <span class="badge warning">Feb 1, 2026</span>
+            <span class="badge warning">Feb 2, 2026</span>
           </li>
           <li class="list-item">
             <span>FTC Red Flags Rule Revision</span>
@@ -1087,7 +1087,7 @@
             <span class="badge warning">87% complete</span>
           </li>
           <li class="list-item">
-            <span>State Law Updates Q4</span>
+            <span>State Law Updates</span>
             <span class="badge warning">74% complete</span>
           </li>
           <li class="list-item">
@@ -1105,7 +1105,7 @@
       new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['Oct', 'Nov', 'Week 1', 'Week 2', 'Week 3', 'Dec 22'],
+          labels: ['Oct 10', 'Oct 24', 'Nov 7', 'Nov 21', 'Dec 5', 'Dec 19'].map(window.demoDate || String),
           datasets: [{
             label: 'Overall Score',
             data: [94.2, 95.1, 95.6, 96.2, 96.5, 96.8],
@@ -1129,7 +1129,7 @@
         },
         options: {
           responsive: true,
-          maintainAspectRatio: true,
+          maintainAspectRatio: false,
           plugins: {
             legend: { display: true, position: 'top' }
           },
@@ -1159,6 +1159,7 @@
       });
     });
   </script>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

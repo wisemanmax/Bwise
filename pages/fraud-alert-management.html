@@ -52,7 +52,7 @@
     <div class="header__title">Alert Management</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="fraud-risk.html">Tool Hub</a>
-      <a class="btn btn-primary" href="fraud-risk-new-case.html">Create Alert</a>
+      <a class="btn btn-primary" href="fraud-risk-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -78,6 +78,7 @@
             <option>Critical</option>
             <option>High</option>
             <option>Medium</option>
+            <option>Low</option>
           </select>
         </div>
         <div class="filter-group">
@@ -93,18 +94,299 @@
       <div class="toolbar__right">
         <div class="search-box">
           <i class="fas fa-search"></i>
-          <input type="search" placeholder="Search alerts, signals, owners">
+          <input type="search" placeholder="Search signal or owner">
         </div>
         <button class="btn btn-ghost"><i class="fas fa-file-export"></i> Export</button>
       </div>
     </div>
+
+    <section class="card lab" id="alert-line" aria-labelledby="alert-line-title" hidden>
+      <h2 class="card-title" id="alert-line-title">Where should the <strong>alert line</strong> go?</h2>
+      <p class="card-note">Every event below was scored by the rules, then checked by an analyst. Move the line to see what you would have caught, what you would have missed, and how much analyst time it takes.</p>
+      <div class="thr">
+        <div>
+          <label class="thr__head" for="alert-score"><span>Alert when the score is at least</span> <output for="alert-score">70</output></label>
+          <input type="range" id="alert-score" min="0" max="100" step="1" value="70">
+          <svg aria-hidden="true"></svg>
+          <p class="net__key thr__key">
+            <span><i class="is-fraud" aria-hidden="true"></i> Fraud</span>
+            <span><i class="is-ok" aria-hidden="true"></i> Not fraud</span>
+            <span>Faded bars score below the line, so nobody looks at them.</span>
+          </p>
+        </div>
+        <dl class="lab__figures">
+          <div><dt>Fraud caught</dt><dd data-out="caught"></dd></div>
+          <div><dt>Fraud missed</dt><dd data-out="missed"></dd></div>
+          <div><dt>False alarms</dt><dd data-out="false"></dd></div>
+          <div><dt>Review time</dt><dd data-out="time"></dd></div>
+        </dl>
+      </div>
+      <p class="lab__result" role="status"></p>
+      <div class="lab__row">
+        <button type="button" class="lab__btn" data-show="missed">Show missed fraud in the table</button>
+        <button type="button" class="lab__btn" data-show="false">Show false alarms</button>
+        <button type="button" class="lab__btn" data-show="all" hidden>Show all events</button>
+      </div>
+    </section>
+
+    <section class="card" id="records">
+      <div class="card-title">Reviewed events</div>
+      <p class="card-note">240 sample events from the last four weeks, each scored by the rules and then checked by an analyst.</p>
+      <table class="table">
+          <thead>
+            <tr><th>Event</th><th>Signal</th><th>Score</th><th>Priority</th><th>Queue</th><th>Amount</th><th>Owner</th><th>Raised</th><th>Outcome</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>#FA-8399</td><td>Velocity check</td><td>37</td><td>Low</td><td>Standard</td><td>$920</td><td>Alex Morgan</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8398</td><td>Device mismatch</td><td>28</td><td>Low</td><td>Standard</td><td>$300</td><td>Luis Ortega</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8397</td><td>Payment mismatch</td><td>71</td><td>High</td><td>High</td><td>$710</td><td>Alex Morgan</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8396</td><td>Velocity check</td><td>32</td><td>Low</td><td>Standard</td><td>$1,950</td><td>Diana Torres</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8395</td><td>Suspicious transaction</td><td>38</td><td>Low</td><td>Standard</td><td>$280</td><td>Luis Ortega</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8394</td><td>Suspicious transaction</td><td>51</td><td>Medium</td><td>Standard</td><td>$3,420</td><td>Priya Nair</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8393</td><td>Suspicious transaction</td><td>43</td><td>Low</td><td>Standard</td><td>$130</td><td>Nia Patel</td><td>27 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8392</td><td>Payment mismatch</td><td>85</td><td>Critical</td><td>Immediate</td><td>$470</td><td>Luis Ortega</td><td>27 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8391</td><td>Device mismatch</td><td>83</td><td>High</td><td>High</td><td>$830</td><td>Alex Morgan</td><td>27 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8390</td><td>Payment mismatch</td><td>49</td><td>Low</td><td>Standard</td><td>$390</td><td>Diana Torres</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8389</td><td>Payment mismatch</td><td>66</td><td>Medium</td><td>Standard</td><td>$990</td><td>Nia Patel</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8388</td><td>Suspicious transaction</td><td>27</td><td>Low</td><td>Standard</td><td>$590</td><td>Marcus Chen</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8387</td><td>Suspicious transaction</td><td>35</td><td>Low</td><td>Standard</td><td>$540</td><td>Priya Nair</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8386</td><td>Account takeover</td><td>28</td><td>Low</td><td>Standard</td><td>$250</td><td>Jordan Blake</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8385</td><td>Device mismatch</td><td>50</td><td>Medium</td><td>Standard</td><td>$420</td><td>Marcus Chen</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8384</td><td>ID verification fail</td><td>44</td><td>Low</td><td>Standard</td><td>$840</td><td>Nia Patel</td><td>26 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8383</td><td>Velocity check</td><td>85</td><td>Critical</td><td>Immediate</td><td>$550</td><td>Nia Patel</td><td>26 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8382</td><td>Account takeover</td><td>99</td><td>Critical</td><td>Immediate</td><td>$330</td><td>Priya Nair</td><td>26 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8381</td><td>Payment mismatch</td><td>79</td><td>High</td><td>Immediate</td><td>$5,300</td><td>Sofia Grant</td><td>25 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8380</td><td>Suspicious transaction</td><td>64</td><td>Medium</td><td>Standard</td><td>$1,360</td><td>Sofia Grant</td><td>25 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8379</td><td>Payment mismatch</td><td>42</td><td>Low</td><td>Standard</td><td>$250</td><td>Priya Nair</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8378</td><td>Device mismatch</td><td>73</td><td>High</td><td>High</td><td>$220</td><td>Marcus Chen</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8377</td><td>Payment mismatch</td><td>66</td><td>Medium</td><td>Standard</td><td>$580</td><td>Priya Nair</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8376</td><td>Suspicious transaction</td><td>46</td><td>Low</td><td>Standard</td><td>$1,070</td><td>Nia Patel</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8375</td><td>Velocity check</td><td>58</td><td>Medium</td><td>Standard</td><td>$480</td><td>Omar Farouk</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8374</td><td>Payment mismatch</td><td>67</td><td>Medium</td><td>Standard</td><td>$720</td><td>Jordan Blake</td><td>25 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8373</td><td>Velocity check</td><td>23</td><td>Low</td><td>Standard</td><td>$500</td><td>Sarah Williams</td><td>25 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8372</td><td>Account takeover</td><td>29</td><td>Low</td><td>Standard</td><td>$900</td><td>Marcus Chen</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8371</td><td>Payment mismatch</td><td>18</td><td>Low</td><td>Standard</td><td>$610</td><td>Omar Farouk</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8370</td><td>Device mismatch</td><td>61</td><td>Medium</td><td>Standard</td><td>$1,310</td><td>Sofia Grant</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8369</td><td>Suspicious transaction</td><td>61</td><td>Medium</td><td>Standard</td><td>$360</td><td>Jordan Blake</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8368</td><td>Suspicious transaction</td><td>40</td><td>Low</td><td>Standard</td><td>$780</td><td>Sofia Grant</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8367</td><td>Velocity check</td><td>44</td><td>Low</td><td>Standard</td><td>$2,000</td><td>Theo Walsh</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8366</td><td>Account takeover</td><td>64</td><td>Medium</td><td>Standard</td><td>$200</td><td>Jordan Blake</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8365</td><td>ID verification fail</td><td>66</td><td>Medium</td><td>Standard</td><td>$410</td><td>Marcus Chen</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8364</td><td>Velocity check</td><td>39</td><td>Low</td><td>Standard</td><td>$420</td><td>Alex Morgan</td><td>24 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8363</td><td>Payment mismatch</td><td>4</td><td>Low</td><td>Standard</td><td>$250</td><td>Diana Torres</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8362</td><td>Account takeover</td><td>58</td><td>Medium</td><td>Standard</td><td>$380</td><td>Sofia Grant</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8361</td><td>Account takeover</td><td>67</td><td>Medium</td><td>Standard</td><td>$1,760</td><td>Omar Farouk</td><td>23 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8360</td><td>Account takeover</td><td>43</td><td>Low</td><td>Standard</td><td>$130</td><td>Jordan Blake</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8359</td><td>ID verification fail</td><td>78</td><td>High</td><td>High</td><td>$1,580</td><td>Theo Walsh</td><td>23 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8358</td><td>Velocity check</td><td>36</td><td>Low</td><td>Standard</td><td>$1,150</td><td>Sarah Williams</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8357</td><td>Suspicious transaction</td><td>56</td><td>Medium</td><td>Standard</td><td>$3,600</td><td>Theo Walsh</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8356</td><td>Device mismatch</td><td>64</td><td>Medium</td><td>Standard</td><td>$1,810</td><td>Omar Farouk</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8355</td><td>Suspicious transaction</td><td>14</td><td>Low</td><td>Standard</td><td>$1,040</td><td>Luis Ortega</td><td>23 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8354</td><td>Device mismatch</td><td>66</td><td>Medium</td><td>Standard</td><td>$540</td><td>Nia Patel</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8353</td><td>Velocity check</td><td>49</td><td>Low</td><td>Standard</td><td>$350</td><td>Theo Walsh</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8352</td><td>Suspicious transaction</td><td>8</td><td>Low</td><td>Standard</td><td>$600</td><td>Diana Torres</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8351</td><td>Device mismatch</td><td>49</td><td>Low</td><td>Standard</td><td>$300</td><td>Omar Farouk</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8350</td><td>ID verification fail</td><td>86</td><td>Critical</td><td>Immediate</td><td>$440</td><td>Luis Ortega</td><td>22 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8349</td><td>ID verification fail</td><td>29</td><td>Low</td><td>Standard</td><td>$530</td><td>Diana Torres</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8348</td><td>Device mismatch</td><td>59</td><td>Medium</td><td>Standard</td><td>$1,000</td><td>Alex Morgan</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8347</td><td>Device mismatch</td><td>66</td><td>Medium</td><td>Standard</td><td>$950</td><td>Alex Morgan</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8346</td><td>Suspicious transaction</td><td>18</td><td>Low</td><td>Standard</td><td>$680</td><td>Maya Reyes</td><td>22 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8345</td><td>Velocity check</td><td>54</td><td>Medium</td><td>Standard</td><td>$500</td><td>Luis Ortega</td><td>21 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8344</td><td>Suspicious transaction</td><td>52</td><td>Medium</td><td>Standard</td><td>$350</td><td>Omar Farouk</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8343</td><td>Payment mismatch</td><td>39</td><td>Low</td><td>Standard</td><td>$200</td><td>Priya Nair</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8342</td><td>Suspicious transaction</td><td>76</td><td>High</td><td>High</td><td>$900</td><td>Alex Morgan</td><td>21 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8341</td><td>ID verification fail</td><td>40</td><td>Low</td><td>Standard</td><td>$320</td><td>Jordan Blake</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8340</td><td>Device mismatch</td><td>23</td><td>Low</td><td>Standard</td><td>$540</td><td>Maya Reyes</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8339</td><td>Velocity check</td><td>67</td><td>Medium</td><td>Standard</td><td>$2,530</td><td>Alex Morgan</td><td>21 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8338</td><td>Payment mismatch</td><td>29</td><td>Low</td><td>Standard</td><td>$540</td><td>Diana Torres</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8337</td><td>Device mismatch</td><td>45</td><td>Low</td><td>Standard</td><td>$280</td><td>Sofia Grant</td><td>21 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8336</td><td>Velocity check</td><td>29</td><td>Low</td><td>Standard</td><td>$660</td><td>Priya Nair</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8335</td><td>Device mismatch</td><td>58</td><td>Medium</td><td>Standard</td><td>$170</td><td>Maya Reyes</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8334</td><td>ID verification fail</td><td>93</td><td>Critical</td><td>Immediate</td><td>$330</td><td>Omar Farouk</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8333</td><td>Device mismatch</td><td>31</td><td>Low</td><td>Standard</td><td>$300</td><td>Jordan Blake</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8332</td><td>Velocity check</td><td>60</td><td>Medium</td><td>Standard</td><td>$1,230</td><td>Diana Torres</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8331</td><td>Device mismatch</td><td>59</td><td>Medium</td><td>Standard</td><td>$1,370</td><td>Alex Morgan</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8330</td><td>Account takeover</td><td>43</td><td>Low</td><td>Standard</td><td>$1,410</td><td>Sofia Grant</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8329</td><td>Payment mismatch</td><td>35</td><td>Low</td><td>Standard</td><td>$390</td><td>Alex Morgan</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8328</td><td>Payment mismatch</td><td>44</td><td>Low</td><td>Standard</td><td>$870</td><td>Nia Patel</td><td>20 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8327</td><td>ID verification fail</td><td>62</td><td>Medium</td><td>Standard</td><td>$600</td><td>Theo Walsh</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8326</td><td>Suspicious transaction</td><td>86</td><td>Critical</td><td>Immediate</td><td>$570</td><td>Alex Morgan</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8325</td><td>Account takeover</td><td>47</td><td>Low</td><td>Standard</td><td>$280</td><td>Diana Torres</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8324</td><td>Suspicious transaction</td><td>49</td><td>Low</td><td>Standard</td><td>$880</td><td>Jordan Blake</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8323</td><td>Velocity check</td><td>48</td><td>Low</td><td>Standard</td><td>$180</td><td>Luis Ortega</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8322</td><td>Device mismatch</td><td>47</td><td>Low</td><td>Standard</td><td>$510</td><td>Sofia Grant</td><td>19 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8321</td><td>ID verification fail</td><td>33</td><td>Low</td><td>Standard</td><td>$430</td><td>Jordan Blake</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8320</td><td>Suspicious transaction</td><td>53</td><td>Medium</td><td>Standard</td><td>$400</td><td>Sarah Williams</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8319</td><td>Velocity check</td><td>33</td><td>Low</td><td>Standard</td><td>$700</td><td>Marcus Chen</td><td>19 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8318</td><td>Device mismatch</td><td>30</td><td>Low</td><td>Standard</td><td>$1,210</td><td>Maya Reyes</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8317</td><td>Payment mismatch</td><td>56</td><td>Medium</td><td>Standard</td><td>$360</td><td>Jordan Blake</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8316</td><td>ID verification fail</td><td>49</td><td>Low</td><td>Standard</td><td>$140</td><td>Theo Walsh</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8315</td><td>Suspicious transaction</td><td>69</td><td>Medium</td><td>Standard</td><td>$800</td><td>Nia Patel</td><td>18 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8314</td><td>ID verification fail</td><td>75</td><td>High</td><td>High</td><td>$190</td><td>Diana Torres</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8313</td><td>Device mismatch</td><td>28</td><td>Low</td><td>Standard</td><td>$480</td><td>Luis Ortega</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8312</td><td>Velocity check</td><td>29</td><td>Low</td><td>Standard</td><td>$5,970</td><td>Luis Ortega</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8311</td><td>Velocity check</td><td>11</td><td>Low</td><td>Standard</td><td>$260</td><td>Theo Walsh</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8310</td><td>ID verification fail</td><td>7</td><td>Low</td><td>Standard</td><td>$300</td><td>Priya Nair</td><td>18 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8309</td><td>Device mismatch</td><td>92</td><td>Critical</td><td>Immediate</td><td>$520</td><td>Sofia Grant</td><td>17 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8308</td><td>Suspicious transaction</td><td>29</td><td>Low</td><td>Standard</td><td>$100</td><td>Omar Farouk</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8307</td><td>Suspicious transaction</td><td>67</td><td>Medium</td><td>Standard</td><td>$800</td><td>Luis Ortega</td><td>17 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8306</td><td>Payment mismatch</td><td>60</td><td>Medium</td><td>Standard</td><td>$1,380</td><td>Marcus Chen</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8305</td><td>Device mismatch</td><td>68</td><td>Medium</td><td>Standard</td><td>$690</td><td>Priya Nair</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8304</td><td>Velocity check</td><td>24</td><td>Low</td><td>Standard</td><td>$810</td><td>Nia Patel</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8303</td><td>Account takeover</td><td>41</td><td>Low</td><td>Standard</td><td>$610</td><td>Theo Walsh</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8302</td><td>Velocity check</td><td>58</td><td>Medium</td><td>Standard</td><td>$910</td><td>Theo Walsh</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8301</td><td>Suspicious transaction</td><td>36</td><td>Low</td><td>Standard</td><td>$430</td><td>Nia Patel</td><td>17 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8300</td><td>Velocity check</td><td>24</td><td>Low</td><td>Standard</td><td>$390</td><td>Omar Farouk</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8299</td><td>Payment mismatch</td><td>48</td><td>Low</td><td>Standard</td><td>$1,060</td><td>Nia Patel</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8298</td><td>Payment mismatch</td><td>69</td><td>Medium</td><td>Standard</td><td>$1,260</td><td>Sofia Grant</td><td>16 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8297</td><td>Suspicious transaction</td><td>88</td><td>Critical</td><td>Immediate</td><td>$800</td><td>Diana Torres</td><td>16 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8296</td><td>Payment mismatch</td><td>66</td><td>Medium</td><td>Standard</td><td>$4,040</td><td>Luis Ortega</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8295</td><td>Account takeover</td><td>82</td><td>High</td><td>High</td><td>$620</td><td>Luis Ortega</td><td>16 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8294</td><td>ID verification fail</td><td>37</td><td>Low</td><td>Standard</td><td>$480</td><td>Omar Farouk</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8293</td><td>Payment mismatch</td><td>32</td><td>Low</td><td>Standard</td><td>$160</td><td>Theo Walsh</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8292</td><td>Velocity check</td><td>32</td><td>Low</td><td>Standard</td><td>$1,060</td><td>Jordan Blake</td><td>16 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8291</td><td>Payment mismatch</td><td>27</td><td>Low</td><td>Standard</td><td>$1,270</td><td>Omar Farouk</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8290</td><td>ID verification fail</td><td>56</td><td>Medium</td><td>Standard</td><td>$940</td><td>Alex Morgan</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8289</td><td>Suspicious transaction</td><td>63</td><td>Medium</td><td>Standard</td><td>$1,650</td><td>Marcus Chen</td><td>15 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8288</td><td>ID verification fail</td><td>46</td><td>Low</td><td>Standard</td><td>$450</td><td>Sarah Williams</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8287</td><td>Suspicious transaction</td><td>57</td><td>Medium</td><td>Standard</td><td>$610</td><td>Luis Ortega</td><td>15 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8286</td><td>Suspicious transaction</td><td>52</td><td>Medium</td><td>Standard</td><td>$740</td><td>Maya Reyes</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8285</td><td>Payment mismatch</td><td>92</td><td>Critical</td><td>Immediate</td><td>$1,070</td><td>Priya Nair</td><td>15 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8284</td><td>Suspicious transaction</td><td>56</td><td>Medium</td><td>Standard</td><td>$1,480</td><td>Alex Morgan</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8283</td><td>Velocity check</td><td>72</td><td>High</td><td>High</td><td>$230</td><td>Luis Ortega</td><td>15 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8282</td><td>Device mismatch</td><td>68</td><td>Medium</td><td>Standard</td><td>$1,160</td><td>Sofia Grant</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8281</td><td>Velocity check</td><td>56</td><td>Medium</td><td>Standard</td><td>$620</td><td>Alex Morgan</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8280</td><td>ID verification fail</td><td>71</td><td>High</td><td>High</td><td>$810</td><td>Alex Morgan</td><td>14 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8279</td><td>Account takeover</td><td>59</td><td>Medium</td><td>Standard</td><td>$920</td><td>Jordan Blake</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8278</td><td>Payment mismatch</td><td>56</td><td>Medium</td><td>Standard</td><td>$200</td><td>Marcus Chen</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8277</td><td>Suspicious transaction</td><td>36</td><td>Low</td><td>Standard</td><td>$470</td><td>Priya Nair</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8276</td><td>Velocity check</td><td>26</td><td>Low</td><td>Standard</td><td>$140</td><td>Maya Reyes</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8275</td><td>ID verification fail</td><td>99</td><td>Critical</td><td>Immediate</td><td>$1,640</td><td>Sarah Williams</td><td>14 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8274</td><td>Velocity check</td><td>75</td><td>High</td><td>High</td><td>$1,750</td><td>Sarah Williams</td><td>14 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8273</td><td>Account takeover</td><td>77</td><td>High</td><td>High</td><td>$370</td><td>Sarah Williams</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8272</td><td>Velocity check</td><td>58</td><td>Medium</td><td>Standard</td><td>$280</td><td>Sarah Williams</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8271</td><td>Velocity check</td><td>23</td><td>Low</td><td>Standard</td><td>$920</td><td>Maya Reyes</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8270</td><td>Suspicious transaction</td><td>80</td><td>High</td><td>Immediate</td><td>$3,230</td><td>Nia Patel</td><td>13 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8269</td><td>Device mismatch</td><td>69</td><td>Medium</td><td>Standard</td><td>$610</td><td>Sofia Grant</td><td>13 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8268</td><td>Velocity check</td><td>83</td><td>High</td><td>Immediate</td><td>$2,800</td><td>Luis Ortega</td><td>13 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8267</td><td>Device mismatch</td><td>28</td><td>Low</td><td>Standard</td><td>$430</td><td>Marcus Chen</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8266</td><td>Suspicious transaction</td><td>27</td><td>Low</td><td>Standard</td><td>$290</td><td>Sarah Williams</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8265</td><td>Device mismatch</td><td>34</td><td>Low</td><td>Standard</td><td>$920</td><td>Theo Walsh</td><td>13 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8264</td><td>Device mismatch</td><td>73</td><td>High</td><td>High</td><td>$230</td><td>Luis Ortega</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8263</td><td>Payment mismatch</td><td>29</td><td>Low</td><td>Standard</td><td>$1,000</td><td>Omar Farouk</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8262</td><td>Device mismatch</td><td>98</td><td>Critical</td><td>Immediate</td><td>$1,070</td><td>Theo Walsh</td><td>12 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8261</td><td>Payment mismatch</td><td>61</td><td>Medium</td><td>Standard</td><td>$1,940</td><td>Diana Torres</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8260</td><td>Velocity check</td><td>76</td><td>High</td><td>High</td><td>$560</td><td>Marcus Chen</td><td>12 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8259</td><td>Account takeover</td><td>58</td><td>Medium</td><td>Standard</td><td>$640</td><td>Nia Patel</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8258</td><td>Device mismatch</td><td>72</td><td>High</td><td>Immediate</td><td>$2,680</td><td>Omar Farouk</td><td>12 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8257</td><td>Device mismatch</td><td>38</td><td>Low</td><td>Standard</td><td>$200</td><td>Sofia Grant</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8256</td><td>ID verification fail</td><td>44</td><td>Low</td><td>Standard</td><td>$1,450</td><td>Alex Morgan</td><td>12 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8255</td><td>Suspicious transaction</td><td>89</td><td>Critical</td><td>Immediate</td><td>$2,790</td><td>Maya Reyes</td><td>11 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8254</td><td>Velocity check</td><td>26</td><td>Low</td><td>Standard</td><td>$300</td><td>Alex Morgan</td><td>11 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8253</td><td>Velocity check</td><td>70</td><td>High</td><td>High</td><td>$260</td><td>Alex Morgan</td><td>11 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8252</td><td>Device mismatch</td><td>75</td><td>High</td><td>High</td><td>$470</td><td>Omar Farouk</td><td>11 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8251</td><td>Velocity check</td><td>79</td><td>High</td><td>High</td><td>$2,430</td><td>Jordan Blake</td><td>11 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8250</td><td>Account takeover</td><td>29</td><td>Low</td><td>Standard</td><td>$690</td><td>Maya Reyes</td><td>11 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8249</td><td>Velocity check</td><td>70</td><td>High</td><td>High</td><td>$1,880</td><td>Omar Farouk</td><td>11 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8248</td><td>Account takeover</td><td>34</td><td>Low</td><td>Standard</td><td>$1,040</td><td>Marcus Chen</td><td>11 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8247</td><td>Velocity check</td><td>72</td><td>High</td><td>High</td><td>$460</td><td>Sofia Grant</td><td>11 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8246</td><td>Velocity check</td><td>31</td><td>Low</td><td>Standard</td><td>$130</td><td>Sarah Williams</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8245</td><td>Account takeover</td><td>56</td><td>Medium</td><td>Standard</td><td>$60</td><td>Priya Nair</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8244</td><td>Device mismatch</td><td>81</td><td>High</td><td>High</td><td>$1,330</td><td>Maya Reyes</td><td>10 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8243</td><td>Device mismatch</td><td>39</td><td>Low</td><td>Standard</td><td>$340</td><td>Jordan Blake</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8242</td><td>Velocity check</td><td>78</td><td>High</td><td>High</td><td>$610</td><td>Theo Walsh</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8241</td><td>Velocity check</td><td>30</td><td>Low</td><td>Standard</td><td>$1,790</td><td>Sofia Grant</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8240</td><td>Payment mismatch</td><td>92</td><td>Critical</td><td>Immediate</td><td>$2,120</td><td>Sarah Williams</td><td>10 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8239</td><td>Device mismatch</td><td>84</td><td>High</td><td>High</td><td>$270</td><td>Maya Reyes</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8238</td><td>Payment mismatch</td><td>48</td><td>Low</td><td>Standard</td><td>$410</td><td>Theo Walsh</td><td>10 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8237</td><td>Velocity check</td><td>59</td><td>Medium</td><td>Standard</td><td>$1,600</td><td>Maya Reyes</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8236</td><td>Suspicious transaction</td><td>68</td><td>Medium</td><td>Standard</td><td>$730</td><td>Priya Nair</td><td>09 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8235</td><td>Velocity check</td><td>87</td><td>Critical</td><td>Immediate</td><td>$2,350</td><td>Jordan Blake</td><td>09 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8234</td><td>Velocity check</td><td>20</td><td>Low</td><td>Standard</td><td>$300</td><td>Luis Ortega</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8233</td><td>Device mismatch</td><td>12</td><td>Low</td><td>Standard</td><td>$170</td><td>Marcus Chen</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8232</td><td>Payment mismatch</td><td>38</td><td>Low</td><td>Standard</td><td>$460</td><td>Diana Torres</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8231</td><td>Device mismatch</td><td>79</td><td>High</td><td>High</td><td>$1,810</td><td>Alex Morgan</td><td>09 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8230</td><td>Velocity check</td><td>41</td><td>Low</td><td>Standard</td><td>$520</td><td>Diana Torres</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8229</td><td>Suspicious transaction</td><td>46</td><td>Low</td><td>Standard</td><td>$470</td><td>Alex Morgan</td><td>09 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8228</td><td>ID verification fail</td><td>38</td><td>Low</td><td>Standard</td><td>$210</td><td>Diana Torres</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8227</td><td>Velocity check</td><td>39</td><td>Low</td><td>Standard</td><td>$2,940</td><td>Marcus Chen</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8226</td><td>ID verification fail</td><td>5</td><td>Low</td><td>Standard</td><td>$190</td><td>Marcus Chen</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8225</td><td>Suspicious transaction</td><td>71</td><td>High</td><td>High</td><td>$2,080</td><td>Theo Walsh</td><td>08 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8224</td><td>Payment mismatch</td><td>69</td><td>Medium</td><td>Standard</td><td>$650</td><td>Marcus Chen</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8223</td><td>Payment mismatch</td><td>16</td><td>Low</td><td>Standard</td><td>$1,140</td><td>Omar Farouk</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8222</td><td>Device mismatch</td><td>92</td><td>Critical</td><td>Immediate</td><td>$2,290</td><td>Priya Nair</td><td>08 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8221</td><td>Device mismatch</td><td>65</td><td>Medium</td><td>Standard</td><td>$650</td><td>Maya Reyes</td><td>08 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8220</td><td>Account takeover</td><td>81</td><td>High</td><td>High</td><td>$370</td><td>Jordan Blake</td><td>08 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8219</td><td>Suspicious transaction</td><td>39</td><td>Low</td><td>Standard</td><td>$490</td><td>Sofia Grant</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8218</td><td>Velocity check</td><td>76</td><td>High</td><td>Immediate</td><td>$2,550</td><td>Omar Farouk</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8217</td><td>Velocity check</td><td>84</td><td>High</td><td>High</td><td>$800</td><td>Alex Morgan</td><td>07 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8216</td><td>Device mismatch</td><td>96</td><td>Critical</td><td>Immediate</td><td>$1,090</td><td>Marcus Chen</td><td>07 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8215</td><td>Velocity check</td><td>58</td><td>Medium</td><td>Standard</td><td>$570</td><td>Omar Farouk</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8214</td><td>Suspicious transaction</td><td>43</td><td>Low</td><td>Standard</td><td>$230</td><td>Marcus Chen</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8213</td><td>Suspicious transaction</td><td>53</td><td>Medium</td><td>Standard</td><td>$1,770</td><td>Omar Farouk</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8212</td><td>Suspicious transaction</td><td>25</td><td>Low</td><td>Standard</td><td>$810</td><td>Priya Nair</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8211</td><td>Velocity check</td><td>63</td><td>Medium</td><td>Standard</td><td>$110</td><td>Luis Ortega</td><td>07 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8210</td><td>Velocity check</td><td>62</td><td>Medium</td><td>Standard</td><td>$1,500</td><td>Nia Patel</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8209</td><td>Velocity check</td><td>29</td><td>Low</td><td>Standard</td><td>$520</td><td>Luis Ortega</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8208</td><td>Device mismatch</td><td>6</td><td>Low</td><td>Standard</td><td>$910</td><td>Sofia Grant</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8207</td><td>Device mismatch</td><td>56</td><td>Medium</td><td>Standard</td><td>$270</td><td>Marcus Chen</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8206</td><td>Account takeover</td><td>36</td><td>Low</td><td>Standard</td><td>$1,370</td><td>Marcus Chen</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8205</td><td>Velocity check</td><td>38</td><td>Low</td><td>Standard</td><td>$1,330</td><td>Nia Patel</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8204</td><td>Payment mismatch</td><td>68</td><td>Medium</td><td>Standard</td><td>$750</td><td>Nia Patel</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8203</td><td>ID verification fail</td><td>20</td><td>Low</td><td>Standard</td><td>$1,330</td><td>Maya Reyes</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8202</td><td>Account takeover</td><td>84</td><td>High</td><td>High</td><td>$1,450</td><td>Diana Torres</td><td>06 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8201</td><td>ID verification fail</td><td>75</td><td>High</td><td>High</td><td>$740</td><td>Luis Ortega</td><td>05 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8200</td><td>Payment mismatch</td><td>26</td><td>Low</td><td>Standard</td><td>$910</td><td>Omar Farouk</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8199</td><td>Account takeover</td><td>52</td><td>Medium</td><td>Standard</td><td>$210</td><td>Sarah Williams</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8198</td><td>Velocity check</td><td>78</td><td>High</td><td>Immediate</td><td>$6,740</td><td>Nia Patel</td><td>05 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8197</td><td>Account takeover</td><td>92</td><td>Critical</td><td>Immediate</td><td>$1,050</td><td>Jordan Blake</td><td>05 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8196</td><td>Payment mismatch</td><td>54</td><td>Medium</td><td>Standard</td><td>$1,060</td><td>Luis Ortega</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8195</td><td>Payment mismatch</td><td>16</td><td>Low</td><td>Standard</td><td>$210</td><td>Alex Morgan</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8194</td><td>Payment mismatch</td><td>51</td><td>Medium</td><td>Standard</td><td>$830</td><td>Maya Reyes</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8193</td><td>Payment mismatch</td><td>62</td><td>Medium</td><td>Standard</td><td>$1,040</td><td>Sarah Williams</td><td>05 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8192</td><td>Account takeover</td><td>41</td><td>Low</td><td>Standard</td><td>$360</td><td>Omar Farouk</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8191</td><td>Velocity check</td><td>52</td><td>Medium</td><td>Standard</td><td>$140</td><td>Nia Patel</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8190</td><td>Velocity check</td><td>59</td><td>Medium</td><td>Standard</td><td>$1,070</td><td>Maya Reyes</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8189</td><td>Suspicious transaction</td><td>80</td><td>High</td><td>High</td><td>$1,590</td><td>Jordan Blake</td><td>04 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8188</td><td>Velocity check</td><td>21</td><td>Low</td><td>Standard</td><td>$650</td><td>Jordan Blake</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8187</td><td>Suspicious transaction</td><td>52</td><td>Medium</td><td>Standard</td><td>$400</td><td>Diana Torres</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8186</td><td>Payment mismatch</td><td>13</td><td>Low</td><td>Standard</td><td>$280</td><td>Theo Walsh</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8185</td><td>Device mismatch</td><td>43</td><td>Low</td><td>Standard</td><td>$1,000</td><td>Omar Farouk</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8184</td><td>Device mismatch</td><td>52</td><td>Medium</td><td>Standard</td><td>$350</td><td>Alex Morgan</td><td>04 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8183</td><td>Velocity check</td><td>44</td><td>Low</td><td>Standard</td><td>$880</td><td>Diana Torres</td><td>03 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8182</td><td>Suspicious transaction</td><td>61</td><td>Medium</td><td>Standard</td><td>$1,120</td><td>Marcus Chen</td><td>03 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8181</td><td>Device mismatch</td><td>90</td><td>Critical</td><td>Immediate</td><td>$1,740</td><td>Priya Nair</td><td>03 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8180</td><td>Velocity check</td><td>80</td><td>High</td><td>High</td><td>$810</td><td>Luis Ortega</td><td>03 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8179</td><td>Suspicious transaction</td><td>41</td><td>Low</td><td>Standard</td><td>$1,070</td><td>Luis Ortega</td><td>03 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8178</td><td>ID verification fail</td><td>77</td><td>High</td><td>High</td><td>$670</td><td>Priya Nair</td><td>03 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8177</td><td>Suspicious transaction</td><td>99</td><td>Critical</td><td>Immediate</td><td>$1,670</td><td>Diana Torres</td><td>03 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8176</td><td>Device mismatch</td><td>77</td><td>High</td><td>High</td><td>$580</td><td>Alex Morgan</td><td>03 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8175</td><td>Device mismatch</td><td>54</td><td>Medium</td><td>Standard</td><td>$610</td><td>Marcus Chen</td><td>03 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8174</td><td>Suspicious transaction</td><td>32</td><td>Low</td><td>Standard</td><td>$390</td><td>Marcus Chen</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8173</td><td>Suspicious transaction</td><td>63</td><td>Medium</td><td>Standard</td><td>$960</td><td>Alex Morgan</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8172</td><td>Account takeover</td><td>38</td><td>Low</td><td>Standard</td><td>$1,250</td><td>Maya Reyes</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8171</td><td>Device mismatch</td><td>89</td><td>Critical</td><td>Immediate</td><td>$2,440</td><td>Nia Patel</td><td>02 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8170</td><td>ID verification fail</td><td>56</td><td>Medium</td><td>Standard</td><td>$1,060</td><td>Diana Torres</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8169</td><td>ID verification fail</td><td>39</td><td>Low</td><td>Standard</td><td>$1,520</td><td>Nia Patel</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8168</td><td>Device mismatch</td><td>29</td><td>Low</td><td>Standard</td><td>$270</td><td>Sarah Williams</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8167</td><td>Velocity check</td><td>35</td><td>Low</td><td>Standard</td><td>$1,000</td><td>Priya Nair</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8166</td><td>ID verification fail</td><td>75</td><td>High</td><td>High</td><td>$90</td><td>Diana Torres</td><td>02 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8165</td><td>Account takeover</td><td>75</td><td>High</td><td>High</td><td>$200</td><td>Theo Walsh</td><td>01 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8164</td><td>Payment mismatch</td><td>53</td><td>Medium</td><td>Standard</td><td>$880</td><td>Luis Ortega</td><td>01 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8163</td><td>Suspicious transaction</td><td>88</td><td>Critical</td><td>Immediate</td><td>$2,240</td><td>Nia Patel</td><td>01 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8162</td><td>Device mismatch</td><td>97</td><td>Critical</td><td>Immediate</td><td>$1,330</td><td>Jordan Blake</td><td>01 Sep 2025</td><td><span class="badge danger">Fraud</span></td></tr>
+          <tr><td>#FA-8161</td><td>Velocity check</td><td>41</td><td>Low</td><td>Standard</td><td>$850</td><td>Diana Torres</td><td>01 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          <tr><td>#FA-8160</td><td>Suspicious transaction</td><td>14</td><td>Low</td><td>Standard</td><td>$570</td><td>Sofia Grant</td><td>01 Sep 2025</td><td><span class="badge success">Not fraud</span></td></tr>
+          </tbody>
+        </table>
+    </section>
 
     <section class="summary-grid">
       <div class="summary-card">
         <div class="summary-card__icon"><i class="fas fa-triangle-exclamation"></i></div>
         <div>
           <div class="summary-card__title">Escalation Load</div>
-          <div class="summary-card__meta">12 escalations active, 3 awaiting approval</div>
+          <div class="summary-card__meta">14 escalations open, 3 awaiting approval</div>
         </div>
       </div>
       <div class="summary-card">
@@ -118,7 +400,7 @@
         <div class="summary-card__icon"><i class="fas fa-stopwatch"></i></div>
         <div>
           <div class="summary-card__title">SLA Performance</div>
-          <div class="summary-card__meta">Median response 12m, 4 queues at risk</div>
+          <div class="summary-card__meta">Median response 12m, 1 queue at risk</div>
         </div>
       </div>
       <div class="summary-card">
@@ -274,2667 +556,7 @@
         </tbody>
       </table>
     </section>
-      <section class="card" style="margin-top: 24px;">
-      <div class="card-title">Alert Routing Operations Log</div>
-      <p class="card-subtitle">Expanded mock data for enterprise readiness, governance, and operational coverage.</p>
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Record</th>
-            <th>Priority</th>
-            <th>Queue</th>
-            <th>Priority Tier</th>
-            <th>Owner</th>
-            <th>Playbook</th>
-            <th>Last Reviewed</th>
-            <th>Health</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ALR-OPS-0001</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0002</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0003</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0004</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0005</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0006</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0007</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0008</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0009</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0010</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0011</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0012</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0013</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0014</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0015</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0016</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0017</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0018</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0019</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0020</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0021</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0022</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0023</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0024</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0025</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0026</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0027</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0028</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0029</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0030</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0031</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0032</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0033</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0034</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0035</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0036</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0037</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0038</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0039</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0040</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0041</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0042</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0043</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0044</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0045</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0046</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0047</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0048</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0049</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0050</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0051</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0052</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0053</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0054</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0055</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0056</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0057</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0058</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0059</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0060</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0061</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0062</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0063</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0064</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0065</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0066</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0067</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0068</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0069</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0070</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0071</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0072</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0073</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>18 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0074</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>19 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0075</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>20 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0076</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>21 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0077</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>22 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0078</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>23 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0079</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>24 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0080</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>25 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0081</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>26 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0082</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>27 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0083</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>28 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0084</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>01 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0085</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0086</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0087</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0088</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0089</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0090</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0091</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0092</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0093</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0094</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0095</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0096</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0097</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0098</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0099</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0100</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0101</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0102</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0103</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0104</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0105</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0106</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0107</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0108</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0109</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0110</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0111</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0112</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0113</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0114</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0115</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0116</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0117</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0118</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0119</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0120</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0121</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0122</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0123</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0124</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0125</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0126</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0127</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0128</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0129</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0130</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0131</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0132</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0133</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0134</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0135</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0136</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0137</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0138</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0139</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0140</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0141</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0142</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0143</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0144</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0145</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0146</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0147</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0148</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0149</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0150</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0151</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0152</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0153</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0154</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0155</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0156</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0157</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>18 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0158</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>19 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0159</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>20 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0160</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>21 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0161</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>22 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0162</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>23 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0163</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>24 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0164</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>25 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0165</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>26 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0166</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>27 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0167</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>28 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0168</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>01 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0169</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>02 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0170</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>03 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0171</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>04 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0172</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>05 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0173</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>06 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0174</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>07 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0175</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>08 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0176</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>09 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0177</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>10 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0178</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>11 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0179</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>12 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0180</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>13 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0181</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v1.0</td>
-            <td>14 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0182</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v2.1</td>
-            <td>15 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0183</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v3.2</td>
-            <td>16 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0184</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v4.3</td>
-            <td>17 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0185</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v5.4</td>
-            <td>18 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0186</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v1.5</td>
-            <td>19 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0187</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v2.6</td>
-            <td>20 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0188</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v3.7</td>
-            <td>21 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0189</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v4.8</td>
-            <td>22 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0190</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v5.9</td>
-            <td>23 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0191</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v1.0</td>
-            <td>24 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0192</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v2.1</td>
-            <td>25 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0193</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v3.2</td>
-            <td>26 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0194</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v4.3</td>
-            <td>27 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0195</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v5.4</td>
-            <td>28 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0196</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v1.5</td>
-            <td>01 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0197</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v2.6</td>
-            <td>02 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0198</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v3.7</td>
-            <td>03 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0199</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v4.8</td>
-            <td>04 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0200</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v5.9</td>
-            <td>05 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0201</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v1.0</td>
-            <td>06 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0202</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v2.1</td>
-            <td>07 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0203</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v3.2</td>
-            <td>08 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0204</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v4.3</td>
-            <td>09 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0205</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v5.4</td>
-            <td>10 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0206</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v1.5</td>
-            <td>11 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0207</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v2.6</td>
-            <td>12 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0208</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v3.7</td>
-            <td>13 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0209</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v4.8</td>
-            <td>14 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0210</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v5.9</td>
-            <td>15 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0211</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v1.0</td>
-            <td>16 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0212</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v2.1</td>
-            <td>17 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0213</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v3.2</td>
-            <td>18 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0214</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v4.3</td>
-            <td>19 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0215</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v5.4</td>
-            <td>20 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0216</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v1.5</td>
-            <td>21 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0217</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v2.6</td>
-            <td>22 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0218</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v3.7</td>
-            <td>23 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0219</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v4.8</td>
-            <td>24 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0220</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v5.9</td>
-            <td>25 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0221</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v1.0</td>
-            <td>26 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0222</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v2.1</td>
-            <td>27 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0223</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v3.2</td>
-            <td>28 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0224</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v4.3</td>
-            <td>01 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0225</td>
-            <td>Critical</td>
-            <td>Immediate</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v5.4</td>
-            <td>02 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0226</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v1.5</td>
-            <td>03 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0227</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v2.6</td>
-            <td>04 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0228</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v3.7</td>
-            <td>05 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0229</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Runbook v4.8</td>
-            <td>06 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0230</td>
-            <td>Critical</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>Runbook v5.9</td>
-            <td>07 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0231</td>
-            <td>Critical</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Runbook v1.0</td>
-            <td>08 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0232</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Marcus Chen</td>
-            <td>Runbook v2.1</td>
-            <td>09 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0233</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Runbook v3.2</td>
-            <td>10 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0234</td>
-            <td>High</td>
-            <td>Immediate</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>Runbook v4.3</td>
-            <td>11 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0235</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Runbook v5.4</td>
-            <td>12 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0236</td>
-            <td>Medium</td>
-            <td>Standard</td>
-            <td>Tier 4</td>
-            <td>Theo Walsh</td>
-            <td>Runbook v1.5</td>
-            <td>13 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0237</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Runbook v2.6</td>
-            <td>14 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0238</td>
-            <td>Medium</td>
-            <td>High</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>Runbook v3.7</td>
-            <td>15 Sep 2025</td>
-            <td>Amber</td>
-            <td>Needs review</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0239</td>
-            <td>High</td>
-            <td>Standard</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Runbook v4.8</td>
-            <td>16 Sep 2025</td>
-            <td>Red</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>ALR-OPS-0240</td>
-            <td>Medium</td>
-            <td>Immediate</td>
-            <td>Tier 4</td>
-            <td>Omar Farouk</td>
-            <td>Runbook v5.9</td>
-            <td>17 Sep 2025</td>
-            <td>Green</td>
-            <td>On track</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+
     <section class="grid" style="margin-top: 24px;">
       <div class="card">
         <div class="card-title">Alert Routing Operations Log Detail 01</div>
@@ -3538,6 +1160,129 @@
       </div>
     </section>
   </main>
+<script src="../assets/demo-dates.js" data-as-of="2025-09-28" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Every figure is counted from the reviewed events in the table on this page
+  const MINUTES = 12; // the page's own average response time
+  const lab = document.getElementById('alert-line');
+  const table = window.suite && suite.tables.find(t => t.el.closest('#records'));
+  if (!table) return;
+
+  const events = table.original.map(row => {
+    const v = Array.from(row.cells, c => c.textContent.trim());
+    return { row, score: +v[2], amount: +v[5].replace(/\D/g, ''), fraud: v[8] === 'Fraud' };
+  });
+  const allFraud = events.filter(e => e.fraud);
+  const slider = document.getElementById('alert-score');
+  const svg = lab.querySelector('svg');
+  const status = lab.querySelector('.lab__result');
+  const out = Object.fromEntries([...lab.querySelectorAll('[data-out]')].map(el => [el.dataset.out, el]));
+  const show = Object.fromEntries([...lab.querySelectorAll('[data-show]')].map(el => [el.dataset.show, el]));
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const total = list => list.reduce((sum, e) => sum + e.amount, 0);
+  let sets = {}, showing = 'all';
+
+  function figure(el, value, detail) {
+    el.textContent = value;
+    const small = document.createElement('small');
+    small.textContent = detail;
+    el.append(small);
+  }
+
+  // Bars of five points each; the events above the line stay solid
+  function draw(line) {
+    const width = Math.max(240, svg.parentNode.clientWidth), height = 170, base = height - 20, top = 18;
+    const bins = Array.from({ length: 20 }, () => ({ fraud: [0, 0], ok: [0, 0] }));
+    events.forEach(e => {
+      bins[Math.min(19, Math.floor(e.score / 5))][e.fraud ? 'fraud' : 'ok'][e.score >= line ? 1 : 0]++;
+    });
+    const tallest = Math.max(...bins.map(b => b.fraud[0] + b.fraud[1] + b.ok[0] + b.ok[1]));
+    const inset = 8, step = (width - inset * 2) / 100, unit = (base - top) / tallest; // lines up with the slider's thumb
+    let shapes = '';
+    bins.forEach((b, i) => {
+      let y = base;
+      [['ok', 0], ['ok', 1], ['fraud', 0], ['fraud', 1]].forEach(([kind, over]) => {
+        const h = b[kind][over] * unit;
+        if (!h) return;
+        y -= h;
+        shapes += `<rect class="thr-${kind}${over ? '' : ' thr-below'}" x="${(inset + i * 5 * step + 1).toFixed(1)}" y="${y.toFixed(1)}" width="${(5 * step - 2).toFixed(1)}" height="${h.toFixed(1)}"/>`;
+      });
+    });
+    const x = inset + line * step, flip = x + 120 > width;
+    shapes += [0, 25, 50, 75, 100].map(n => `<text x="${inset + n * step}" y="${height - 4}" text-anchor="${n ? n === 100 ? 'end' : 'middle' : 'start'}">${n}</text>`).join('');
+    shapes += `<line class="thr-line" x1="${x}" x2="${x}" y1="4" y2="${base}"/>`;
+    shapes += `<text class="thr-tag" x="${x + (flip ? -7 : 7)}" y="13" text-anchor="${flip ? 'end' : 'start'}">alerts from ${line}</text>`;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.style.height = height + 'px';
+    svg.innerHTML = shapes;
+  }
+
+  function update() {
+    const line = +slider.value;
+    const alerts = events.filter(e => e.score >= line);
+    const caught = alerts.filter(e => e.fraud);
+    sets = { missed: allFraud.filter(e => e.score < line), false: alerts.filter(e => !e.fraud) };
+    const hours = alerts.length * MINUTES / 60;
+
+    lab.querySelector('output').textContent = line;
+    slider.setAttribute('aria-valuetext', `Score ${line}: ${caught.length} of ${allFraud.length} fraud cases caught, ${sets.false.length} false alarms`);
+    figure(out.caught, `${caught.length} of ${allFraud.length}`, usd(total(caught)) + ' stopped');
+    figure(out.missed, sets.missed.length, usd(total(sets.missed)) + ' lost');
+    figure(out.false, sets.false.length, alerts.length ? Math.round(sets.false.length / alerts.length * 100) + '% of alerts' : 'No alerts at all');
+    figure(out.time, hours.toFixed(1) + 'h', `${alerts.length} alerts at ${MINUTES} min each`);
+    show.missed.disabled = !sets.missed.length;
+    show.false.disabled = !sets.false.length;
+    draw(line);
+    if (showing !== 'all') reveal('all');
+  }
+
+  // Say it in words once the line has settled, not at every step of a drag
+  let timer;
+  function speak() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const line = +slider.value;
+      const five = n => {
+        const list = events.filter(e => e.score >= n);
+        return { fraud: list.filter(e => e.fraud).length, ok: list.filter(e => !e.fraud).length };
+      };
+      const here = five(line), lower = five(line - 5);
+      const more = lower.fraud - here.fraud, noise = lower.ok - here.ok;
+      status.textContent = line < 5
+        ? 'Everything raises an alert, so nothing is missed and analysts read every event.'
+        : `Lowering the line to ${line - 5} would catch ${more} more fraud ${more === 1 ? 'case' : 'cases'} and add ${noise} false ${noise === 1 ? 'alarm' : 'alarms'}.`;
+    }, 250);
+  }
+
+  function reveal(which) {
+    showing = which;
+    const rows = which === 'all' ? null : new Set(sets[which].map(e => e.row));
+    table.filter(row => !rows || rows.has(row));
+    ['missed', 'false'].forEach(k => show[k].setAttribute('aria-pressed', String(k === which)));
+    show.all.hidden = which === 'all';
+    if (which !== 'all') status.textContent = `The table below shows ${rows.size} ${which === 'missed' ? 'fraud' : 'false alarm'} ${rows.size === 1 ? 'event' : 'events'}.`;
+  }
+
+  slider.addEventListener('input', () => { update(); speak(); });
+  show.missed.addEventListener('click', () => reveal(showing === 'missed' ? 'all' : 'missed'));
+  show.false.addEventListener('click', () => reveal(showing === 'false' ? 'all' : 'false'));
+  show.all.addEventListener('click', () => { reveal('all'); speak(); slider.focus(); });
+
+  // The toolbar filters the same table, so this view ends when it is used
+  const bar = document.querySelector('.toolbar');
+  ['input', 'change'].forEach(type => bar.addEventListener(type, () => {
+    showing = 'all';
+    ['missed', 'false'].forEach(k => show[k].setAttribute('aria-pressed', 'false'));
+    show.all.hidden = true;
+  }));
+
+  lab.hidden = false;
+  update();
+  speak();
+  window.addEventListener('resize', () => draw(+slider.value));
+});
+</script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

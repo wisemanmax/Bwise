@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>Adverse Action Letters | Credit & Underwriting</title>
-    <meta name="description" content="Produce compliant adverse action letters with FCRA-required disclosures and delivery tracking.">
+    <meta name="description" content="Produce compliant adverse action notices with the disclosures ECOA and the FCRA require, and track their delivery.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link rel="canonical" href="https://www.byheir.com/pages/credit-adverse-action.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Byheir Wise">
     <meta property="og:title" content="Adverse Action Letters | Credit & Underwriting">
-    <meta property="og:description" content="Produce compliant adverse action letters with FCRA-required disclosures and delivery tracking.">
+    <meta property="og:description" content="Produce compliant adverse action notices with the disclosures ECOA and the FCRA require, and track their delivery.">
     <meta property="og:url" content="https://www.byheir.com/pages/credit-adverse-action.html">
     <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -34,6 +34,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<style>
+/* The notice, as a sheet of paper */
+.letter { max-height: 460px; margin-bottom: 16px; padding: clamp(18px, 3vw, 34px); overflow-y: auto; border: 1px solid var(--s-line-strong); border-radius: 4px; background: #fffefb; color: var(--s-ink); font-size: 14px; line-height: 1.6; }
+.letter > * + * { margin-top: 12px; }
+.letter ul { padding-left: 20px; }
+.letter .is-missing { color: var(--danger); }
+</style>
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -52,7 +59,7 @@
     <div class="header__title">Adverse Action Letters</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="credit-underwriting.html">Tool Hub</a>
-      <a class="btn btn-primary" href="credit-underwriting-new-application.html">Generate Letter</a>
+      <a class="btn btn-primary" href="#letter">Write a Notice</a>
     </div>
   </header>
 
@@ -60,11 +67,11 @@
     <section class="hero">
       <h1 class="hero__title">Adverse <strong>Action</strong></h1>
       <p class="hero__subtitle">
-        Produce compliant adverse action letters with FCRA-required disclosures and delivery tracking.
+        Produce compliant adverse action notices with the disclosures ECOA and the FCRA require, and track their delivery.
       </p>
       <div class="hero__meta">
-        <div class="hero__meta-item"><i class="fas fa-envelope"></i> Letters sent: 342</div>
-        <div class="hero__meta-item"><i class="fas fa-shield-alt"></i> Compliance: FCRA</div>
+        <div class="hero__meta-item"><i class="fas fa-envelope"></i> Letters this week: 2,739</div>
+        <div class="hero__meta-item"><i class="fas fa-shield-alt"></i> FCRA + ECOA (Regulation B)</div>
         <div class="hero__meta-item"><i class="fas fa-truck"></i> Delivery: 96%</div>
       </div>
     </section>
@@ -73,8 +80,8 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Letters Generated</div>
-        <div class="kpi-value">342</div>
-        <div class="kpi-meta"><i class="fas fa-arrow-up"></i> +9% MTD</div>
+        <div class="kpi-value">2,739</div>
+        <div class="kpi-meta"><i class="fas fa-arrow-up"></i> +9% vs last week</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Delivery Rate</div>
@@ -87,15 +94,65 @@
         <div class="kpi-meta"><i class="fas fa-exclamation-circle"></i> Pending</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Templates</div>
-        <div class="kpi-value">6</div>
-        <div class="kpi-meta"><i class="fas fa-file-alt"></i> Active</div>
+        <div class="kpi-label">Oldest Unsent</div>
+        <div class="kpi-value">24 days</div>
+        <div class="kpi-meta"><i class="fas fa-hourglass-half"></i> 30-day limit</div>
       </div>
     </section>
+
+    <section class="card lab" id="letter" aria-labelledby="letterTitle" hidden>
+      <h2 class="card-title" id="letterTitle">Write the notice</h2>
+      <p class="lab__intro">
+        Pick a declined application and the reasons for the decision. The notice below is rebuilt from the wording of
+        Regulation B's sample form C-1, and the checks say what would stop it going out.
+      </p>
+      <div class="lab__body">
+        <div class="lab__controls">
+          <div class="lab__field">
+            <label for="aaCase">Application</label>
+            <select id="aaCase">
+              <option value="0">#AA-8832 · High utilization</option>
+              <option value="1">#AA-8821 · Insufficient history</option>
+              <option value="2">#AA-8813 · DTI above policy</option>
+              <option value="3">#AA-8802 · Income unverifiable</option>
+            </select>
+          </div>
+          <fieldset class="lab__field" id="aaReasons">
+            <legend>Reasons for the decision</legend>
+            <label class="lab__check"><input type="checkbox" value="0"> Insufficient credit history</label>
+            <label class="lab__check"><input type="checkbox" value="1"> High utilization</label>
+            <label class="lab__check"><input type="checkbox" value="2"> DTI above policy</label>
+            <label class="lab__check"><input type="checkbox" value="3"> Income unverifiable</label>
+            <label class="lab__check"><input type="checkbox" value="4"> Internal score below cutoff</label>
+          </fieldset>
+          <fieldset class="lab__field">
+            <legend>What the decision used</legend>
+            <label class="lab__check"><input type="checkbox" id="aaReport"> A credit report</label>
+            <label class="lab__check"><input type="checkbox" id="aaScore"> A credit score</label>
+          </fieldset>
+          <div class="lab__field">
+            <label for="aaDate">Completed application received</label>
+            <input type="date" id="aaDate">
+          </div>
+        </div>
+        <div class="lab__result">
+          <p class="lab__verdict" id="aaVerdict" role="status"></p>
+          <ul class="lab__list" id="aaChecks"></ul>
+          <div class="letter" id="aaLetter" tabindex="0" role="region" aria-label="Notice preview"></div>
+          <button class="btn btn-secondary" type="button" id="aaCopy">Copy notice text</button>
+        </div>
+      </div>
+      <p class="lab__note">
+        Sample applicants, lender and bureau. The FTC is named because the sample lender is a nonbank finance company;
+        a bank names its own regulator. A demonstration, not legal advice.
+      </p>
+    </section>
+    <script>document.getElementById('letter').hidden = false;</script>
 
     <section class="grid">
       <div class="card">
         <div class="card-title">Decline Reasons</div>
+        <p class="card-subtitle">Most common</p>
         <ul class="list">
           <li class="list-item">
             <span>Insufficient credit history</span>
@@ -121,7 +178,7 @@
         <ul class="list">
           <li class="list-item">
             <span>Email</span>
-            <span class="pill">64%</span>
+            <span class="pill">62%</span>
           </li>
           <li class="list-item">
             <span>Paper mail</span>
@@ -142,19 +199,19 @@
         <p class="card-subtitle">Required elements</p>
         <ul class="list">
           <li class="list-item">
-            <span>Credit bureau disclosure</span>
+            <span>Specific principal reasons</span>
             <span class="badge success">Included</span>
           </li>
           <li class="list-item">
-            <span>Score factor details</span>
+            <span>ECOA notice and agency</span>
             <span class="badge success">Included</span>
           </li>
           <li class="list-item">
-            <span>Consumer rights</span>
+            <span>Bureau, free report, disputes</span>
             <span class="badge success">Included</span>
           </li>
           <li class="list-item">
-            <span>Contact info</span>
+            <span>Score and key factors</span>
             <span class="badge success">Included</span>
           </li>
         </ul>
@@ -193,19 +250,133 @@
             <td>DTI above policy</td>
             <td>Template C</td>
             <td><span class="badge warning">Pending</span></td>
-            <td>Yesterday</td>
+            <td>Not yet, 19 days left</td>
           </tr>
           <tr>
             <td>#AA-8802</td>
             <td>Income unverifiable</td>
             <td>Template B</td>
-            <td><span class="badge warning">Pending</span></td>
-            <td>Yesterday</td>
+            <td><span class="badge danger">Pending</span></td>
+            <td>Not yet, 6 days left</td>
           </tr>
         </tbody>
       </table>
     </section>
   </main>
+<script>
+(function () {
+  // Letter wording for each reason, close to the list on sample form C-1
+  var REASONS = [
+    'Limited credit experience',
+    'Balances on revolving accounts are too high compared with their credit limits',
+    'Excessive obligations in relation to income',
+    'Unable to verify income',
+    'Internal score below cutoff'
+  ];
+  var VAGUE = 4; // Regulation B: saying only that a score was not met is not a specific reason
+
+  // days: how long ago the completed application came in
+  var CASES = [
+    { reasons: [1], report: true, score: 612, days: 3, factors: ['Balances on revolving accounts are too high compared with their credit limits', 'Number of accounts with balances', 'Too many recent inquiries'] },
+    { reasons: [0], report: true, score: 634, days: 5, factors: ['Length of credit history is too short', 'Too few accounts currently paid as agreed'] },
+    { reasons: [2], report: true, score: 671, days: 11, factors: ['Balance owed on installment loans is high compared with the original amount', 'Number of accounts with balances'] },
+    { reasons: [3], report: false, score: 0, days: 24, factors: [] }
+  ];
+  var DAY = 864e5;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#aaReasons input'));
+  var today = new Date(new Date().setHours(0, 0, 0, 0));
+
+  function iso(d) { return [d.getFullYear(), ('0' + (d.getMonth() + 1)).slice(-2), ('0' + d.getDate()).slice(-2)].join('-'); }
+  function long(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
+  function plus(d, days) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days); }
+  function days(n) { return n + (n === 1 ? ' day' : ' days'); }
+
+  function pick() {
+    var c = CASES[$('aaCase').value];
+    boxes.forEach(function (box, i) { box.checked = c.reasons.indexOf(i) !== -1; });
+    $('aaReport').checked = c.report;
+    $('aaScore').checked = !!c.score;
+    $('aaDate').max = iso(today);
+    $('aaDate').value = iso(plus(today, -c.days));
+    render();
+    $('aaLetter').scrollTop = 0;
+  }
+
+  function render() {
+    var c = CASES[$('aaCase').value];
+    var id = $('aaCase').selectedOptions[0].text.split(' ')[0];
+    var chosen = boxes.filter(function (b) { return b.checked; }).map(function (b) { return +b.value; });
+    var report = $('aaReport').checked;
+    var score = $('aaScore').checked;
+    var parts = $('aaDate').value.split('-');
+    var received = parts.length === 3 ? new Date(+parts[0], parts[1] - 1, +parts[2]) : null;
+    var checks = [];
+    var add = function (state, text) { checks.push([state, text]); };
+
+    if (!chosen.length) add('bad', 'Give at least one specific reason, or tell the applicant they can ask for the reasons within 60 days. This notice does the first.');
+    else if (chosen.length === 1 && chosen[0] === VAGUE) add('bad', '"Internal score below cutoff" is not a specific reason under Regulation B. Say what pulled the score down.');
+    else if (chosen.indexOf(VAGUE) !== -1) add('watch', 'The score line adds nothing the applicant can act on. Regulation B wants the factors behind it.');
+    else if (chosen.length > 4) add('watch', 'More than four reasons is not likely to help the applicant. Keep the main ones.');
+    else add('good', chosen.length + (chosen.length === 1 ? ' specific reason' : ' specific reasons') + ' given.');
+
+    if (received) {
+      var due = plus(received, 30);
+      var left = Math.round((due - today) / DAY);
+      if (left < 0) add('bad', 'Regulation B allows 30 days from a completed application. This notice was due ' + long(due) + ', ' + days(-left) + ' ago.');
+      else add(left <= 7 ? 'watch' : 'good', 'Send by ' + long(due) + ': 30 days from the completed application, ' + (left ? days(left) + ' left.' : 'which is today.'));
+    } else add('bad', 'Enter the date the completed application came in. The 30 days run from it.');
+
+    if (report) add('good', 'Credit report used, so the FCRA paragraphs are in: the bureau, the free report within 60 days, and the right to dispute.');
+    else add('good', 'No credit report used, so the FCRA paragraphs are left out. The ECOA notice is still required.');
+    if (score && !c.score) add('watch', 'This sample application has no score on file, so the score lines are blank.');
+    else if (score) add('good', 'Score, date, range and key factors are in. The key factors come from the score and can differ from the reasons.');
+    else if (report) add('good', 'No credit score used, so no score is disclosed.');
+
+    var bad = checks.filter(function (k) { return k[0] === 'bad'; }).length;
+    var watch = checks.some(function (k) { return k[0] === 'watch'; });
+    $('aaVerdict').textContent = bad ? 'Not ready to send: ' + bad + (bad === 1 ? ' problem' : ' problems') + ' to fix.' : watch ? 'Can be sent, with something to look at first.' : 'Ready to send.';
+    $('aaVerdict').className = 'lab__verdict ' + (bad ? 'is-bad' : watch ? 'is-watch' : 'is-good');
+    $('aaChecks').innerHTML = checks.map(function (k) {
+      return '<li class="is-' + k[0] + '"><b>' + { good: 'OK', watch: 'Check', bad: 'Fix' }[k[0]] + '</b><span>' + k[1] + '</span></li>';
+    }).join('');
+
+    var li = function (list) { return '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; };
+    var p = function (t) { return '<p>' + t + '</p>'; };
+    var bureau = p('Sample Credit Bureau<br>PO Box 0000, Anytown, ST 00000<br>Toll-free: 1-800-555-0100');
+    $('aaLetter').innerHTML =
+      p(long(today)) +
+      p('<strong>Statement of credit denial</strong><br>Application ' + id + (received ? ', received ' + long(received) : '')) +
+      p('Dear applicant,') +
+      p('Thank you for applying to Example Lending Co. We are unable to approve your application at this time.') +
+      p('<strong>Principal reasons for our decision</strong>') +
+      (chosen.length ? li(chosen.map(function (i) { return REASONS[i]; })) : '<p class="is-missing">No reasons chosen.</p>') +
+      (report ? p('Our credit decision was based in whole or in part on information obtained in a report from the consumer reporting agency listed below. You have a right under the Fair Credit Reporting Act to know the information contained in your credit file at the consumer reporting agency. The reporting agency played no part in our decision and is unable to supply specific reasons why we have denied credit to you.') + bureau +
+        p('You also have a right to a free copy of your report from the reporting agency, if you request it no later than 60 days after you receive this notice. If you find that any information in the report is inaccurate or incomplete, you have the right to dispute the matter with the reporting agency.') : '') +
+      (score ? p('We also obtained your credit score and used it in making our credit decision. Your credit score is a number that reflects the information contained in your consumer report. It can change, depending on how that information changes.') +
+        p('Your credit score: <strong>' + (c.score || '____') + '</strong><br>Date: ' + (received ? long(received) : '____') + '<br>Scores range from a low of 300 to a high of 850<br>Score provided by: Sample Credit Bureau') +
+        (c.factors.length ? p('Key factors that adversely affected your credit score:') + li(c.factors) : '') : '') +
+      p('If you have questions about this notice, contact Example Lending Co., 100 Example Street, Anytown, ST 00000, 1-800-555-0142.') +
+      p('<strong>Notice:</strong> The Federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age (provided the applicant has the capacity to enter into a binding contract); because all or part of the applicant\'s income derives from any public assistance program; or because the applicant has in good faith exercised any right under the Consumer Credit Protection Act. The Federal agency that administers compliance with this law concerning this creditor is the Federal Trade Commission, Consumer Response Center, 600 Pennsylvania Avenue NW, Washington, DC 20580.');
+  }
+
+  $('aaCase').addEventListener('change', pick);
+  // A score comes off a report: ticking one ticks the other, and the same going the other way
+  $('aaScore').addEventListener('change', function () { if (this.checked) $('aaReport').checked = true; });
+  $('aaReport').addEventListener('change', function () { if (!this.checked) $('aaScore').checked = false; });
+  $('letter').addEventListener('change', function (e) { if (e.target !== $('aaCase')) render(); });
+  $('aaCopy').addEventListener('click', function () {
+    var say = function (t) { if (window.suite) suite.toast(t); };
+    if (!navigator.clipboard) return say('This browser does not allow copying from here.');
+    navigator.clipboard.writeText($('aaLetter').innerText).then(
+      function () { say('Notice text copied.'); },
+      function () { say('The browser blocked copying. Select the text instead.'); }
+    );
+  });
+  pick();
+})();
+</script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

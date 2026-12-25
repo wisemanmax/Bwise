@@ -65,8 +65,37 @@
           <a class="hero-cta hero-cta--primary" href="https://github.com/wisemanmax/Builder" target="_blank" rel="noopener noreferrer">View the source <span aria-hidden="true">↗</span></a>
           <a class="hero-cta hero-cta--ghost" href="../index.html#projects">Back to projects</a>
         </div>
+
+        <div class="stats-bar" role="group" aria-label="The Builder at a glance">
+          <div class="stat-box">
+            <div class="stat-number">14</div>
+            <div class="stat-label">Steps from prompt to deployed app</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">30</div>
+            <div class="stat-label">Automated checks on every build</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">7 + 6</div>
+            <div class="stat-label">Checks on each fix: plan before, diff after</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Approval gate, held by a person</div>
+          </div>
+        </div>
       </div>
     </section>
+
+    <nav class="page-toc" aria-label="On this page">
+      <ol>
+        <li><a href="#problem-title">Problem</a></li>
+        <li><a href="#pipeline-title">Pipeline</a></li>
+        <li><a href="#review-title">Review and fixes</a></li>
+        <li><a href="#audit-title">Audit log</a></li>
+        <li><a href="#limits-title">Limits</a></li>
+      </ol>
+    </nav>
 
     <section class="container" aria-labelledby="problem-title">
       <div class="section-header">
@@ -78,7 +107,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What one-shot generation leaves out</div>
+            <h3 class="card-title">What one-shot generation leaves out</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -91,7 +120,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">What the pipeline has to guarantee</div>
+            <h3 class="card-title">What the pipeline has to guarantee</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -112,13 +141,48 @@
           Fourteen steps from prompt to deployed app. Each one reports its status in the chat as it runs.
         </p>
       </div>
+      <figure class="flow flow--wide-only">
+          <svg class="flow__wide" viewBox="0 0 1124 252" role="img" aria-label="The fourteen steps in order, numbered 0 to 13: branch, plan, build, checks, audit, fix, enhance, implement, final review, backend, push, preview, approval, merge. Fix loops back to checks and audit for up to three passes. A person decides at two points: after the first audit and at the approval gate.">
+            <defs><marker id="tb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+            <g><rect x="2" y="50" width="136" height="70" rx="10"/><text class="num" x="18" y="68">0</text><text x="70" y="85.5">Branch</text><text class="sub" x="70" y="102.5">per build</text></g>
+            <path d="M138 85H162" marker-end="url(#tb-a)"/>
+            <g><rect x="166" y="50" width="136" height="70" rx="10"/><text class="num" x="182" y="68">1</text><text x="234" y="85.5">Plan</text><text class="sub" x="234" y="102.5">before code</text></g>
+            <path d="M302 85H326" marker-end="url(#tb-a)"/>
+            <g><rect x="330" y="50" width="136" height="70" rx="10"/><text class="num" x="346" y="68">2</text><text x="398" y="85.5">Build</text><text class="sub" x="398" y="102.5">live preview</text></g>
+            <path d="M466 85H490" marker-end="url(#tb-a)"/>
+            <g><rect x="494" y="50" width="136" height="70" rx="10"/><text class="num" x="510" y="68">3</text><text x="562" y="85.5">Checks</text><text class="sub" x="562" y="102.5">30 automated</text></g>
+            <path d="M630 85H654" marker-end="url(#tb-a)"/>
+            <g><rect x="658" y="50" width="136" height="70" rx="10"/><text class="num" x="674" y="68">4</text><text x="726" y="85.5">Audit</text><text class="sub" x="726" y="102.5">second model</text></g>
+            <path d="M794 85H818" marker-end="url(#tb-a)"/>
+            <g><rect x="822" y="50" width="136" height="70" rx="10"/><text class="num" x="838" y="68">5</text><text x="890" y="85.5">Fix</text><text class="sub" x="890" y="102.5">up to 3 passes</text></g>
+            <path d="M958 85H982" marker-end="url(#tb-a)"/>
+            <g><rect x="986" y="50" width="136" height="70" rx="10"/><text class="num" x="1002" y="68">6</text><text x="1054" y="85.5">Enhance</text><text class="sub" x="1054" y="102.5">review</text></g>
+            <g><rect x="2" y="180" width="136" height="70" rx="10"/><text class="num" x="18" y="198">7</text><text x="70" y="215.5">Implement</text><text class="sub" x="70" y="232.5">accepted only</text></g>
+            <path d="M138 215H162" marker-end="url(#tb-a)"/>
+            <g><rect x="166" y="180" width="136" height="70" rx="10"/><text class="num" x="182" y="198">8</text><text x="234" y="215.5">Final review</text><text class="sub" x="234" y="232.5">last bug gate</text></g>
+            <path d="M302 215H326" marker-end="url(#tb-a)"/>
+            <g><rect x="330" y="180" width="136" height="70" rx="10"/><text class="num" x="346" y="198">9</text><text x="398" y="215.5">Backend</text><text class="sub" x="398" y="232.5">if needed</text></g>
+            <path d="M466 215H490" marker-end="url(#tb-a)"/>
+            <g><rect x="494" y="180" width="136" height="70" rx="10"/><text class="num" x="510" y="198">10</text><text x="562" y="215.5">Push</text><text class="sub" x="562" y="232.5">to its branch</text></g>
+            <path d="M630 215H654" marker-end="url(#tb-a)"/>
+            <g><rect x="658" y="180" width="136" height="70" rx="10"/><text class="num" x="674" y="198">11</text><text x="726" y="215.5">Preview</text><text class="sub" x="726" y="232.5">in the chat</text></g>
+            <path d="M794 215H818" marker-end="url(#tb-a)"/>
+            <g class="is-key"><rect x="822" y="180" width="136" height="70" rx="10"/><text class="num" x="838" y="198">12</text><text x="890" y="215.5">Approval</text><text class="sub" x="890" y="232.5">a person decides</text></g>
+            <path d="M958 215H982" marker-end="url(#tb-a)"/>
+            <g><rect x="986" y="180" width="136" height="70" rx="10"/><text class="num" x="1002" y="198">13</text><text x="1054" y="215.5">Merge</text><text class="sub" x="1054" y="232.5">and deploy</text></g>
+            <path d="M1054 120V150H70V176" marker-end="url(#tb-a)"/>
+            <path class="is-dashed" d="M890 50V26H562V46" marker-end="url(#tb-a)"/>
+            <text class="sub" x="726" y="18">check again after each fix</text>
+          </svg>
+          <figcaption>Each fix goes back through the checks and the audit. The highlighted step is the approval gate: nothing merges until a person says yes.</figcaption>
+      </figure>
       <article class="experience-card">
         <div class="card-header">
-          <div class="card-title">Stages, in order</div>
+          <h3 class="card-title">Stages, in order</h3>
           <div class="card-date">Steps 0–13</div>
         </div>
         <div class="card-content">
-          <ul class="achievement-list">
+          <ol class="achievement-list" start="0" style="counter-reset: step -1">
             <li><strong>Branch</strong> — a new Git branch per build, so nothing touches <code>main</code> until approval.</li>
             <li><strong>Plan</strong> — the model writes a plan before any code.</li>
             <li><strong>Build</strong> — Claude writes the app, streaming a live preview.</li>
@@ -133,7 +197,7 @@
             <li><strong>Preview</strong> — the app renders live in the chat.</li>
             <li><strong>Approval gate</strong> — a person approves or asks for changes.</li>
             <li><strong>Merge</strong> — the branch merges to <code>main</code> and GitHub Pages deploys it.</li>
-          </ul>
+          </ol>
         </div>
       </article>
     </section>
@@ -148,7 +212,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">The patch plan</div>
+            <h3 class="card-title">The patch plan</h3>
             <div class="card-date">Before the fix</div>
           </div>
           <div class="card-content">
@@ -162,23 +226,20 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Validating the diff</div>
+            <h3 class="card-title">Validating the diff</h3>
             <div class="card-date">After the fix</div>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
-              <li>After the fix, the new code is compared with the old and checked against the plan. <strong>Six checks</strong>:</li>
-              <li>Protected sections are unchanged.</li>
-              <li>The change stays inside the line budget.</li>
-              <li>No new external dependencies.</li>
-              <li>CSS variables, localStorage keys and existing functions are all still there.</li>
+              <li>After the fix, the new code is compared with the old and checked against the plan.</li>
+              <li><strong>Six checks</strong>: protected sections are unchanged, the change stays inside the line budget, there are no new external dependencies, and the CSS variables, localStorage keys and existing functions are all still there.</li>
               <li>Each pass and its result are stored on the build record. The loop stops after 3 passes.</li>
             </ul>
           </div>
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">A checkpoint for the person</div>
+            <h3 class="card-title">A checkpoint for the person</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -190,7 +251,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">More than one model provider</div>
+            <h3 class="card-title">More than one model provider</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -215,7 +276,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">The build record</div>
+            <h3 class="card-title">The build record</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -229,7 +290,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Events</div>
+            <h3 class="card-title">Events</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -242,7 +303,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Key handling</div>
+            <h3 class="card-title">Key handling</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -254,7 +315,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Stack</div>
+            <h3 class="card-title">Stack</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -279,7 +340,7 @@
       <div class="grid two-cols">
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Limits</div>
+            <h3 class="card-title">Limits</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -292,7 +353,7 @@
         </article>
         <article class="experience-card">
           <div class="card-header">
-            <div class="card-title">Where to look</div>
+            <h3 class="card-title">Where to look</h3>
           </div>
           <div class="card-content">
             <ul class="achievement-list">
@@ -315,6 +376,7 @@
   </footer>
 
   <script src="../assets/script.js"></script>
+<script src="../assets/reading.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

@@ -1,217 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-suite="collections">
+<html lang="en" data-suite="collections" class="intake-page">
 <head>
   <meta charset="UTF-8">
   <title>New Case Intake - Collections Toolkit | Byheir Wise</title>
-    <meta name="description" content="Capture a complete case profile, risk posture, and collection strategy. This intake will sync with the collections queue, task routing, and compliance audit trail.">
+    <meta name="description" content="Open a sample collections case: the form checks your answers, works out the delinquency bucket, risk band, contact rules and deadlines, and shows what would happen next.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link rel="canonical" href="https://www.byheir.com/pages/collections-toolkit-new-case.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Byheir Wise">
     <meta property="og:title" content="New Case Intake - Collections Toolkit | Byheir Wise">
-    <meta property="og:description" content="Capture a complete case profile, risk posture, and collection strategy. This intake will sync with the collections queue, task routing, and compliance audit trail.">
+    <meta property="og:description" content="Open a sample collections case: the form checks your answers, works out the delinquency bucket, risk band, contact rules and deadlines, and shows what would happen next.">
     <meta property="og:url" content="https://www.byheir.com/pages/collections-toolkit-new-case.html">
     <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="../assets/site.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1bbae1; --primary-dark: #1597ba; --primary-light: #4dd4f7;
-      --success: #27ae60; --warning: #e67e22; --danger: #e74c3c; --purple: #9b59b6;
-      --dark: #2c3e50; --text: #34495e; --text-light: #7f8c8d;
-      --border: #e1e8ed; --shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: var(--text); line-height: 1.6; min-height: 100vh;
-    }
-    .header {
-      background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
-      padding: 20px 40px; display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
-      animation: slideDown 0.5s ease;
-    }
-    @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    .header__back {
-      display: flex; align-items: center; gap: 10px; color: var(--primary);
-      text-decoration: none; font-weight: 600; padding: 10px 20px;
-      border-radius: 8px; transition: all 0.3s;
-    }
-    .header__back:hover { background: #f0f0f0; transform: translateX(-5px); }
-    .header__title {
-      font-size: 24px; font-weight: 900; font-family: 'JetBrains Mono', monospace;
-      background: linear-gradient(135deg, var(--primary), #667eea);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .header__actions { display: flex; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
-      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
-      transition: all 0.3s; text-decoration: none;
-    }
-    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(27,186,225,0.3); }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
-    .btn-secondary:hover { background: var(--primary); color: white; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px 80px; }
-    .page-header {
-      background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
-      border-radius: 20px; padding: 40px; margin-bottom: 40px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.15); animation: fadeInUp 0.6s ease;
-      position: relative; overflow: hidden;
-    }
-    .page-header::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, var(--primary), #667eea);
-    }
-    .page-header__title {
-      font-size: 44px; font-weight: 300; margin-bottom: 15px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .page-header__title strong {
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--primary), #667eea);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .page-header__subtitle { font-size: 18px; color: var(--text-light); line-height: 1.8; }
-    .meta-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px; margin-top: 25px; padding-top: 25px; border-top: 2px solid #f0f0f0;
-    }
-    .meta-card {
-      background: #f8fbfe; border-radius: 14px; padding: 18px; border: 1px solid #eef3f7;
-      display: flex; gap: 12px; align-items: center;
-    }
-    .meta-card i { color: var(--primary); font-size: 20px; }
-    .meta-card__label { font-size: 13px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.6px; }
-    .meta-card__value { font-size: 16px; font-weight: 600; }
-    .section {
-      margin-bottom: 35px; animation: fadeInUp 0.6s ease 0.2s both;
-    }
-    .section-title {
-      font-size: 32px; font-weight: 300; color: white;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.3); margin-bottom: 20px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .section-title strong { font-weight: 900; }
-    .card {
-      background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
-      border-radius: 16px; padding: 30px; box-shadow: var(--shadow);
-      border: 1px solid #f0f0f0;
-    }
-    .card-title {
-      font-size: 22px; font-weight: 300; margin-bottom: 20px;
-      padding-bottom: 15px; border-bottom: 2px solid #f0f0f0;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .card-title strong { font-weight: 900; color: var(--primary); }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    label { font-weight: 600; font-size: 13px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; }
-    input, select, textarea {
-      border: 1px solid #e3e8ee; padding: 12px 14px; border-radius: 10px;
-      font-size: 14px; font-family: 'Inter', sans-serif; background: #fff;
-      transition: border 0.3s, box-shadow 0.3s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27,186,225,0.15);
-    }
-    textarea { resize: vertical; min-height: 110px; }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
-      border-radius: 999px; background: rgba(27,186,225,0.1); color: var(--primary);
-      font-weight: 600; font-size: 13px;
-    }
-    .filter-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .filter-summary {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
-    }
-    .filter-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border-radius: 999px; background: rgba(27,186,225,0.12); color: var(--primary);
-      font-weight: 600; font-size: 12px;
-    }
-    .stat-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px; margin-top: 10px;
-    }
-    .stat-card {
-      border-radius: 14px; padding: 16px; border: 1px solid #e7eef6; background: #f8fbfe;
-    }
-    .stat-card__label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-light); }
-    .stat-card__value { font-size: 20px; font-weight: 700; margin-top: 6px; }
-    .stat-card__note { font-size: 13px; color: var(--text-light); margin-top: 6px; }
-    .data-table {
-      width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px;
-    }
-    .data-table th, .data-table td {
-      text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef3f7;
-    }
-    .data-table th {
-      font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-light);
-    }
-    .status-pill {
-      padding: 6px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
-      background: rgba(39,174,96,0.12); color: var(--success);
-    }
-    .split-card {
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;
-    }
-    .info-panel {
-      background: #f7f9fc; border-radius: 14px; padding: 18px; border: 1px dashed #dbe3ee;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .info-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-light); }
-    .info-item i { color: var(--primary); margin-top: 2px; }
-    .timeline {
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .timeline-item {
-      display: flex; gap: 12px; padding: 12px; border-radius: 12px; background: #f8fbfe;
-      border: 1px solid #eef3f7;
-    }
-    .timeline-item__time { font-weight: 700; font-size: 13px; color: var(--primary); }
-    .timeline-item__detail { font-size: 13px; color: var(--text-light); }
-    .footer-actions {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      margin-top: 25px;
-    }
-    .toast {
-      position: fixed; right: 30px; bottom: 30px; background: #ffffff;
-      border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      display: flex; align-items: center; gap: 12px; opacity: 0; transform: translateY(20px);
-      pointer-events: none; transition: all 0.4s; border: 1px solid #eaf5ee;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .toast i { color: var(--success); font-size: 22px; }
-    .toast__title { font-weight: 700; }
-    .toast__message { color: var(--text-light); font-size: 14px; }
-    @media (max-width: 900px) {
-      .split-card { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 768px) {
-      .header { padding: 15px 20px; flex-wrap: wrap; }
-      .header__title { font-size: 18px; }
-      .container { padding: 20px 15px 60px; }
-      .page-header { padding: 25px; }
-      .page-header__title { font-size: 32px; }
-    }
-  </style>
-
 <style id="demo-back-styles">
 .demo-back{position:sticky;top:0;z-index:999999;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,13,16,.08);font:600 .85rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#15151a}
 .demo-back a{display:inline-flex;align-items:center;gap:.4rem;color:#15151a;text-decoration:none;padding:.3rem .7rem;border-radius:999px;transition:background .15s ease}
@@ -227,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="../assets/intake.css">
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -247,260 +52,110 @@
       <a class="btn btn-secondary" href="collections-toolkit.html">
         <i class="fas fa-list"></i> View Queue
       </a>
-      <button class="btn btn-primary" form="new-case-form">
-        <i class="fas fa-paper-plane"></i> Submit Case
-      </button>
     </div>
   </header>
 
   <div class="container" id="main" role="main">
-    <section class="page-header">
+    <section class="page-header intake-head">
       <h1 class="page-header__title">New <strong>Case Intake</strong></h1>
-      <p class="page-header__subtitle">
-        Capture a complete case profile, risk posture, and collection strategy. This intake will sync with
-        the collections queue, task routing, and compliance audit trail.
-      </p>
-      <div class="meta-grid">
-        <div class="meta-card">
-          <i class="fas fa-user-shield"></i>
-          <div>
-            <div class="meta-card__label">Assigned Manager</div>
-            <div class="meta-card__value">Sarah Johnson</div>
-          </div>
-        </div>
-        <div class="meta-card">
-          <i class="fas fa-shield-halved"></i>
-          <div>
-            <div class="meta-card__label">Compliance Tier</div>
-            <div class="meta-card__value">Tier A • Regulated</div>
-          </div>
-        </div>
-        <div class="meta-card">
-          <i class="fas fa-sitemap"></i>
-          <div>
-            <div class="meta-card__label">Queue Priority</div>
-            <div class="meta-card__value">Priority 2</div>
-          </div>
-        </div>
-        <div class="meta-card">
-          <i class="fas fa-clock"></i>
-          <div>
-            <div class="meta-card__label">SLA Window</div>
-            <div class="meta-card__value">48 Hours <span class="status-pill">Active</span></div>
-          </div>
-        </div>
-      </div>
+      <p class="page-header__subtitle">Open a collections case. As you type, the form works out the delinquency bucket, risk band, contact rules and deadlines, and shows the rule behind each one. The cut-offs and recovery rates are samples.</p>
     </section>
 
-    <form id="new-case-form">
-      <section class="section">
-        <h2 class="section-title">Operational <strong>Filters</strong></h2>
-        <div class="card">
-          <div class="card-title">Queue <strong>Routing</strong></div>
-          <div class="filter-grid">
-            <div class="form-group">
-              <label for="region-filter">Region</label>
-              <select id="region-filter">
-                <option>Midwest - Central</option>
-                <option>West - Pacific</option>
-                <option>South - Gulf</option>
-                <option>Northeast - Metro</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="balance-filter">Balance Range</label>
-              <select id="balance-filter">
-                <option>$10k - $25k</option>
-                <option>$25k - $50k</option>
-                <option>$5k - $10k</option>
-                <option>$50k+</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="risk-filter">Risk Band</label>
-              <select id="risk-filter">
-                <option>Moderate (650-720)</option>
-                <option>High (600-649)</option>
-                <option>Severe (&lt;600)</option>
-                <option>Low (720+)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="channel-filter">Preferred Channel</label>
-              <select id="channel-filter">
-                <option>Phone + SMS</option>
-                <option>Email + Portal</option>
-                <option>Field Visit</option>
-                <option>Agent Assisted</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="strategy-filter">Strategy</label>
-              <select id="strategy-filter">
-                <option>Retention + Hardship</option>
-                <option>Repossession Review</option>
-                <option>Payment Plan Escalation</option>
-                <option>Charge-Off Recovery</option>
-              </select>
-            </div>
-          </div>
-          <div class="filter-summary">
-            <span class="filter-pill"><i class="fas fa-filter"></i> Midwest Auto Loans • Tier A</span>
-            <span class="filter-pill"><i class="fas fa-bullseye"></i> 76 DPD Median</span>
-            <span class="filter-pill"><i class="fas fa-user-clock"></i> 18 Cases / Collector</span>
-            <span class="filter-pill"><i class="fas fa-shield-halved"></i> Compliance Clear</span>
-          </div>
-        </div>
-      </section>
+    <noscript><p class="info-banner">This form needs JavaScript to check answers, save a draft and submit. You can still read every section.</p></noscript>
 
-      <section class="section">
-        <h2 class="section-title">Portfolio <strong>Intelligence</strong></h2>
-        <div class="card">
-          <div class="card-title">Risk & Recovery <strong>Signals</strong></div>
-          <div class="stat-grid">
-            <div class="stat-card">
-              <div class="stat-card__label">Expected Recovery</div>
-              <div class="stat-card__value">$12.4M</div>
-              <div class="stat-card__note">Next 30 days across 118 cases</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__label">Promise-to-Pay Rate</div>
-              <div class="stat-card__value">62%</div>
-              <div class="stat-card__note">Up 8% vs. last quarter</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__label">High Risk Watchlist</div>
-              <div class="stat-card__value">24 Accounts</div>
-              <div class="stat-card__note">Critical compliance review required</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card__label">Digital Self-Cure</div>
-              <div class="stat-card__value">31%</div>
-              <div class="stat-card__note">Portal + SMS journey adoption</div>
-            </div>
-          </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Account</th>
-                <th>Risk Flag</th>
-                <th>Collector</th>
-                <th>Last Touch</th>
-                <th>Next Step</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>ACC-4589103</td>
-                <td>Income Volatility</td>
-                <td>Maria Alvarez</td>
-                <td>10/28 • SMS Reminder</td>
-                <td>Offer bi-weekly plan</td>
-              </tr>
-              <tr>
-                <td>ACC-4591120</td>
-                <td>Broken PTP</td>
-                <td>Jordan Reed</td>
-                <td>10/26 • Call Attempt</td>
-                <td>Escalate to hardship</td>
-              </tr>
-              <tr>
-                <td>ACC-4593184</td>
-                <td>Collateral Risk</td>
-                <td>Camille Ross</td>
-                <td>10/24 • Field Visit</td>
-                <td>Asset verification</td>
-              </tr>
-            </tbody>
-          </table>
+    <div class="intake">
+      <aside class="intake-rail" aria-label="Progress and draft">
+        <div class="intake-draft">
+          <p class="intake-draft__text" data-intake-draft>Filled in with a made-up case. Fields marked * are needed.</p>
+          <p class="intake-draft__tools">
+            <button type="button" class="toolbar-clear" data-intake-blank>Start blank</button>
+            <button type="button" class="toolbar-clear" data-intake-sample hidden>Clear draft</button>
+            <button type="button" class="toolbar-clear" data-intake-undo hidden>Undo</button>
+          </p>
         </div>
-      </section>
+        <nav class="intake-nav" aria-label="Form sections">
+          <p class="intake-nav__count" data-intake-count>6 sections</p>
+          <ol>
+            <li><a href="#section-case"><span class="intake-nav__n" aria-hidden="true">1</span><span class="intake-nav__name">Case</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-borrower"><span class="intake-nav__n" aria-hidden="true">2</span><span class="intake-nav__name">Borrower</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-account"><span class="intake-nav__n" aria-hidden="true">3</span><span class="intake-nav__name">Account</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-risk"><span class="intake-nav__n" aria-hidden="true">4</span><span class="intake-nav__name">Risk</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-plan"><span class="intake-nav__n" aria-hidden="true">5</span><span class="intake-nav__name">Plan</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-review"><span class="intake-nav__n" aria-hidden="true">6</span><span class="intake-nav__name">Review</span><span class="intake-nav__state" data-state-text></span></a></li>
+          </ol>
+        </nav>
+        <dl class="intake-glance">
+          <div><dt>Bucket</dt><dd data-live="bucket">&ndash;</dd></div>
+          <div><dt>Risk band</dt><dd data-live="band">&ndash;</dd></div>
+          <div><dt>First action due</dt><dd data-live="due">&ndash;</dd></div>
+          <div><dt>Expected recovery</dt><dd data-live="recovery">&ndash;</dd></div>
+        </dl>
+        <button class="btn btn-primary intake-rail__submit" type="submit" form="new-case-form">Submit case</button>
+      </aside>
 
-      <section class="section">
-        <h2 class="section-title">Case <strong>Overview</strong></h2>
-        <div class="card">
-          <div class="card-title">Case <strong>Identifiers</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="case-id">Case ID</label>
-              <input id="case-id" type="text" value="CLX-2025-01754" required>
-            </div>
-            <div class="form-group">
-              <label for="portfolio">Portfolio Segment</label>
-              <select id="portfolio">
-                <option>Retail Auto Loans</option>
-                <option>Consumer Credit Cards</option>
-                <option>SMB Lending</option>
-                <option>Mortgage Services</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="bucket">Delinquency Bucket</label>
-              <select id="bucket">
-                <option>30-59 Days</option>
-                <option>60-89 Days</option>
-                <option>90-119 Days</option>
-                <option>120+ Days</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="priority">Priority Level</label>
-              <select id="priority">
-                <option>Priority 2 - Standard</option>
-                <option>Priority 1 - High</option>
-                <option>Priority 3 - Watchlist</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="origin">Case Origin</label>
-              <select id="origin">
-                <option>Predictive Risk Trigger</option>
-                <option>Manual Escalation</option>
-                <option>Broken Promise to Pay</option>
-                <option>Charge-Off Prevention</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="segment">Customer Segment</label>
-              <select id="segment">
-                <option>Prime</option>
-                <option>Near Prime</option>
-                <option>Subprime</option>
-                <option>Commercial</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </section>
+      <form id="new-case-form" data-intake="collections" autocomplete="off">
+        <div class="intake-problems" data-intake-problems role="alert" hidden></div>
+        <div class="intake-notice" data-intake-notice hidden></div>
 
-      <section class="section">
-        <h2 class="section-title">Debtor <strong>Profile</strong></h2>
-        <div class="card split-card">
-          <div>
-            <div class="card-title">Primary <strong>Contact</strong></div>
-            <div class="form-grid">
+        <details class="card intake-section" id="section-case" data-name="Case" open>
+          <summary><h2 class="section-title">Case <strong>details</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide-s">
+                <label for="case-id">Case ID</label>
+                <input id="case-id" type="text" value="CLX-2025-01754" readonly aria-describedby="case-id-hint">
+                <p class="intake-hint" id="case-id-hint">Assigned for you.</p>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="portfolio">Portfolio</label>
+                <select id="portfolio">
+                  <option>Retail auto loans</option>
+                  <option>Consumer credit cards</option>
+                  <option>SMB lending</option>
+                  <option>Mortgage services</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="origin">Why it was opened</label>
+                <select id="origin">
+                  <option>Predictive risk trigger</option>
+                  <option>Manual escalation</option>
+                  <option>Broken promise to pay</option>
+                  <option>Charge-off prevention</option>
+                </select>
+              </div>
               <div class="form-group">
-                <label for="full-name">Full Name</label>
+                <label for="segment">Customer segment</label>
+                <select id="segment">
+                  <option>Prime</option>
+                  <option>Near prime</option>
+                  <option>Subprime</option>
+                  <option>Commercial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="collector">Assigned collector <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="collector" type="text" value="Maria Alvarez" required>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Borrower</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-borrower" data-name="Borrower" open>
+          <summary><h2 class="section-title">Borrower <strong>profile</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide">
+                <label for="full-name">Full name <span class="intake-star" aria-hidden="true">*</span></label>
                 <input id="full-name" type="text" value="Avery Mitchell" required>
               </div>
-              <div class="form-group">
-                <label for="preferred-name">Preferred Name</label>
-                <input id="preferred-name" type="text" value="Avery">
+              <div class="form-group intake-wide-s">
+                <label for="phone">Primary phone <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="phone" type="tel" value="(312) 555-0194" required data-kind="phone">
               </div>
               <div class="form-group">
-                <label for="phone">Primary Phone</label>
-                <input id="phone" type="tel" value="(312) 555-0194" required>
-              </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input id="email" type="email" value="avery.mitchell@email.com" required>
-              </div>
-              <div class="form-group">
-                <label for="address">Mailing Address</label>
-                <input id="address" type="text" value="742 W Madison St, Chicago, IL 60661">
-              </div>
-              <div class="form-group">
-                <label for="language">Preferred Language</label>
+                <label for="language">Language</label>
                 <select id="language">
                   <option>English</option>
                   <option>Spanish</option>
@@ -508,320 +163,255 @@
                   <option>Portuguese</option>
                 </select>
               </div>
+              <div class="form-group intake-wide">
+                <label for="email">Email <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="email" type="email" value="avery.mitchell@example.com" required data-kind="email">
+              </div>
+              <div class="form-group intake-wide">
+                <label for="address">Mailing address</label>
+                <input id="address" type="text" value="742 W Madison St, Chicago">
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="employer">Employer or business</label>
+                <input id="employer" type="text" value="Mitchell Design Group">
+              </div>
             </div>
-            <div class="form-group" style="margin-top: 18px;">
-              <label for="employer">Employer / Business</label>
-              <input id="employer" type="text" value="Mitchell Design Group">
+            <fieldset class="intake-checks">
+              <legend>Contact rules on file</legend>
+              <label class="intake-check" for="consent-sms"><input id="consent-sms" type="checkbox" checked> <span>Agreed to texts</span></label>
+              <label class="intake-check" for="cease"><input id="cease" type="checkbox"> <span>Asked in writing to stop contact</span></label>
+              <label class="intake-check" for="attorney"><input id="attorney" type="checkbox"> <span>Represented by an attorney</span></label>
+            </fieldset>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="contact"><dt>Contact allowed?</dt><dd class="intake-live__value" data-live="contact">&ndash;</dd><dd class="intake-live__why" data-why="contact"></dd></div>
+              </dl>
             </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Account</button>
           </div>
-          <aside class="info-panel">
-            <div class="info-item"><i class="fas fa-id-card"></i>Verified ID: Driver License • IL</div>
-            <div class="info-item"><i class="fas fa-user-check"></i>Contact Consent: Opted-in for SMS & Email</div>
-            <div class="info-item"><i class="fas fa-location-dot"></i>Residence Status: Owner Occupied</div>
-            <div class="info-item"><i class="fas fa-heart-pulse"></i>Vulnerability Flags: None Detected</div>
-            <div class="info-item"><i class="fas fa-headset"></i>Assigned Collector: Maria Alvarez</div>
-            <div class="info-item"><i class="fas fa-scale-balanced"></i>Compliance Hold: None</div>
-          </aside>
-        </div>
-      </section>
+        </details>
 
-      <section class="section">
-        <h2 class="section-title">Account <strong>Details</strong></h2>
-        <div class="card">
-          <div class="card-title">Loan <strong>Summary</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="account-number">Account Number</label>
-              <input id="account-number" type="text" value="ACC-4589103" required>
-            </div>
-            <div class="form-group">
-              <label for="product">Product Type</label>
-              <select id="product">
-                <option>Auto Loan</option>
-                <option>Credit Card</option>
-                <option>Personal Loan</option>
-                <option>Equipment Lease</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="origination">Origination Date</label>
-              <input id="origination" type="date" value="2023-04-18">
-            </div>
-            <div class="form-group">
-              <label for="balance">Outstanding Balance</label>
-              <input id="balance" type="text" value="$18,420.65">
-            </div>
-            <div class="form-group">
-              <label for="last-payment">Last Payment</label>
-              <input id="last-payment" type="date" value="2025-10-03">
-            </div>
-            <div class="form-group">
-              <label for="interest">Interest Rate</label>
-              <input id="interest" type="text" value="6.2%">
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 18px;">
-            <label for="payment-history">Payment History Snapshot</label>
-            <textarea id="payment-history">Paid on time for 18 months. Missed last three installments due to a short-term cash flow event. Customer requested hardship plan in September.</textarea>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Delinquency & <strong>Risk</strong></h2>
-        <div class="card split-card">
-          <div>
-            <div class="card-title">Risk <strong>Indicators</strong></div>
-            <div class="form-grid">
+        <details class="card intake-section" id="section-account" data-name="Account" open>
+          <summary><h2 class="section-title">Account <strong>and collateral</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
               <div class="form-group">
-                <label for="days-past-due">Days Past Due</label>
-                <input id="days-past-due" type="text" value="76 Days">
+                <label for="account-number">Account number <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="account-number" type="text" value="ACC-4589217" required>
               </div>
-              <div class="form-group">
-                <label for="risk-score">Collections Risk Score</label>
-                <input id="risk-score" type="text" value="712 (Moderate)">
-              </div>
-              <div class="form-group">
-                <label for="promise">Promise to Pay Date</label>
-                <input id="promise" type="date" value="2025-12-05">
-              </div>
-              <div class="form-group">
-                <label for="next-action">Next Action Window</label>
-                <select id="next-action">
-                  <option>48 Hours</option>
-                  <option>72 Hours</option>
-                  <option>7 Days</option>
+              <div class="form-group intake-wide-s">
+                <label for="product">Product</label>
+                <select id="product">
+                  <option>Auto loan</option>
+                  <option>Credit card</option>
+                  <option>Personal loan</option>
+                  <option>Equipment lease</option>
                 </select>
               </div>
-            </div>
-            <div class="form-group" style="margin-top: 18px;">
-              <label for="risk-notes">Risk Assessment Notes</label>
-              <textarea id="risk-notes">Income volatility detected from payroll feeds. Soft credit pull indicates recent inquiries. Auto collateral verified with clean title.</textarea>
-            </div>
-          </div>
-          <aside class="info-panel">
-            <div class="card-title" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">Risk Signals</div>
-            <div class="chip-group">
-              <span class="chip"><i class="fas fa-bolt"></i>High utilization</span>
-              <span class="chip"><i class="fas fa-car"></i>Collateral verified</span>
-              <span class="chip"><i class="fas fa-chart-line"></i>Income dip</span>
-              <span class="chip"><i class="fas fa-shield"></i>Compliance clear</span>
-            </div>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div>
-                  <div class="timeline-item__time">10/28</div>
-                  <div class="timeline-item__detail">Outbound call attempt - voicemail</div>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div>
-                  <div class="timeline-item__time">10/21</div>
-                  <div class="timeline-item__detail">SMS reminder delivered</div>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div>
-                  <div class="timeline-item__time">10/12</div>
-                  <div class="timeline-item__detail">Payment extension request logged</div>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Collection <strong>Strategy</strong></h2>
-        <div class="card">
-          <div class="card-title">Engagement <strong>Plan</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="preferred-channel">Preferred Channel</label>
-              <select id="preferred-channel">
-                <option>Phone + SMS</option>
-                <option>Email + Portal</option>
-                <option>Field Visit</option>
-                <option>Digital Only</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="best-time">Best Contact Window</label>
-              <input id="best-time" type="text" value="Weekdays 5pm - 7pm">
-            </div>
-            <div class="form-group">
-              <label for="hardship">Hardship Plan</label>
-              <select id="hardship">
-                <option>Short-Term Extension</option>
-                <option>Interest Relief</option>
-                <option>Payment Deferral</option>
-                <option>Not Applicable</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="resolution">Resolution Target</label>
-              <select id="resolution">
-                <option>Full Cure</option>
-                <option>Payment Plan</option>
-                <option>Repossession Hold</option>
-                <option>Charge-Off Review</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 18px;">
-            <label for="collector-notes">Collector Notes</label>
-            <textarea id="collector-notes">Customer receptive to hardship program. Recommended proactive payment plan with bi-weekly cadence and automated reminders.</textarea>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Collateral & <strong>Compliance</strong></h2>
-        <div class="card split-card">
-          <div>
-            <div class="card-title">Asset <strong>Snapshot</strong></div>
-            <div class="form-grid">
               <div class="form-group">
-                <label for="asset">Collateral Asset</label>
+                <label for="balance">Outstanding balance <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="balance" type="text" inputmode="decimal" value="$18,420.65" required data-kind="money" data-min="1" data-max="5000000" aria-describedby="balance-hint">
+                <p class="intake-hint" id="balance-hint">Plain numbers work too, or 18.4k.</p>
+              </div>
+              <div class="form-group">
+                <label for="interest">Interest rate</label>
+                <input id="interest" type="text" inputmode="decimal" value="6.2%" data-kind="pct" data-min="0" data-max="60">
+              </div>
+              <div class="form-group">
+                <label for="origination">Opened on</label>
+                <input id="origination" type="date" value="2023-04-18" data-not-after="today">
+              </div>
+              <div class="form-group">
+                <label for="last-payment">Last payment</label>
+                <input id="last-payment" type="date" value="2025-10-03" data-not-after="today" data-not-before="origination">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="payment-history">Payment history</label>
+              <textarea id="payment-history" rows="3">Paid on time for two years, then missed the last three installments after a short-term cash flow problem. Asked for a hardship plan.</textarea>
+            </div>
+            <div class="intake-grid" data-when="product" data-is="Auto loan|Equipment lease">
+              <div class="form-group intake-wide-s">
+                <label for="asset">Collateral</label>
                 <input id="asset" type="text" value="2022 Toyota RAV4">
               </div>
               <div class="form-group">
-                <label for="vin">VIN</label>
-                <input id="vin" type="text" value="4T3RWRFV1NU112233">
+                <label for="valuation">Estimated value <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="valuation" type="text" inputmode="decimal" value="$23,900" required data-kind="money" data-min="1" data-max="5000000">
               </div>
-              <div class="form-group">
-                <label for="location">Asset Location</label>
-                <input id="location" type="text" value="Chicago, IL">
-              </div>
-              <div class="form-group">
-                <label for="valuation">Estimated Value</label>
-                <input id="valuation" type="text" value="$23,900">
-              </div>
-              <div class="form-group">
-                <label for="insurance">Insurance Status</label>
+              <div class="form-group intake-wide-s">
+                <label for="insurance">Insurance</label>
                 <select id="insurance">
-                  <option>Verified - Active</option>
-                  <option>Pending Verification</option>
+                  <option>Verified, active</option>
+                  <option>Waiting on proof</option>
                   <option>Lapsed</option>
                 </select>
               </div>
+              <div class="form-group intake-wide">
+                <label for="vin">VIN</label>
+                <input id="vin" type="text" value="4T3RWRFV1NU112233" data-kind="vin">
+              </div>
               <div class="form-group">
-                <label for="lien">Lien Position</label>
+                <label for="lien">Lien position</label>
                 <select id="lien">
-                  <option>1st Lien</option>
-                  <option>2nd Lien</option>
+                  <option>1st lien</option>
+                  <option>2nd lien</option>
                 </select>
               </div>
             </div>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="coverage"><dt>Collateral coverage</dt><dd class="intake-live__value" data-live="coverage">&ndash;</dd><dd class="intake-live__why" data-why="coverage"></dd></div>
+              </dl>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Risk</button>
           </div>
-          <aside class="info-panel">
-            <div class="card-title" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">Compliance Checklist</div>
-            <div class="chip-group">
-              <span class="chip"><i class="fas fa-check"></i>Mini-Miranda</span>
-              <span class="chip"><i class="fas fa-check"></i>Cease & Desist - None</span>
-              <span class="chip"><i class="fas fa-check"></i>Consent Validated</span>
-              <span class="chip"><i class="fas fa-check"></i>Litigation Hold - Clear</span>
-            </div>
-            <div class="form-group" style="margin-top: 16px;">
-              <label for="compliance-notes">Compliance Notes</label>
-              <textarea id="compliance-notes">All communications scheduled within approved hours. No legal disputes on record. Verified consent for SMS and email.</textarea>
-            </div>
-          </aside>
-        </div>
-      </section>
+        </details>
 
-      <section class="section">
-        <h2 class="section-title">Supporting <strong>Documents</strong></h2>
-        <div class="card">
-          <div class="card-title">Attachments & <strong>Evidence</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="doc-1">Last Statement</label>
-              <input id="doc-1" type="text" value="Statement_Oct_2025.pdf">
+        <details class="card intake-section" id="section-risk" data-name="Risk" open>
+          <summary><h2 class="section-title">Delinquency and <strong>risk</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group">
+                <label for="days-past-due">Days past due <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="days-past-due" type="text" inputmode="numeric" value="76" required data-kind="int" data-min="1" data-max="3650">
+              </div>
+              <div class="form-group">
+                <label for="risk-score">Risk score <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="risk-score" type="text" inputmode="numeric" value="712" required data-kind="int" data-min="300" data-max="850" aria-describedby="risk-score-hint">
+                <p class="intake-hint" id="risk-score-hint">300 to 850.</p>
+              </div>
+              <div class="form-group">
+                <label for="next-action">First action within</label>
+                <select id="next-action">
+                  <option>48 hours</option>
+                  <option>72 hours</option>
+                  <option>7 days</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="promise">Promise to pay by</label>
+                <input id="promise" type="date" value="2026-01-02" data-not-before="today">
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="priority">Priority</label>
+                <select id="priority">
+                  <option>Priority 1: high</option>
+                  <option selected>Priority 2: standard</option>
+                  <option>Priority 3: watchlist</option>
+                </select>
+              </div>
+            </div>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="bucket"><dt>Bucket</dt><dd class="intake-live__value" data-live="bucket">&ndash;</dd><dd class="intake-live__why" data-why="bucket"></dd></div>
+                <div data-cell="band"><dt>Risk band</dt><dd class="intake-live__value" data-live="band">&ndash;</dd><dd class="intake-live__why" data-why="band"></dd></div>
+                <div data-cell="priority"><dt>Suggested priority</dt><dd class="intake-live__value" data-live="priority">&ndash;</dd><dd class="intake-live__why" data-why="priority"></dd></div>
+                <div data-cell="due"><dt>First action due</dt><dd class="intake-live__value" data-live="due">&ndash;</dd><dd class="intake-live__why" data-why="due"></dd></div>
+                <div data-cell="recovery"><dt>Expected recovery</dt><dd class="intake-live__value" data-live="recovery">&ndash;</dd><dd class="intake-live__why" data-why="recovery"></dd></div>
+              </dl>
             </div>
             <div class="form-group">
-              <label for="doc-2">Hardship Letter</label>
-              <input id="doc-2" type="text" value="Hardship_Request_Sept.pdf">
+              <label for="risk-notes">Risk notes</label>
+              <textarea id="risk-notes" rows="3">Income has been uneven since the summer. Recent credit inquiries. Collateral checked, title is clean.</textarea>
             </div>
-            <div class="form-group">
-              <label for="doc-3">Collateral Photos</label>
-              <input id="doc-3" type="text" value="RAV4_Photos.zip">
-            </div>
-            <div class="form-group">
-              <label for="doc-4">Payment Plan Proposal</label>
-              <input id="doc-4" type="text" value="Plan_BiWeekly.docx">
-            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Plan</button>
           </div>
-        </div>
-      </section>
+        </details>
 
-      <section class="section">
-        <h2 class="section-title">Final <strong>Review</strong></h2>
-        <div class="card">
-          <div class="card-title">Submission <strong>Summary</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="reviewer">Reviewer</label>
-              <input id="reviewer" type="text" value="Michelle Tran">
+        <details class="card intake-section" id="section-plan" data-name="Plan" open>
+          <summary><h2 class="section-title">Collection <strong>plan</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid intake-grid--4">
+              <div class="form-group">
+                <label for="preferred-channel">Channel</label>
+                <select id="preferred-channel">
+                  <option>Phone + SMS</option>
+                  <option>Email + portal</option>
+                  <option>Field visit</option>
+                  <option>Digital only</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="hardship">Hardship plan</label>
+                <select id="hardship">
+                  <option>Short-term extension</option>
+                  <option>Interest relief</option>
+                  <option>Payment deferral</option>
+                  <option>Not applicable</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="resolution">Aim for</label>
+                <select id="resolution">
+                  <option>Full cure</option>
+                  <option>Payment plan</option>
+                  <option>Repossession hold</option>
+                  <option>Charge-off review</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="escalation">Escalation</label>
+                <select id="escalation">
+                  <option>None</option>
+                  <option>Legal review</option>
+                  <option>Manager approval</option>
+                </select>
+              </div>
+            </div>
+            <div class="intake-grid">
+              <div class="form-group intake-wide-s">
+                <label for="best-time">Best time to reach them</label>
+                <input id="best-time" type="text" value="Weekdays, 5 to 7 PM">
+              </div>
+              <div class="form-group intake-wide">
+                <label for="follow-up">Follow-up <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="follow-up" type="text" value="Text every 3 days, call weekly" required>
+              </div>
             </div>
             <div class="form-group">
-              <label for="quality">Quality Check</label>
-              <select id="quality">
-                <option>Ready for Assignment</option>
-                <option>Needs Secondary Review</option>
-                <option>Pending Documentation</option>
-              </select>
+              <label for="collector-notes">Collector notes</label>
+              <textarea id="collector-notes" rows="3">Open to the hardship program. Suggest a payment every two weeks, with automatic reminders.</textarea>
             </div>
-            <div class="form-group">
-              <label for="escalation">Escalation Flag</label>
-              <select id="escalation">
-                <option>No Escalation</option>
-                <option>Legal Review Needed</option>
-                <option>Manager Approval</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="follow-up">Follow-Up Cadence</label>
-              <input id="follow-up" type="text" value="Every 3 days with SMS, weekly call">
-            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Review</button>
           </div>
-          <div class="footer-actions">
-            <div class="info-item"><i class="fas fa-lock"></i>Submission will be logged to the compliance audit trail.</div>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a class="btn btn-secondary" href="collections-toolkit.html">
-                <i class="fas fa-times"></i> Cancel
-              </a>
-              <button class="btn btn-primary" type="submit">
-                <i class="fas fa-paper-plane"></i> Submit Case
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </form>
-  </div>
+        </details>
 
-  <div class="toast" id="success-toast" role="status" aria-live="polite">
-    <i class="fas fa-circle-check"></i>
-    <div>
-      <div class="toast__title">Successfully submitted!</div>
-      <div class="toast__message">Returning you to Collections Toolkit...</div>
+        <details class="card intake-section" id="section-review" data-name="Review" open>
+          <summary><h2 class="section-title">Check and <strong>submit</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <fieldset class="intake-checks">
+              <legend>Documents attached</legend>
+              <label class="intake-check" for="doc-1"><input id="doc-1" type="checkbox" checked> <span>Last statement</span></label>
+              <label class="intake-check" for="doc-2"><input id="doc-2" type="checkbox" checked> <span>Hardship letter</span></label>
+              <label class="intake-check" for="doc-3"><input id="doc-3" type="checkbox" checked> <span>Collateral photos</span></label>
+              <label class="intake-check" for="doc-4"><input id="doc-4" type="checkbox"> <span>Payment plan proposal</span></label>
+            </fieldset>
+            <div class="intake-grid">
+              <div class="form-group">
+                <label for="reviewer">Reviewed by <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="reviewer" type="text" value="Michelle Tran" required>
+              </div>
+            </div>
+            <div class="intake-recap" data-intake-recap hidden></div>
+            <div class="footer-actions">
+              <p class="intake-hint">A demo: the case goes to a panel on the Collections page in this browser tab and nowhere else.</p>
+              <div class="intake-buttons">
+                <a class="btn btn-secondary" href="collections-toolkit.html">Leave</a>
+                <button class="btn btn-primary" type="submit">Submit case</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
     </div>
   </div>
-
-  <script>
-    const form = document.getElementById('new-case-form');
-    const toast = document.getElementById('success-toast');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      toast.classList.add('show');
-      setTimeout(() => {
-        window.location.href = 'collections-toolkit.html';
-      }, 1600);
-    });
-  </script>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/intake.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

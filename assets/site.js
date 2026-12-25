@@ -5,19 +5,23 @@
 
    PAGES is the index. `npm run check` fails if a page is missing from it.
    Fields: file | title | group | extra search words
+
+   Also here, for the same pages: "Keep exploring" links at the end of each
+   sub-page, taken from the same index, and click-to-load embeds.
    ============================================================================ */
 
 (function () {
   'use strict';
 
   var PAGES = [
+    'pages/watch.html|Watch the film (1:39)|Portfolio|video tour demo reel overview trailer',
     'index.html#work|Selected work|Portfolio|projects gallery screenshots',
+    'index.html#guardrails|Guardrails: try to break the rules|Portfolio|play interactive ai agent fdcpa scra game',
     'index.html#experience|Experience|Portfolio|sallie mae lendkey history career',
     'index.html#skills|Skills|Portfolio|stack tools databricks sigma snowflake power bi',
     'index.html#contact|Contact|Portfolio|email hire linkedin',
     'assets/byheir-wise-resume.pdf|Resume (PDF)|Portfolio|cv download',
     'pages/for-hiring-managers.html|For hiring managers|Portfolio|resume evidence proof impact numbers',
-    'pages/lendkey-90-day-plan.html|LendKey 90-day plan|Portfolio|sigma databricks migration roadmap',
 
     'pages/case-study.html|Operations Command Center|Case studies|kpi alerts workflow',
     'pages/cowork.html|Cowork|Case studies|autonomous agents pipeline orchestration',
@@ -92,7 +96,6 @@
     'pages/data-analytics.html|Data & Analytics|Operations|warehouse pipelines governance',
     'pages/sas-jobs.html|SAS Jobs|Operations|batch etl schedule logs',
     'pages/compliance-matrix.html|Compliance Matrix|Operations|regulatory controls departments',
-    'pages/creative-house.html|Creative House|Operations|content video studio',
 
     'pages/html.html|HTML examples|Engineering|semantic accessible markup',
     'pages/css.html|CSS examples|Engineering|design tokens animation layout',
@@ -106,20 +109,126 @@
     return { url: p[0], title: p[1], group: p[2], hay: (p[1] + ' ' + p[2] + ' ' + p[3]).toLowerCase() };
   });
 
+  // Code blocks and wide tables that scroll must be reachable by keyboard
+  function focusScrollers() {
+    var boxes = document.querySelectorAll('pre, table, .card, .pattern-code, .animation-code, .component-code, .edu-table-wrap, .table-container, .data-table, .gantt');
+    Array.prototype.forEach.call(boxes, function (el) {
+      if (el.hasAttribute('tabindex')) return;
+      if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) return;
+      if (!/auto|scroll/.test(getComputedStyle(el).overflow)) return;
+      if (el.querySelector('a[href], button, input, select, textarea, [tabindex]')) return;
+      el.tabIndex = 0;
+    });
+  }
+  window.addEventListener('load', focusScrollers);
+
+  // Demos hosted elsewhere load on request: [data-embed] holds the address
+  Array.prototype.forEach.call(document.querySelectorAll('[data-embed-load]'), function (btn) {
+    var box = btn.closest('[data-embed]');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = box.getAttribute('data-embed');
+      frame.title = box.getAttribute('data-embed-title');
+      frame.allow = 'clipboard-write; fullscreen';
+      box.insertBefore(frame, box.firstChild);
+      box.classList.add('is-loaded');
+      btn.remove();
+      frame.focus();
+    });
+  });
+
   // Site root, from this script's own URL — works on Pages, localhost and file://
   var root = new URL('..', document.currentScript.src).href;
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   var MAX = 9;
 
-  var dialog, input, list, results = [], cursor = 0;
+  var dialog, input, list, none, results = [], cursor = 0;
+
+  // --------------------------------------------------------------------------
+  // Pages seen lately, newest first, for the search box before you type
+  // --------------------------------------------------------------------------
+  var RECENT = 'byheir-recent';
+  // The host also serves pages without ".html"
+  var path = location.href.split(/[?#]/)[0];
+  var here = PAGES.filter(function (p) { return path === root + p.url || path + '.html' === root + p.url; })[0];
+  var isHome = path === root || path === root + 'index.html';
+  var recent;
+  function readRecent() {
+    recent = [];
+    try { recent = JSON.parse(localStorage.getItem(RECENT)) || []; } catch (e) {}
+    if (!Array.isArray(recent)) recent = [];
+  }
+  readRecent();
+  if (here) {
+    recent = [here.url].concat(recent.filter(function (u) { return u !== here.url; })).slice(0, 6);
+    try { localStorage.setItem(RECENT, JSON.stringify(recent)); } catch (e) {}
+  }
+
+  // --------------------------------------------------------------------------
+  // Keep exploring — sub-pages used to end with no way on but Back
+  // --------------------------------------------------------------------------
+  var STARS = ['pages/loanops-control-plane.html', 'pages/banking.html', 'pages/cowork.html', 'pages/sql-playground.html', 'pages/refi-intelligence.html', 'pages/power-bi-dashboards.html'];
+
+  function keepExploring() {
+    if (!here || !document.querySelector('.demo-back, .back-bar, .nav-container, .top-nav') || document.documentElement.hasAttribute('data-no-next')) return;
+    var group = PAGES.filter(function (p) { return p.group === here.group && /^pages\//.test(p.url); });
+    var at = group.indexOf(here);
+    var picks = [];
+    var add = function (p) { if (p && p !== here && picks.indexOf(p) === -1 && picks.length < 3) picks.push(p); };
+    if (group.length > 2) { add(group[(at + 1) % group.length]); add(group[(at + 2) % group.length]); }
+    // One of the main demos, a different one from page to page
+    var turn = PAGES.indexOf(here);
+    for (var i = 0; i < STARS.length; i++) {
+      var url = STARS[(turn + i) % STARS.length];
+      if (recent.indexOf(url) === -1 || i >= STARS.length - 3) add(PAGES.filter(function (p) { return p.url === url; })[0]);
+    }
+
+    var nav = document.createElement('nav');
+    nav.className = 'site-next';
+    nav.setAttribute('aria-label', 'Keep exploring');
+    var title = document.createElement('p');
+    title.className = 'site-next__title';
+    title.textContent = 'Keep exploring';
+    nav.appendChild(title);
+    var ul = document.createElement('ul');
+    picks.forEach(function (p) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = root + p.url;
+      var g = document.createElement('small');
+      g.textContent = p.group;
+      var t = document.createElement('span');
+      t.textContent = p.title;
+      a.appendChild(g);
+      a.appendChild(t);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    var end = document.createElement('p');
+    end.className = 'site-next__end';
+    [['index.html#work', 'All work'], ['index.html#contact', 'Get in touch']].forEach(function (l) {
+      var a = document.createElement('a');
+      a.href = root + l[0];
+      a.textContent = l[1];
+      end.appendChild(a);
+    });
+    nav.appendChild(end);
+    document.body.appendChild(nav);
+  }
+  keepExploring();
 
   // Every word must match. Title starts beat word starts, which beat the rest.
   function search(q) {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!words.length) {
-      return PAGES.filter(function (p) {
-        return /^(Case studies|Live demos)$/.test(p.group) || p.url === 'pages/for-hiring-managers.html';
-      }).slice(0, MAX);
+      var seen = PAGES.filter(function (p) { return p !== here && recent.indexOf(p.url) !== -1; })
+        .sort(function (a, b) { return recent.indexOf(a.url) - recent.indexOf(b.url); }).slice(0, 3);
+      var rest = PAGES.filter(function (p) {
+        return p !== here && seen.indexOf(p) === -1 && (/^(Case studies|Live demos)$/.test(p.group) || /#guardrails|for-hiring-managers/.test(p.url));
+      });
+      return seen.concat(rest).slice(0, MAX);
     }
     return PAGES.map(function (p, i) {
       var title = p.title.toLowerCase(), score = 0;
@@ -142,25 +251,23 @@
       var a = document.createElement('a');
       a.id = 'site-search-' + i;
       a.className = 'site-search__item';
-      a.href = root + p.url;
+      // On the homepage its own sections are a jump, not a reload
+      a.href = isHome ? p.url.replace(/^index\.html(?=#)/, '') : root + p.url;
       a.tabIndex = -1;
       a.setAttribute('role', 'option');
       var t = document.createElement('span');
       t.textContent = p.title;
       var g = document.createElement('small');
-      g.textContent = p.group;
+      g.textContent = !input.value.trim() && p !== here && recent.indexOf(p.url) !== -1 ? 'Seen lately' : p.group;
       a.appendChild(t);
       a.appendChild(g);
       a.addEventListener('pointermove', function () { if (cursor !== i) mark(i); });
       a.addEventListener('click', close);
       list.appendChild(a);
     });
-    if (!results.length) {
-      var none = document.createElement('p');
-      none.className = 'site-search__none';
-      none.textContent = 'No pages match “' + input.value.trim() + '”.';
-      list.appendChild(none);
-    }
+    list.hidden = !results.length;
+    input.setAttribute('aria-expanded', String(!!results.length));
+    none.textContent = results.length ? '' : 'No pages match “' + input.value.trim() + '”.';
     mark(0);
   }
 
@@ -182,15 +289,18 @@
       '<input class="site-search__input" type="text" role="combobox" aria-expanded="true" aria-controls="site-search-list" ' +
         'aria-autocomplete="list" aria-label="Search pages" placeholder="Search pages, demos and tools" autocomplete="off" spellcheck="false">' +
       '<div class="site-search__list" id="site-search-list" role="listbox" aria-label="Pages"></div>' +
+      '<p class="site-search__none" role="status"></p>' +
       '<p class="site-search__hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> open <kbd>esc</kbd> close</p>';
     document.body.appendChild(dialog);
     input = dialog.querySelector('input');
     list = dialog.querySelector('.site-search__list');
+    none = dialog.querySelector('.site-search__none');
 
     input.addEventListener('input', render);
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
     dialog.addEventListener('keydown', function (e) {
       e.stopPropagation();
+      if (!e.key || e.isComposing) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return close(); }
       if (!results.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); mark((cursor + 1) % results.length); }
@@ -203,6 +313,7 @@
     if (!dialog) build();
     if (dialog.open) return;
     input.value = '';
+    readRecent(); // other pages may have been opened since this one loaded
     render();
     dialog.showModal();
     input.focus();
@@ -213,6 +324,7 @@
   if (!window.HTMLDialogElement) return;
 
   document.addEventListener('keydown', function (e) {
+    if (!e.key) return; // browser autofill sends key events without one
     var typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
     var combo = (e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k';
     var slash = e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey;

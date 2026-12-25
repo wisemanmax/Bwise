@@ -1,467 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-suite="servicing">
+<html lang="en" data-suite="servicing" class="intake-page">
 <head>
   <meta charset="UTF-8">
   <title>New Case Intake · Servicing & CEXP · Byheir Wise</title>
-    <meta name="description" content="Document customer experience signals, service escalations, and resolution plans. This intake powers the servicing operations queue and CX performance reporting.">
+    <meta name="description" content="Log a sample servicing case: the deadline, refund approval and chance of a repeat contact are worked out from your answers, with the rule beside each one.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link rel="canonical" href="https://www.byheir.com/pages/servicing-cexp-new-case.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Byheir Wise">
     <meta property="og:title" content="New Case Intake · Servicing & CEXP · Byheir Wise">
-    <meta property="og:description" content="Document customer experience signals, service escalations, and resolution plans. This intake powers the servicing operations queue and CX performance reporting.">
+    <meta property="og:description" content="Log a sample servicing case: the deadline, refund approval and chance of a repeat contact are worked out from your answers, with the rule beside each one.">
     <meta property="og:url" content="https://www.byheir.com/pages/servicing-cexp-new-case.html">
     <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="../assets/site.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <style>
-    :root {
-      --fiord: #394263;
-      --white: #ffffff;
-      --athens-gray: #eaedf1;
-      --catskill-white: #f9fafc;
-      --abbey: #777777;
-      --mischka: #dadae3;
-      --java: #1bbae1;
-      --mine-shaft: #333333;
-      --zest: #e67e22;
-      --jungle-green: #27ae60;
-      --cinnabar: #e74c3c;
-      --amethyst: #af64cc;
-      --alto: #d3d3d3;
-      --header-h: 50px;
-      --footer-h: 50px;
-      --sidenav-w: 240px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      font-family: "Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
-      height: 100%;
-    }
-
-    body {
-      background-color: var(--athens-gray);
-      color: var(--fiord);
-    }
-
-    a {
-      text-decoration: none;
-      color: var(--java);
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .text-light {
-      font-weight: 300;
-    }
-
-    .text-bold {
-      font-weight: 700;
-    }
-
-    .grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: 100%;
-      grid-template-rows: var(--header-h) 1fr var(--footer-h);
-      grid-template-areas:
-        "header"
-        "main"
-        "footer";
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .header {
-      grid-area: header;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: var(--catskill-white);
-      padding: 0 20px;
-    }
-
-    .header__title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--fiord);
-    }
-
-    .header__back {
-      display: flex;
-      align-items: center;
-      color: var(--java);
-      cursor: pointer;
-    }
-
-    .header__back i {
-      margin-right: 8px;
-    }
-
-    .header__actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 20px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--amethyst);
-      color: var(--white);
-      box-shadow: 0 6px 14px rgba(175, 100, 204, 0.3);
-    }
-
-    .btn-secondary {
-      background: var(--white);
-      color: var(--amethyst);
-      border: 1px solid var(--mischka);
-    }
-
-    main {
-      grid-area: main;
-      padding: 30px;
-      overflow-y: auto;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .page-header {
-      margin-bottom: 30px;
-      background: var(--white);
-      border-radius: 18px;
-      padding: 24px 28px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--mischka);
-    }
-
-    .page-header__title {
-      font-size: 32px;
-      font-weight: 300;
-      margin: 0 0 10px 0;
-    }
-
-    .page-header__title strong {
-      font-weight: 700;
-    }
-
-    .page-header__subtitle {
-      font-size: 16px;
-      color: var(--abbey);
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .meta-card {
-      background: var(--catskill-white);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      border: 1px solid var(--mischka);
-    }
-
-    .meta-card i {
-      color: var(--amethyst);
-      font-size: 18px;
-    }
-
-    .meta-card__label {
-      font-size: 12px;
-      text-transform: uppercase;
-      color: var(--abbey);
-      letter-spacing: 0.5px;
-    }
-
-    .meta-card__value {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .section {
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 20px;
-      margin: 0 0 12px 0;
-      color: var(--fiord);
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--mischka);
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--fiord);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--abbey);
-      font-weight: 600;
-    }
-
-    input, select, textarea {
-      border: 1px solid var(--mischka);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--catskill-white);
-    }
-
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .split-card {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-    }
-
-    .info-panel {
-      background: var(--catskill-white);
-      border-radius: 16px;
-      padding: 16px;
-      border: 1px dashed var(--mischka);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .info-item {
-      display: flex;
-      gap: 10px;
-      color: var(--abbey);
-      font-size: 13px;
-    }
-
-    .info-item i {
-      color: var(--amethyst);
-      margin-top: 2px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(175, 100, 204, 0.12);
-      color: var(--amethyst);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .filter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .filter-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(175, 100, 204, 0.12);
-      color: var(--amethyst);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .stat-card {
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid var(--mischka);
-      background: var(--catskill-white);
-    }
-
-    .stat-card__label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--abbey);
-    }
-
-    .stat-card__value {
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 6px;
-      color: var(--fiord);
-    }
-
-    .stat-card__note {
-      font-size: 12px;
-      color: var(--abbey);
-      margin-top: 6px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 13px;
-    }
-
-    .data-table th,
-    .data-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--mischka);
-    }
-
-    .data-table th {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--abbey);
-    }
-
-    .footer-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 30px;
-      bottom: 30px;
-      background: var(--white);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      opacity: 0;
-      transform: translateY(20px);
-      pointer-events: none;
-      transition: all 0.3s ease;
-      border: 1px solid var(--mischka);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .toast i {
-      color: var(--jungle-green);
-      font-size: 20px;
-    }
-
-    .toast__title {
-      font-weight: 700;
-    }
-
-    .toast__message {
-      color: var(--abbey);
-      font-size: 13px;
-    }
-
-    .footer {
-      grid-area: footer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--catskill-white);
-      color: var(--abbey);
-      font-size: 12px;
-      text-align: center;
-      flex-direction: column;
-      padding: 10px;
-    }
-
-    @media (max-width: 900px) {
-      .split-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      main {
-        padding: 20px;
-      }
-    }
-  </style>
-
 <style id="demo-back-styles">
 .demo-back{position:sticky;top:0;z-index:999999;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,13,16,.08);font:600 .85rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#15151a}
 .demo-back a{display:inline-flex;align-items:center;gap:.4rem;color:#15151a;text-decoration:none;padding:.3rem .7rem;border-radius:999px;transition:background .15s ease}
@@ -482,6 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="../assets/intake.css">
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -493,481 +48,324 @@
 </div>
 
     <a class="skip-link" href="#main">Skip to content</a>
-  <div class="grid">
     <header class="header">
       <a href="servicing-cexp.html" class="header__back">
         <i class="fas fa-arrow-left"></i>
-        Back to Dashboard
+        Back to Servicing &amp; CEXP
       </a>
       <div class="header__title">Servicing & CEXP</div>
       <div class="header__actions">
         <a class="btn btn-secondary" href="servicing-cexp.html"><i class="fas fa-list"></i> Case Queue</a>
-        <button class="btn btn-primary" form="servicing-case-form"><i class="fas fa-paper-plane"></i> Submit Case</button>
       </div>
     </header>
 
-    <main id="main">
-      <div class="container">
-        <section class="page-header">
-          <h1 class="page-header__title">New <strong>Case Intake</strong></h1>
-          <p class="page-header__subtitle">
-            Document customer experience signals, service escalations, and resolution plans. This intake
-            powers the servicing operations queue and CX performance reporting.
+    <div class="container" id="main" role="main">
+    <section class="page-header intake-head">
+      <h1 class="page-header__title">New <strong>Case Intake</strong></h1>
+      <p class="page-header__subtitle">Log a customer issue. The deadline, who has to approve a refund and the chance of a repeat contact are worked out from your answers, with the rule beside each one. The cut-offs are sample policy.</p>
+    </section>
+
+    <noscript><p class="info-banner">This form needs JavaScript to check answers, save a draft and submit. You can still read every section.</p></noscript>
+
+    <div class="intake">
+      <aside class="intake-rail" aria-label="Progress and draft">
+        <div class="intake-draft">
+          <p class="intake-draft__text" data-intake-draft>Filled in with a made-up case. Fields marked * are needed.</p>
+          <p class="intake-draft__tools">
+            <button type="button" class="toolbar-clear" data-intake-blank>Start blank</button>
+            <button type="button" class="toolbar-clear" data-intake-sample hidden>Clear draft</button>
+            <button type="button" class="toolbar-clear" data-intake-undo hidden>Undo</button>
           </p>
-          <div class="meta-grid">
-            <div class="meta-card">
-              <i class="fas fa-headset"></i>
-              <div>
-                <div class="meta-card__label">Case Owner</div>
-                <div class="meta-card__value">Amira Lawson</div>
+        </div>
+        <nav class="intake-nav" aria-label="Form sections">
+          <p class="intake-nav__count" data-intake-count>6 sections</p>
+          <ol>
+            <li><a href="#section-case"><span class="intake-nav__n" aria-hidden="true">1</span><span class="intake-nav__name">Case</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-customer"><span class="intake-nav__n" aria-hidden="true">2</span><span class="intake-nav__name">Customer</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-issue"><span class="intake-nav__n" aria-hidden="true">3</span><span class="intake-nav__name">Issue</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-resolution"><span class="intake-nav__n" aria-hidden="true">4</span><span class="intake-nav__name">Fix</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-compliance"><span class="intake-nav__n" aria-hidden="true">5</span><span class="intake-nav__name">Compliance</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-review"><span class="intake-nav__n" aria-hidden="true">6</span><span class="intake-nav__name">Review</span><span class="intake-nav__state" data-state-text></span></a></li>
+          </ol>
+        </nav>
+        <dl class="intake-glance">
+          <div><dt>Resolve by</dt><dd data-live="sla">&ndash;</dd></div>
+          <div><dt>Repeat contact risk</dt><dd data-live="repeat">&ndash;</dd></div>
+          <div><dt>Refund approval</dt><dd data-live="approval">&ndash;</dd></div>
+          <div><dt>Refund can go out?</dt><dd data-live="release">&ndash;</dd></div>
+        </dl>
+        <button class="btn btn-primary intake-rail__submit" type="submit" form="servicing-case-form">Submit case</button>
+      </aside>
+
+      <form id="servicing-case-form" data-intake="servicing" autocomplete="off">
+        <div class="intake-problems" data-intake-problems role="alert" hidden></div>
+        <div class="intake-notice" data-intake-notice hidden></div>
+
+        <details class="card intake-section" id="section-case" data-name="Case" open>
+          <summary><h2 class="section-title">Case <strong>details</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide-s">
+                <label for="case-id">Case ID</label>
+                <input id="case-id" type="text" value="SVC-2025-0163" readonly aria-describedby="case-id-hint">
+                <p class="intake-hint" id="case-id-hint">Assigned for you.</p>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="case-type">Case type</label>
+                <select id="case-type">
+                  <option>Service escalation</option>
+                  <option>Payment assistance</option>
+                  <option>Dispute</option>
+                  <option>Account maintenance</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="channel">Came in by</label>
+                <select id="channel">
+                  <option>Phone</option>
+                  <option>Secure message</option>
+                  <option>Branch visit</option>
+                  <option>Web form</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="open-date">Opened <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="open-date" type="datetime-local" value="" required data-not-after="now">
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="owner">Assigned to <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="owner" type="text" value="Tasha Green" required>
               </div>
             </div>
-            <div class="meta-card">
-              <i class="fas fa-clock"></i>
-              <div>
-                <div class="meta-card__label">SLA Window</div>
-                <div class="meta-card__value">12 Hours <span class="pill">Active</span></div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Customer</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-customer" data-name="Customer" open>
+          <summary><h2 class="section-title">Customer <strong>profile</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide">
+                <label for="customer-name">Customer name <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="customer-name" type="text" value="Cameron Fields" required>
+              </div>
+              <div class="form-group">
+                <label for="account">Account number <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="account" type="text" value="CX-9033441" required>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="phone">Phone <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="phone" type="tel" value="(415) 555-0172" required data-kind="phone">
+              </div>
+              <div class="form-group intake-wide">
+                <label for="email">Email</label>
+                <input id="email" type="email" value="cameron.fields@example.com" data-kind="email">
+              </div>
+              <div class="form-group">
+                <label for="segment">Segment</label>
+                <select id="segment">
+                  <option>Premier</option>
+                  <option>Mass market</option>
+                  <option>SMB</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="timezone">Time zone</label>
+                <select id="timezone">
+                  <option>Pacific</option>
+                  <option>Mountain</option>
+                  <option>Central</option>
+                  <option>Eastern</option>
+                </select>
               </div>
             </div>
-            <div class="meta-card">
-              <i class="fas fa-face-smile"></i>
-              <div>
-                <div class="meta-card__label">CX Impact</div>
-                <div class="meta-card__value">High</div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Issue</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-issue" data-name="Issue" open>
+          <summary><h2 class="section-title">Issue <strong>details</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide-s">
+                <label for="issue-category">Category</label>
+                <select id="issue-category">
+                  <option>Billing dispute</option>
+                  <option>Payment assistance</option>
+                  <option>Account correction</option>
+                  <option>Online support</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="product">Product</label>
+                <input id="product" type="text" value="Auto loan, prime">
+              </div>
+              <div class="form-group">
+                <label for="severity">Severity</label>
+                <select id="severity">
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contacts">Contacts, last 30 days <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="contacts" type="text" inputmode="numeric" value="3" required data-kind="int" data-min="1" data-max="200">
+              </div>
+              <div class="form-group">
+                <label for="effort">Effort for the customer</label>
+                <select id="effort">
+                  <option>1, easy</option>
+                  <option>2</option>
+                  <option selected>3</option>
+                  <option>4</option>
+                  <option>5, very hard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sentiment">Mood lately</label>
+                <select id="sentiment">
+                  <option>Improving</option>
+                  <option selected>Steady</option>
+                  <option>Getting worse</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="priority">Priority</label>
+                <select id="priority">
+                  <option>Priority 1, 4 hours</option>
+                  <option selected>Priority 2, 12 hours</option>
+                  <option>Priority 3, 48 hours</option>
+                </select>
               </div>
             </div>
-            <div class="meta-card">
-              <i class="fas fa-flag"></i>
-              <div>
-                <div class="meta-card__label">Escalation Level</div>
-                <div class="meta-card__value">Tier 2</div>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="priority"><dt>Suggested priority</dt><dd class="intake-live__value" data-live="priority">&ndash;</dd><dd class="intake-live__why" data-why="priority"></dd></div>
+                <div data-cell="sla"><dt>Resolve by</dt><dd class="intake-live__value" data-live="sla">&ndash;</dd><dd class="intake-live__why" data-why="sla"></dd></div>
+                <div data-cell="repeat"><dt>Repeat contact risk</dt><dd class="intake-live__value" data-live="repeat">&ndash;</dd><dd class="intake-live__why" data-why="repeat"></dd></div>
+              </dl>
+            </div>
+            <div class="form-group">
+              <label for="issue-summary">What went wrong <span class="intake-star" aria-hidden="true">*</span></label>
+              <textarea id="issue-summary" rows="3" required>Two duplicate payments posted after a system outage. Wants them reversed, with a confirmation.</textarea>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Fix</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-resolution" data-name="Fix" open>
+          <summary><h2 class="section-title">Resolution <strong>plan</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group">
+                <label for="refund">Refund amount <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="refund" type="text" inputmode="decimal" value="$1,200" required data-kind="money" data-min="0" data-max="1000000" aria-describedby="refund-hint">
+                <p class="intake-hint" id="refund-hint">Enter 0 if there is none.</p>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="owner-group">Team</label>
+                <input id="owner-group" type="text" value="Service Recovery Desk">
+              </div>
+              <div class="form-group intake-wide">
+                <label for="next-step">Next step <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="next-step" type="text" value="Send the refund timeline" required>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="follow-up">Follow up</label>
+                <select id="follow-up">
+                  <option>Every 2 hours</option>
+                  <option>Daily</option>
+                  <option>When resolved</option>
+                </select>
+              </div>
+            </div>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="approval"><dt>Refund approval</dt><dd class="intake-live__value" data-live="approval">&ndash;</dd><dd class="intake-live__why" data-why="approval"></dd></div>
+              </dl>
+            </div>
+            <div class="form-group">
+              <label for="resolution-notes">Resolution notes</label>
+              <textarea id="resolution-notes" rows="3">Duplicate payments confirmed in the ledger. Refund and fee reversal requested. Confirm by text.</textarea>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Compliance</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-compliance" data-name="Compliance" open>
+          <summary><h2 class="section-title">Compliance <strong>checks</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid intake-grid--4">
+              <div class="form-group">
+                <label for="verification">Identity check</label>
+                <select id="verification">
+                  <option>Complete</option>
+                  <option>In progress</option>
+                  <option>Not started</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="consent">Consent recorded</label>
+                <select id="consent">
+                  <option>Yes</option>
+                  <option>Waiting</option>
+                  <option>No</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="audit">Audit flag</label>
+                <select id="audit">
+                  <option>None</option>
+                  <option>Review needed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="doc-owner">Compliance owner <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="doc-owner" type="text" value="Maya Ruiz" required>
+              </div>
+            </div>
+            <div class="intake-live">
+              <p class="intake-live__title">Worked out from your answers</p>
+              <dl>
+                <div data-cell="release"><dt>Refund can go out?</dt><dd class="intake-live__value" data-live="release">&ndash;</dd><dd class="intake-live__why" data-why="release"></dd></div>
+              </dl>
+            </div>
+            <div class="form-group">
+              <label for="compliance-notes">Compliance notes</label>
+              <textarea id="compliance-notes" rows="3">Consent is on the call recording. Documents are in the customer vault.</textarea>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Review</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-review" data-name="Review" open>
+          <summary><h2 class="section-title">Check and <strong>submit</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group">
+                <label for="reviewer">Reviewed by <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="reviewer" type="text" value="Elijah Park" required>
+              </div>
+            </div>
+            <div class="intake-recap" data-intake-recap hidden></div>
+            <div class="footer-actions">
+              <p class="intake-hint">A demo: the case goes to a panel on the Servicing page in this browser tab and nowhere else.</p>
+              <div class="intake-buttons">
+                <a class="btn btn-secondary" href="servicing-cexp.html">Leave</a>
+                <button class="btn btn-primary" type="submit">Submit case</button>
               </div>
             </div>
           </div>
-        </section>
-
-        <form id="servicing-case-form">
-          <section class="section">
-            <h2 class="section-title">Operational Filters</h2>
-            <div class="card">
-              <div class="card-title">Routing & Segmentation</div>
-              <div class="filter-grid">
-                <div class="form-group">
-                  <label for="region-filter">Region</label>
-                  <select id="region-filter">
-                    <option>West Coast</option>
-                    <option>Midwest</option>
-                    <option>Northeast</option>
-                    <option>Southeast</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="journey-filter">Journey Stage</label>
-                  <select id="journey-filter">
-                    <option>Resolution Pending</option>
-                    <option>Onboarding</option>
-                    <option>Maintenance</option>
-                    <option>Retention</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="channel-filter">Contact Channel</label>
-                  <select id="channel-filter">
-                    <option>Phone + SMS</option>
-                    <option>Email</option>
-                    <option>Branch</option>
-                    <option>Digital Chat</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="impact-filter">CX Impact</label>
-                  <select id="impact-filter">
-                    <option>High</option>
-                    <option>Medium</option>
-                    <option>Low</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="intent-filter">Customer Intent</label>
-                  <select id="intent-filter">
-                    <option>Billing Correction</option>
-                    <option>Payment Relief</option>
-                    <option>Account Update</option>
-                    <option>Escalation</option>
-                  </select>
-                </div>
-              </div>
-              <div class="filter-summary">
-                <span class="filter-pill"><i class="fas fa-filter"></i> Tier 2 Escalations</span>
-                <span class="filter-pill"><i class="fas fa-wave-square"></i> 4.8 Avg Effort</span>
-                <span class="filter-pill"><i class="fas fa-headset"></i> 92% CSAT Goal</span>
-                <span class="filter-pill"><i class="fas fa-clock"></i> 12h SLA Coverage</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Service Intelligence</h2>
-            <div class="card">
-              <div class="card-title">Experience Pulse</div>
-              <div class="stat-grid">
-                <div class="stat-card">
-                  <div class="stat-card__label">Open Escalations</div>
-                  <div class="stat-card__value">42</div>
-                  <div class="stat-card__note">28 within SLA window</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-card__label">Repeat Contact Rate</div>
-                  <div class="stat-card__value">18%</div>
-                  <div class="stat-card__note">Down 3% week-over-week</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-card__label">Refund Pipeline</div>
-                  <div class="stat-card__value">$284k</div>
-                  <div class="stat-card__note">7 approvals awaiting finance</div>
-                </div>
-                <div class="stat-card">
-                  <div class="stat-card__label">Sentiment Heat</div>
-                  <div class="stat-card__value">Moderate</div>
-                  <div class="stat-card__note">Primary driver: billing errors</div>
-                </div>
-              </div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Case</th>
-                    <th>Theme</th>
-                    <th>Owner</th>
-                    <th>Last Touch</th>
-                    <th>Next Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>SVC-2025-0148</td>
-                    <td>Duplicate Payment</td>
-                    <td>Tasha Green</td>
-                    <td>11/01 • Call recap</td>
-                    <td>Refund confirmation</td>
-                  </tr>
-                  <tr>
-                    <td>SVC-2025-0152</td>
-                    <td>Auto Pay Failure</td>
-                    <td>Jamie Fox</td>
-                    <td>10/31 • SMS</td>
-                    <td>Restart enrollment</td>
-                  </tr>
-                  <tr>
-                    <td>SVC-2025-0159</td>
-                    <td>Fee Dispute</td>
-                    <td>Amira Lawson</td>
-                    <td>10/30 • Email</td>
-                    <td>Manager approval</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Case Overview</h2>
-            <div class="card">
-              <div class="card-title">Identifiers</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="case-id">Case ID</label>
-                  <input id="case-id" type="text" value="SVC-2025-0148" required>
-                </div>
-                <div class="form-group">
-                  <label for="case-type">Case Type</label>
-                  <select id="case-type">
-                    <option>Service Escalation</option>
-                    <option>Payment Assistance</option>
-                    <option>Dispute Resolution</option>
-                    <option>Account Maintenance</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="priority">Priority</label>
-                  <select id="priority">
-                    <option>Priority 2</option>
-                    <option>Priority 1</option>
-                    <option>Priority 3</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="channel">Intake Channel</label>
-                  <select id="channel">
-                    <option>Inbound Call</option>
-                    <option>Secure Message</option>
-                    <option>Branch Visit</option>
-                    <option>Digital Form</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Customer Profile</h2>
-            <div class="card split-card">
-              <div>
-                <div class="card-title">Primary Contact</div>
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label for="customer-name">Customer Name</label>
-                    <input id="customer-name" type="text" value="Cameron Fields" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="account">Account Number</label>
-                    <input id="account" type="text" value="CX-9033441">
-                  </div>
-                  <div class="form-group">
-                    <label for="phone">Phone</label>
-                    <input id="phone" type="tel" value="(415) 555-0172">
-                  </div>
-                  <div class="form-group">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" value="cameron.fields@email.com">
-                  </div>
-                  <div class="form-group">
-                    <label for="segment">Segment</label>
-                    <select id="segment">
-                      <option>Premier</option>
-                      <option>Mass Market</option>
-                      <option>SMB</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="timezone">Timezone</label>
-                    <input id="timezone" type="text" value="Pacific">
-                  </div>
-                </div>
-              </div>
-              <aside class="info-panel">
-                <div class="info-item"><i class="fas fa-face-smile"></i>CSAT: 88%</div>
-                <div class="info-item"><i class="fas fa-phone"></i>Preferred Channel: Phone + SMS</div>
-                <div class="info-item"><i class="fas fa-repeat"></i>Recent Contacts: 3 in 30 days</div>
-                <div class="info-item"><i class="fas fa-triangle-exclamation"></i>Sentiment: Frustrated</div>
-                <div class="info-item"><i class="fas fa-language"></i>Language: English</div>
-              </aside>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Issue Details</h2>
-            <div class="card">
-              <div class="card-title">Service Request</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="issue-category">Issue Category</label>
-                  <select id="issue-category">
-                    <option>Billing Dispute</option>
-                    <option>Payment Assistance</option>
-                    <option>Account Correction</option>
-                    <option>Digital Support</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="severity">Severity</label>
-                  <select id="severity">
-                    <option>High</option>
-                    <option>Medium</option>
-                    <option>Low</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="product">Product</label>
-                  <input id="product" type="text" value="Auto Loan - Prime">
-                </div>
-                <div class="form-group">
-                  <label for="open-date">Opened</label>
-                  <input id="open-date" type="date" value="2025-11-01">
-                </div>
-              </div>
-              <div class="form-group" style="margin-top: 16px;">
-                <label for="issue-summary">Issue Summary</label>
-                <textarea id="issue-summary">Customer reports two duplicate payments posted after a system outage. Requests immediate reversal and confirmation.</textarea>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Resolution Plan</h2>
-            <div class="card split-card">
-              <div>
-                <div class="card-title">Action Plan</div>
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label for="owner">Assigned Specialist</label>
-                    <input id="owner" type="text" value="Tasha Green">
-                  </div>
-                  <div class="form-group">
-                    <label for="target">Target Resolution</label>
-                    <input id="target" type="text" value="Within 8 hours">
-                  </div>
-                  <div class="form-group">
-                    <label for="refund">Refund Amount</label>
-                    <input id="refund" type="text" value="$1,200">
-                  </div>
-                  <div class="form-group">
-                    <label for="approval">Approval Needed</label>
-                    <select id="approval">
-                      <option>Manager Approval</option>
-                      <option>No Approval</option>
-                      <option>Finance Review</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group" style="margin-top: 16px;">
-                  <label for="resolution-notes">Resolution Notes</label>
-                  <textarea id="resolution-notes">Duplicate payments confirmed in ledger. Request submitted for refund and fee reversal. Customer to receive confirmation SMS.</textarea>
-                </div>
-              </div>
-              <aside class="info-panel">
-                <div class="info-item"><i class="fas fa-check"></i>Payment team notified</div>
-                <div class="info-item"><i class="fas fa-envelope"></i>Email confirmation drafted</div>
-                <div class="info-item"><i class="fas fa-calendar"></i>Follow-up scheduled</div>
-                <div class="info-item"><i class="fas fa-file"></i>Case notes updated</div>
-              </aside>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Experience Signals</h2>
-            <div class="card">
-              <div class="card-title">CX Metrics</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="csat">CSAT Forecast</label>
-                  <input id="csat" type="text" value="91%">
-                </div>
-                <div class="form-group">
-                  <label for="nps">NPS Impact</label>
-                  <input id="nps" type="text" value="+6">
-                </div>
-                <div class="form-group">
-                  <label for="effort">Customer Effort Score</label>
-                  <input id="effort" type="text" value="3.2 / 5">
-                </div>
-                <div class="form-group">
-                  <label for="sentiment">Sentiment Trend</label>
-                  <select id="sentiment">
-                    <option>Improving</option>
-                    <option>Stable</option>
-                    <option>Declining</option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-group" style="margin-top: 16px;">
-                <label for="cx-notes">CX Notes</label>
-                <textarea id="cx-notes">Customer expressed frustration with duplicate charges. Provided proactive reassurance and scheduled follow-up within 4 hours.</textarea>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Compliance</h2>
-            <div class="card">
-              <div class="card-title">Documentation & Approvals</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="consent">Consent Recorded</label>
-                  <select id="consent">
-                    <option>Yes</option>
-                    <option>Pending</option>
-                    <option>No</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="verification">Identity Verification</label>
-                  <select id="verification">
-                    <option>Complete</option>
-                    <option>In Progress</option>
-                    <option>Required</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="audit">Audit Flag</label>
-                  <select id="audit">
-                    <option>None</option>
-                    <option>Review Required</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="doc-owner">Compliance Owner</label>
-                  <input id="doc-owner" type="text" value="Maya Ruiz">
-                </div>
-              </div>
-              <div class="form-group" style="margin-top: 16px;">
-                <label for="compliance-notes">Compliance Notes</label>
-                <textarea id="compliance-notes">Consent verified on call recording. Documentation uploaded to customer vault for audit readiness.</textarea>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2 class="section-title">Final Review</h2>
-            <div class="card">
-              <div class="card-title">Submit Case</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="reviewer">Reviewer</label>
-                  <input id="reviewer" type="text" value="Elijah Park">
-                </div>
-                <div class="form-group">
-                  <label for="next-step">Next Step</label>
-                  <input id="next-step" type="text" value="Send confirmation and refund timeline">
-                </div>
-                <div class="form-group">
-                  <label for="follow-up">Follow-Up Cadence</label>
-                  <input id="follow-up" type="text" value="Every 2 hours until resolved">
-                </div>
-                <div class="form-group">
-                  <label for="owner-group">Owner Group</label>
-                  <input id="owner-group" type="text" value="Service Recovery Desk">
-                </div>
-              </div>
-              <div class="footer-actions">
-                <div class="info-item"><i class="fas fa-lock"></i>Case submission is logged in servicing audit trail.</div>
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                  <a class="btn btn-secondary" href="servicing-cexp.html"><i class="fas fa-times"></i> Cancel</a>
-                  <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Submit Case</button>
-                </div>
-              </div>
-            </div>
-          </section>
-        </form>
-      </div>
-    </main>
-
-    <footer class="footer">
-      <p class="footer__copyright">Byheir Wise</p>
-      <p>Servicing & CEXP Operations</p>
-    </footer>
-  </div>
-
-  <div class="toast" id="success-toast" role="status" aria-live="polite">
-    <i class="fas fa-circle-check"></i>
-    <div>
-      <div class="toast__title">successfully submitted!</div>
-      <div class="toast__message">Returning you to Servicing & CEXP...</div>
+        </details>
+      </form>
     </div>
-  </div>
-
-  <script>
-    const form = document.getElementById('servicing-case-form');
-    const toast = document.getElementById('success-toast');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      toast.classList.add('show');
-      setTimeout(() => {
-        window.location.href = 'servicing-cexp.html';
-      }, 1600);
-    });
-  </script>
+      </div>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/intake.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

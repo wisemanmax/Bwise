@@ -6,7 +6,7 @@
 
 Hands-on AI engineer who builds the workflows himself, from requirements to production.
 
-[**www.byheir.com**](https://www.byheir.com) &nbsp;·&nbsp; [For hiring managers](https://www.byheir.com/pages/for-hiring-managers.html) &nbsp;·&nbsp; [Resume (PDF)](assets/byheir-wise-resume.pdf) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/byheir-wise-976253265)
+[**www.byheir.com**](https://www.byheir.com) &nbsp;·&nbsp; [Watch the film (1:39)](https://www.byheir.com/pages/watch.html) &nbsp;·&nbsp; [For hiring managers](https://www.byheir.com/pages/for-hiring-managers.html) &nbsp;·&nbsp; [Resume (PDF)](assets/byheir-wise-resume.pdf) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/byheir-wise-976253265)
 
 <br>
 
@@ -126,26 +126,34 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 ```
 .
 ├── index.html              # Homepage — hero, work gallery, projects, approach, experience, skills, contact
-├── pages/                  # 76 sub-pages: case studies, live demos, domain suites
+├── pages/                  # 75 sub-pages: case studies, live demos, domain suites
 ├── assets/
 │   ├── home.css            # Homepage design system (tokens, both themes, components)
 │   ├── home.js             # Homepage interactions (theme, filters, reveals) — progressive enhancement
+│   ├── guard.js            # The playable guardrails demo on the homepage
 │   ├── style.css           # Shared styles for the sub-pages
 │   ├── suite.css           # One skin for the five domain suites and the operations pages (accent per suite via data-suite)
 │   ├── suite.js            # Suite behaviour (search, filters, sorting, paging, CSV export)
-│   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /)
+│   ├── demo-dates.js       # Moves the demos' sample dates to the present, in whole weeks
+│   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /), and the links that end each sub-page
 │   ├── login.css           # Sign-in demo
 │   ├── vendor/             # Self-hosted Chart.js 4.4.1 and Font Awesome 6.4.0
-│   ├── education.js        # Education pages: sample records, summary, filters, paged ledger
-│   ├── dashboard.css       # Skin for the Operations and Education dashboards (light + dark)
+│   ├── education.js, .css  # Education pages: sample records, measures, breakdown, searchable table
+│   ├── ops-dashboard.js    # Operations dashboard: figures and charts, all from data/dashboard-data.json
+│   ├── intake.js, .css     # The five intake forms: checks, drafts, live rules, and the panel on the hub
+│   ├── reading.js          # Case studies and code pages: section links, copy buttons
+│   ├── dashboard.css, .js  # Operations and Education dashboards: skin (light + dark), saved views, notifications
 │   ├── script.js           # Shared behaviour (mobile nav, guided tour, demos)
 │   ├── tour.css            # Guided-tour UI, shared by the homepage and sub-pages
+│   ├── film.js, film.css   # The 99-second film: player, overlay, chapters
+│   ├── film/               # The film itself (three sizes) and its stills
 │   ├── work/               # Screenshots of the live pages, used by the gallery
 │   ├── readme/             # Images for this README
 │   ├── data/               # JSON fixtures for demos (dashboard, learning library)
 │   └── byheir-wise-resume.pdf
 ├── mock-exports/           # Sample report exports (PNG/SVG) for BI showcases
-├── scripts/check-site.js   # Static checks (npm run check)
+├── scripts/                # Static checks and the sample-date test (npm run check)
+│   └── film/               # Everything that makes the film: build.sh records the site and renders it
 ├── 404.html                # Not-found page, with search
 ├── CNAME                   # GitHub Pages → www.byheir.com
 └── manifest.webmanifest    # PWA manifest
@@ -160,7 +168,7 @@ Where to look when you want proof of a specific claim.
 ### Case studies (decisions + tradeoffs, not just screenshots)
 | Project | What it shows | File |
 |---|---|---|
-| Cowork (autonomous software pipeline) | 16 specialized agents · 5 parallel lanes · auto-gate · self-healing · live dashboard | `pages/cowork.html` |
+| Cowork (autonomous software pipeline) | 16 specialized agents · 5 parallel lanes · auto-gate · self-healing · control dashboard · currently offline | `pages/cowork.html` |
 | Operations Command Center | Cross-functional ops platform — KPI design, alert/workflow architecture | `pages/case-study.html` |
 | The Builder | Chat-to-deploy app builder — 14-step pipeline, second-model audit, scoped fix passes, approval gate, build records | `pages/the-builder.html` · [source](https://github.com/wisemanmax/Builder) |
 | SQL Playground · Lending KPIs | In-browser SQLite (WASM), Snowflake-shaped lending schema, 21 challenges | `pages/sql-playground-case-study.html` |
@@ -187,7 +195,6 @@ Where to look when you want proof of a specific claim.
 ### External projects (live in production, separate repos)
 | Project | Stack | Live | Evidence in this repo |
 |---|---|---|---|
-| Cowork Dashboard | Node.js, Express, vanilla JS, Tailwind, Cloudflare Tunnel, launchd | [automation.byheir.com](https://automation.byheir.com) | `pages/cowork.html` |
 | IronLog | React 18, Vite, Supabase, Vercel, Cloudflare R2, PWA | [ironlog.space](https://ironlog.space) | `pages/ironlog.html` |
 | PartnerPulse | React 18, Vite, Recharts, Cloudflare Workers, Claude Sonnet | [partnerpulse.byheir.com](https://partnerpulse.byheir.com) | — |
 
@@ -211,7 +218,7 @@ Where to look when you want proof of a specific claim.
 
 | Resume claim | Where to verify |
 |---|---|
-| 24/7 pipeline of 16 LLM agents across 5 lanes; 3-reviewer unanimous gate, daily cap, emergency stop | `pages/cowork.html` · [automation.byheir.com](https://automation.byheir.com) |
+| 24/7 pipeline of 16 LLM agents across 5 lanes; 3-reviewer unanimous gate, daily cap, emergency stop | `pages/cowork.html` · [source](https://github.com/wisemanmax/echobound) (currently offline) |
 | 0% of auto-approved changes reverted; productive capacity 9.2% → 30%+ after 8 fixes | `pages/cowork.html` (methodology and what is not claimed) |
 | LoanOps Agent Control Plane — guardrails, policy citations, human approval, tamper-evident audit | `pages/loanops-control-plane.html` |
 | Simplicity — production AI product shipped solo | [wiseforge.dev](https://www.wiseforge.dev) |

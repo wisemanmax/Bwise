@@ -273,6 +273,20 @@
     .tour-spotlight.is-visible { animation: none; }
 }
 
+/* Hover and focus share a fill above; keyboard focus also gets a ring */
+.nav-tour-chip:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.tour-prompt__close:focus-visible,
+.tour-prompt__btn:focus-visible,
+.tour-tooltip a:focus-visible,
+.tour-tooltip button:focus-visible {
+    outline: 2px solid #ffb59b;
+    outline-offset: 2px;
+}
+
 /* Fix: HTML `hidden` attribute on tour-tooltip children was being overridden
    by explicit display rules below (display:flex / inline-block).
    Without this, recap buttons + detail link leak into every step. */
@@ -611,5 +625,31 @@
 
     .nav-tour-item {
         margin-top: var(--space-sm);
+    }
+}
+
+/* Phones: a shorter card, so the page behind it stays readable */
+@media (max-width: 640px) {
+    .tour-prompt {
+        padding: 14px 16px 12px;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__body {
+        display: none;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__actions--stacked {
+        flex-flow: row wrap;
+        margin-top: 10px;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__btn {
+        flex: 1 1 0;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .tour-prompt:not(.is-resume) .tour-prompt__btn--text {
+        flex-basis: 100%;
+        padding: 0.3rem;
     }
 }

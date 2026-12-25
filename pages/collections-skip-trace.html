@@ -52,7 +52,7 @@
     <div class="header__title">Skip Trace Tools</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="collections-toolkit.html">Tool Hub</a>
-      <a class="btn btn-primary" href="collections-toolkit-new-case.html">New Trace Job</a>
+      <a class="btn btn-primary" href="collections-toolkit-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -64,7 +64,7 @@
         that prioritize accuracy, timeliness, and compliant outreach.
       </p>
       <div class="hero__meta">
-        <div class="hero__meta-item"><i class="fas fa-database"></i> Sources connected: 8</div>
+        <div class="hero__meta-item"><i class="fas fa-database"></i> Sources connected: 5</div>
         <div class="hero__meta-item"><i class="fas fa-bolt"></i> Success rate: 89%</div>
         <div class="hero__meta-item"><i class="fas fa-shield-alt"></i> Consent coverage: 97%</div>
         <div class="hero__meta-item"><i class="fas fa-clock"></i> Avg turnaround: 1h 32m</div>
@@ -81,7 +81,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Matches Found</div>
         <div class="kpi-value">2,214</div>
-        <div class="kpi-meta"><i class="fas fa-location-dot"></i> 6 sources verified</div>
+        <div class="kpi-meta"><i class="fas fa-location-dot"></i> 5 sources checked</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Phone Appends</div>
@@ -109,6 +109,7 @@
     <section class="grid">
       <div class="card">
         <div class="card-title">Data Sources</div>
+        <p class="card-subtitle">Connections</p>
         <ul class="list">
           <li class="list-item">
             <span>Credit bureau refresh</span>
@@ -134,7 +135,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">Batch Jobs</div>
+        <div id="batch" class="card-title">Batch Jobs</div>
         <p class="card-subtitle">Processing today</p>
         <ul class="list">
           <li class="list-item">
@@ -225,7 +226,7 @@
             <span class="badge success">Enabled</span>
           </li>
           <li class="list-item">
-            <span>Data retention policy</span>
+            <span>Raw vendor files kept</span>
             <span class="badge success">90 days</span>
           </li>
         </ul>
@@ -355,7 +356,7 @@
             <td>Bankruptcy watchlist</td>
             <td>6 hours ago</td>
             <td><span class="badge warning">Medium</span></td>
-            <td>Verify before outreach</td>
+            <td>Hold contact, check for a stay</td>
           </tr>
           <tr>
             <td>#9300-4421</td>
@@ -369,7 +370,7 @@
     </section>
     <section class="card" style="margin-top: 24px;">
       <div class="card-title">Skip Trace Evidence Vault</div>
-      <p class="card-subtitle">Source-level evidence, confidence scoring, and contact provenance tracking across large batch operations.</p>
+      <p class="lab__intro">Source-level evidence, confidence scoring, and contact provenance tracking across large batch operations.</p>
       <table class="table">
         <thead>
           <tr>
@@ -394,7 +395,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5102</td>
@@ -404,8 +405,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5103</td>
@@ -413,21 +414,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5104</td>
             <td>#7704-B004</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5105</td>
@@ -438,7 +439,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5106</td>
@@ -448,8 +449,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5107</td>
@@ -457,21 +458,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5108</td>
             <td>#7708-B008</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5109</td>
@@ -482,7 +483,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5110</td>
@@ -492,8 +493,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5111</td>
@@ -501,21 +502,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5112</td>
             <td>#7712-B012</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5113</td>
@@ -526,7 +527,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5114</td>
@@ -536,8 +537,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5115</td>
@@ -545,21 +546,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5116</td>
             <td>#7716-B016</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5117</td>
@@ -570,7 +571,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5118</td>
@@ -580,8 +581,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5119</td>
@@ -589,21 +590,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5120</td>
             <td>#7720-B020</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5121</td>
@@ -614,7 +615,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5122</td>
@@ -624,8 +625,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5123</td>
@@ -633,21 +634,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5124</td>
             <td>#7724-B024</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5125</td>
@@ -658,7 +659,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5126</td>
@@ -668,8 +669,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5127</td>
@@ -677,21 +678,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5128</td>
             <td>#7728-B028</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5129</td>
@@ -702,7 +703,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5130</td>
@@ -712,8 +713,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5131</td>
@@ -721,21 +722,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5132</td>
             <td>#7732-B032</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5133</td>
@@ -746,7 +747,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5134</td>
@@ -756,8 +757,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5135</td>
@@ -765,21 +766,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5136</td>
             <td>#7736-B036</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5137</td>
@@ -790,7 +791,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5138</td>
@@ -800,8 +801,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5139</td>
@@ -809,21 +810,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5140</td>
             <td>#7740-B040</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5141</td>
@@ -834,7 +835,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5142</td>
@@ -844,8 +845,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5143</td>
@@ -853,21 +854,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5144</td>
             <td>#7744-B044</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5145</td>
@@ -878,7 +879,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5146</td>
@@ -888,8 +889,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5147</td>
@@ -897,21 +898,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5148</td>
             <td>#7748-B048</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5149</td>
@@ -922,7 +923,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5150</td>
@@ -932,8 +933,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5151</td>
@@ -941,21 +942,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5152</td>
             <td>#7752-B052</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5153</td>
@@ -966,7 +967,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5154</td>
@@ -976,8 +977,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5155</td>
@@ -985,21 +986,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5156</td>
             <td>#7756-B056</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5157</td>
@@ -1010,7 +1011,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5158</td>
@@ -1020,8 +1021,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5159</td>
@@ -1029,21 +1030,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5160</td>
             <td>#7760-B060</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5161</td>
@@ -1054,7 +1055,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5162</td>
@@ -1064,8 +1065,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5163</td>
@@ -1073,21 +1074,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5164</td>
             <td>#7764-B064</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5165</td>
@@ -1098,7 +1099,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5166</td>
@@ -1108,8 +1109,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5167</td>
@@ -1117,21 +1118,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5168</td>
             <td>#7768-B068</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5169</td>
@@ -1142,7 +1143,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5170</td>
@@ -1152,8 +1153,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5171</td>
@@ -1161,21 +1162,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5172</td>
             <td>#7772-B072</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5173</td>
@@ -1186,7 +1187,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5174</td>
@@ -1196,8 +1197,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5175</td>
@@ -1205,21 +1206,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5176</td>
             <td>#7776-B076</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5177</td>
@@ -1230,7 +1231,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5178</td>
@@ -1240,8 +1241,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5179</td>
@@ -1249,21 +1250,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5180</td>
             <td>#7780-B080</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5181</td>
@@ -1274,7 +1275,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5182</td>
@@ -1284,8 +1285,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5183</td>
@@ -1293,21 +1294,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5184</td>
             <td>#7784-B084</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5185</td>
@@ -1318,7 +1319,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5186</td>
@@ -1328,8 +1329,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5187</td>
@@ -1337,21 +1338,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5188</td>
             <td>#7788-B088</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5189</td>
@@ -1362,7 +1363,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5190</td>
@@ -1372,8 +1373,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5191</td>
@@ -1381,21 +1382,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5192</td>
             <td>#7792-B092</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5193</td>
@@ -1406,7 +1407,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5194</td>
@@ -1416,8 +1417,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5195</td>
@@ -1425,21 +1426,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5196</td>
             <td>#7796-B096</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5197</td>
@@ -1450,7 +1451,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5198</td>
@@ -1460,8 +1461,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5199</td>
@@ -1469,21 +1470,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5200</td>
             <td>#77100-B100</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5201</td>
@@ -1494,7 +1495,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5202</td>
@@ -1504,8 +1505,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5203</td>
@@ -1513,21 +1514,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5204</td>
             <td>#77104-B104</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5205</td>
@@ -1538,7 +1539,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5206</td>
@@ -1548,8 +1549,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5207</td>
@@ -1557,21 +1558,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5208</td>
             <td>#77108-B108</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5209</td>
@@ -1582,7 +1583,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5210</td>
@@ -1592,8 +1593,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5211</td>
@@ -1601,21 +1602,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5212</td>
             <td>#77112-B112</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5213</td>
@@ -1626,7 +1627,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5214</td>
@@ -1636,8 +1637,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5215</td>
@@ -1645,21 +1646,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5216</td>
             <td>#77116-B116</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5217</td>
@@ -1670,7 +1671,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5218</td>
@@ -1680,8 +1681,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5219</td>
@@ -1689,21 +1690,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5220</td>
             <td>#77120-B120</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5221</td>
@@ -1714,7 +1715,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5222</td>
@@ -1724,8 +1725,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5223</td>
@@ -1733,21 +1734,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5224</td>
             <td>#77124-B124</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5225</td>
@@ -1758,7 +1759,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5226</td>
@@ -1768,8 +1769,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5227</td>
@@ -1777,21 +1778,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5228</td>
             <td>#77128-B128</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5229</td>
@@ -1802,7 +1803,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5230</td>
@@ -1812,8 +1813,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5231</td>
@@ -1821,21 +1822,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5232</td>
             <td>#77132-B132</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5233</td>
@@ -1846,7 +1847,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5234</td>
@@ -1856,8 +1857,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5235</td>
@@ -1865,21 +1866,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5236</td>
             <td>#77136-B136</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5237</td>
@@ -1890,7 +1891,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5238</td>
@@ -1900,8 +1901,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5239</td>
@@ -1909,21 +1910,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5240</td>
             <td>#77140-B140</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5241</td>
@@ -1934,7 +1935,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5242</td>
@@ -1944,8 +1945,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5243</td>
@@ -1953,21 +1954,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5244</td>
             <td>#77144-B144</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5245</td>
@@ -1978,7 +1979,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5246</td>
@@ -1988,8 +1989,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5247</td>
@@ -1997,21 +1998,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5248</td>
             <td>#77148-B148</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5249</td>
@@ -2022,7 +2023,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5250</td>
@@ -2032,8 +2033,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5251</td>
@@ -2041,21 +2042,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5252</td>
             <td>#77152-B152</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5253</td>
@@ -2066,7 +2067,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5254</td>
@@ -2076,8 +2077,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5255</td>
@@ -2085,21 +2086,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5256</td>
             <td>#77156-B156</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5257</td>
@@ -2110,7 +2111,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5258</td>
@@ -2120,8 +2121,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5259</td>
@@ -2129,21 +2130,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5260</td>
             <td>#77160-B160</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5261</td>
@@ -2154,7 +2155,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5262</td>
@@ -2164,8 +2165,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5263</td>
@@ -2173,21 +2174,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5264</td>
             <td>#77164-B164</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5265</td>
@@ -2198,7 +2199,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5266</td>
@@ -2208,8 +2209,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5267</td>
@@ -2217,21 +2218,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5268</td>
             <td>#77168-B168</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5269</td>
@@ -2242,7 +2243,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5270</td>
@@ -2252,8 +2253,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5271</td>
@@ -2261,21 +2262,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5272</td>
             <td>#77172-B172</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5273</td>
@@ -2286,7 +2287,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5274</td>
@@ -2296,8 +2297,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5275</td>
@@ -2305,21 +2306,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5276</td>
             <td>#77176-B176</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5277</td>
@@ -2330,7 +2331,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5278</td>
@@ -2340,8 +2341,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5279</td>
@@ -2349,21 +2350,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5280</td>
             <td>#77180-B180</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5281</td>
@@ -2374,7 +2375,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5282</td>
@@ -2384,8 +2385,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5283</td>
@@ -2393,21 +2394,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5284</td>
             <td>#77184-B184</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5285</td>
@@ -2418,7 +2419,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5286</td>
@@ -2428,8 +2429,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5287</td>
@@ -2437,21 +2438,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5288</td>
             <td>#77188-B188</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5289</td>
@@ -2462,7 +2463,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5290</td>
@@ -2472,8 +2473,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5291</td>
@@ -2481,21 +2482,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5292</td>
             <td>#77192-B192</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5293</td>
@@ -2506,7 +2507,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5294</td>
@@ -2516,8 +2517,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5295</td>
@@ -2525,21 +2526,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5296</td>
             <td>#77196-B196</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5297</td>
@@ -2550,7 +2551,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5298</td>
@@ -2560,8 +2561,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5299</td>
@@ -2569,21 +2570,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5300</td>
             <td>#77200-B200</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5301</td>
@@ -2594,7 +2595,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5302</td>
@@ -2604,8 +2605,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5303</td>
@@ -2613,21 +2614,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5304</td>
             <td>#77204-B204</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5305</td>
@@ -2638,7 +2639,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5306</td>
@@ -2648,8 +2649,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5307</td>
@@ -2657,21 +2658,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5308</td>
             <td>#77208-B208</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5309</td>
@@ -2682,7 +2683,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5310</td>
@@ -2692,8 +2693,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5311</td>
@@ -2701,21 +2702,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5312</td>
             <td>#77212-B212</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5313</td>
@@ -2726,7 +2727,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5314</td>
@@ -2736,8 +2737,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5315</td>
@@ -2745,21 +2746,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5316</td>
             <td>#77216-B216</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5317</td>
@@ -2770,7 +2771,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5318</td>
@@ -2780,8 +2781,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5319</td>
@@ -2789,21 +2790,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5320</td>
             <td>#77220-B220</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5321</td>
@@ -2814,7 +2815,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5322</td>
@@ -2824,8 +2825,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5323</td>
@@ -2833,21 +2834,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5324</td>
             <td>#77224-B224</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5325</td>
@@ -2858,7 +2859,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5326</td>
@@ -2868,8 +2869,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5327</td>
@@ -2877,21 +2878,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5328</td>
             <td>#77228-B228</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5329</td>
@@ -2902,7 +2903,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5330</td>
@@ -2912,8 +2913,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5331</td>
@@ -2921,21 +2922,21 @@
             <td>Email</td>
             <td><span class="badge success">Verified</span></td>
             <td>Credit Bureau</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5332</td>
             <td>#77232-B232</td>
             <td>Employer</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Utility</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>MW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5333</td>
@@ -2946,7 +2947,7 @@
             <td>No</td>
             <td>SW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5334</td>
@@ -2956,8 +2957,8 @@
             <td>Social Graph</td>
             <td>Yes</td>
             <td>NW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Compliance</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5335</td>
@@ -2965,21 +2966,21 @@
             <td>Mobile</td>
             <td><span class="badge success">Verified</span></td>
             <td>LexisNexis</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NE</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
           <tr>
             <td>TR-5336</td>
             <td>#77236-B236</td>
             <td>Email</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Credit Bureau</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5337</td>
@@ -2990,7 +2991,7 @@
             <td>No</td>
             <td>MW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5338</td>
@@ -3000,8 +3001,8 @@
             <td>Postal</td>
             <td>Yes</td>
             <td>SW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5339</td>
@@ -3009,21 +3010,21 @@
             <td>Alt Contact</td>
             <td><span class="badge success">Verified</span></td>
             <td>Social Graph</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>NW</td>
             <td>Compliance</td>
-            <td>Hold</td>
+            <td>Location info only</td>
           </tr>
           <tr>
             <td>TR-5340</td>
             <td>#77240-B240</td>
             <td>Mobile</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>LexisNexis</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NE</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5341</td>
@@ -3034,7 +3035,7 @@
             <td>No</td>
             <td>SE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5342</td>
@@ -3044,8 +3045,8 @@
             <td>Utility</td>
             <td>Yes</td>
             <td>MW</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5343</td>
@@ -3053,21 +3054,21 @@
             <td>Address</td>
             <td><span class="badge success">Verified</span></td>
             <td>Postal</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>SW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Trace Ops</td>
+            <td>Queue for mail</td>
           </tr>
           <tr>
             <td>TR-5344</td>
             <td>#77244-B244</td>
             <td>Alt Contact</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Social Graph</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>NW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5345</td>
@@ -3078,7 +3079,7 @@
             <td>No</td>
             <td>NE</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5346</td>
@@ -3088,8 +3089,8 @@
             <td>Credit Bureau</td>
             <td>Yes</td>
             <td>SE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for email</td>
           </tr>
           <tr>
             <td>TR-5347</td>
@@ -3097,21 +3098,21 @@
             <td>Employer</td>
             <td><span class="badge success">Verified</span></td>
             <td>Utility</td>
-            <td>No</td>
+            <td>Yes</td>
             <td>MW</td>
-            <td>Compliance</td>
-            <td>Hold</td>
+            <td>Recovery</td>
+            <td>Update file</td>
           </tr>
           <tr>
             <td>TR-5348</td>
             <td>#77248-B248</td>
             <td>Address</td>
-            <td><span class="badge warning">Low</span></td>
+            <td><span class="badge danger">Low</span></td>
             <td>Postal</td>
-            <td>Yes</td>
+            <td>No</td>
             <td>SW</td>
-            <td>Trace Ops</td>
-            <td>Queue Dialer</td>
+            <td>Compliance</td>
+            <td>Do not use</td>
           </tr>
           <tr>
             <td>TR-5349</td>
@@ -3122,7 +3123,7 @@
             <td>No</td>
             <td>NW</td>
             <td>Recovery</td>
-            <td>Verify</td>
+            <td>Verify first</td>
           </tr>
           <tr>
             <td>TR-5350</td>
@@ -3132,8 +3133,8 @@
             <td>LexisNexis</td>
             <td>Yes</td>
             <td>NE</td>
-            <td>Legal</td>
-            <td>Escalate</td>
+            <td>Trace Ops</td>
+            <td>Queue for dialer</td>
           </tr>
         </tbody>
       </table>

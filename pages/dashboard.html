@@ -598,16 +598,6 @@
       border-color: var(--java);
     }
 
-    .filters-panel {
-      margin-top: 18px;
-      padding: 18px;
-      border-radius: 14px;
-      background: var(--catskill-white);
-      border: 1px solid var(--mischka);
-      display: grid;
-      gap: 14px;
-    }
-
     .filters-row {
       display: flex;
       flex-wrap: wrap;
@@ -636,13 +626,6 @@
     .filter-summary {
       font-size: 12px;
       color: var(--abbey);
-    }
-
-    .main-overview {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-      margin-bottom: 40px;
     }
 
     .status-banner {
@@ -754,26 +737,6 @@
       gap: 10px;
     }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-    }
-
-    .card-tag {
-      background: rgba(57, 66, 99, 0.08);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .card-tag--critical { background: rgba(231, 76, 60, 0.18); color: var(--cinnabar); }
-    .card-tag--risk { background: rgba(230, 126, 34, 0.18); color: var(--zest); }
-    .card-tag--ops { background: rgba(27, 186, 225, 0.18); color: var(--java); }
-    .card-tag--success { background: rgba(39, 174, 96, 0.18); color: var(--jungle-green); }
 
     .action-card__meta {
       display: flex;
@@ -835,13 +798,6 @@
       left: 0;
       top: 0;
       border-radius: inherit;
-    }
-
-    .workload-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--abbey);
     }
 
     .search-empty {
@@ -983,92 +939,6 @@
       border-color: transparent;
     }
 
-    .team-heatmap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .heatmap-card {
-      background: var(--catskill-white);
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid var(--mischka);
-      display: grid;
-      gap: 8px;
-    }
-
-    .heatmap-card__title {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .heatmap-bar {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--mischka);
-      overflow: hidden;
-    }
-
-    .heatmap-bar span {
-      display: block;
-      height: 100%;
-      border-radius: inherit;
-    }
-
-    .heatmap-meta {
-      font-size: 12px;
-      color: var(--abbey);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .alert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .alert-card {
-      background: var(--white);
-      padding: 18px;
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(57, 66, 99, 0.08);
-      border-left: 4px solid var(--java);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .alert-card--high { border-left-color: var(--cinnabar); }
-    .alert-card--medium { border-left-color: var(--zest); }
-    .alert-card--low { border-left-color: var(--jungle-green); }
-
-    .alert-card__title {
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .alert-card__meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--abbey);
-    }
-
-    .alert-card__footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--abbey);
-      margin-top: 6px;
-    }
 
     .timeline {
       background: var(--white);
@@ -1280,20 +1150,6 @@
       color: var(--abbey);
     }
 
-    .chip {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-
-    .chip--teal { background-color: var(--java); }
-    .chip--green { background-color: var(--jungle-green); }
-    .chip--purple { background-color: var(--amethyst); }
-    .chip--orange { background-color: var(--zest); }
 
     .insight-value {
       font-size: 28px;
@@ -1301,98 +1157,9 @@
       color: var(--mine-shaft);
     }
 
-    .insight-change {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--jungle-green);
-    }
-
-    .insight-change.is-negative {
-      color: var(--cinnabar);
-    }
-
-    .sparkline {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 48px;
-    }
-
-    .sparkline span {
-      flex: 1;
-      background-color: rgba(27,186,225,0.25);
-      border-radius: 6px;
-    }
-
-    .snippet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .snippet-card {
-      background-color: var(--white);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .snippet-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .snippet-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--abbey);
-    }
-
-    .progress {
-      width: 100%;
-      height: 8px;
-      background-color: var(--athens-gray);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background-color: var(--java);
-      border-radius: 999px;
-    }
-
-    .snippet-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--abbey);
-    }
-
     .snippet-link {
       color: var(--java);
       font-weight: 700;
-    }
-
-    .mini-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      height: 42px;
-    }
-
-    .mini-bars span {
-      flex: 1;
-      border-radius: 6px;
-      background-color: rgba(175,100,204,0.35);
     }
 
     .footer {
@@ -1420,10 +1187,6 @@
         padding: 20px;
       }
 
-      .main-overview {
-        grid-template-columns: 1fr;
-      }
-
       .quickview {
         width: 100%;
         justify-content: center;
@@ -1445,6 +1208,14 @@
 <link rel="stylesheet" href="../assets/dashboard.css">
 </head>
 <body>
+<script>
+  // Before anything paints: the theme and accent chosen here last time, or the site's own theme
+  try {
+    if ((localStorage.getItem('byheir-dash-theme') || localStorage.getItem('byheir-theme')) === 'dark') document.body.classList.add('theme-dark');
+    var accent = localStorage.getItem('byheir-dash-accent');
+    if (/^(green|orange|blue)$/.test(accent)) document.body.classList.add('accent-' + accent);
+  } catch (e) {}
+</script>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
   <a href="../index.html#work">
     <span class="demo-back__chev" aria-hidden="true">←</span>
@@ -1463,18 +1234,18 @@
       <div class="header__search">
         <div class="search">
           <i class="fas fa-search search__icon"></i>
-          <input type="text" class="search__input" placeholder="Search for operations, tools, dashboards..." aria-label="Search dashboards and operations">
+          <input type="search" class="search__input" placeholder="Filter this page: fraud, credit, Nova…" aria-label="Filter the cards and charts on this page">
         </div>
       </div>
 
       <div class="header__actions">
         <div class="status-pill status-pill--success">
           <i class="fas fa-wave-square"></i>
-          <span>All systems normal</span>
+          <span>Systems stable</span>
         </div>
         <div class="status-pill status-pill--warning">
           <i class="fas fa-clock"></i>
-          <span>Next exec review 2:00 PM</span>
+          <span>Exec review tomorrow, 2 PM</span>
         </div>
         <button class="header__notification" type="button" aria-label="Open notifications" aria-expanded="false">
           <i class="far fa-bell header__icon"></i>
@@ -1487,7 +1258,7 @@
           <button class="settings-toggle" type="button" aria-label="Open settings" aria-expanded="false">
             <i class="fas fa-cog header__icon" aria-hidden="true"></i>
           </button>
-          <div class="settings-menu" role="menu" aria-label="Dashboard appearance settings">
+          <div class="settings-menu" role="group" aria-label="Dashboard appearance settings">
             <div class="settings-menu__section">
               <span class="settings-menu__title">Theme mode</span>
               <div class="settings-menu__options">
@@ -1498,12 +1269,12 @@
             <div class="settings-menu__section">
               <span class="settings-menu__title">Accent color</span>
               <div class="settings-menu__options">
-                <button class="settings-option settings-option--swatch" type="button" data-accent="green" aria-pressed="false" style="color:#6fcf97;">Light green</button>
-                <button class="settings-option settings-option--swatch" type="button" data-accent="orange" aria-pressed="false" style="color:#f2994a;">Orange</button>
-                <button class="settings-option settings-option--swatch is-active" type="button" data-accent="blue" aria-pressed="true" style="color:#1bbae1;">Blue</button>
+                <button class="settings-option settings-option--swatch" type="button" data-accent="green" aria-pressed="false" data-swatch="green">Green</button>
+                <button class="settings-option settings-option--swatch" type="button" data-accent="orange" aria-pressed="false" data-swatch="orange">Orange</button>
+                <button class="settings-option settings-option--swatch is-active" type="button" data-accent="blue" aria-pressed="true" data-swatch="blue">Blue</button>
               </div>
             </div>
-            <a class="settings-logout" href="../index.html" role="menuitem">Log out to homepage</a>
+            <a class="settings-logout" href="../index.html">Log out to homepage</a>
           </div>
         </div>
         <div class="header__user">
@@ -1521,7 +1292,7 @@
         </div>
         <button class="btn-ghost" type="button" id="clear-notifications">Clear all</button>
       </div>
-      <div class="notification-filter" role="tablist" aria-label="Notification filters">
+      <div class="notification-filter" role="group" aria-label="Notification filters">
         <button class="btn-ghost is-active" type="button" data-notification-filter="all" aria-pressed="true">All</button>
         <button class="btn-ghost" type="button" data-notification-filter="critical" aria-pressed="false">Critical</button>
         <button class="btn-ghost" type="button" data-notification-filter="attention" aria-pressed="false">Attention</button>
@@ -1542,7 +1313,7 @@
         <div class="notification-item__title">Collections SLA approaching breach</div>
         <div class="notification-item__meta">
           <span>Nova Squad</span>
-          <span>Due in 1 hr 20 min</span>
+          <span>Due in 90 min</span>
         </div>
         <div class="notification-item__actions">
           <a href="collections-toolkit.html">Review</a>
@@ -1553,7 +1324,7 @@
         <div class="notification-item__title">Data pipeline refresh completed</div>
         <div class="notification-item__meta">
           <span>Analytics</span>
-          <span>Latency 10 min</span>
+          <span>Took 9 min</span>
         </div>
         <div class="notification-item__actions">
           <a href="data-analytics.html">View</a>
@@ -1566,7 +1337,7 @@
     <div class="sidenav__brand">
       <i class="fas fa-feather-alt sidenav__brand-icon"></i>
       <a class="sidenav__brand-link" href="dashboard.html">Byheir<span class="text-light">Ops</span></a>
-      <i class="fas fa-times sidenav__brand-close"></i>
+      <button class="sidenav__brand-close" type="button" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
 
     <div class="sidenav__profile">
@@ -1638,12 +1409,12 @@
           </a>
         </li>
 
-        <li class="navList__heading">Content House<i class="fas fa-home"></i></li>
+        <li class="navList__heading">Learning<i class="fas fa-graduation-cap"></i></li>
 
         <li class="navList__item">
-          <a href="creative-house.html" class="navList__link">
-            <span class="navList__link-icon"><i class="fas fa-video"></i></span>
-            <span class="navList__link-title">Creative House</span>
+          <a href="education-overview.html" class="navList__link">
+            <span class="navList__link-icon"><i class="fas fa-book-open"></i></span>
+            <span class="navList__link-title">Education</span>
           </a>
         </li>
       </ul>
@@ -1654,605 +1425,484 @@
     <div class="main-header" data-tour-id="dashboard-header">
       <div class="main-header__intro-wrapper">
         <div class="main-header__welcome">
-          <div class="main-header__welcome-title text-light" role="heading" aria-level="1">
-            Welcome, <strong>Admin</strong>
-          </div>
+          <h1 class="main-header__welcome-title text-light">
+            Operations, <strong data-range-title>today</strong>
+          </h1>
           <div class="main-header__welcome-subtitle text-light">
-            Shipping code, data, and content on one board.
+            Collections, credit, fraud, servicing and compliance queues on one board. All figures are sample data.
           </div>
           <div class="main-header__meta">
-            <span class="meta-pill"><i class="fas fa-calendar-alt"></i>Reporting window: Week 32</span>
-            <span class="meta-pill"><i class="fas fa-shield-alt"></i>Risk posture: Guarded</span>
-            <span class="meta-pill"><i class="fas fa-sync-alt"></i>Data refreshed 9 min ago</span>
+            <span class="meta-pill"><i class="fas fa-clock" aria-hidden="true"></i>As of 5:00 PM today</span>
+            <button type="button" class="meta-pill meta-pill--tour" data-tour-trigger="dashboardDeepDive" hidden><i class="fas fa-route" aria-hidden="true"></i><span data-tour-chip-label>Walk me through it</span></button>
           </div>
         </div>
 
-        <div class="quickview">
-          <div class="quickview__item">
-            <div class="quickview__item-total">18</div>
-            <div class="quickview__item-description">
-              <i class="far fa-calendar-alt"></i>
-              <span class="text-light">Active jobs in prod</span>
-            </div>
+        <div class="quickview" role="group" aria-label="Headline figures">
+          <div class="quickview__item" data-headline="open">
+            <div class="quickview__item-description">Open now</div>
+            <div class="quickview__item-total">589</div>
+            <div class="figure-delta">&nbsp;</div>
           </div>
-          <div class="quickview__item">
-            <div class="quickview__item-total">6</div>
-            <div class="quickview__item-description">
-              <i class="fas fa-exclamation-triangle"></i>
-              <span class="text-light">Critical alerts</span>
-            </div>
+          <div class="quickview__item" data-headline="opened">
+            <div class="quickview__item-description">Opened</div>
+            <div class="quickview__item-total">393</div>
+            <div class="figure-delta">&nbsp;</div>
           </div>
-          <div class="quickview__item">
-            <div class="quickview__item-total">94%</div>
-            <div class="quickview__item-description">
-              <i class="fas fa-chart-line"></i>
-              <span class="text-light">System uptime</span>
-            </div>
+          <div class="quickview__item" data-headline="closed">
+            <div class="quickview__item-description">Closed</div>
+            <div class="quickview__item-total">379</div>
+            <div class="figure-delta">&nbsp;</div>
+          </div>
+          <div class="quickview__item" data-headline="sla">
+            <div class="quickview__item-description">Closed inside SLA</div>
+            <div class="quickview__item-total">90%</div>
+            <div class="figure-delta">&nbsp;</div>
           </div>
         </div>
       </div>
     </div>
 
-    <section class="panel" aria-label="Saved views" data-tour-id="dashboard-views">
+    <section class="panel ops-views" aria-label="Saved views and filters" data-tour-id="dashboard-views">
       <div class="panel-header">
         <div>
-          <div class="panel-title">Saved views</div>
-          <div class="text-light">Switch focus instantly across teams and priorities.</div>
+          <h2 class="panel-title">Saved views</h2>
+          <div class="text-light">Pick a focus. The headline, charts, brief and cards all follow.</div>
         </div>
         <div class="panel-actions">
-          <button class="btn-ghost" type="button">Manage views</button>
+          <button class="btn-ghost" type="button" data-save-view>Save this view</button>
+          <button class="btn-ghost" type="button" data-copy-view>Copy link</button>
+          <button class="btn-ghost" type="button" data-export>Download CSV</button>
         </div>
       </div>
-      <div class="chip-group" role="tablist" aria-label="Dashboard saved views">
-        <button class="chip-pill is-active" type="button" data-view="all" aria-pressed="true">All Operations</button>
-        <button class="chip-pill" type="button" data-view="risk" aria-pressed="false">Risk Focus</button>
-        <button class="chip-pill" type="button" data-view="collections" aria-pressed="false">Collections Focus</button>
-        <button class="chip-pill" type="button" data-view="cx" aria-pressed="false">CX Focus</button>
-        <button class="chip-pill" type="button" data-view="data" aria-pressed="false">Data Ops</button>
-      </div>
-      <div class="filters-panel" aria-label="Dashboard filters">
-        <div class="filters-row">
-          <div class="filter-control">
-            <label for="filter-team">Team</label>
-            <select id="filter-team" class="filter-select" data-filter-control="team">
-              <option value="all">All teams</option>
-              <option value="atlas">Atlas Squad</option>
-              <option value="nova">Nova Squad</option>
-              <option value="pulse">Pulse Squad</option>
-              <option value="ledger">Ledger Squad</option>
-            </select>
-          </div>
-          <div class="filter-control">
-            <label for="filter-priority">Priority</label>
-            <select id="filter-priority" class="filter-select" data-filter-control="priority">
-              <option value="all">All priorities</option>
-              <option value="high">High risk</option>
-              <option value="medium">Medium risk</option>
-              <option value="low">Low risk</option>
-            </select>
-          </div>
-          <div class="filter-control">
-            <label for="filter-status">Status</label>
-            <select id="filter-status" class="filter-select" data-filter-control="status">
-              <option value="all">All statuses</option>
-              <option value="healthy">Healthy</option>
-              <option value="watch">Watchlist</option>
-              <option value="critical">Critical</option>
-            </select>
-          </div>
-          <button class="btn-ghost" type="button" id="reset-filters">Reset filters</button>
+      <div class="ops-views__row">
+        <div class="chip-group" role="group" aria-label="Dashboard saved views">
+          <button class="chip-pill is-active" type="button" data-view="all" aria-pressed="true">All Operations</button>
+          <button class="chip-pill" type="button" data-view="risk" aria-pressed="false">Risk Focus</button>
+          <button class="chip-pill" type="button" data-view="collections" aria-pressed="false">Collections Focus</button>
+          <button class="chip-pill" type="button" data-view="cx" aria-pressed="false">CX Focus</button>
+          <button class="chip-pill" type="button" data-view="data" aria-pressed="false">Data Ops</button>
         </div>
-        <div class="filter-summary" aria-live="polite">
-          Showing <strong id="filter-count">0</strong> of <span id="filter-total">0</span> dashboard cards
-        </div>
-      </div>
-    </section>
-
-    <section class="status-banner" aria-label="Operational pulse" id="status-banner">
-      <div class="status-card">
-        <div class="status-card__title">Loading status</div>
-        <div class="status-card__value">Fetching metrics</div>
-        <div class="status-card__meta"><i class="fas fa-sync-alt"></i>Syncing dashboard data</div>
-      </div>
-    </section>
-
-    <section class="executive-brief" aria-label="Executive brief" data-filter-section data-tour-id="dashboard-brief">
-      <article class="brief-card" data-filterable="card" data-domain="risk data" data-team="atlas" data-status="watch" data-search="executive brief risk posture">
-        <div class="brief-card__title">Executive Brief</div>
-        <div class="brief-card__meta">
-          <span><i class="fas fa-user-tie"></i>Prepared for Ops leadership</span>
-          <span><i class="fas fa-clock"></i>Updated 9:45 AM</span>
-        </div>
-        <p class="text-light">Risk and compliance workloads are tracking above plan. Prioritize high-dollar exposure reviews and maintain customer experience SLAs during the noon surge window.</p>
-        <ul class="brief-card__list">
-          <li><i class="fas fa-check-circle" style="color: var(--jungle-green);"></i>Collections cash flow +6% WoW</li>
-          <li><i class="fas fa-exclamation-circle" style="color: var(--zest);"></i>Compliance disclosure queue +12% volume</li>
-          <li><i class="fas fa-arrow-up" style="color: var(--cinnabar);"></i>Fraud velocity alert in Midwest region</li>
-        </ul>
-      </article>
-      <article class="brief-card" data-filterable="card" data-domain="collections cx" data-team="pulse" data-status="healthy" data-search="executive highlights customer experience">
-        <div class="brief-card__title">Customer Experience Pulse</div>
-        <div class="brief-card__meta">
-          <span><i class="fas fa-headset"></i>Pulse Squad</span>
-          <span><i class="fas fa-star"></i>CSAT 94%</span>
-        </div>
-        <ul class="brief-card__list">
-          <li><i class="fas fa-bolt" style="color: var(--java);"></i>32 targeted survey sends ready</li>
-          <li><i class="fas fa-users" style="color: var(--amethyst);"></i>Priority cohorts stabilized</li>
-          <li><i class="fas fa-arrow-down" style="color: var(--jungle-green);"></i>Average handle time -8%</li>
-        </ul>
-        <div class="card-tags">
-          <span class="card-tag card-tag--success">CX</span>
-          <span class="card-tag card-tag--ops">Retention</span>
-        </div>
-      </article>
-    </section>
-<br>
-      <br>
-      
-    <div class="main-overview" data-filter-section id="overview-cards"></div>
-
-    <div class="search-empty" id="search-empty">
-      No results found. Try refining your search or clear the query.
-    </div>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Priority Action Center</h2>
-          <p class="text-light">Ops-critical actions ranked by SLA risk and customer impact.</p>
-        </div>
-        <a class="snippet-link" href="compliance-matrix.html">View compliance queue</a>
-      </div>
-      <div class="action-grid" id="action-cards"></div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Team Workload & SLA</h2>
-          <p class="text-light">Distribution of case volumes across squads for faster routing.</p>
-        </div>
-        <a class="snippet-link" href="power-bi-dashboards.html">Review staffing model</a>
-      </div>
-      <div class="workload-grid" data-tour-id="dashboard-workload">
-        <div class="workload-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="critical" data-search="atlas workload fraud response">
-          <div class="workload-header">
-            <span>Atlas · Fraud response</span>
-            <span>78%</span>
-          </div>
-          <div class="workload-bar"><span style="width: 78%; background: var(--cinnabar);"></span></div>
-          <div class="workload-meta">
-            <span>12 open cases</span>
-            <span>Avg SLA 3.4 hrs</span>
-          </div>
-        </div>
-        <div class="workload-card" data-filterable="card" data-domain="collections" data-team="nova" data-status="watch" data-search="nova workload collections">
-          <div class="workload-header">
-            <span>Nova · Collections</span>
-            <span>62%</span>
-          </div>
-          <div class="workload-bar"><span style="width: 62%; background: var(--java);"></span></div>
-          <div class="workload-meta">
-            <span>46 active accounts</span>
-            <span>Avg SLA 4.1 hrs</span>
-          </div>
-        </div>
-        <div class="workload-card" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="pulse workload cx">
-          <div class="workload-header">
-            <span>Pulse · CX</span>
-            <span>54%</span>
-          </div>
-          <div class="workload-bar"><span style="width: 54%; background: var(--jungle-green);"></span></div>
-          <div class="workload-meta">
-            <span>18 follow-ups</span>
-            <span>Avg SLA 2.2 hrs</span>
-          </div>
-        </div>
-        <div class="workload-card" data-filterable="card" data-domain="risk data" data-team="ledger" data-status="watch" data-search="ledger workload compliance">
-          <div class="workload-header">
-            <span>Ledger · Compliance</span>
-            <span>41%</span>
-          </div>
-          <div class="workload-bar"><span style="width: 41%; background: var(--zest);"></span></div>
-          <div class="workload-meta">
-            <span>9 reviews queued</span>
-            <span>Avg SLA 5.8 hrs</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Team Health Heatmap</h2>
-          <p class="text-light">Capacity and sentiment pulse across squads.</p>
-        </div>
-        <a class="snippet-link" href="servicing-cexp.html">Open staffing details</a>
-      </div>
-      <div class="team-heatmap">
-        <div class="heatmap-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="critical" data-search="team health atlas capacity">
-          <div class="heatmap-card__title">Atlas Squad</div>
-          <div class="heatmap-bar"><span style="width: 82%; background: var(--cinnabar);"></span></div>
-          <div class="heatmap-meta">
-            <span>82% utilized</span>
-            <span>Sentiment 3.6</span>
-          </div>
-        </div>
-        <div class="heatmap-card" data-filterable="card" data-domain="collections" data-team="nova" data-status="watch" data-search="team health nova capacity">
-          <div class="heatmap-card__title">Nova Squad</div>
-          <div class="heatmap-bar"><span style="width: 61%; background: var(--java);"></span></div>
-          <div class="heatmap-meta">
-            <span>61% utilized</span>
-            <span>Sentiment 4.1</span>
-          </div>
-        </div>
-        <div class="heatmap-card" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="team health pulse capacity">
-          <div class="heatmap-card__title">Pulse Squad</div>
-          <div class="heatmap-bar"><span style="width: 54%; background: var(--jungle-green);"></span></div>
-          <div class="heatmap-meta">
-            <span>54% utilized</span>
-            <span>Sentiment 4.4</span>
-          </div>
-        </div>
-        <div class="heatmap-card" data-filterable="card" data-domain="risk data" data-team="ledger" data-status="watch" data-search="team health ledger capacity">
-          <div class="heatmap-card__title">Ledger Squad</div>
-          <div class="heatmap-bar"><span style="width: 47%; background: var(--zest);"></span></div>
-          <div class="heatmap-meta">
-            <span>47% utilized</span>
-            <span>Sentiment 3.9</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Alerts & Escalations</h2>
-          <p class="text-light">Live alerts needing immediate attention across Ops and Risk.</p>
-        </div>
-        <a class="snippet-link" href="fraud-risk.html">Open alert queue</a>
-      </div>
-      <div class="alert-grid">
-        <article class="alert-card alert-card--high" data-filterable="card" data-domain="risk" data-team="atlas" data-priority="high" data-status="critical" data-search="alert escalation fraud velocity">
-          <div class="alert-card__title"><i class="fas fa-exclamation-triangle"></i>Fraud velocity spike</div>
-          <div class="alert-card__meta">
-            <span><i class="fas fa-layer-group"></i>12 cases flagged</span>
-            <span><i class="fas fa-clock"></i>Escalate in 45 min</span>
-          </div>
-          <div class="alert-card__footer">
-            <span>Owner: Atlas Squad</span>
-            <a class="action-card__cta" href="fraud-risk.html">Review alerts</a>
-          </div>
-        </article>
-        <article class="alert-card alert-card--medium" data-filterable="card" data-domain="risk" data-team="ledger" data-priority="medium" data-status="watch" data-search="alert compliance disclosure review">
-          <div class="alert-card__title"><i class="fas fa-clipboard-list"></i>Disclosure gap detected</div>
-          <div class="alert-card__meta">
-            <span><i class="fas fa-file-alt"></i>5 policy hits</span>
-            <span><i class="fas fa-clock"></i>Due in 3 hrs</span>
-          </div>
-          <div class="alert-card__footer">
-            <span>Owner: Ledger Team</span>
-            <a class="action-card__cta" href="compliance-matrix.html">Open controls</a>
-          </div>
-        </article>
-        <article class="alert-card alert-card--low" data-filterable="card" data-domain="cx" data-team="pulse" data-priority="low" data-status="healthy" data-search="alert cexp survey backlog">
-          <div class="alert-card__title"><i class="fas fa-comment-dots"></i>CEXP survey backlog</div>
-          <div class="alert-card__meta">
-            <span><i class="fas fa-inbox"></i>32 surveys pending</span>
-            <span><i class="fas fa-clock"></i>Send by EOD</span>
-          </div>
-          <div class="alert-card__footer">
-            <span>Owner: Pulse Team</span>
-            <a class="action-card__cta" href="servicing-cexp.html">Launch surveys</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Ops Timeline</h2>
-          <p class="text-light">Latest deployments, model updates, and data refreshes.</p>
-        </div>
-        <a class="snippet-link" href="sas-jobs.html">View job history</a>
-      </div>
-      <div class="timeline" data-search="ops timeline deployments refreshes">
-        <div class="timeline__item">
-          <div class="timeline__time">09:32 AM</div>
-          <div>
-            <div class="timeline__title">Collections scoring model v4.2 deployed</div>
-            <div class="timeline__meta">
-              <span><i class="fas fa-code-branch"></i>Release 2041</span>
-              <span><i class="fas fa-user"></i>By Data Ops</span>
-              <span><i class="fas fa-check-circle"></i>No incidents</span>
-            </div>
-          </div>
-        </div>
-        <div class="timeline__item">
-          <div class="timeline__time">09:18 AM</div>
-          <div>
-            <div class="timeline__title">Fraud monitoring feed refreshed</div>
-            <div class="timeline__meta">
-              <span><i class="fas fa-sync-alt"></i>Delta load 3.2M records</span>
-              <span><i class="fas fa-database"></i>Latency 9 min</span>
-            </div>
-          </div>
-        </div>
-        <div class="timeline__item">
-          <div class="timeline__time">08:57 AM</div>
-          <div>
-            <div class="timeline__title">CEXP playbook update published</div>
-            <div class="timeline__meta">
-              <span><i class="fas fa-book"></i>Playbook 12.6</span>
-              <span><i class="fas fa-user"></i>Pulse Enablement</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Quick Actions</h2>
-          <p class="text-light">Jump into high-frequency workflows with curated shortcuts.</p>
-        </div>
-        <div style="display: flex; gap: 12px; align-items: center;">
-          <a class="snippet-link" href="collections-toolkit.html">Open collections hub</a>
-          <a class="snippet-link" href="../mock-exports/dashboard-summary.svg" download>Download summary</a>
-        </div>
-      </div>
-      <div class="quick-actions">
-        <article class="quick-action" data-filterable="card" data-domain="collections data" data-team="nova" data-status="healthy" data-search="quick action collections export">
-          <div class="quick-action__title"><i class="fas fa-download"></i>Export collections snapshot</div>
-          <div class="quick-action__meta"><i class="fas fa-file-export"></i>Last run 24 hrs ago</div>
-          <a class="action-card__cta" href="../mock-exports/collections-snapshot.svg" download>Run export</a>
-        </article>
-        <article class="quick-action" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch" data-search="quick action underwriting review">
-          <div class="quick-action__title"><i class="fas fa-balance-scale"></i>Review underwriting tier mix</div>
-          <div class="quick-action__meta"><i class="fas fa-chart-pie"></i>Tier A trending +6%</div>
-          <a class="action-card__cta" href="credit-underwriting.html">Open mix view</a>
-        </article>
-        <article class="quick-action" data-filterable="card" data-domain="data" data-team="ledger" data-status="watch" data-search="quick action analytics pipeline status">
-          <div class="quick-action__title"><i class="fas fa-project-diagram"></i>Check pipeline status</div>
-          <div class="quick-action__meta"><i class="fas fa-satellite-dish"></i>3 pipelines in maintenance</div>
-          <a class="action-card__cta" href="data-analytics.html">View pipelines</a>
-        </article>
-        <article class="quick-action" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="quick action creative launch">
-          <div class="quick-action__title"><i class="fas fa-video"></i>Launch creative drop</div>
-          <div class="quick-action__meta"><i class="fas fa-calendar"></i>Next release in 2 days</div>
-          <a class="action-card__cta" href="creative-house.html">Open launch plan</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="analytics-section" data-filter-section>
-      <div class="section-header">
-        <div>
-          <h2>Insights Snapshot</h2>
-          <p class="text-light">Live snippets across Ops, Risk, and CX so teams stay aligned.</p>
-        </div>
-        <div class="tab-group" role="tablist" aria-label="Insight range">
+        <div class="tab-group" role="group" aria-label="Time range">
           <button class="tab-button is-active" type="button" data-range="today" aria-pressed="true">Today</button>
           <button class="tab-button" type="button" data-range="week" aria-pressed="false">7 Days</button>
           <button class="tab-button" type="button" data-range="month" aria-pressed="false">30 Days</button>
         </div>
       </div>
-
-      <div class="analytics-grid">
-        <article class="insight-card" data-filterable="card" data-domain="data" data-team="ledger" data-status="healthy"
-          data-search="automation coverage ops insights"
-          data-today-value="62%"
-          data-week-value="74%"
-          data-month-value="88%"
-          data-today-note="+4% vs yesterday"
-          data-week-note="+9% vs last week"
-          data-month-note="+12% vs last month">
-          <div class="insight-header">
-            <span>Automation coverage</span>
-            <span class="chip chip--teal">Ops</span>
-          </div>
-          <div class="insight-value">62%</div>
-          <div class="insight-change">
-            <i class="fas fa-arrow-up"></i>
-            <span>+4% vs yesterday</span>
-          </div>
-          <div class="sparkline">
-            <span style="height: 30%"></span>
-            <span style="height: 42%"></span>
-            <span style="height: 55%"></span>
-            <span style="height: 48%"></span>
-            <span style="height: 62%"></span>
-            <span style="height: 70%"></span>
-          </div>
-        </article>
-
-        <article class="insight-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch"
-          data-search="case resolution time risk insights"
-          data-today-value="31 min"
-          data-week-value="28 min"
-          data-month-value="25 min"
-          data-today-note="-3 min vs yesterday"
-          data-week-note="-6 min vs last week"
-          data-month-note="-10 min vs last month">
-          <div class="insight-header">
-            <span>Case resolution time</span>
-            <span class="chip chip--orange">Risk</span>
-          </div>
-          <div class="insight-value">31 min</div>
-          <div class="insight-change is-negative">
-            <i class="fas fa-arrow-down"></i>
-            <span>-3 min vs yesterday</span>
-          </div>
-          <div class="sparkline">
-            <span style="height: 65%"></span>
-            <span style="height: 58%"></span>
-            <span style="height: 50%"></span>
-            <span style="height: 46%"></span>
-            <span style="height: 40%"></span>
-            <span style="height: 36%"></span>
-          </div>
-        </article>
-
-        <article class="insight-card" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy"
-          data-search="inbound interactions cexp insights"
-          data-today-value="1,248"
-          data-week-value="8,632"
-          data-month-value="34,501"
-          data-today-note="+18% inbound volume"
-          data-week-note="+11% inbound volume"
-          data-month-note="+7% inbound volume">
-          <div class="insight-header">
-            <span>Inbound interactions</span>
-            <span class="chip chip--purple">CEXP</span>
-          </div>
-          <div class="insight-value">1,248</div>
-          <div class="insight-change">
-            <i class="fas fa-arrow-up"></i>
-            <span>+18% inbound volume</span>
-          </div>
-          <div class="sparkline">
-            <span style="height: 35%"></span>
-            <span style="height: 46%"></span>
-            <span style="height: 60%"></span>
-            <span style="height: 52%"></span>
-            <span style="height: 66%"></span>
-            <span style="height: 74%"></span>
-          </div>
-        </article>
-
-        <article class="insight-card" data-filterable="card" data-domain="collections" data-team="nova" data-status="healthy"
-          data-search="recovered revenue collections insights"
-          data-today-value="$1.9M"
-          data-week-value="$12.4M"
-          data-month-value="$52.8M"
-          data-today-note="+6% recovered"
-          data-week-note="+4% recovered"
-          data-month-note="+8% recovered">
-          <div class="insight-header">
-            <span>Recovered revenue</span>
-            <span class="chip chip--green">Collections</span>
-          </div>
-          <div class="insight-value">$1.9M</div>
-          <div class="insight-change">
-            <i class="fas fa-arrow-up"></i>
-            <span>+6% recovered</span>
-          </div>
-          <div class="sparkline">
-            <span style="height: 40%"></span>
-            <span style="height: 52%"></span>
-            <span style="height: 58%"></span>
-            <span style="height: 64%"></span>
-            <span style="height: 70%"></span>
-            <span style="height: 80%"></span>
-          </div>
-        </article>
+      <div class="filters-row" role="group" aria-label="Dashboard filters">
+        <div class="filter-control">
+          <label for="filter-team">Team</label>
+          <select id="filter-team" class="filter-select" data-filter-control="team">
+            <option value="all">All teams</option>
+            <option value="atlas">Atlas Squad</option>
+            <option value="nova">Nova Squad</option>
+            <option value="pulse">Pulse Squad</option>
+            <option value="ledger">Ledger Squad</option>
+          </select>
+        </div>
+        <div class="filter-control">
+          <label for="filter-priority">Priority</label>
+          <select id="filter-priority" class="filter-select" data-filter-control="priority">
+            <option value="all">All priorities</option>
+            <option value="high">High risk</option>
+            <option value="medium">Medium risk</option>
+            <option value="low">Low risk</option>
+          </select>
+        </div>
+        <div class="filter-control">
+          <label for="filter-status">Status</label>
+          <select id="filter-status" class="filter-select" data-filter-control="status">
+            <option value="all">All statuses</option>
+            <option value="healthy">Healthy</option>
+            <option value="watch">Watchlist</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+        <button class="btn-ghost" type="button" id="reset-filters">Reset filters</button>
+        <div class="filter-summary" aria-live="polite">
+          Showing <strong id="filter-count">25</strong> of <span id="filter-total">25</span> cards
+        </div>
       </div>
     </section>
 
-    <section class="analytics-section">
+    <div class="search-empty" id="search-empty">
+      <p>No cards on this page match.</p>
+      <button class="btn-ghost" type="button" id="search-site">Search the whole site instead</button>
+    </div>
+
+    <section class="ops-charts" aria-label="Charts">
+      <article class="panel ops-chart">
+        <div class="ops-chart__head">
+          <div>
+            <h2 class="panel-title">Opened and closed</h2>
+            <p class="ops-chart__sub" data-flow-scope>All six queues, by hour</p>
+          </div>
+          <div class="chart-legend" aria-hidden="true">
+            <span><span class="chart-key chart-key--opened"></span>Opened</span>
+            <span><span class="chart-key chart-key--closed"></span>Closed</span>
+          </div>
+        </div>
+        <div class="flow-chart" id="flow-chart" role="group" tabindex="0" aria-label="Line chart of work opened and closed">
+          <noscript><p class="chart-empty">This chart needs JavaScript. The figures above are for today.</p></noscript>
+        </div>
+        <details class="chart-table">
+          <summary>Show as a table</summary>
+          <div class="chart-table__scroll" tabindex="0" role="group" aria-label="Opened and closed, as a table">
+            <table id="flow-table">
+              <thead><tr><th scope="col" data-when>Hour</th><th scope="col">Opened</th><th scope="col">Closed</th><th scope="col">Open after</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+
+      <article class="panel ops-chart">
+        <div class="ops-chart__head">
+          <div>
+            <h2 class="panel-title">Closed inside SLA</h2>
+            <p class="ops-chart__sub">Share of closed work, by queue. The line marks the 90% target.</p>
+          </div>
+        </div>
+        <ul class="sla-bars" id="sla-bars">
+          <li><noscript><p class="chart-empty">This chart needs JavaScript.</p></noscript></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="status-banner" aria-label="Platform status, all squads">
+      <div class="status-card">
+        <div class="status-card__title">System health</div>
+        <div class="status-card__value">Stable</div>
+        <div class="status-card__meta"><i class="fas fa-check-circle" aria-hidden="true"></i>99.8% pipeline uptime</div>
+      </div>
+      <div class="status-card">
+        <div class="status-card__title">Data freshness</div>
+        <div class="status-card__value">9 min</div>
+        <div class="status-card__meta"><i class="fas fa-sync-alt" aria-hidden="true"></i>Last load 4:51 PM</div>
+      </div>
+      <div class="status-card">
+        <div class="status-card__title">SLA risk</div>
+        <div class="status-card__value">4 items</div>
+        <div class="status-card__meta"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>First one due in 45 min</div>
+      </div>
+      <div class="status-card">
+        <div class="status-card__title">On call</div>
+        <div class="status-card__value">Atlas Squad</div>
+        <div class="status-card__meta"><i class="fas fa-user-shield" aria-hidden="true"></i>Until 8:00 PM</div>
+      </div>
+    </section>
+
+    <section class="executive-brief" aria-label="Executive brief" data-tour-id="dashboard-brief">
+      <article class="brief-card">
+        <h2 class="brief-card__title">Executive brief, <span data-range-title>today</span></h2>
+        <p id="brief-lead">589 items are open across 6 queues, up 14 since yesterday. The team closed 379, 90% of them inside SLA.</p>
+        <ul class="brief-card__list" id="brief-list">
+          <li><i class="fas fa-arrow-up" aria-hidden="true" style="color: var(--cinnabar);"></i>Fraud review grew by 18 cases to 127</li>
+          <li><i class="fas fa-exclamation-circle" aria-hidden="true" style="color: var(--zest);"></i>Fraud review closed 69% inside SLA, 21 points under target</li>
+          <li><i class="fas fa-arrow-down" aria-hidden="true" style="color: var(--jungle-green);"></i>Credit manual review fell by 2 to 234</li>
+        </ul>
+      </article>
+      <article class="brief-card" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="executive highlights customer experience">
+        <h2 class="brief-card__title">Customer experience pulse</h2>
+        <div class="brief-card__meta">
+          <span><i class="fas fa-headset" aria-hidden="true"></i>Pulse Squad</span>
+          <span><i class="fas fa-star" aria-hidden="true"></i>Satisfaction 89%, up 4% on last week</span>
+        </div>
+        <ul class="brief-card__list">
+          <li><i class="fas fa-check-circle" aria-hidden="true" style="color: var(--jungle-green);"></i>94% of calls resolved first time, goal 92%</li>
+          <li><i class="fas fa-stopwatch" aria-hidden="true" style="color: var(--jungle-green);"></i>Average wait 2.3 min, target 3.0 min</li>
+          <li><i class="fas fa-inbox" aria-hidden="true" style="color: var(--zest);"></i><span><span data-open="servicing">128</span> escalations open</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="analytics-section" data-filter-section>
       <div class="section-header">
         <div>
-          <h2>Base Analytics Snippets</h2>
-          <p class="text-light">Quick reads that guide deeper report dives.</p>
+          <h2>Needs a decision</h2>
+          <p class="text-light">Soonest deadline first.</p>
         </div>
-        <a class="snippet-link" href="data-analytics.html">Open analytics hub</a>
       </div>
-
-      <div class="snippet-grid">
-        <article class="snippet-card" data-filterable="card" data-domain="collections" data-team="nova" data-status="healthy" data-search="collections pulse recovery">
-          <div class="snippet-title">Collections Pulse</div>
-          <div class="snippet-meta">
-            <span>Recovery rate</span>
-            <span>Target 78%</span>
+      <div class="action-grid">
+        <article class="action-card alert-card--high" data-filterable="card" data-domain="risk" data-team="atlas" data-priority="high" data-status="critical" data-search="alert escalation fraud velocity review backlog high risk">
+          <h3 class="action-card__title"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Fraud velocity spike</h3>
+          <div class="action-card__meta">
+            <span><i class="fas fa-clock" aria-hidden="true"></i>Escalate in 45 min</span>
+            <span><i class="fas fa-user" aria-hidden="true"></i>Atlas Squad</span>
           </div>
-          <div class="progress">
-            <div class="progress-bar" style="width: 72%"></div>
-          </div>
-          <div class="snippet-actions">
-            <span>72% recovered this week</span>
-            <a class="snippet-link" href="collections-toolkit.html">View report</a>
+          <div class="action-card__footer">
+            <span>8 critical cases</span>
+            <a class="action-card__cta" href="fraud-risk.html">Review alerts</a>
           </div>
         </article>
-
-        <article class="snippet-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch" data-search="underwriting mix credit">
-          <div class="snippet-title">Underwriting Mix</div>
-          <div class="snippet-meta">
-            <span>1,243 apps today</span>
-            <span>Risk tier shift</span>
+        <article class="action-card alert-card--high" data-filterable="card" data-domain="collections" data-team="nova" data-priority="high" data-status="watch" data-search="collections escalation sla breach approval">
+          <h3 class="action-card__title"><i class="fas fa-bolt" aria-hidden="true"></i>Collections escalation</h3>
+          <div class="action-card__meta">
+            <span><i class="fas fa-clock" aria-hidden="true"></i>Due in 90 min</span>
+            <span><i class="fas fa-user" aria-hidden="true"></i>Ava R., Nova Squad</span>
           </div>
-          <div class="mini-bars">
-            <span style="height: 35%"></span>
-            <span style="height: 50%"></span>
-            <span style="height: 65%"></span>
-            <span style="height: 42%"></span>
-            <span style="height: 58%"></span>
-          </div>
-          <div class="snippet-actions">
-            <span>Tier A +6%, Tier C -3%</span>
-            <a class="snippet-link" href="credit-underwriting.html">View report</a>
+          <div class="action-card__footer">
+            <span>8 accounts to approve</span>
+            <a class="action-card__cta" href="collections-toolkit.html">Open queue</a>
           </div>
         </article>
-
-        <article class="snippet-card" data-filterable="card" data-domain="risk" data-team="atlas" data-status="critical" data-search="fraud radar cases">
-          <div class="snippet-title">Fraud Radar</div>
-          <div class="snippet-meta">
-            <span>127 open cases</span>
-            <span>14 escalations</span>
+        <article class="action-card alert-card--medium" data-filterable="card" data-domain="risk data" data-team="ledger" data-priority="medium" data-status="watch" data-search="alert compliance disclosure review">
+          <h3 class="action-card__title"><i class="fas fa-clipboard-list" aria-hidden="true"></i>Disclosure gap</h3>
+          <div class="action-card__meta">
+            <span><i class="fas fa-clock" aria-hidden="true"></i>Due in 2 hrs</span>
+            <span><i class="fas fa-user" aria-hidden="true"></i>Ledger Squad</span>
           </div>
-          <div class="progress">
-            <div class="progress-bar" style="width: 58%; background-color: var(--cinnabar);"></div>
-          </div>
-          <div class="snippet-actions">
-            <span>58% cases resolved inside SLA</span>
-            <a class="snippet-link" href="fraud-risk.html">View report</a>
+          <div class="action-card__footer">
+            <span>8 onboarding policy hits</span>
+            <a class="action-card__cta" href="compliance-matrix.html">Open controls</a>
           </div>
         </article>
-
-        <article class="snippet-card" data-filterable="card" data-domain="risk data" data-team="ledger" data-status="watch" data-search="compliance matrix policy">
-          <div class="snippet-title">Compliance Matrix</div>
-          <div class="snippet-meta">
-            <span>96% compliance score</span>
-            <span>23 policy hits</span>
+        <article class="action-card alert-card--low" data-filterable="card" data-domain="cx" data-team="pulse" data-priority="low" data-status="healthy" data-search="alert cexp survey backlog outreach">
+          <h3 class="action-card__title"><i class="fas fa-comment-dots" aria-hidden="true"></i>Survey wave</h3>
+          <div class="action-card__meta">
+            <span><i class="fas fa-clock" aria-hidden="true"></i>Send in 3 hrs</span>
+            <span><i class="fas fa-user" aria-hidden="true"></i>Pulse Squad</span>
           </div>
-          <div class="progress">
-            <div class="progress-bar" style="width: 84%; background-color: var(--jungle-green);"></div>
-          </div>
-          <div class="snippet-actions">
-            <span>Top issue: onboarding disclosures</span>
-            <a class="snippet-link" href="compliance-matrix.html">View report</a>
-          </div>
-        </article>
-
-        <article class="snippet-card" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="creative momentum content">
-          <div class="snippet-title">Creative Momentum</div>
-          <div class="snippet-meta">
-            <span>8.4K views</span>
-            <span>3 launches queued</span>
-          </div>
-          <div class="mini-bars">
-            <span style="height: 46%; background-color: rgba(39,174,96,0.35);"></span>
-            <span style="height: 60%; background-color: rgba(39,174,96,0.35);"></span>
-            <span style="height: 40%; background-color: rgba(39,174,96,0.35);"></span>
-            <span style="height: 70%; background-color: rgba(39,174,96,0.35);"></span>
-            <span style="height: 82%; background-color: rgba(39,174,96,0.35);"></span>
-          </div>
-          <div class="snippet-actions">
-            <span>Engagement +12% this week</span>
-            <a class="snippet-link" href="creative-house.html">View report</a>
+          <div class="action-card__footer">
+            <span>32 surveys ready</span>
+            <a class="action-card__cta" href="servicing-cexp.html">Launch wave</a>
           </div>
         </article>
       </div>
     </section>
+
+    <section class="analytics-section" data-filter-section>
+      <div class="section-header">
+        <div>
+          <h2>Squads</h2>
+          <p class="text-light">Who has the work, and how stretched they are.</p>
+        </div>
+        <a class="snippet-link" href="power-bi-dashboards.html">Open the BI reports</a>
+      </div>
+      <div class="workload-grid" data-tour-id="dashboard-workload">
+        <article class="workload-card" data-squad="atlas" data-filterable="card" data-domain="risk" data-team="atlas" data-status="critical" data-search="atlas squad workload team health capacity fraud credit">
+          <div class="workload-header">
+            <h3>Atlas <span>Fraud and credit</span></h3>
+          </div>
+          <div class="workload-bar"><span style="width: 82%; background: var(--cinnabar);"></span></div>
+          <dl class="workload-facts">
+            <div><dt>Utilized</dt><dd>82%</dd></div>
+            <div><dt>Open</dt><dd data-squad-open>361</dd></div>
+            <div><dt>Sentiment</dt><dd>3.6 / 5</dd></div>
+          </dl>
+          <button class="btn-ghost" type="button" data-only-team="atlas" aria-pressed="false">Show only this squad</button>
+        </article>
+        <article class="workload-card" data-squad="nova" data-filterable="card" data-domain="collections" data-team="nova" data-status="watch" data-search="nova squad workload team health capacity collections">
+          <div class="workload-header">
+            <h3>Nova <span>Collections</span></h3>
+          </div>
+          <div class="workload-bar"><span style="width: 61%; background: var(--d-accent);"></span></div>
+          <dl class="workload-facts">
+            <div><dt>Utilized</dt><dd>61%</dd></div>
+            <div><dt>Open</dt><dd data-squad-open>74</dd></div>
+            <div><dt>Sentiment</dt><dd>4.1 / 5</dd></div>
+          </dl>
+          <button class="btn-ghost" type="button" data-only-team="nova" aria-pressed="false">Show only this squad</button>
+        </article>
+        <article class="workload-card" data-squad="pulse" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="pulse squad workload team health capacity cx servicing">
+          <div class="workload-header">
+            <h3>Pulse <span>Customer experience</span></h3>
+          </div>
+          <div class="workload-bar"><span style="width: 54%; background: var(--d-accent);"></span></div>
+          <dl class="workload-facts">
+            <div><dt>Utilized</dt><dd>54%</dd></div>
+            <div><dt>Open</dt><dd data-squad-open>128</dd></div>
+            <div><dt>Sentiment</dt><dd>4.4 / 5</dd></div>
+          </dl>
+          <button class="btn-ghost" type="button" data-only-team="pulse" aria-pressed="false">Show only this squad</button>
+        </article>
+        <article class="workload-card" data-squad="ledger" data-filterable="card" data-domain="risk data" data-team="ledger" data-status="watch" data-search="ledger squad workload team health capacity compliance data">
+          <div class="workload-header">
+            <h3>Ledger <span>Compliance and data</span></h3>
+          </div>
+          <div class="workload-bar"><span style="width: 47%; background: var(--d-accent);"></span></div>
+          <dl class="workload-facts">
+            <div><dt>Utilized</dt><dd>47%</dd></div>
+            <div><dt>Open</dt><dd data-squad-open>26</dd></div>
+            <div><dt>Sentiment</dt><dd>3.9 / 5</dd></div>
+          </dl>
+          <button class="btn-ghost" type="button" data-only-team="ledger" aria-pressed="false">Show only this squad</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="analytics-section" data-filter-section>
+      <div class="section-header">
+        <div>
+          <h2>Outcomes, <span data-range-title>today</span></h2>
+          <p class="text-light">What the work adds up to. Follows the time range above.</p>
+        </div>
+        <a class="snippet-link" href="data-analytics.html">Open the analytics hub</a>
+      </div>
+      <div class="analytics-grid">
+        <article class="insight-card" data-metric="recovered" data-filterable="card" data-domain="collections" data-team="nova" data-status="healthy" data-search="money recovered revenue collections insights">
+          <h3 class="insight-header">Money recovered</h3>
+          <div class="insight-value">$61.2K</div>
+          <div class="figure-delta">&nbsp;</div>
+          <div class="trend"></div>
+          <div class="trend-note">&nbsp;</div>
+        </article>
+        <article class="insight-card" data-metric="contacts" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="customer contacts inbound interactions cexp insights">
+          <h3 class="insight-header">Customer contacts</h3>
+          <div class="insight-value">1,248</div>
+          <div class="figure-delta">&nbsp;</div>
+          <div class="trend"></div>
+          <div class="trend-note">&nbsp;</div>
+        </article>
+        <article class="insight-card" data-metric="autodecision" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch" data-search="auto-decision rate automation coverage credit risk insights">
+          <h3 class="insight-header">Auto-decision rate</h3>
+          <div class="insight-value">82.4%</div>
+          <div class="figure-delta">&nbsp;</div>
+          <div class="trend"></div>
+          <div class="trend-note">&nbsp;</div>
+        </article>
+        <article class="insight-card" data-metric="loadtime" data-filterable="card" data-domain="data" data-team="ledger" data-status="healthy" data-search="nightly load time data pipeline ops insights">
+          <h3 class="insight-header">Nightly load time</h3>
+          <div class="insight-value">31 min</div>
+          <div class="figure-delta">&nbsp;</div>
+          <div class="trend"></div>
+          <div class="trend-note">&nbsp;</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="analytics-section" data-filter-section>
+      <div class="section-header">
+        <div>
+          <h2>Go to a suite</h2>
+          <p class="text-light">Each one is a working demo with its own tools.</p>
+        </div>
+      </div>
+      <div class="suite-grid">
+        <a href="collections-toolkit.html"><article class="overviewCard java" data-filterable="card" data-domain="collections data" data-team="nova" data-status="healthy" data-search="collections active collection accounts toolkit recovery">
+          <h3 class="overviewCard__name"><i class="fas fa-clipboard-check overviewCard__icon" aria-hidden="true"></i>Collections</h3>
+          <div class="overviewCard__info">2,847</div>
+          <div class="overviewCard__description">active accounts</div>
+          <div class="overviewCard__more">43.7% recovery rate</div>
+        </article></a>
+        <a href="credit-underwriting.html"><article class="overviewCard jungle-green" data-filterable="card" data-domain="risk data" data-team="atlas" data-status="watch" data-search="credit underwriting applications risk score mix">
+          <h3 class="overviewCard__name"><i class="fas fa-balance-scale overviewCard__icon" aria-hidden="true"></i>Credit</h3>
+          <div class="overviewCard__info">1,243</div>
+          <div class="overviewCard__description">applications today</div>
+          <div class="overviewCard__more"><span data-open="credit">234</span> in manual review</div>
+        </article></a>
+        <a href="fraud-risk.html"><article class="overviewCard cinnabar" data-filterable="card" data-domain="risk" data-team="atlas" data-status="critical" data-search="fraud risk investigations cases radar">
+          <h3 class="overviewCard__name"><i class="fas fa-shield-alt overviewCard__icon" aria-hidden="true"></i>Fraud</h3>
+          <div class="overviewCard__info" data-open="fraud">127</div>
+          <div class="overviewCard__description">cases under review</div>
+          <div class="overviewCard__more">8 of them critical</div>
+        </article></a>
+        <a href="servicing-cexp.html"><article class="overviewCard amethyst" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="customer experience servicing satisfaction csat">
+          <h3 class="overviewCard__name"><i class="fas fa-user-friends overviewCard__icon" aria-hidden="true"></i>Servicing</h3>
+          <div class="overviewCard__info">89%</div>
+          <div class="overviewCard__description">customer satisfaction</div>
+          <div class="overviewCard__more"><span data-open="servicing">128</span> escalations open</div>
+        </article></a>
+        <a href="compliance-matrix.html"><article class="overviewCard jungle-green" data-filterable="card" data-domain="risk" data-team="ledger" data-status="watch" data-search="compliance matrix audit policy">
+          <h3 class="overviewCard__name"><i class="fas fa-clipboard-list overviewCard__icon" aria-hidden="true"></i>Compliance</h3>
+          <div class="overviewCard__info">96%</div>
+          <div class="overviewCard__description">compliance score</div>
+          <div class="overviewCard__more"><span data-open="compliance">23</span> policy hits in review</div>
+        </article></a>
+        <a href="data-analytics.html"><article class="overviewCard zest" data-filterable="card" data-domain="data" data-team="ledger" data-status="healthy" data-search="data analytics pipelines workflows">
+          <h3 class="overviewCard__name"><i class="fas fa-project-diagram overviewCard__icon" aria-hidden="true"></i>Data</h3>
+          <div class="overviewCard__info">2.4M</div>
+          <div class="overviewCard__description">records a day</div>
+          <div class="overviewCard__more"><span data-open="quality">3</span> quality flags open</div>
+        </article></a>
+        <a href="sas-jobs.html"><article class="overviewCard zest" data-filterable="card" data-domain="data" data-team="ledger" data-status="healthy" data-search="sas jobs production batch schedule">
+          <h3 class="overviewCard__name"><i class="fas fa-database overviewCard__icon" aria-hidden="true"></i>SAS jobs</h3>
+          <div class="overviewCard__info">42</div>
+          <div class="overviewCard__description">jobs in production</div>
+          <div class="overviewCard__more">18 running now</div>
+        </article></a>
+        <a href="education-overview.html"><article class="overviewCard java" data-filterable="card" data-domain="cx data" data-team="pulse" data-status="healthy" data-search="education training learning assignments cohorts">
+          <h3 class="overviewCard__name"><i class="fas fa-graduation-cap overviewCard__icon" aria-hidden="true"></i>Education</h3>
+          <div class="overviewCard__info">1,248</div>
+          <div class="overviewCard__description">training assignments</div>
+          <div class="overviewCard__more">Six programs</div>
+        </article></a>
+      </div>
+    </section>
+
+    <div class="ops-pair">
+      <section class="analytics-section">
+        <div class="section-header">
+          <div>
+            <h2>Ops timeline</h2>
+            <p class="text-light">Deployments, model updates and data loads.</p>
+          </div>
+          <a class="snippet-link" href="sas-jobs.html">View job history</a>
+        </div>
+        <div class="timeline">
+          <div class="timeline__item">
+            <div class="timeline__time">4:51 PM</div>
+            <div>
+              <div class="timeline__title">Fraud monitoring feed refreshed</div>
+              <div class="timeline__meta">
+                <span><i class="fas fa-sync-alt" aria-hidden="true"></i>310K changed records</span>
+                <span><i class="fas fa-database" aria-hidden="true"></i>Took 9 min</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__time">3:32 PM</div>
+            <div>
+              <div class="timeline__title">Collections scoring model v4.2 deployed</div>
+              <div class="timeline__meta">
+                <span><i class="fas fa-code-branch" aria-hidden="true"></i>Release 2041</span>
+                <span><i class="fas fa-check-circle" aria-hidden="true"></i>No incidents</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__time">1:57 PM</div>
+            <div>
+              <div class="timeline__title">Servicing playbook 12.6 published</div>
+              <div class="timeline__meta">
+                <span><i class="fas fa-user" aria-hidden="true"></i>Pulse Squad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="analytics-section" data-filter-section>
+        <div class="section-header">
+          <div>
+            <h2>Quick actions</h2>
+            <p class="text-light">Shortcuts into common jobs.</p>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <article class="quick-action" data-filterable="card" data-domain="collections data" data-team="nova" data-status="healthy" data-search="quick action collections export download">
+            <h3 class="quick-action__title"><i class="fas fa-download" aria-hidden="true"></i>Export collections</h3>
+            <button class="snippet-link" type="button" data-export="collections">Download CSV</button>
+          </article>
+          <article class="quick-action" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch" data-search="quick action new fraud case">
+            <h3 class="quick-action__title"><i class="fas fa-shield-alt" aria-hidden="true"></i>Report a fraud case</h3>
+            <a class="snippet-link" href="fraud-risk-new-case.html">Start a case</a>
+          </article>
+          <article class="quick-action" data-filterable="card" data-domain="risk" data-team="atlas" data-status="watch" data-search="quick action new credit application underwriting">
+            <h3 class="quick-action__title"><i class="fas fa-balance-scale" aria-hidden="true"></i>Take an application</h3>
+            <a class="snippet-link" href="credit-underwriting-new-application.html">Open the form</a>
+          </article>
+          <article class="quick-action" data-filterable="card" data-domain="cx" data-team="pulse" data-status="healthy" data-search="quick action servicing new case customer">
+            <h3 class="quick-action__title"><i class="fas fa-headset" aria-hidden="true"></i>Log a customer case</h3>
+            <a class="snippet-link" href="servicing-cexp-new-case.html">Start a case</a>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
     <footer class="footer">
-      <div>&copy; 2025 Byheir Wise. Operations, data, and content dashboard for your world.</div>
-      <div>Built with ❤️ by Byheir Wise</div>
+      <div>&copy; Byheir Wise. Sample data throughout.</div>
+      <div>Built by Byheir Wise</div>
     </footer>
   </div>
 
@@ -2262,159 +1912,22 @@
     const sidenav = document.querySelector('.sidenav');
     const grid = document.querySelector('.grid');
     const tabButtons = document.querySelectorAll('.tab-button');
-    const insightCards = document.querySelectorAll('.insight-card');
     const searchInput = document.querySelector('.search__input');
     const searchEmpty = document.getElementById('search-empty');
     const filterControls = document.querySelectorAll('[data-filter-control]');
-    let filterableCards = document.querySelectorAll('[data-filterable="card"]');
+    const filterableCards = document.querySelectorAll('[data-filterable="card"]');
     const filterSections = document.querySelectorAll('[data-filter-section]');
     const resetFilters = document.getElementById('reset-filters');
     const filterCount = document.getElementById('filter-count');
     const filterTotal = document.getElementById('filter-total');
     const notificationBtn = document.querySelector('.header__notification');
     const notificationPanel = document.getElementById('notification-panel');
-    const notificationFilters = document.querySelectorAll('[data-notification-filter]');
-    const acknowledgeButtons = document.querySelectorAll('.acknowledge-btn');
-    const clearNotifications = document.getElementById('clear-notifications');
     const savedViewButtons = document.querySelectorAll('.chip-pill[data-view]');
-    const statusBanner = document.getElementById('status-banner');
-    const overviewCardsContainer = document.getElementById('overview-cards');
-    const actionCardsContainer = document.getElementById('action-cards');
     const settingsToggle = document.querySelector('.settings-toggle');
     const settingsMenu = document.querySelector('.settings-menu');
     const themeButtons = document.querySelectorAll('[data-theme-mode]');
     const accentButtons = document.querySelectorAll('[data-accent]');
     const pageBody = document.body;
-
-    const createStatusCard = (card) => {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'status-card';
-
-      const title = document.createElement('div');
-      title.className = 'status-card__title';
-      title.textContent = card.title;
-
-      const value = document.createElement('div');
-      value.className = 'status-card__value';
-      value.textContent = card.value;
-
-      const meta = document.createElement('div');
-      meta.className = 'status-card__meta';
-      meta.innerHTML = `<i class="${card.icon}"></i>${card.meta}`;
-
-      wrapper.append(title, value, meta);
-      return wrapper;
-    };
-
-    const createOverviewCard = (card) => {
-      const link = document.createElement('a');
-      link.href = card.href;
-      link.style.textDecoration = 'none';
-      link.style.color = 'inherit';
-
-      const article = document.createElement('article');
-      article.className = `overviewCard ${card.colorClass}`;
-      article.dataset.filterable = 'card';
-      article.dataset.domain = card.filters.domain;
-      article.dataset.team = card.filters.team;
-      article.dataset.status = card.filters.status;
-      article.dataset.search = card.filters.search;
-
-      const icon = document.createElement('div');
-      icon.className = 'overviewCard__icon';
-      icon.innerHTML = `<i class="${card.icon}"></i>`;
-
-      const info = document.createElement('div');
-      info.className = 'overviewCard__info';
-      info.textContent = card.value;
-
-      const description = document.createElement('div');
-      description.className = 'overviewCard__description';
-      description.textContent = card.description;
-
-      article.append(icon, info, description);
-      link.appendChild(article);
-      return link;
-    };
-
-    const createActionCard = (card) => {
-      const article = document.createElement('article');
-      article.className = 'action-card';
-      article.dataset.filterable = 'card';
-      article.dataset.domain = card.filters.domain;
-      article.dataset.team = card.filters.team;
-      article.dataset.priority = card.filters.priority;
-      article.dataset.status = card.filters.status;
-      article.dataset.search = card.filters.search;
-
-      const title = document.createElement('div');
-      title.className = 'action-card__title';
-      title.innerHTML = `<i class="${card.icon}"></i>${card.title}`;
-
-      const tags = document.createElement('div');
-      tags.className = 'card-tags';
-      tags.innerHTML = card.tags
-        .map((tag) => `<span class="card-tag ${tag.className}">${tag.label}</span>`)
-        .join('');
-
-      const meta = document.createElement('div');
-      meta.className = 'action-card__meta';
-      meta.innerHTML = card.meta
-        .map((item) => `<span><i class="${item.icon}"></i>${item.label}</span>`)
-        .join('');
-
-      const footer = document.createElement('div');
-      footer.className = 'action-card__footer';
-      footer.innerHTML = `
-        <span>${card.footer.text}</span>
-        <a class="action-card__cta" href="${card.footer.href}">${card.footer.cta}</a>
-      `;
-
-      article.append(title, tags, meta, footer);
-      return article;
-    };
-
-    const loadDashboardData = async () => {
-      if (!statusBanner || !overviewCardsContainer || !actionCardsContainer) {
-        return;
-      }
-
-      try {
-        const response = await fetch('../assets/data/dashboard-data.json');
-        if (!response.ok) {
-          throw new Error('Unable to load dashboard data.');
-        }
-        const data = await response.json();
-
-        statusBanner.innerHTML = '';
-        data.statusBanner.forEach((card) => {
-          statusBanner.appendChild(createStatusCard(card));
-        });
-
-        overviewCardsContainer.innerHTML = '';
-        data.overviewCards.forEach((card) => {
-          overviewCardsContainer.appendChild(createOverviewCard(card));
-        });
-
-        actionCardsContainer.innerHTML = '';
-        data.actionCards.forEach((card) => {
-          actionCardsContainer.appendChild(createActionCard(card));
-        });
-
-        filterableCards = document.querySelectorAll('[data-filterable="card"]');
-        applyFilters();
-      } catch (error) {
-        statusBanner.innerHTML = '';
-        const fallback = document.createElement('div');
-        fallback.className = 'status-card';
-        fallback.innerHTML = `
-          <div class="status-card__title">Dashboard data unavailable</div>
-          <div class="status-card__value">Offline</div>
-          <div class="status-card__meta"><i class="fas fa-exclamation-circle"></i>Using cached layout</div>
-        `;
-        statusBanner.appendChild(fallback);
-      }
-    };
 
     menuBtn.addEventListener('click', () => {
       sidenav.classList.add('sidenav--show');
@@ -2509,53 +2022,13 @@
       });
     });
 
-    setThemeMode('light');
-    setAccent('blue');
-
-    const updateInsights = (range) => {
-      insightCards.forEach((card) => {
-        const value = card.dataset[`${range}Value`];
-        const note = card.dataset[`${range}Note`];
-        if (!value || !note) {
-          return;
-        }
-
-        const valueEl = card.querySelector('.insight-value');
-        const noteEl = card.querySelector('.insight-change span');
-        const iconEl = card.querySelector('.insight-change i');
-        const changeWrapper = card.querySelector('.insight-change');
-
-        valueEl.textContent = value;
-        noteEl.textContent = note;
-
-        if (note.trim().startsWith('-')) {
-          changeWrapper.classList.add('is-negative');
-          iconEl.classList.remove('fa-arrow-up');
-          iconEl.classList.add('fa-arrow-down');
-        } else {
-          changeWrapper.classList.remove('is-negative');
-          iconEl.classList.remove('fa-arrow-down');
-          iconEl.classList.add('fa-arrow-up');
-        }
-      });
-    };
-
-    tabButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        tabButtons.forEach((btn) => {
-          btn.classList.remove('is-active');
-          btn.setAttribute('aria-pressed', 'false');
-        });
-
-        button.classList.add('is-active');
-        button.setAttribute('aria-pressed', 'true');
-        updateInsights(button.dataset.range);
-      });
-    });
+    setThemeMode(pageBody.classList.contains('theme-dark') ? 'dark' : 'light');
+    setAccent((pageBody.className.match(/accent-(\w+)/) || [])[1] || 'blue');
 
     const filterState = {
       search: '',
       view: 'all',
+      range: 'today',
       team: 'all',
       priority: 'all',
       status: 'all'
@@ -2567,21 +2040,25 @@
       return value.split(' ').includes(filter);
     };
 
+    // A card with no priority of its own takes the one its status implies
+    const priorityOf = { critical: 'high', watch: 'medium', healthy: 'low' };
+
     const applyFilters = () => {
       const normalized = filterState.search.trim().toLowerCase();
       let visibleCount = 0;
 
       filterableCards.forEach((item) => {
-        const haystack = (item.dataset.search || '').toLowerCase();
+        const haystack = `${item.dataset.search || ''} ${item.textContent}`.toLowerCase().replace(/\s+/g, ' ');
         const matchesSearch = !normalized || haystack.includes(normalized);
         const matchesView = hasMatch(item.dataset.domain, filterState.view);
         const matchesTeam = hasMatch(item.dataset.team, filterState.team);
-        const matchesPriority = hasMatch(item.dataset.priority, filterState.priority);
+        const matchesPriority = hasMatch(item.dataset.priority || priorityOf[item.dataset.status], filterState.priority);
         const matchesStatus = hasMatch(item.dataset.status, filterState.status);
         const isVisible = matchesSearch && matchesView && matchesTeam && matchesPriority && matchesStatus;
 
-        item.style.display = isVisible ? '' : 'none';
-        item.setAttribute('aria-hidden', String(!isVisible));
+        // Overview cards sit inside a link, which holds the grid cell
+        const cell = item.parentElement.matches('a') ? item.parentElement : item;
+        item.style.display = cell.style.display = isVisible ? '' : 'none';
         if (isVisible) {
           visibleCount += 1;
         }
@@ -2606,7 +2083,28 @@
       if (searchEmpty) {
         searchEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
       }
+      document.dispatchEvent(new Event('dash:filter'));
     };
+
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn === button);
+          btn.setAttribute('aria-pressed', String(btn === button));
+        });
+        filterState.range = button.dataset.range;
+        applyFilters();
+      });
+    });
+
+    // Hands what was typed to the site-wide search in site.js
+    document.getElementById('search-site').addEventListener('click', () => {
+      const words = searchInput.value;
+      document.querySelector('.site-search-trigger').click();
+      const siteInput = document.querySelector('.site-search__input');
+      siteInput.value = words;
+      siteInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
 
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -2628,46 +2126,6 @@
           notificationPanel.classList.remove('is-open');
           notificationBtn.setAttribute('aria-expanded', 'false');
         }
-      });
-    }
-
-    const getNotificationItems = () => Array.from(document.querySelectorAll('[data-notification]'));
-
-    notificationFilters.forEach((filterBtn) => {
-      filterBtn.addEventListener('click', () => {
-        const filter = filterBtn.dataset.notificationFilter;
-        notificationFilters.forEach((btn) => {
-          btn.classList.remove('is-active');
-          btn.setAttribute('aria-pressed', 'false');
-        });
-        filterBtn.classList.add('is-active');
-        filterBtn.setAttribute('aria-pressed', 'true');
-
-        getNotificationItems().forEach((item) => {
-          const level = item.dataset.notification;
-          item.style.display = filter === 'all' || level === filter ? '' : 'none';
-        });
-      });
-    });
-
-    acknowledgeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.notification-item');
-        if (item) {
-          item.classList.add('is-ack');
-          item.classList.add('is-removing');
-          item.addEventListener('transitionend', () => {
-            item.remove();
-          }, { once: true });
-        }
-      });
-    });
-
-    if (clearNotifications) {
-      clearNotifications.addEventListener('click', () => {
-        getNotificationItems().forEach((item) => {
-          item.remove();
-        });
       });
     }
 
@@ -2698,6 +2156,7 @@
       resetFilters.addEventListener('click', () => {
         filterState.search = '';
         filterState.view = 'all';
+        filterState.range = 'today';
         filterState.team = 'all';
         filterState.priority = 'all';
         filterState.status = 'all';
@@ -2709,6 +2168,11 @@
         filterControls.forEach((control) => {
           control.value = 'all';
         });
+        tabButtons.forEach((button) => {
+          const isToday = button.dataset.range === 'today';
+          button.classList.toggle('is-active', isToday);
+          button.setAttribute('aria-pressed', String(isToday));
+        });
         if (searchInput) {
           searchInput.value = '';
         }
@@ -2716,10 +2180,11 @@
       });
     }
 
-    loadDashboardData();
     applyFilters();
   </script>
   <script src="../assets/script.js"></script>
+<script src="../assets/dashboard.js" defer></script>
+<script src="../assets/ops-dashboard.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

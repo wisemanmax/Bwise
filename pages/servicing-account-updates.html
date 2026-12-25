@@ -52,7 +52,7 @@
     <div class="header__title">Account Updates</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="servicing-cexp.html">Tool Hub</a>
-      <a class="btn btn-primary" href="servicing-cexp-new-case.html">Verify Change</a>
+      <a class="btn btn-primary" href="servicing-cexp-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -225,1787 +225,239 @@
       </div>
     </section>
   
-    <section class="card">
+    <section class="card" id="records">
       <div class="card-header">
         <div>
-          <div class="card-title">Operational Deep Dive</div>
-          <div class="card-subtitle">Expanded mock dataset for analytics validation</div>
+          <div class="card-title">Update requests</div>
+          <p class="card-note">220 sample requests. A change is approved once every check for its type has passed.</p>
         </div>
-        <div class="card-meta">Mock rows: 220</div>
       </div>
       <div class="table-container">
         <table class="table">
           <thead>
-            <tr>
-              <th>Case</th>
-              <th>Type</th>
-              <th>Channel</th>
-              <th>Owner</th>
-              <th>Priority</th>
-              <th>Status</th>
-            </tr>
+            <tr><th>Request</th><th>Type</th><th>Change</th><th>Channel</th><th>Checks passed</th><th>Waiting</th><th>Owner</th><th>Status</th></tr>
           </thead>
           <tbody>
-          <tr>
-            <td>MOCK-SER-0001</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0002</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0003</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0004</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0005</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0006</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0007</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0008</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0009</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0010</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0011</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0012</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0013</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0014</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0015</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0016</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0017</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0018</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0019</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0020</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0021</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0022</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0023</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0024</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0025</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0026</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0027</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0028</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0029</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0030</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0031</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0032</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0033</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0034</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0035</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0036</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0037</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0038</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0039</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0040</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0041</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0042</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0043</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0044</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0045</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0046</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0047</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0048</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0049</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0050</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0051</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0052</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0053</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0054</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0055</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0056</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0057</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0058</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0059</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0060</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0061</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0062</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0063</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0064</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0065</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0066</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0067</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0068</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0069</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0070</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0071</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0072</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0073</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0074</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0075</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0076</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0077</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0078</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0079</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0080</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0081</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0082</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0083</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0084</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0085</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0086</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0087</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0088</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0089</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0090</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0091</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0092</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0093</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0094</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0095</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0096</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0097</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0098</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0099</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0100</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0101</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0102</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0103</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0104</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0105</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0106</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0107</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0108</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0109</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0110</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0111</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0112</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0113</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0114</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0115</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0116</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0117</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0118</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0119</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0120</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0121</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0122</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0123</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0124</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0125</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0126</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0127</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0128</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0129</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0130</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0131</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0132</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0133</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0134</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0135</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0136</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0137</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0138</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0139</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0140</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0141</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0142</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0143</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0144</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0145</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0146</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0147</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0148</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0149</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0150</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0151</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0152</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0153</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0154</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0155</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0156</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0157</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0158</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0159</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0160</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0161</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0162</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0163</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0164</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0165</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0166</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0167</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0168</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0169</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0170</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0171</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0172</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0173</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0174</td>
-            <td>Payment</td>
-            <td>Phone</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0175</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0176</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0177</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0178</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0179</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0180</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0181</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0182</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0183</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0184</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0185</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0186</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0187</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0188</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0189</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0190</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0191</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0192</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0193</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0194</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0195</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0196</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0197</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0198</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0199</td>
-            <td>Profile</td>
-            <td>Agent</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0200</td>
-            <td>Profile</td>
-            <td>Phone</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0201</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0202</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0203</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0204</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0205</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0206</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0207</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0208</td>
-            <td>Address</td>
-            <td>Phone</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0209</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0210</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0211</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0212</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0213</td>
-            <td>Payment</td>
-            <td>Agent</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0214</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0215</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0216</td>
-            <td>Profile</td>
-            <td>Self-serve</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Pending</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0217</td>
-            <td>Address</td>
-            <td>Self-serve</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>Escalated</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0218</td>
-            <td>Payment</td>
-            <td>Self-serve</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0219</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Approved</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0220</td>
-            <td>Address</td>
-            <td>Agent</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Escalated</td>
-          </tr>
+          <tr><td>#AU-1167</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1166</td><td>Address</td><td>Moved to another state</td><td>Agent</td><td>0 of 2</td><td>15h 28m</td><td>Nia Patel</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1165</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Nia Patel</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1164</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>0 of 2</td><td>18h 15m</td><td>Theo Walsh</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1163</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1162</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1161</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1160</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1159</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1158</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1157</td><td>Profile</td><td>New phone number</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1156</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1155</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1154</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>1 of 2</td><td>21h 23m</td><td>Marcus Chen</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1153</td><td>Payment</td><td>Autopay date change</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1152</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1151</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1150</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>1 of 2</td><td>10h 57m</td><td>Sarah Williams</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1149</td><td>Payment</td><td>Autopay date change</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1148</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1147</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1146</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1145</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1144</td><td>Profile</td><td>New email address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1143</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1142</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Sarah Williams</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1141</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1140</td><td>Payment</td><td>Autopay date change</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1139</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1138</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1137</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1136</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>22h 11m</td><td>Sarah Williams</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1135</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1134</td><td>Profile</td><td>Name change</td><td>Self-serve</td><td>2 of 3</td><td>8h 30m</td><td>Marcus Chen</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1133</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>1 of 2</td><td>18h 52m</td><td>Jordan Blake</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1132</td><td>Profile</td><td>New phone number</td><td>Phone</td><td>1 of 2</td><td>4h 37m</td><td>Jordan Blake</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1131</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1130</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>0 of 2</td><td>8h 29m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1129</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1128</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1127</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1126</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>1 of 3</td><td>19h 15m</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1125</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>2 of 3</td><td>35h 49m</td><td>Priya Nair</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1124</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1123</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>0 of 3</td><td>13h 30m</td><td>Marcus Chen</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1122</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1121</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1120</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>1 of 2</td><td>15h 37m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1119</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1118</td><td>Payment</td><td>New debit card</td><td>Agent</td><td>0 of 3</td><td>18h 17m</td><td>Sofia Grant</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1117</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>0 of 3</td><td>14h 17m</td><td>Luis Ortega</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1116</td><td>Profile</td><td>Name change</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1115</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>0 of 3</td><td>19h 21m</td><td>Nia Patel</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1114</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1113</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1112</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1111</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>1 of 2</td><td>19h 18m</td><td>Priya Nair</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1110</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>1 of 3</td><td>43h 11m</td><td>Nia Patel</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1109</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1108</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1107</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1106</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1105</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1104</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1103</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>21h 47m</td><td>Sarah Williams</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1102</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>0 of 3</td><td>12h 22m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1101</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>1 of 2</td><td>4h 19m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1100</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>1 of 2</td><td>8h 29m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1099</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>0 of 2</td><td>20h 32m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1098</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>1 of 2</td><td>13h 34m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1097</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>0 of 2</td><td>14h 51m</td><td>Nia Patel</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1096</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1095</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Omar Farouk</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1094</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1093</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1092</td><td>Profile</td><td>New phone number</td><td>Phone</td><td>1 of 2</td><td>2h 59m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1091</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>10h 32m</td><td>Jordan Blake</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1090</td><td>Profile</td><td>Name change</td><td>Self-serve</td><td>1 of 3</td><td>16h 28m</td><td>Jordan Blake</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1089</td><td>Address</td><td>Moved to another state</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sarah Williams</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1088</td><td>Profile</td><td>Name change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1087</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1086</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1085</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1084</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1083</td><td>Profile</td><td>New email address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Nia Patel</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1082</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1081</td><td>Profile</td><td>Add an authorized user</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1080</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1079</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1078</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1077</td><td>Profile</td><td>Name change</td><td>Agent</td><td>1 of 3</td><td>38h 41m</td><td>Maya Reyes</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1076</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1075</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1074</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1073</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>0 of 2</td><td>12h 56m</td><td>Luis Ortega</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1072</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1071</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>0 of 2</td><td>20h 48m</td><td>Omar Farouk</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1070</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1069</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1068</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1067</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1066</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1065</td><td>Profile</td><td>New email address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sarah Williams</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1064</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>1 of 2</td><td>16h 19m</td><td>Sarah Williams</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1063</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>2 of 3</td><td>23h 51m</td><td>Jordan Blake</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1062</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1061</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1060</td><td>Profile</td><td>Add an authorized user</td><td>Self-serve</td><td>0 of 3</td><td>38h 20m</td><td>Sarah Williams</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1059</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1058</td><td>Address</td><td>Moved to another state</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1057</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>0 of 2</td><td>21h 24m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1056</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1055</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1054</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1053</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1052</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Nia Patel</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1051</td><td>Profile</td><td>New phone number</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1050</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1049</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1048</td><td>Profile</td><td>New phone number</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1047</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>2h 30m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1046</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1045</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1044</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Omar Farouk</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1043</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Marcus Chen</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1042</td><td>Profile</td><td>New email address</td><td>Phone</td><td>0 of 2</td><td>1h 13m</td><td>Marcus Chen</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1041</td><td>Profile</td><td>New email address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1040</td><td>Profile</td><td>New phone number</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1039</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1038</td><td>Profile</td><td>New email address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1037</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1036</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1035</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1034</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>0 of 3</td><td>15h 51m</td><td>Marcus Chen</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1033</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>0 of 2</td><td>14h 15m</td><td>Theo Walsh</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1032</td><td>Payment</td><td>Autopay date change</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1031</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1030</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1029</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1028</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1027</td><td>Payment</td><td>New debit card</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1026</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>21h 12m</td><td>Omar Farouk</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1025</td><td>Profile</td><td>Add an authorized user</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1024</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Theo Walsh</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1023</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1022</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sarah Williams</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1021</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1020</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1019</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1018</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1017</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>0 of 2</td><td>8h 31m</td><td>Sofia Grant</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1016</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1015</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>0 of 2</td><td>17h 29m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-1014</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Nia Patel</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1013</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1012</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1011</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1010</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1009</td><td>Profile</td><td>New phone number</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1008</td><td>Profile</td><td>Name change</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Sarah Williams</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1007</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1006</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1005</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Omar Farouk</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1004</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1003</td><td>Profile</td><td>Add an authorized user</td><td>Phone</td><td>2 of 3</td><td>11h 52m</td><td>Maya Reyes</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AU-1002</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1001</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-1000</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>1 of 2</td><td>11h 45m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-999</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>1 of 2</td><td>3h 25m</td><td>Marcus Chen</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-998</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>1 of 2</td><td>8h 47m</td><td>Sofia Grant</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-997</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-996</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>2 of 3</td><td>2h 47m</td><td>Luis Ortega</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-995</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-994</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-993</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-992</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-991</td><td>Address</td><td>New mailing address</td><td>Agent</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-990</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>1 of 3</td><td>14h 18m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-989</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-988</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-987</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-986</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-985</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>1 of 3</td><td>12h 11m</td><td>Theo Walsh</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-984</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-983</td><td>Payment</td><td>Autopay date change</td><td>Agent</td><td>1 of 3</td><td>17h 12m</td><td>Theo Walsh</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-982</td><td>Payment</td><td>New debit card</td><td>Self-serve</td><td>2 of 3</td><td>7h 49m</td><td>Omar Farouk</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-981</td><td>Payment</td><td>New debit card</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-980</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-979</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>1 of 2</td><td>15h 14m</td><td>Priya Nair</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-978</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-977</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-976</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>0 of 2</td><td>1h 36m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-975</td><td>Payment</td><td>Autopay date change</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Omar Farouk</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-974</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-973</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-972</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-971</td><td>Payment</td><td>New debit card</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Alex Morgan</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-970</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-969</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-968</td><td>Payment</td><td>New bank account</td><td>Agent</td><td>1 of 3</td><td>4h 13m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-967</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Sofia Grant</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-966</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>0 of 2</td><td>5h 26m</td><td>Luis Ortega</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-965</td><td>Payment</td><td>Autopay date change</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-964</td><td>Profile</td><td>New phone number</td><td>Self-serve</td><td>1 of 2</td><td>4h 17m</td><td>Diana Torres</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-963</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-962</td><td>Address</td><td>Moved to another state</td><td>Self-serve</td><td>0 of 2</td><td>13h 36m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-961</td><td>Profile</td><td>New email address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-960</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-959</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>3 of 3</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-958</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>1 of 2</td><td>9h 51m</td><td>Alex Morgan</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-957</td><td>Address</td><td>Moved to another state</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Diana Torres</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-956</td><td>Address</td><td>New mailing address</td><td>Phone</td><td>2 of 2</td><td>Done</td><td>Luis Ortega</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-955</td><td>Profile</td><td>New phone number</td><td>Agent</td><td>0 of 2</td><td>6h 29m</td><td>Luis Ortega</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-954</td><td>Payment</td><td>New debit card</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Omar Farouk</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-953</td><td>Payment</td><td>New bank account</td><td>Self-serve</td><td>1 of 3</td><td>21h 24m</td><td>Maya Reyes</td><td><span class="badge warning">Pending</span></td></tr>
+          <tr><td>#AU-952</td><td>Address</td><td>New mailing address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-951</td><td>Profile</td><td>Add an authorized user</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Nia Patel</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-950</td><td>Profile</td><td>Add an authorized user</td><td>Agent</td><td>3 of 3</td><td>Done</td><td>Maya Reyes</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-949</td><td>Payment</td><td>New bank account</td><td>Phone</td><td>3 of 3</td><td>Done</td><td>Priya Nair</td><td><span class="badge success">Approved</span></td></tr>
+          <tr><td>#AU-948</td><td>Profile</td><td>New email address</td><td>Self-serve</td><td>2 of 2</td><td>Done</td><td>Portal</td><td><span class="badge success">Approved</span></td></tr>
           </tbody>
         </table>
       </div>

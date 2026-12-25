@@ -52,7 +52,7 @@
     <div class="header__title">Communication Hub</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="servicing-cexp.html">Tool Hub</a>
-      <a class="btn btn-primary" href="servicing-cexp-new-case.html">Send Alert</a>
+      <a class="btn btn-primary" href="servicing-cexp-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -224,2013 +224,245 @@
       </div>
     </section>
   
-    <section class="card">
+    <section class="card" id="records">
       <div class="card-header">
         <div>
-          <div class="card-title">Operational Deep Dive</div>
-          <div class="card-subtitle">Expanded mock dataset for analytics validation</div>
+          <div class="card-title">Sends</div>
+          <p class="card-note">220 sample sends across SMS, email and in-app.</p>
         </div>
-        <div class="card-meta">Mock rows: 220</div>
       </div>
       <div class="table-container">
         <table class="table">
           <thead>
-            <tr>
-              <th>Case</th>
-              <th>Channel</th>
-              <th>Campaign</th>
-              <th>Audience</th>
-              <th>Owner</th>
-              <th>Priority</th>
-              <th>Status</th>
-            </tr>
+            <tr><th>Send</th><th>Template</th><th>Channel</th><th>Audience</th><th>Recipients</th><th>Delivered</th><th>Opt-outs</th><th>Campaign</th><th>Owner</th></tr>
           </thead>
           <tbody>
-          <tr>
-            <td>MOCK-SER-0001</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0002</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0003</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0004</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0005</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0006</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0007</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0008</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0009</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0010</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0011</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0012</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0013</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0014</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0015</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0016</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0017</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0018</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0019</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0020</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0021</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0022</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0023</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0024</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0025</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0026</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0027</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0028</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0029</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0030</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0031</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0032</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0033</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0034</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0035</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0036</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0037</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0038</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0039</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0040</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0041</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0042</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0043</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0044</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0045</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0046</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0047</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0048</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0049</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0050</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0051</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0052</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0053</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0054</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0055</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0056</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0057</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0058</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0059</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0060</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0061</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0062</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0063</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0064</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0065</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0066</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0067</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0068</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0069</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0070</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0071</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0072</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0073</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0074</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0075</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0076</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0077</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0078</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0079</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0080</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0081</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0082</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0083</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0084</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0085</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0086</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0087</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0088</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0089</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0090</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0091</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0092</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0093</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0094</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0095</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0096</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0097</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0098</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0099</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0100</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0101</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0102</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0103</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0104</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0105</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0106</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0107</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0108</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0109</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0110</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0111</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0112</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0113</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0114</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0115</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0116</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0117</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0118</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0119</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0120</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0121</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0122</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0123</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0124</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0125</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0126</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0127</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0128</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0129</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0130</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0131</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0132</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0133</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0134</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0135</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0136</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0137</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0138</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0139</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0140</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0141</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0142</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0143</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0144</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0145</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0146</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0147</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0148</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0149</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0150</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0151</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0152</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0153</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0154</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0155</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0156</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0157</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0158</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0159</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0160</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0161</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0162</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0163</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0164</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0165</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0166</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0167</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0168</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0169</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0170</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0171</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0172</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0173</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0174</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0175</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0176</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0177</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0178</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0179</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0180</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0181</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0182</td>
-            <td>SMS</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0183</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0184</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0185</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0186</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0187</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0188</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0189</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0190</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0191</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0192</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0193</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0194</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0195</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0196</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0197</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0198</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0199</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0200</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0201</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0202</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0203</td>
-            <td>SMS</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0204</td>
-            <td>In-app</td>
-            <td>Scheduled</td>
-            <td>Hardship</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0205</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0206</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0207</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0208</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0209</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0210</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0211</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0212</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0213</td>
-            <td>In-app</td>
-            <td>Draft</td>
-            <td>Hardship</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0214</td>
-            <td>SMS</td>
-            <td>Live</td>
-            <td>Hardship</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0215</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0216</td>
-            <td>Email</td>
-            <td>Draft</td>
-            <td>Payment reminder</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0217</td>
-            <td>Email</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0218</td>
-            <td>In-app</td>
-            <td>Live</td>
-            <td>Payment reminder</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0219</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0220</td>
-            <td>Email</td>
-            <td>Scheduled</td>
-            <td>Payment reminder</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
+          <tr><td>#MSG-5220</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>120</td><td>97.8%</td><td>1</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5219</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>140</td><td>95.9%</td><td>1</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5218</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,060</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5217</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,770</td><td>98.8%</td><td>24</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5216</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>1,290</td><td>99.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5215</td><td>Payment plan invite</td><td>In-app</td><td>Hardship</td><td>1,400</td><td>99.6%</td><td>0</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5214</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>40</td><td>98.2%</td><td>0</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5213</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,370</td><td>98.0%</td><td>13</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5212</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,810</td><td>95.5%</td><td>7</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5211</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>170</td><td>99.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5210</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,900</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5209</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,030</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5208</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>810</td><td>95.5%</td><td>3</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5207</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>720</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5206</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,200</td><td>99.4%</td><td>0</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5205</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,140</td><td>98.8%</td><td>14</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5204</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,870</td><td>97.7%</td><td>17</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5203</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>460</td><td>98.2%</td><td>0</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5202</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>500</td><td>96.4%</td><td>4</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5201</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>720</td><td>95.1%</td><td>3</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5200</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>260</td><td>96.9%</td><td>3</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5199</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,640</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5198</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,170</td><td>96.8%</td><td>8</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5197</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>750</td><td>98.2%</td><td>0</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5196</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,170</td><td>97.2%</td><td>13</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5195</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,000</td><td>98.2%</td><td>15</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5194</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>170</td><td>98.2%</td><td>3</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5193</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,540</td><td>98.0%</td><td>15</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5192</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,320</td><td>97.3%</td><td>21</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5191</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>80</td><td>94.8%</td><td>1</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5190</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>820</td><td>97.4%</td><td>12</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5189</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>970</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5188</td><td>Hardship check-in</td><td>In-app</td><td>Hardship</td><td>1,590</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5187</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>280</td><td>98.2%</td><td>5</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5186</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>770</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5185</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,450</td><td>96.6%</td><td>10</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5184</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>1,020</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5183</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,540</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5182</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,160</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5181</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,120</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5180</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,610</td><td>97.2%</td><td>14</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5179</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>50</td><td>95.7%</td><td>0</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5178</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>770</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5177</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,780</td><td>95.1%</td><td>8</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5176</td><td>Hardship check-in</td><td>In-app</td><td>Hardship</td><td>1,310</td><td>99.7%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5175</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>720</td><td>96.3%</td><td>5</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5174</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,170</td><td>95.1%</td><td>8</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5173</td><td>Relief options</td><td>Email</td><td>Hardship</td><td>640</td><td>95.3%</td><td>4</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5172</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>1,230</td><td>95.4%</td><td>7</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5171</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>430</td><td>97.4%</td><td>6</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5170</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>460</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5169</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>560</td><td>95.3%</td><td>4</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5168</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>420</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5167</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>410</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5166</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,650</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5165</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>1,720</td><td>98.3%</td><td>0</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5164</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>780</td><td>96.4%</td><td>13</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5163</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,470</td><td>98.6%</td><td>23</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5162</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,490</td><td>97.4%</td><td>20</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5161</td><td>Relief options</td><td>Email</td><td>Hardship</td><td>610</td><td>95.6%</td><td>2</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5160</td><td>Hardship check-in</td><td>In-app</td><td>Hardship</td><td>1,640</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5159</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>910</td><td>94.7%</td><td>6</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5158</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>490</td><td>94.4%</td><td>3</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5157</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,670</td><td>98.8%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5156</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>1,580</td><td>99.3%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5155</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>800</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5154</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>790</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5153</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,050</td><td>97.2%</td><td>12</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5152</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>400</td><td>99.2%</td><td>0</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5151</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>760</td><td>98.6%</td><td>9</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5150</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>1,250</td><td>96.2%</td><td>8</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5149</td><td>Relief options</td><td>Email</td><td>Hardship</td><td>1,150</td><td>93.9%</td><td>8</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5148</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,530</td><td>94.4%</td><td>11</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5147</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>140</td><td>97.5%</td><td>2</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5146</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>600</td><td>96.3%</td><td>9</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5145</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,340</td><td>95.3%</td><td>5</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5144</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>980</td><td>95.5%</td><td>8</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5143</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>1,040</td><td>98.8%</td><td>0</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5142</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>420</td><td>95.2%</td><td>2</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5141</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>470</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5140</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>530</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5139</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>1,640</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5138</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>790</td><td>97.6%</td><td>6</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5137</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>990</td><td>98.2%</td><td>9</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5136</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>820</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5135</td><td>Payment plan invite</td><td>In-app</td><td>Hardship</td><td>880</td><td>98.0%</td><td>0</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5134</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>70</td><td>99.4%</td><td>0</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5133</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,750</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5132</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>850</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5131</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>970</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5130</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,490</td><td>99.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5129</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>660</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5128</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,160</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5127</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>190</td><td>96.9%</td><td>2</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5126</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,800</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5125</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>520</td><td>97.2%</td><td>6</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5124</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>980</td><td>94.7%</td><td>3</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5123</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>910</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5122</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>110</td><td>96.6%</td><td>1</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5121</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>720</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5120</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>60</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5119</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,600</td><td>95.0%</td><td>9</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5118</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>60</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5117</td><td>Hardship check-in</td><td>In-app</td><td>Hardship</td><td>730</td><td>98.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5116</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>580</td><td>97.9%</td><td>9</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5115</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,790</td><td>98.9%</td><td>20</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5114</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,420</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5113</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>170</td><td>98.0%</td><td>2</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5112</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,480</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5111</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,250</td><td>98.1%</td><td>11</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5110</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>80</td><td>98.7%</td><td>1</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5109</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>420</td><td>98.4%</td><td>6</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5108</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>830</td><td>94.8%</td><td>5</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5107</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,270</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5106</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>160</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5105</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,610</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5104</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>900</td><td>97.7%</td><td>13</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5103</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>670</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5102</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>580</td><td>96.9%</td><td>5</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5101</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,130</td><td>94.5%</td><td>6</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5100</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,620</td><td>96.9%</td><td>18</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5099</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>800</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5098</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>90</td><td>97.6%</td><td>1</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5097</td><td>Payment plan invite</td><td>Email</td><td>Hardship</td><td>1,420</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5096</td><td>Hardship check-in</td><td>In-app</td><td>Hardship</td><td>1,030</td><td>98.2%</td><td>0</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5095</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,550</td><td>94.6%</td><td>12</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5094</td><td>Payment plan invite</td><td>In-app</td><td>Hardship</td><td>670</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5093</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,410</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5092</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>740</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5091</td><td>Payment plan invite</td><td>Email</td><td>Hardship</td><td>1,140</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5090</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,640</td><td>97.3%</td><td>25</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5089</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,850</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5088</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>1,190</td><td>99.5%</td><td>0</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5087</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,150</td><td>98.3%</td><td>16</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5086</td><td>Payment plan invite</td><td>Email</td><td>Hardship</td><td>1,450</td><td>95.1%</td><td>11</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5085</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,840</td><td>97.4%</td><td>24</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5084</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,660</td><td>97.8%</td><td>12</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5083</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>120</td><td>96.6%</td><td>2</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5082</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,630</td><td>97.9%</td><td>15</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5081</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,010</td><td>97.6%</td><td>17</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5080</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>870</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5079</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>950</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5078</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,070</td><td>96.8%</td><td>9</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5077</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,650</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5076</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,630</td><td>95.3%</td><td>12</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5075</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,400</td><td>94.5%</td><td>9</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5074</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>1,400</td><td>99.7%</td><td>0</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5073</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>540</td><td>98.4%</td><td>0</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5072</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>520</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5071</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,460</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5070</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,520</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5069</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,490</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5068</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,720</td><td>97.8%</td><td>12</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5067</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,300</td><td>97.8%</td><td>23</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5066</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>1,770</td><td>96.8%</td><td>17</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5065</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,240</td><td>94.8%</td><td>9</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5064</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>910</td><td>97.6%</td><td>9</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5063</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>400</td><td>97.5%</td><td>6</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5062</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>450</td><td>96.8%</td><td>5</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5061</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,620</td><td>97.3%</td><td>21</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5060</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>100</td><td>96.9%</td><td>1</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5059</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,140</td><td>96.7%</td><td>15</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5058</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>790</td><td>97.8%</td><td>9</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5057</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>260</td><td>97.4%</td><td>2</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5056</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>390</td><td>96.9%</td><td>2</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5055</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>100</td><td>95.5%</td><td>1</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5054</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>910</td><td>96.3%</td><td>15</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5053</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>290</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5052</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>520</td><td>96.5%</td><td>8</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5051</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,650</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5050</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>770</td><td>96.4%</td><td>10</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5049</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>570</td><td>98.7%</td><td>0</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5048</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>180</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5047</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>310</td><td>95.6%</td><td>2</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5046</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,290</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5045</td><td>Payment plan invite</td><td>SMS</td><td>Hardship</td><td>1,040</td><td>96.6%</td><td>8</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5044</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>420</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5043</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,130</td><td>96.7%</td><td>11</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5042</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,620</td><td>96.8%</td><td>13</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5041</td><td>Relief options</td><td>Email</td><td>Hardship</td><td>1,250</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5040</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>50</td><td>97.8%</td><td>1</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5039</td><td>Reminder 48hr</td><td>Email</td><td>Payment reminder</td><td>1,840</td><td>95.1%</td><td>8</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5038</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,310</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5037</td><td>Relief options</td><td>In-app</td><td>Hardship</td><td>640</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5036</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>770</td><td>97.1%</td><td>8</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5035</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,480</td><td>96.7%</td><td>11</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5034</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,820</td><td>96.9%</td><td>9</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5033</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>130</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5032</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>950</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5031</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>820</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5030</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>290</td><td>95.4%</td><td>3</td><td><span class="badge success">Live</span></td><td>Sarah Williams</td></tr>
+          <tr><td>#MSG-5029</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>900</td><td>98.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Priya Nair</td></tr>
+          <tr><td>#MSG-5028</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>1,390</td><td>97.5%</td><td>10</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5027</td><td>Payment plan invite</td><td>Email</td><td>Hardship</td><td>1,250</td><td>95.0%</td><td>10</td><td><span class="badge success">Live</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5026</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,180</td><td>97.2%</td><td>12</td><td><span class="badge success">Live</span></td><td>Sofia Grant</td></tr>
+          <tr><td>#MSG-5025</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>300</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5024</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,130</td><td>98.0%</td><td>17</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5023</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>100</td><td>98.4%</td><td>2</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5022</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,300</td><td>98.8%</td><td>0</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5021</td><td>Autopay invite</td><td>SMS</td><td>Payment reminder</td><td>290</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5020</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>1,080</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5019</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>700</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5018</td><td>Hardship check-in</td><td>SMS</td><td>Hardship</td><td>620</td><td>97.4%</td><td>8</td><td><span class="badge success">Live</span></td><td>Jordan Blake</td></tr>
+          <tr><td>#MSG-5017</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>910</td><td>97.6%</td><td>7</td><td><span class="badge success">Live</span></td><td>Alex Morgan</td></tr>
+          <tr><td>#MSG-5016</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>380</td><td>97.3%</td><td>3</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5015</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>960</td><td>96.4%</td><td>16</td><td><span class="badge success">Live</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5014</td><td>Payment due today</td><td>Email</td><td>Payment reminder</td><td>1,080</td><td>96.3%</td><td>9</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5013</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>630</td><td>96.9%</td><td>5</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5012</td><td>Payment due today</td><td>SMS</td><td>Payment reminder</td><td>1,170</td><td>95.9%</td><td>17</td><td><span class="badge success">Live</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5011</td><td>Reminder 48hr</td><td>In-app</td><td>Payment reminder</td><td>1,320</td><td>97.8%</td><td>0</td><td><span class="badge success">Live</span></td><td>Omar Farouk</td></tr>
+          <tr><td>#MSG-5010</td><td>Relief options</td><td>SMS</td><td>Hardship</td><td>1,330</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Marcus Chen</td></tr>
+          <tr><td>#MSG-5009</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>1,100</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Nia Patel</td></tr>
+          <tr><td>#MSG-5008</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>510</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5007</td><td>Autopay invite</td><td>In-app</td><td>Payment reminder</td><td>960</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5006</td><td>Autopay invite</td><td>Email</td><td>Payment reminder</td><td>450</td><td>96.7%</td><td>2</td><td><span class="badge success">Live</span></td><td>Luis Ortega</td></tr>
+          <tr><td>#MSG-5005</td><td>Reminder 48hr</td><td>SMS</td><td>Payment reminder</td><td>450</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5004</td><td>Payment due today</td><td>In-app</td><td>Payment reminder</td><td>1,790</td><td>99.9%</td><td>0</td><td><span class="badge success">Live</span></td><td>Theo Walsh</td></tr>
+          <tr><td>#MSG-5003</td><td>Payment plan invite</td><td>In-app</td><td>Hardship</td><td>370</td><td>—</td><td>—</td><td><span class="badge info">Scheduled</span></td><td>Diana Torres</td></tr>
+          <tr><td>#MSG-5002</td><td>Payment plan invite</td><td>In-app</td><td>Hardship</td><td>740</td><td>98.5%</td><td>0</td><td><span class="badge success">Live</span></td><td>Maya Reyes</td></tr>
+          <tr><td>#MSG-5001</td><td>Hardship check-in</td><td>Email</td><td>Hardship</td><td>280</td><td>—</td><td>—</td><td><span class="badge warning">Draft</span></td><td>Maya Reyes</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 </main>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>

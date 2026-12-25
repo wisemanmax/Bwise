@@ -1,77 +1,77 @@
 /* Meridian banking demo — service worker
- * Cache-first for the app shell so the demo works offline once installed
- * to the home screen.  Versioned cache so a new SW evicts the old one.
+ * Keeps the app shell (and its web font) available offline once visited.
+ * It answers for this demo's own files only. The other projects in pages/
+ * are never intercepted, cached or served from here.
  */
 /* Keep VERSION in sync with the ?v= query on banking.css / banking.js in
  * banking.html — the versioned URLs are what get precached, so a release
  * that bumps both can never serve new HTML against stale CSS/JS. */
-const VERSION = '5.0.1';
-const CACHE = 'meridian-app-' + VERSION;
+const VERSION = '5.2.0';
+const PREFIX = 'meridian-app-';
+const CACHE = PREFIX + VERSION;
+const abs = u => new URL(u, self.location).href;
+const PAGE = abs('./banking.html');
 const SHELL = [
   './banking.html',
   './banking.css?v=' + VERSION,
   './banking.js?v=' + VERSION,
   './banking-manifest.webmanifest',
   './banking-icon.svg'
-];
+].map(abs);
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
+  /* cache:'reload' skips the HTTP cache, so a release never precaches last week's files */
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)));
+    /* versions before 5.1 were registered for all of pages/ — retire that registration */
+    if (self.registration.scope !== PAGE) { await self.registration.unregister(); return; }
     await self.clients.claim();
   })());
 });
 
+const keep = (req, res) => caches.open(CACHE).then(c => c.put(req, res));
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
-  const isShellPage = url.pathname.endsWith('/banking.html') || url.pathname === '/' || url.pathname.endsWith('/');
 
-  // Network-first for the shell HTML so updates ship quickly when online,
-  // but fall back to cache offline.
-  if (isShellPage || req.mode === 'navigate') {
+  // Network-first for the page itself so updates ship quickly when online,
+  // but fall back to the cached copy offline.
+  if (url.origin + url.pathname === PAGE) {
     e.respondWith((async () => {
       try {
         const fresh = await fetch(req);
-        const c = await caches.open(CACHE);
-        c.put('./banking.html', fresh.clone());
+        if (fresh.ok) e.waitUntil(keep(PAGE, fresh.clone()));
         return fresh;
       } catch (_) {
-        return (await caches.match('./banking.html')) || (await caches.match(req)) || Response.error();
+        return (await caches.match(PAGE)) || Response.error();
       }
     })());
     return;
   }
 
-  // Cache-first for everything else (icon, manifest, fonts) with background refresh.
+  const isFont = FONT_HOSTS.includes(url.hostname);
+  if (!isFont && !SHELL.includes(url.href)) return;
+
+  // Cache-first with a background refresh. The font stylesheet is a no-cors
+  // request, so its response is opaque and has no readable status.
   e.respondWith((async () => {
     const cached = await caches.match(req);
-    if (cached) {
-      // refresh in background
-      fetch(req).then(res => {
-        if (res && res.ok) caches.open(CACHE).then(c => c.put(req, res));
-      }).catch(() => {});
-      return cached;
-    }
-    try {
-      const res = await fetch(req);
-      if (res && res.ok && (url.origin === location.origin || url.origin.includes('fonts.g'))) {
-        const c = await caches.open(CACHE);
-        c.put(req, res.clone());
-      }
+    const live = fetch(req).then(async res => {
+      if (res.ok || (isFont && res.type === 'opaque')) await keep(req, res.clone());
       return res;
-    } catch (_) {
-      return Response.error();
-    }
+    });
+    if (cached) { e.waitUntil(live.catch(() => {})); return cached; }
+    return live.catch(() => Response.error());
   })());
 });
 

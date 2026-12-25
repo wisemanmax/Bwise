@@ -52,7 +52,7 @@
     <div class="header__title">Account Management</div>
     <div class="header__actions">
       <a class="btn btn-secondary" href="servicing-cexp.html">Tool Hub</a>
-      <a class="btn btn-primary" href="servicing-cexp-new-case.html">Open Case</a>
+      <a class="btn btn-primary" href="servicing-cexp-new-case.html">New Case</a>
     </div>
   </header>
 
@@ -223,1787 +223,239 @@
       </div>
     </section>
   
-    <section class="card">
+    <section class="card" id="records">
       <div class="card-header">
         <div>
-          <div class="card-title">Operational Deep Dive</div>
-          <div class="card-subtitle">Expanded mock dataset for analytics validation</div>
+          <div class="card-title">Accounts</div>
+          <p class="card-note">220 sample accounts. Tier 1 is current, Tier 2 is under 30 days past due, Tier 3 is 30 or more.</p>
         </div>
-        <div class="card-meta">Mock rows: 220</div>
       </div>
       <div class="table-container">
         <table class="table">
           <thead>
-            <tr>
-              <th>Case</th>
-              <th>Portfolio</th>
-              <th>Risk tier</th>
-              <th>Owner</th>
-              <th>Priority</th>
-              <th>Status</th>
-            </tr>
+            <tr><th>Account</th><th>Portfolio</th><th>Balance</th><th>Days past due</th><th>Risk tier</th><th>Autopay</th><th>Last contact</th><th>Owner</th><th>Status</th></tr>
           </thead>
           <tbody>
-          <tr>
-            <td>MOCK-SER-0001</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0002</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0003</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0004</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0005</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0006</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0007</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0008</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0009</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0010</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0011</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0012</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0013</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0014</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0015</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0016</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0017</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0018</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0019</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0020</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0021</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0022</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0023</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0024</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0025</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0026</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0027</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0028</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0029</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0030</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0031</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0032</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0033</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0034</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0035</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0036</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0037</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0038</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0039</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0040</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0041</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0042</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0043</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0044</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0045</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0046</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0047</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0048</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0049</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0050</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0051</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0052</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0053</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0054</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0055</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0056</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0057</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0058</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0059</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0060</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0061</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0062</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0063</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0064</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0065</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0066</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0067</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0068</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0069</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0070</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0071</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0072</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0073</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0074</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0075</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0076</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0077</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0078</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0079</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0080</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0081</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0082</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0083</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0084</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0085</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0086</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0087</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0088</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0089</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0090</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0091</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0092</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0093</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0094</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0095</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0096</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0097</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0098</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0099</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0100</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0101</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0102</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0103</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0104</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0105</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0106</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0107</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0108</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0109</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0110</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0111</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0112</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0113</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0114</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0115</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0116</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0117</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0118</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0119</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0120</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0121</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0122</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0123</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0124</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0125</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0126</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0127</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0128</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0129</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0130</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0131</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0132</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0133</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0134</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0135</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0136</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0137</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0138</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0139</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0140</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0141</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0142</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0143</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0144</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0145</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0146</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0147</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0148</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0149</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0150</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0151</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0152</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0153</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0154</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0155</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0156</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0157</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0158</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0159</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0160</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0161</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0162</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0163</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0164</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0165</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0166</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0167</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0168</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0169</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0170</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0171</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0172</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0173</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0174</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0175</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0176</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0177</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0178</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0179</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0180</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0181</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0182</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0183</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0184</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0185</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0186</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0187</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0188</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0189</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0190</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0191</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0192</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0193</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0194</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0195</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0196</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0197</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0198</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0199</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0200</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0201</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0202</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0203</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0204</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0205</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0206</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0207</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0208</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0209</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Diana Torres</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0210</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Alex Morgan</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0211</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Sofia Grant</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0212</td>
-            <td>Special handling</td>
-            <td>Tier 3</td>
-            <td>Theo Walsh</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0213</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Nadia Osei</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0214</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Luis Ortega</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0215</td>
-            <td>Prime servicing</td>
-            <td>Tier 3</td>
-            <td>Hannah Kim</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0216</td>
-            <td>Prime servicing</td>
-            <td>Tier 2</td>
-            <td>Omar Farouk</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0217</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Maya Reyes</td>
-            <td>Medium</td>
-            <td>In progress</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0218</td>
-            <td>Special handling</td>
-            <td>Tier 2</td>
-            <td>Jordan Blake</td>
-            <td>High</td>
-            <td>Blocked</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0219</td>
-            <td>Special handling</td>
-            <td>Tier 1</td>
-            <td>Priya Nair</td>
-            <td>Critical</td>
-            <td>Review</td>
-          </tr>
-          <tr>
-            <td>MOCK-SER-0220</td>
-            <td>Prime servicing</td>
-            <td>Tier 1</td>
-            <td>Marcus Chen</td>
-            <td>Low</td>
-            <td>Ready</td>
-          </tr>
+          <tr><td>#AC-8796</td><td>Prime servicing</td><td>$20,721</td><td>0</td><td>Tier 1</td><td>Off</td><td>4 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8793</td><td>Prime servicing</td><td>$14,980</td><td>0</td><td>Tier 1</td><td>On</td><td>70 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8790</td><td>Prime servicing</td><td>$13,883</td><td>22</td><td>Tier 2</td><td>Off</td><td>44 days ago</td><td>Luis Ortega</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8787</td><td>Prime servicing</td><td>$4,720</td><td>29</td><td>Tier 2</td><td>On</td><td>84 days ago</td><td>Theo Walsh</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8784</td><td>Prime servicing</td><td>$24,359</td><td>0</td><td>Tier 1</td><td>Off</td><td>18 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8781</td><td>Prime servicing</td><td>$3,756</td><td>18</td><td>Tier 2</td><td>Off</td><td>20 days ago</td><td>Theo Walsh</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8778</td><td>Special handling</td><td>$7,843</td><td>0</td><td>Tier 1</td><td>Off</td><td>50 days ago</td><td>Theo Walsh</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8775</td><td>Prime servicing</td><td>$24,151</td><td>0</td><td>Tier 1</td><td>On</td><td>77 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8772</td><td>Prime servicing</td><td>$25,365</td><td>0</td><td>Tier 1</td><td>Off</td><td>15 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8769</td><td>Prime servicing</td><td>$12,641</td><td>9</td><td>Tier 2</td><td>Off</td><td>1 day ago</td><td>Maya Reyes</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8766</td><td>Special handling</td><td>$15,852</td><td>39</td><td>Tier 3</td><td>Off</td><td>40 days ago</td><td>Sarah Williams</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8763</td><td>Prime servicing</td><td>$23,228</td><td>11</td><td>Tier 2</td><td>Off</td><td>25 days ago</td><td>Jordan Blake</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8760</td><td>Prime servicing</td><td>$20,616</td><td>0</td><td>Tier 1</td><td>On</td><td>77 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8757</td><td>Prime servicing</td><td>$23,623</td><td>0</td><td>Tier 1</td><td>On</td><td>20 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8754</td><td>Prime servicing</td><td>$18,695</td><td>14</td><td>Tier 2</td><td>Off</td><td>3 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8751</td><td>Prime servicing</td><td>$9,050</td><td>0</td><td>Tier 1</td><td>On</td><td>17 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8748</td><td>Prime servicing</td><td>$27,276</td><td>0</td><td>Tier 1</td><td>On</td><td>81 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8745</td><td>Prime servicing</td><td>$3,822</td><td>0</td><td>Tier 1</td><td>On</td><td>36 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8742</td><td>Prime servicing</td><td>$24,437</td><td>0</td><td>Tier 1</td><td>On</td><td>19 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8739</td><td>Special handling</td><td>$2,550</td><td>54</td><td>Tier 3</td><td>Off</td><td>68 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8736</td><td>Prime servicing</td><td>$17,572</td><td>0</td><td>Tier 1</td><td>On</td><td>16 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8733</td><td>Prime servicing</td><td>$17,076</td><td>0</td><td>Tier 1</td><td>Off</td><td>84 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8730</td><td>Special handling</td><td>$25,493</td><td>50</td><td>Tier 3</td><td>Off</td><td>69 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8727</td><td>Prime servicing</td><td>$23,299</td><td>0</td><td>Tier 1</td><td>On</td><td>38 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8724</td><td>Prime servicing</td><td>$19,845</td><td>0</td><td>Tier 1</td><td>Off</td><td>68 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8721</td><td>Prime servicing</td><td>$20,679</td><td>0</td><td>Tier 1</td><td>On</td><td>2 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8718</td><td>Prime servicing</td><td>$18,769</td><td>0</td><td>Tier 1</td><td>On</td><td>88 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8715</td><td>Special handling</td><td>$15,487</td><td>0</td><td>Tier 1</td><td>On</td><td>87 days ago</td><td>Sofia Grant</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8712</td><td>Prime servicing</td><td>$13,821</td><td>8</td><td>Tier 2</td><td>Off</td><td>77 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8709</td><td>Prime servicing</td><td>$19,335</td><td>0</td><td>Tier 1</td><td>On</td><td>65 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8706</td><td>Prime servicing</td><td>$18,692</td><td>0</td><td>Tier 1</td><td>On</td><td>46 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8703</td><td>Prime servicing</td><td>$22,530</td><td>16</td><td>Tier 2</td><td>Off</td><td>86 days ago</td><td>Nia Patel</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8700</td><td>Prime servicing</td><td>$6,889</td><td>3</td><td>Tier 2</td><td>Off</td><td>62 days ago</td><td>Marcus Chen</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8697</td><td>Prime servicing</td><td>$8,574</td><td>10</td><td>Tier 2</td><td>Off</td><td>45 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8694</td><td>Special handling</td><td>$12,158</td><td>21</td><td>Tier 2</td><td>Off</td><td>83 days ago</td><td>Omar Farouk</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8691</td><td>Prime servicing</td><td>$22,904</td><td>0</td><td>Tier 1</td><td>On</td><td>21 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8688</td><td>Prime servicing</td><td>$12,576</td><td>0</td><td>Tier 1</td><td>On</td><td>36 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8685</td><td>Prime servicing</td><td>$10,222</td><td>20</td><td>Tier 2</td><td>On</td><td>61 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8682</td><td>Prime servicing</td><td>$16,352</td><td>6</td><td>Tier 2</td><td>On</td><td>71 days ago</td><td>Marcus Chen</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8679</td><td>Prime servicing</td><td>$5,452</td><td>22</td><td>Tier 2</td><td>Off</td><td>82 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8676</td><td>Prime servicing</td><td>$8,101</td><td>0</td><td>Tier 1</td><td>Off</td><td>46 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8673</td><td>Prime servicing</td><td>$26,604</td><td>9</td><td>Tier 2</td><td>Off</td><td>1 day ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8670</td><td>Prime servicing</td><td>$24,745</td><td>0</td><td>Tier 1</td><td>On</td><td>69 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8667</td><td>Prime servicing</td><td>$9,206</td><td>0</td><td>Tier 1</td><td>Off</td><td>46 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8664</td><td>Prime servicing</td><td>$7,723</td><td>26</td><td>Tier 2</td><td>Off</td><td>68 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8661</td><td>Prime servicing</td><td>$24,679</td><td>13</td><td>Tier 2</td><td>Off</td><td>17 days ago</td><td>Sofia Grant</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8658</td><td>Prime servicing</td><td>$27,896</td><td>5</td><td>Tier 2</td><td>Off</td><td>72 days ago</td><td>Theo Walsh</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8655</td><td>Prime servicing</td><td>$3,563</td><td>0</td><td>Tier 1</td><td>On</td><td>1 day ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8652</td><td>Prime servicing</td><td>$26,355</td><td>0</td><td>Tier 1</td><td>Off</td><td>23 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8649</td><td>Prime servicing</td><td>$21,478</td><td>0</td><td>Tier 1</td><td>On</td><td>9 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8646</td><td>Special handling</td><td>$26,021</td><td>82</td><td>Tier 3</td><td>On</td><td>60 days ago</td><td>Sarah Williams</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8643</td><td>Prime servicing</td><td>$14,217</td><td>7</td><td>Tier 2</td><td>Off</td><td>25 days ago</td><td>Sofia Grant</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8640</td><td>Prime servicing</td><td>$16,602</td><td>0</td><td>Tier 1</td><td>On</td><td>26 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8637</td><td>Prime servicing</td><td>$10,489</td><td>5</td><td>Tier 2</td><td>Off</td><td>58 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8634</td><td>Prime servicing</td><td>$26,773</td><td>0</td><td>Tier 1</td><td>On</td><td>83 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8631</td><td>Prime servicing</td><td>$24,986</td><td>23</td><td>Tier 2</td><td>Off</td><td>24 days ago</td><td>Maya Reyes</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8628</td><td>Prime servicing</td><td>$4,453</td><td>0</td><td>Tier 1</td><td>On</td><td>57 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8625</td><td>Prime servicing</td><td>$22,619</td><td>14</td><td>Tier 2</td><td>Off</td><td>11 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8622</td><td>Prime servicing</td><td>$6,500</td><td>19</td><td>Tier 2</td><td>Off</td><td>34 days ago</td><td>Sarah Williams</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8619</td><td>Prime servicing</td><td>$10,221</td><td>0</td><td>Tier 1</td><td>On</td><td>72 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8616</td><td>Prime servicing</td><td>$21,816</td><td>0</td><td>Tier 1</td><td>Off</td><td>13 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8613</td><td>Special handling</td><td>$5,625</td><td>62</td><td>Tier 3</td><td>Off</td><td>21 days ago</td><td>Luis Ortega</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8610</td><td>Prime servicing</td><td>$8,971</td><td>19</td><td>Tier 2</td><td>Off</td><td>60 days ago</td><td>Theo Walsh</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8607</td><td>Prime servicing</td><td>$3,362</td><td>0</td><td>Tier 1</td><td>On</td><td>62 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8604</td><td>Prime servicing</td><td>$15,118</td><td>22</td><td>Tier 2</td><td>Off</td><td>5 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8601</td><td>Prime servicing</td><td>$19,919</td><td>0</td><td>Tier 1</td><td>Off</td><td>23 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8598</td><td>Prime servicing</td><td>$24,584</td><td>0</td><td>Tier 1</td><td>On</td><td>60 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8595</td><td>Prime servicing</td><td>$9,170</td><td>0</td><td>Tier 1</td><td>On</td><td>72 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8592</td><td>Prime servicing</td><td>$25,207</td><td>21</td><td>Tier 2</td><td>Off</td><td>73 days ago</td><td>Theo Walsh</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8589</td><td>Prime servicing</td><td>$3,950</td><td>0</td><td>Tier 1</td><td>On</td><td>79 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8586</td><td>Prime servicing</td><td>$2,359</td><td>0</td><td>Tier 1</td><td>On</td><td>75 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8583</td><td>Prime servicing</td><td>$24,334</td><td>0</td><td>Tier 1</td><td>On</td><td>70 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8580</td><td>Prime servicing</td><td>$12,347</td><td>0</td><td>Tier 1</td><td>Off</td><td>79 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8577</td><td>Special handling</td><td>$9,402</td><td>38</td><td>Tier 3</td><td>Off</td><td>49 days ago</td><td>Marcus Chen</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8574</td><td>Prime servicing</td><td>$3,916</td><td>0</td><td>Tier 1</td><td>Off</td><td>82 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8571</td><td>Special handling</td><td>$13,524</td><td>90</td><td>Tier 3</td><td>Off</td><td>6 days ago</td><td>Luis Ortega</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8568</td><td>Prime servicing</td><td>$23,589</td><td>0</td><td>Tier 1</td><td>On</td><td>24 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8565</td><td>Prime servicing</td><td>$20,028</td><td>0</td><td>Tier 1</td><td>On</td><td>59 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8562</td><td>Prime servicing</td><td>$26,001</td><td>0</td><td>Tier 1</td><td>On</td><td>41 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8559</td><td>Prime servicing</td><td>$21,228</td><td>0</td><td>Tier 1</td><td>On</td><td>9 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8556</td><td>Special handling</td><td>$22,329</td><td>93</td><td>Tier 3</td><td>Off</td><td>27 days ago</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8553</td><td>Prime servicing</td><td>$20,723</td><td>0</td><td>Tier 1</td><td>Off</td><td>18 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8550</td><td>Prime servicing</td><td>$25,832</td><td>0</td><td>Tier 1</td><td>Off</td><td>36 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8547</td><td>Special handling</td><td>$18,208</td><td>89</td><td>Tier 3</td><td>Off</td><td>28 days ago</td><td>Maya Reyes</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8544</td><td>Special handling</td><td>$7,717</td><td>46</td><td>Tier 3</td><td>Off</td><td>49 days ago</td><td>Nia Patel</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8541</td><td>Special handling</td><td>$13,819</td><td>82</td><td>Tier 3</td><td>Off</td><td>7 days ago</td><td>Diana Torres</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8538</td><td>Prime servicing</td><td>$19,182</td><td>0</td><td>Tier 1</td><td>Off</td><td>22 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8535</td><td>Prime servicing</td><td>$13,734</td><td>0</td><td>Tier 1</td><td>On</td><td>29 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8532</td><td>Prime servicing</td><td>$6,412</td><td>0</td><td>Tier 1</td><td>On</td><td>44 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8529</td><td>Special handling</td><td>$25,367</td><td>14</td><td>Tier 2</td><td>Off</td><td>62 days ago</td><td>Priya Nair</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8526</td><td>Prime servicing</td><td>$27,948</td><td>0</td><td>Tier 1</td><td>Off</td><td>88 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8523</td><td>Prime servicing</td><td>$2,624</td><td>29</td><td>Tier 2</td><td>On</td><td>47 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8520</td><td>Special handling</td><td>$19,055</td><td>0</td><td>Tier 1</td><td>On</td><td>28 days ago</td><td>Maya Reyes</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8517</td><td>Special handling</td><td>$15,497</td><td>0</td><td>Tier 1</td><td>Off</td><td>87 days ago</td><td>Priya Nair</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8514</td><td>Prime servicing</td><td>$1,218</td><td>0</td><td>Tier 1</td><td>On</td><td>71 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8511</td><td>Prime servicing</td><td>$25,702</td><td>11</td><td>Tier 2</td><td>Off</td><td>41 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8508</td><td>Prime servicing</td><td>$5,053</td><td>0</td><td>Tier 1</td><td>On</td><td>17 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8505</td><td>Prime servicing</td><td>$11,247</td><td>13</td><td>Tier 2</td><td>On</td><td>5 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8502</td><td>Prime servicing</td><td>$4,292</td><td>0</td><td>Tier 1</td><td>On</td><td>59 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8499</td><td>Prime servicing</td><td>$27,157</td><td>0</td><td>Tier 1</td><td>On</td><td>59 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8496</td><td>Prime servicing</td><td>$11,008</td><td>0</td><td>Tier 1</td><td>On</td><td>25 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8493</td><td>Prime servicing</td><td>$16,130</td><td>0</td><td>Tier 1</td><td>Off</td><td>59 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8490</td><td>Special handling</td><td>$3,461</td><td>0</td><td>Tier 1</td><td>On</td><td>84 days ago</td><td>Sarah Williams</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8487</td><td>Prime servicing</td><td>$13,911</td><td>17</td><td>Tier 2</td><td>On</td><td>29 days ago</td><td>Jordan Blake</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8484</td><td>Special handling</td><td>$11,372</td><td>75</td><td>Tier 3</td><td>Off</td><td>65 days ago</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8481</td><td>Prime servicing</td><td>$19,325</td><td>0</td><td>Tier 1</td><td>On</td><td>39 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8478</td><td>Prime servicing</td><td>$6,322</td><td>20</td><td>Tier 2</td><td>Off</td><td>3 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8475</td><td>Prime servicing</td><td>$4,936</td><td>0</td><td>Tier 1</td><td>On</td><td>47 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8472</td><td>Prime servicing</td><td>$22,638</td><td>0</td><td>Tier 1</td><td>Off</td><td>86 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8469</td><td>Prime servicing</td><td>$3,051</td><td>0</td><td>Tier 1</td><td>On</td><td>80 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8466</td><td>Special handling</td><td>$5,278</td><td>63</td><td>Tier 3</td><td>On</td><td>7 days ago</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8463</td><td>Prime servicing</td><td>$13,026</td><td>0</td><td>Tier 1</td><td>On</td><td>12 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8460</td><td>Prime servicing</td><td>$6,732</td><td>0</td><td>Tier 1</td><td>On</td><td>80 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8457</td><td>Prime servicing</td><td>$7,712</td><td>0</td><td>Tier 1</td><td>Off</td><td>63 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8454</td><td>Prime servicing</td><td>$13,101</td><td>28</td><td>Tier 2</td><td>Off</td><td>48 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8451</td><td>Prime servicing</td><td>$22,522</td><td>7</td><td>Tier 2</td><td>Off</td><td>57 days ago</td><td>Jordan Blake</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8448</td><td>Prime servicing</td><td>$10,751</td><td>20</td><td>Tier 2</td><td>Off</td><td>13 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8445</td><td>Prime servicing</td><td>$15,125</td><td>7</td><td>Tier 2</td><td>Off</td><td>52 days ago</td><td>Jordan Blake</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8442</td><td>Special handling</td><td>$8,901</td><td>65</td><td>Tier 3</td><td>Off</td><td>65 days ago</td><td>Sarah Williams</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8439</td><td>Special handling</td><td>$16,272</td><td>32</td><td>Tier 3</td><td>Off</td><td>55 days ago</td><td>Maya Reyes</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8436</td><td>Prime servicing</td><td>$18,430</td><td>0</td><td>Tier 1</td><td>On</td><td>52 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8433</td><td>Prime servicing</td><td>$25,399</td><td>0</td><td>Tier 1</td><td>On</td><td>80 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8430</td><td>Prime servicing</td><td>$26,882</td><td>0</td><td>Tier 1</td><td>Off</td><td>52 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8427</td><td>Prime servicing</td><td>$6,972</td><td>0</td><td>Tier 1</td><td>On</td><td>69 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8424</td><td>Prime servicing</td><td>$26,580</td><td>0</td><td>Tier 1</td><td>On</td><td>4 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8421</td><td>Prime servicing</td><td>$24,897</td><td>7</td><td>Tier 2</td><td>Off</td><td>50 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8418</td><td>Special handling</td><td>$26,227</td><td>63</td><td>Tier 3</td><td>On</td><td>64 days ago</td><td>Marcus Chen</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8415</td><td>Special handling</td><td>$13,889</td><td>69</td><td>Tier 3</td><td>Off</td><td>4 days ago</td><td>Nia Patel</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8412</td><td>Prime servicing</td><td>$21,949</td><td>0</td><td>Tier 1</td><td>On</td><td>25 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8409</td><td>Prime servicing</td><td>$7,343</td><td>11</td><td>Tier 2</td><td>Off</td><td>34 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8406</td><td>Prime servicing</td><td>$22,034</td><td>0</td><td>Tier 1</td><td>On</td><td>76 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8403</td><td>Prime servicing</td><td>$11,657</td><td>0</td><td>Tier 1</td><td>On</td><td>53 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8400</td><td>Prime servicing</td><td>$5,254</td><td>2</td><td>Tier 2</td><td>On</td><td>28 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8397</td><td>Prime servicing</td><td>$4,651</td><td>0</td><td>Tier 1</td><td>On</td><td>5 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8394</td><td>Prime servicing</td><td>$18,997</td><td>0</td><td>Tier 1</td><td>On</td><td>30 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8391</td><td>Prime servicing</td><td>$26,985</td><td>0</td><td>Tier 1</td><td>Off</td><td>46 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8388</td><td>Prime servicing</td><td>$22,508</td><td>0</td><td>Tier 1</td><td>On</td><td>78 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8385</td><td>Prime servicing</td><td>$3,590</td><td>0</td><td>Tier 1</td><td>On</td><td>14 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8382</td><td>Prime servicing</td><td>$2,496</td><td>0</td><td>Tier 1</td><td>On</td><td>61 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8379</td><td>Prime servicing</td><td>$23,236</td><td>0</td><td>Tier 1</td><td>Off</td><td>77 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8376</td><td>Prime servicing</td><td>$7,900</td><td>0</td><td>Tier 1</td><td>On</td><td>21 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8373</td><td>Special handling</td><td>$5,233</td><td>88</td><td>Tier 3</td><td>Off</td><td>17 days ago</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8370</td><td>Prime servicing</td><td>$13,106</td><td>0</td><td>Tier 1</td><td>On</td><td>60 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8367</td><td>Prime servicing</td><td>$5,522</td><td>0</td><td>Tier 1</td><td>On</td><td>72 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8364</td><td>Special handling</td><td>$2,722</td><td>80</td><td>Tier 3</td><td>Off</td><td>76 days ago</td><td>Sofia Grant</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8361</td><td>Prime servicing</td><td>$23,257</td><td>0</td><td>Tier 1</td><td>On</td><td>66 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8358</td><td>Prime servicing</td><td>$25,969</td><td>0</td><td>Tier 1</td><td>On</td><td>45 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8355</td><td>Prime servicing</td><td>$27,558</td><td>0</td><td>Tier 1</td><td>Off</td><td>79 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8352</td><td>Prime servicing</td><td>$5,431</td><td>28</td><td>Tier 2</td><td>Off</td><td>84 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8349</td><td>Prime servicing</td><td>$2,734</td><td>6</td><td>Tier 2</td><td>Off</td><td>5 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8346</td><td>Special handling</td><td>$7,111</td><td>0</td><td>Tier 1</td><td>On</td><td>59 days ago</td><td>Sarah Williams</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8343</td><td>Prime servicing</td><td>$23,357</td><td>0</td><td>Tier 1</td><td>On</td><td>10 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8340</td><td>Special handling</td><td>$15,249</td><td>57</td><td>Tier 3</td><td>Off</td><td>75 days ago</td><td>Nia Patel</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8337</td><td>Prime servicing</td><td>$19,607</td><td>0</td><td>Tier 1</td><td>On</td><td>63 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8334</td><td>Prime servicing</td><td>$3,206</td><td>0</td><td>Tier 1</td><td>On</td><td>78 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8331</td><td>Prime servicing</td><td>$2,616</td><td>20</td><td>Tier 2</td><td>Off</td><td>72 days ago</td><td>Jordan Blake</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8328</td><td>Prime servicing</td><td>$8,003</td><td>6</td><td>Tier 2</td><td>Off</td><td>1 day ago</td><td>Marcus Chen</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8325</td><td>Special handling</td><td>$17,944</td><td>91</td><td>Tier 3</td><td>Off</td><td>12 days ago</td><td>Priya Nair</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8322</td><td>Prime servicing</td><td>$8,945</td><td>0</td><td>Tier 1</td><td>Off</td><td>65 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8319</td><td>Prime servicing</td><td>$3,173</td><td>28</td><td>Tier 2</td><td>Off</td><td>53 days ago</td><td>Luis Ortega</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8316</td><td>Prime servicing</td><td>$11,588</td><td>0</td><td>Tier 1</td><td>On</td><td>20 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8313</td><td>Prime servicing</td><td>$24,897</td><td>0</td><td>Tier 1</td><td>On</td><td>87 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8310</td><td>Prime servicing</td><td>$22,464</td><td>0</td><td>Tier 1</td><td>Off</td><td>55 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8307</td><td>Prime servicing</td><td>$14,317</td><td>0</td><td>Tier 1</td><td>On</td><td>50 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8304</td><td>Prime servicing</td><td>$19,806</td><td>0</td><td>Tier 1</td><td>Off</td><td>39 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8301</td><td>Special handling</td><td>$3,642</td><td>93</td><td>Tier 3</td><td>Off</td><td>14 days ago</td><td>Maya Reyes</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8298</td><td>Prime servicing</td><td>$15,775</td><td>7</td><td>Tier 2</td><td>Off</td><td>69 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8295</td><td>Prime servicing</td><td>$17,644</td><td>0</td><td>Tier 1</td><td>Off</td><td>84 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8292</td><td>Special handling</td><td>$25,178</td><td>92</td><td>Tier 3</td><td>Off</td><td>48 days ago</td><td>Maya Reyes</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8289</td><td>Prime servicing</td><td>$22,720</td><td>0</td><td>Tier 1</td><td>Off</td><td>53 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8286</td><td>Prime servicing</td><td>$24,849</td><td>0</td><td>Tier 1</td><td>On</td><td>25 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8283</td><td>Prime servicing</td><td>$9,007</td><td>0</td><td>Tier 1</td><td>On</td><td>31 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8280</td><td>Special handling</td><td>$12,373</td><td>36</td><td>Tier 3</td><td>Off</td><td>32 days ago</td><td>Omar Farouk</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8277</td><td>Prime servicing</td><td>$25,729</td><td>7</td><td>Tier 2</td><td>Off</td><td>78 days ago</td><td>Sofia Grant</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8274</td><td>Prime servicing</td><td>$1,754</td><td>0</td><td>Tier 1</td><td>On</td><td>48 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8271</td><td>Prime servicing</td><td>$19,431</td><td>0</td><td>Tier 1</td><td>On</td><td>20 days ago</td><td>Omar Farouk</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8268</td><td>Prime servicing</td><td>$11,693</td><td>0</td><td>Tier 1</td><td>Off</td><td>11 days ago</td><td>Alex Morgan</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8265</td><td>Prime servicing</td><td>$10,696</td><td>0</td><td>Tier 1</td><td>On</td><td>19 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8262</td><td>Prime servicing</td><td>$14,442</td><td>20</td><td>Tier 2</td><td>Off</td><td>63 days ago</td><td>Nia Patel</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8259</td><td>Prime servicing</td><td>$2,176</td><td>0</td><td>Tier 1</td><td>On</td><td>12 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8256</td><td>Prime servicing</td><td>$26,619</td><td>0</td><td>Tier 1</td><td>On</td><td>49 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8253</td><td>Prime servicing</td><td>$1,303</td><td>0</td><td>Tier 1</td><td>Off</td><td>48 days ago</td><td>Luis Ortega</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8250</td><td>Prime servicing</td><td>$25,964</td><td>0</td><td>Tier 1</td><td>On</td><td>27 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8247</td><td>Prime servicing</td><td>$22,632</td><td>0</td><td>Tier 1</td><td>On</td><td>22 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8244</td><td>Prime servicing</td><td>$21,735</td><td>0</td><td>Tier 1</td><td>On</td><td>82 days ago</td><td>Priya Nair</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8241</td><td>Prime servicing</td><td>$12,177</td><td>0</td><td>Tier 1</td><td>On</td><td>3 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8238</td><td>Prime servicing</td><td>$9,406</td><td>14</td><td>Tier 2</td><td>On</td><td>24 days ago</td><td>Luis Ortega</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8235</td><td>Prime servicing</td><td>$13,184</td><td>0</td><td>Tier 1</td><td>On</td><td>55 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8232</td><td>Prime servicing</td><td>$13,734</td><td>0</td><td>Tier 1</td><td>On</td><td>79 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8229</td><td>Prime servicing</td><td>$5,468</td><td>0</td><td>Tier 1</td><td>Off</td><td>45 days ago</td><td>Maya Reyes</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8226</td><td>Special handling</td><td>$3,595</td><td>93</td><td>Tier 3</td><td>Off</td><td>69 days ago</td><td>Sofia Grant</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8223</td><td>Special handling</td><td>$23,929</td><td>10</td><td>Tier 2</td><td>Off</td><td>37 days ago</td><td>Alex Morgan</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8220</td><td>Prime servicing</td><td>$26,399</td><td>0</td><td>Tier 1</td><td>On</td><td>68 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8217</td><td>Special handling</td><td>$24,917</td><td>0</td><td>Tier 1</td><td>On</td><td>50 days ago</td><td>Theo Walsh</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8214</td><td>Prime servicing</td><td>$18,406</td><td>0</td><td>Tier 1</td><td>Off</td><td>39 days ago</td><td>Marcus Chen</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8211</td><td>Prime servicing</td><td>$23,478</td><td>0</td><td>Tier 1</td><td>On</td><td>60 days ago</td><td>Diana Torres</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8208</td><td>Prime servicing</td><td>$18,851</td><td>0</td><td>Tier 1</td><td>On</td><td>42 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8205</td><td>Prime servicing</td><td>$17,641</td><td>0</td><td>Tier 1</td><td>On</td><td>81 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8202</td><td>Prime servicing</td><td>$25,142</td><td>0</td><td>Tier 1</td><td>On</td><td>26 days ago</td><td>Nia Patel</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8199</td><td>Prime servicing</td><td>$3,109</td><td>0</td><td>Tier 1</td><td>On</td><td>16 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8196</td><td>Special handling</td><td>$27,018</td><td>51</td><td>Tier 3</td><td>Off</td><td>43 days ago</td><td>Marcus Chen</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8193</td><td>Special handling</td><td>$9,980</td><td>91</td><td>Tier 3</td><td>Off</td><td>70 days ago</td><td>Marcus Chen</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8190</td><td>Prime servicing</td><td>$9,427</td><td>0</td><td>Tier 1</td><td>On</td><td>47 days ago</td><td>Jordan Blake</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8187</td><td>Special handling</td><td>$11,877</td><td>7</td><td>Tier 2</td><td>Off</td><td>73 days ago</td><td>Sofia Grant</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8184</td><td>Prime servicing</td><td>$18,842</td><td>0</td><td>Tier 1</td><td>Off</td><td>52 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8181</td><td>Prime servicing</td><td>$1,696</td><td>0</td><td>Tier 1</td><td>On</td><td>25 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8178</td><td>Prime servicing</td><td>$17,793</td><td>0</td><td>Tier 1</td><td>Off</td><td>34 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8175</td><td>Special handling</td><td>$25,286</td><td>85</td><td>Tier 3</td><td>Off</td><td>32 days ago</td><td>Omar Farouk</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8172</td><td>Prime servicing</td><td>$2,303</td><td>0</td><td>Tier 1</td><td>On</td><td>16 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8169</td><td>Special handling</td><td>$14,464</td><td>0</td><td>Tier 1</td><td>On</td><td>47 days ago</td><td>Priya Nair</td><td><span class="badge info">Hardship plan</span></td></tr>
+          <tr><td>#AC-8166</td><td>Prime servicing</td><td>$26,122</td><td>0</td><td>Tier 1</td><td>On</td><td>35 days ago</td><td>Theo Walsh</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8163</td><td>Prime servicing</td><td>$16,582</td><td>12</td><td>Tier 2</td><td>Off</td><td>14 days ago</td><td>Alex Morgan</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8160</td><td>Special handling</td><td>$2,400</td><td>33</td><td>Tier 3</td><td>Off</td><td>30 days ago</td><td>Diana Torres</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8157</td><td>Prime servicing</td><td>$13,947</td><td>0</td><td>Tier 1</td><td>Off</td><td>49 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8154</td><td>Prime servicing</td><td>$17,444</td><td>19</td><td>Tier 2</td><td>Off</td><td>63 days ago</td><td>Sarah Williams</td><td><span class="badge warning">Outreach due</span></td></tr>
+          <tr><td>#AC-8151</td><td>Prime servicing</td><td>$6,031</td><td>0</td><td>Tier 1</td><td>On</td><td>88 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8148</td><td>Prime servicing</td><td>$1,586</td><td>0</td><td>Tier 1</td><td>Off</td><td>20 days ago</td><td>Sarah Williams</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8145</td><td>Special handling</td><td>$18,138</td><td>78</td><td>Tier 3</td><td>Off</td><td>36 days ago</td><td>Marcus Chen</td><td><span class="badge danger">Escalated</span></td></tr>
+          <tr><td>#AC-8142</td><td>Prime servicing</td><td>$7,898</td><td>0</td><td>Tier 1</td><td>On</td><td>77 days ago</td><td>Sofia Grant</td><td><span class="badge success">Current</span></td></tr>
+          <tr><td>#AC-8139</td><td>Special handling</td><td>$15,946</td><td>50</td><td>Tier 3</td><td>On</td><td>29 days ago</td><td>Priya Nair</td><td><span class="badge warning">Outreach due</span></td></tr>
           </tbody>
         </table>
       </div>

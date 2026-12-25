@@ -47,13 +47,21 @@
   // --------------------------------------------------------------------------
   // Tables
   // --------------------------------------------------------------------------
-  var RANK = { critical: 4, high: 3, medium: 2, moderate: 2, low: 1 };
+  var RANK = { critical: 4, high: 3, medium: 2, moderate: 2, standard: 1, low: 1 };
+  var AGO = { min: 1, hour: 60, day: 1440 };
 
-  // "$1,824,600" → 1824600, "3m 52s" → 232, "High" → 3; anything else is text
+  // "$1,824,600" → 1824600, "3m 52s" → 232, "High" → 3, "2 days ago" → a moment
+  // two days back; anything else is text
   function sortKey(value) {
     var v = value.trim();
     var rank = RANK[v.toLowerCase()];
     if (rank) return rank;
+    // A- sits between A and B+
+    if (/^[A-F][+-]?$/.test(v)) return v.charCodeAt(0) * 3 + ({ '+': -1, '-': 1 }[v.charAt(1)] || 0);
+    var ago = v.match(/^(\d+) (min|hour|day)s? ago$/);
+    if (ago) return Date.now() - ago[1] * AGO[ago[2]] * 6e4;
+    var clocked = v.match(/^(Today|Yesterday|[A-Z][a-z]{2} \d{1,2},?)(?: (\d{1,2}):(\d\d)(?: (AM|PM))?)?$/);
+    if (clocked) return moment(clocked);
     var time = v.match(/^(?:(\d+)h\s*)?(\d+)m(?:\s*(\d+)s)?$/);
     if (time) return (+time[1] || 0) * 3600 + +time[2] * 60 + (+time[3] || 0);
     var num = v.match(/^[-+]?\$?([\d,]*\.?\d+)\s*([KMB])?\b(?![-\/:])/i);
@@ -61,8 +69,24 @@
       var scale = { K: 1e3, M: 1e6, B: 1e9 }[(num[2] || '').toUpperCase()] || 1;
       return parseFloat(num[1].replace(/,/g, '')) * scale * (v.charAt(0) === '-' ? -1 : 1);
     }
-    var date = /^(\d{1,2} )?[A-Z][a-z]{2}( \d{1,2})?(,? \d{4})?$/.test(v) && Date.parse(/\d{4}/.test(v) ? v : v + ' 2025');
+    var date = /^(\d{1,2} )?[A-Z][a-z]{2}( \d{1,2})?(,? \d{4})?$/.test(v) && (/\d{4}/.test(v) ? Date.parse(v) : nearestDate(v));
     return date || v.toLowerCase();
+  }
+
+  // "Today 9:15 AM", "Yesterday", "Dec 23 9:00 AM"
+  function moment(m) {
+    var today = new Date().setHours(0, 0, 0, 0);
+    var day = m[1] === 'Today' ? today : m[1] === 'Yesterday' ? today - 864e5 : nearestDate(m[1].replace(',', ''));
+    var hour = m[4] ? m[2] % 12 + (m[4] === 'PM' ? 12 : 0) : +m[2] || 0;
+    return day + (hour * 60 + (+m[3] || 0)) * 6e4;
+  }
+
+  // "Jan 3" beside "Dec 30": without a year, the closest one to today is meant
+  function nearestDate(v) {
+    var year = new Date().getFullYear();
+    return [year - 1, year, year + 1].map(function (y) { return Date.parse(v + ' ' + y); }).sort(function (a, b) {
+      return Math.abs(a - Date.now()) - Math.abs(b - Date.now());
+    })[0];
   }
 
   function compare(a, b) {
@@ -457,6 +481,47 @@
       btn.setAttribute('aria-expanded', String(!row.hidden));
       if (row.hidden) { input.value = ''; apply(); } else input.focus();
     });
+  });
+
+  // --------------------------------------------------------------------------
+  // Tabs — roles, selected state and arrow keys. The pages switch the panels
+  // themselves, in switchTab(event, 'panel-id').
+  // --------------------------------------------------------------------------
+  $$('.tabs').forEach(function (bar) {
+    var tabs = $$('.tab', bar);
+    if (tabs.length < 2) return;
+    bar.setAttribute('role', 'tablist');
+
+    function sync() {
+      tabs.forEach(function (tab) {
+        var on = tab.classList.contains('active');
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      var id = ((tab.getAttribute('onclick') || '').match(/,\s*'([^']+)'/) || [])[1];
+      var panel = id && document.getElementById(id);
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      if (panel) {
+        if (!tab.id) tab.id = 'tab-' + id;
+        tab.setAttribute('aria-controls', id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+      }
+      tab.addEventListener('click', sync);
+      tab.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        var next = tabs[(to + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+    sync();
   });
 
   var DENSITY = 'byheir-suite-density';

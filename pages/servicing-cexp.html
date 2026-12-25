@@ -652,14 +652,14 @@
 
         <section class="ops-strip">
           <div class="ops-strip__card">
-            <div class="ops-strip__label">Live queue</div>
-            <div class="ops-strip__value">542 cases</div>
-            <div class="ops-strip__meta"><i class="fas fa-headset"></i>128 escalations</div>
+            <div class="ops-strip__label">Longest wait now</div>
+            <div class="ops-strip__value">18 min</div>
+            <div class="ops-strip__meta"><i class="fas fa-headset"></i>Billing escalation, tier 2</div>
           </div>
           <div class="ops-strip__card">
-            <div class="ops-strip__label">CSAT pulse</div>
-            <div class="ops-strip__value">89%</div>
-            <div class="ops-strip__meta"><i class="fas fa-smile"></i>+4% vs last week</div>
+            <div class="ops-strip__label">Relief requests</div>
+            <div class="ops-strip__value">96 this week</div>
+            <div class="ops-strip__meta"><i class="fas fa-life-ring"></i>68 approved</div>
           </div>
           <div class="ops-strip__card">
             <div class="ops-strip__label">Survey freshness</div>
@@ -676,7 +676,7 @@
           </div>
           <div class="metric-card">
             <p class="metric-card__value">2.3min</p>
-            <p class="metric-card__label">Avg Handle Time</p>
+            <p class="metric-card__label">Avg Wait Time</p>
             <p class="metric-card__detail">Target: 3.0min</p>
           </div>
           <div class="metric-card">
@@ -719,7 +719,7 @@
                 <p class="tool-item__description">Omnichannel support desk with chat, email, and phone integration for customer inquiries.</p>
                 <div class="tool-card__actions">
                   <a class="tool-action" href="servicing-support-portal.html">Open Console</a>
-                  <a class="tool-action" href="servicing-support-portal.html">View Queue</a>
+                  <a class="tool-action" href="servicing-support-portal.html#records">View Tickets</a>
                 </div>
               </div>
               <div class="tool-card">
@@ -732,8 +732,8 @@
                 </h3>
                 <p class="tool-item__description">Full customer account view with history, transactions, and relationship details.</p>
                 <div class="tool-card__actions">
-                  <a class="tool-action" href="servicing-account-management.html">Open Profile</a>
-                  <a class="tool-action" href="servicing-account-management.html">Recent Notes</a>
+                  <a class="tool-action" href="servicing-account-management.html">Open Overview</a>
+                  <a class="tool-action" href="servicing-account-management.html#records">View Accounts</a>
                 </div>
               </div>
               <div class="tool-card">
@@ -744,10 +744,10 @@
                 <h3 class="tool-item__title">
                   <a class="tool-card__link" href="servicing-loss-mitigation.html">Loss Mitigation</a>
                 </h3>
-                <p class="tool-item__description">Hardship programs, payment deferrals, and workout plan management tools.</p>
+                <p class="tool-item__description">Hardship requests, with a side-by-side look at what a deferral, reduction or extension costs.</p>
                 <div class="tool-card__actions">
-                  <a class="tool-action" href="servicing-loss-mitigation.html">Open Requests</a>
-                  <a class="tool-action" href="servicing-loss-mitigation.html">Run Scenarios</a>
+                  <a class="tool-action" href="servicing-loss-mitigation.html#records">Open Requests</a>
+                  <a class="tool-action" href="servicing-loss-mitigation.html#relief">Compare Options</a>
                 </div>
               </div>
               <div class="tool-card">
@@ -760,8 +760,8 @@
                 </h3>
                 <p class="tool-item__description">Automated and manual communication tools for statements, alerts, and notifications.</p>
                 <div class="tool-card__actions">
-                  <a class="tool-action" href="servicing-communication-hub.html">Send Alert</a>
-                  <a class="tool-action" href="servicing-communication-hub.html">Templates</a>
+                  <a class="tool-action" href="servicing-communication-hub.html">Open Hub</a>
+                  <a class="tool-action" href="servicing-communication-hub.html#records">View Sends</a>
                 </div>
               </div>
               <div class="tool-card">
@@ -774,8 +774,8 @@
                 </h3>
                 <p class="tool-item__description">Customer satisfaction surveys, NPS tracking, and feedback analysis dashboards.</p>
                 <div class="tool-card__actions">
-                  <a class="tool-action" href="servicing-feedback-surveys.html">Launch Survey</a>
-                  <a class="tool-action" href="servicing-feedback-surveys.html">NPS Trends</a>
+                  <a class="tool-action" href="servicing-feedback-surveys.html">Open Results</a>
+                  <a class="tool-action" href="servicing-feedback-surveys.html#records">Read Responses</a>
                 </div>
               </div>
               <div class="tool-card">
@@ -788,8 +788,8 @@
                 </h3>
                 <p class="tool-item__description">Process address changes, payment method updates, and account modifications.</p>
                 <div class="tool-card__actions">
-                  <a class="tool-action" href="servicing-account-updates.html">Verify Change</a>
-                  <a class="tool-action" href="servicing-account-updates.html">Audit Log</a>
+                  <a class="tool-action" href="servicing-account-updates.html">Open Overview</a>
+                  <a class="tool-action" href="servicing-account-updates.html#records">View Requests</a>
                 </div>
               </div>
             </div>
@@ -840,10 +840,10 @@
           <div class="section-header">
             <h2 class="section-title text-light">Live Service <strong>Queue</strong></h2>
             <div class="queue-controls">
-              <button class="chip active" data-filter="all">All</button>
-              <button class="chip" data-filter="high">High Priority</button>
-              <button class="chip" data-filter="medium">Medium</button>
-              <button class="chip" data-filter="low">Low</button>
+              <button class="chip active" type="button" aria-pressed="true" data-filter="all">All</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="high">High Priority</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="medium">Medium</button>
+              <button class="chip" type="button" aria-pressed="false" data-filter="low">Low</button>
             </div>
           </div>
 
@@ -851,14 +851,14 @@
             <div class="queue-item high" data-status="high">
               <div class="queue-item__header">
                 <div>
-                  <strong>Case #C-4021 · Escalated Billing Issue</strong>
+                  <strong>Case #CX-4021 · Escalated Billing Issue</strong>
                   <div class="queue-item__meta">
                     <span><i class="fas fa-user"></i> Maya R.</span>
                     <span><i class="fas fa-clock"></i> Waiting 18 min</span>
                     <span><i class="fas fa-signal"></i> Tier 2</span>
                   </div>
                 </div>
-                <button class="queue-item__toggle" data-toggle>View details</button>
+                <button class="queue-item__toggle" type="button" aria-expanded="false" data-toggle>View details</button>
               </div>
               <div class="progress"><span style="width: 72%;"></span></div>
               <div class="queue-item__details">
@@ -868,14 +868,14 @@
             <div class="queue-item medium" data-status="medium">
               <div class="queue-item__header">
                 <div>
-                  <strong>Case #C-3987 · Payment Plan Adjustment</strong>
+                  <strong>Case #CX-4017 · Payment Plan Adjustment</strong>
                   <div class="queue-item__meta">
                     <span><i class="fas fa-user"></i> Jonah K.</span>
                     <span><i class="fas fa-clock"></i> Waiting 9 min</span>
                     <span><i class="fas fa-signal"></i> Tier 1</span>
                   </div>
                 </div>
-                <button class="queue-item__toggle" data-toggle>View details</button>
+                <button class="queue-item__toggle" type="button" aria-expanded="false" data-toggle>View details</button>
               </div>
               <div class="progress"><span style="width: 45%;"></span></div>
               <div class="queue-item__details">
@@ -885,14 +885,14 @@
             <div class="queue-item low" data-status="low">
               <div class="queue-item__header">
                 <div>
-                  <strong>Case #C-4012 · Address Update</strong>
+                  <strong>Case #CX-4012 · Address Update</strong>
                   <div class="queue-item__meta">
                     <span><i class="fas fa-user"></i> Priya S.</span>
                     <span><i class="fas fa-clock"></i> Waiting 4 min</span>
                     <span><i class="fas fa-signal"></i> Self-Serve</span>
                   </div>
                 </div>
-                <button class="queue-item__toggle" data-toggle>View details</button>
+                <button class="queue-item__toggle" type="button" aria-expanded="false" data-toggle>View details</button>
               </div>
               <div class="progress"><span style="width: 20%;"></span></div>
               <div class="queue-item__details">
@@ -910,7 +910,7 @@
             <div class="insight-card">
               <strong>NPS Trend</strong>
               <p class="tool-item__description">Rolling 30-day NPS +42, driven by faster callback times.</p>
-              <div class="progress"><span style="width: 84%;"></span></div>
+              <div class="progress"><span style="width: 71%;"></span></div>
             </div>
             <div class="insight-card">
               <strong>SLA Compliance</strong>
@@ -933,7 +933,7 @@
     </main>
 
     <footer class="footer">
-      <p><span class="footer__copyright">&copy;</span> 2025 Byheir Wise</p>
+      <p><span class="footer__copyright">&copy;</span> Byheir Wise</p>
       <p>Servicing & Customer Experience</p>
     </footer>
   </div>
@@ -952,7 +952,7 @@
     const chips = document.querySelectorAll('.chip');
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
-        chips.forEach((item) => item.classList.remove('active'));
+        chips.forEach((item) => { item.classList.remove('active'); item.setAttribute('aria-pressed', String(item === chip)); });
         chip.classList.add('active');
         const filter = chip.dataset.filter;
         queueList.querySelectorAll('.queue-item').forEach((item) => {
@@ -966,11 +966,14 @@
       button.addEventListener('click', () => {
         const item = button.closest('.queue-item');
         item.classList.toggle('expanded');
-        button.textContent = item.classList.contains('expanded') ? 'Hide details' : 'View details';
+        const open = item.classList.contains('expanded');
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? 'Hide details' : 'View details';
       });
     });
   </script>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/intake.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

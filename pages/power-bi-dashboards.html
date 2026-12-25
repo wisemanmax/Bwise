@@ -43,7 +43,7 @@
       --text-1:      #f1f5fb;
       --text-2:      #c5cfdf;
       --text-3:      #8a97ad;
-      --text-4:      #5b6781;
+      --text-4:      #8090ab;
 
       /* Brand & semantic */
       --accent:      #f2c811;       /* Power BI yellow */
@@ -87,7 +87,9 @@
        Reset & base
        ============================================================ */
     *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    [hidden] { display: none !important; } /* .empty and .viz-grid set display, which beat the attribute */
+    html { height: 100%; background: var(--bg-0); }
+    #reports, #workspace { scroll-margin-top: 120px; } /* clear of the two sticky bars */
     body {
       font-family: var(--font-sans);
       color: var(--text-1);
@@ -277,6 +279,7 @@
       text-transform: uppercase; font-weight: 700; color: var(--text-4);
     }
     .nav { display: flex; flex-direction: column; gap: 2px; }
+    .nav, .nav__sub { list-style: none; }
     .nav__item {
       display: flex; align-items: center; gap: 12px;
       padding: 9px 12px; border-radius: var(--r-sm);
@@ -344,7 +347,7 @@
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px; align-items: end;
+      gap: 16px 24px; align-items: center;
       padding: 22px 26px;
       border-radius: var(--r-lg);
       background:
@@ -375,7 +378,7 @@
       font-size: 14px; font-weight: 500; color: var(--text-3); letter-spacing: 0;
     }
     .hero__chips {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1;
     }
     .chip {
       display: inline-flex; align-items: center; gap: 8px;
@@ -478,6 +481,7 @@
     .section-head h2 {
       font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-1);
       display: flex; align-items: center; gap: 10px;
+      flex: none; white-space: nowrap;
     }
     .section-head h2 .badge {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
@@ -500,6 +504,7 @@
       border: 1px solid var(--border-2);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+      display: flex; flex-direction: column;
     }
     .kpi::before {
       content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
@@ -508,11 +513,11 @@
     }
     .kpi__head {
       display: flex; align-items: center; justify-content: space-between;
-      color: var(--text-3); font-size: 11.5px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-3); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; gap: 4px;
     }
     .kpi__icon {
-      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
       background: var(--kpi-soft, var(--accent-soft)); color: var(--kpi-accent, var(--accent));
       font-size: 12px;
     }
@@ -523,8 +528,10 @@
     }
     .kpi__delta {
       display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 6px; font-size: 12px; font-weight: 600;
+      margin-top: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;
+      color: var(--text-3);
     }
+    .kpi__delta abbr { text-decoration: none; color: var(--text-3); font-weight: 500; }
     .kpi__delta.up { color: #6ee7b7; }
     .kpi__delta.down { color: #fca5a5; }
     .kpi__spark {
@@ -537,8 +544,13 @@
     }
     .kpi__foot {
       margin-top: 8px; font-size: 11.5px; color: var(--text-4);
-      display: flex; justify-content: space-between;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px;
     }
+    .kpi__foot span { white-space: nowrap; }
+    .kpi__foot b { font-weight: inherit; }
+    .kpi__note, .pane-note { color: #fcd34d; font-size: 11.5px; }
+    .kpi__note { margin-top: 6px; }
+    .pane-note { padding: 14px 18px 0; font-size: 12.5px; }
 
     /* Reports grid */
     .reports {
@@ -570,7 +582,8 @@
       border-bottom: 1px solid var(--border-1);
       overflow: hidden;
     }
-    .report__thumb canvas { position: absolute; inset: 8px 12px; width: calc(100% - 24px) !important; height: calc(100% - 16px) !important; }
+    .report__plot { position: absolute; inset: 44px 12px 8px; }
+    .report__plot i { display: grid; place-items: center; height: 100%; font-size: 26px; color: var(--text-4); }
     .report__cat {
       position: absolute; top: 10px; left: 10px;
       display: inline-flex; align-items: center; gap: 6px;
@@ -646,6 +659,8 @@
     .report__time i { color: var(--text-4); margin-right: 4px; }
 
     /* Active report viewer */
+    /* The cards are drawn by script: hold their place so the report below does not jump */
+    .reports[aria-busy="true"] { min-height: 100vh; }
     .viewer {
       margin-top: 28px;
       background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
@@ -661,14 +676,15 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
     }
     .viewer__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .viewer__title h3 { font-size: 16px; font-weight: 700; color: var(--text-1); }
-    .viewer__title .lineage {
+    .viewer__title h3 { font-size: 16px; font-weight: 700; color: var(--text-1); white-space: nowrap; }
+    .viewer__title .lineage { white-space: nowrap; }
+    .lineage {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 3px 8px; font-size: 11px; font-weight: 600;
       background: var(--surface-3); border: 1px solid var(--border-2);
       color: var(--text-3); border-radius: 999px;
     }
-    .viewer__title .lineage i { color: var(--info); }
+    .lineage i { color: var(--info); }
     .viewer__ctrls { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .tabs {
@@ -717,7 +733,7 @@
     .viz--12 { grid-column: span 12; }
     .viz__head {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px 12px; flex-wrap: wrap; margin-bottom: 8px;
     }
     .viz__title { font-size: 13px; font-weight: 700; color: var(--text-1); display: flex; align-items: center; gap: 8px; }
     .viz__title i { color: var(--text-3); font-size: 11px; }
@@ -731,9 +747,10 @@
     /* Data table */
     .table-wrap {
       border: 1px solid var(--border-2); border-radius: var(--r-md);
-      overflow: hidden; background: var(--surface-1);
+      overflow-x: auto; background: var(--surface-1);
     }
     .table-toolbar {
+      position: sticky; left: 0;
       display: flex; align-items: center; gap: 10px;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border-1);
@@ -834,11 +851,11 @@
       background: var(--bg-1);
       border-left: 1px solid var(--border-2);
       box-shadow: var(--shadow-lg);
-      transform: translateX(100%); transition: transform .3s ease;
+      transform: translateX(100%); visibility: hidden; transition: transform .3s ease, visibility .3s;
       z-index: 1201;
       display: flex; flex-direction: column;
     }
-    .drawer.is-open { transform: translateX(0); }
+    .drawer.is-open { transform: translateX(0); visibility: visible; transition: transform .3s ease; } /* visible at once, or the close button cannot take focus */
     .drawer__head {
       display: flex; align-items: center; justify-content: space-between;
       padding: 16px 20px; border-bottom: 1px solid var(--border-2);
@@ -896,10 +913,10 @@
       box-shadow: var(--shadow-lg);
       padding: 8px;
       opacity: 0; transform: translateY(-4px) scale(.98);
-      pointer-events: none;
+      pointer-events: none; visibility: hidden;
       transition: opacity .15s ease, transform .15s ease;
     }
-    .pop.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .pop.is-open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
     .pop__head {
       display: flex; align-items: center; justify-content: space-between;
       padding: 6px 8px 8px;
@@ -1042,19 +1059,18 @@
 
     /* Star schema canvas */
     .schema-canvas {
-      position: relative; width: 100%; height: 480px;
+      position: relative; width: 100%; height: 560px;
       background:
         radial-gradient(ellipse at center, rgba(242,200,17,0.05), transparent 60%),
         repeating-linear-gradient(0deg, transparent 0 39px, rgba(148,163,184,0.04) 39px 40px),
         repeating-linear-gradient(90deg, transparent 0 39px, rgba(148,163,184,0.04) 39px 40px),
         var(--surface-1);
       border-radius: var(--r-md);
-      overflow: hidden;
+      overflow-x: auto; overflow-y: hidden;
     }
-    .schema-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .schema-canvas svg { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
     .schema-table {
       position: absolute;
-      min-width: 150px;
       background: var(--bg-2);
       border: 1px solid var(--border-2);
       border-radius: var(--r-sm);
@@ -1077,6 +1093,7 @@
     }
     .schema-table.is-fact .schema-table__head { background: linear-gradient(180deg, rgba(242,200,17,0.10), var(--surface-2)); }
     .schema-table__head i { font-size: 10px; }
+    .schema-table__head span:first-of-type { font-size: 11.5px; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .schema-table.is-fact .schema-table__head i { color: var(--accent); }
     .schema-table.is-dim  .schema-table__head i { color: var(--info); }
     .schema-table__cols { padding: 4px 8px 6px; }
@@ -1195,9 +1212,9 @@
         repeating-linear-gradient(0deg, transparent 0 39px, rgba(148,163,184,0.04) 39px 40px),
         repeating-linear-gradient(90deg, transparent 0 39px, rgba(148,163,184,0.04) 39px 40px),
         var(--surface-1);
-      border-radius: var(--r-md); overflow: hidden;
+      border-radius: var(--r-md); overflow-x: auto; overflow-y: hidden;
     }
-    .lineage-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .lineage-canvas svg { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
     .lineage-node {
       position: absolute; min-width: 130px;
       background: var(--bg-2); border: 1px solid var(--border-2);
@@ -1219,8 +1236,8 @@
     /* RLS matrix */
     .rls-matrix {
       display: grid;
-      grid-template-columns: 130px repeat(5, minmax(0,1fr));
-      gap: 2px; padding: 6px;
+      grid-template-columns: 116px repeat(5, minmax(70px,1fr));
+      gap: 2px; padding: 6px; overflow-x: auto;
       background: var(--surface-1); border-radius: var(--r-sm);
       border: 1px solid var(--border-1);
     }
@@ -1228,7 +1245,7 @@
       padding: 8px; border-radius: 4px; font-size: 11.5px;
       text-align: center; font-weight: 600;
     }
-    .rls-h { color: var(--text-3); text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.08em; }
+    .rls-h { color: var(--text-3); font-size: 10px; align-self: end; padding: 8px 2px; }
     .rls-rh { color: var(--text-1); text-align: left; padding-left: 10px; font-family: var(--font-mono); }
     .rls-c { cursor: pointer; transition: transform .12s; }
     .rls-c:hover { transform: scale(1.02); }
@@ -1304,11 +1321,11 @@
       background: var(--bg-2); border: 1px solid var(--border-3);
       border-radius: var(--r-md); box-shadow: var(--shadow-lg);
       padding: 6px;
-      opacity: 0; transform: translateY(-4px); pointer-events: none;
+      opacity: 0; transform: translateY(-4px); pointer-events: none; visibility: hidden;
       transition: opacity .15s, transform .15s;
       z-index: 1500;
     }
-    .bookmarks-menu.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .bookmarks-menu.is-open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
     .bm-h {
       display: flex; align-items: center; justify-content: space-between;
       padding: 6px 8px;
@@ -1322,6 +1339,8 @@
       font-size: 13px;
     }
     .bm-row:hover { background: var(--surface-2); color: var(--text-1); }
+    .bm-row .bm-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; color: inherit; font-size: inherit; overflow-wrap: anywhere; }
+    .bm-row .bm-open i { color: var(--accent); font-size: 11px; }
     .bm-row .meta { color: var(--text-4); margin-left: auto; font-size: 11px; }
     .bm-row .del { color: var(--text-4); padding: 4px 6px; border-radius: 4px; }
     .bm-row .del:hover { color: #fca5a5; background: rgba(239,68,68,0.12); }
@@ -1357,10 +1376,67 @@
     }
     .toast i { color: var(--accent); }
 
+    /* Dialog (subscribe, new report, help) */
+    .modal {
+      margin: auto; width: min(460px, calc(100vw - 32px));
+      background: var(--bg-2); color: var(--text-1);
+      border: 1px solid var(--border-3); border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg); padding: 22px;
+    }
+    .modal::backdrop { background: rgba(2,6,16,0.6); backdrop-filter: blur(4px); }
+    .modal h4 { font-size: 16px; margin-bottom: 6px; }
+    .modal p { color: var(--text-3); font-size: 13px; }
+    .modal label { display: block; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+    .modal input, .modal select {
+      width: 100%; height: 36px; margin-top: 6px; padding: 0 12px;
+      background: var(--surface-1); border: 1px solid var(--border-2);
+      border-radius: var(--r-sm); color: var(--text-1);
+    }
+    .modal dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin-top: 14px; font-size: 13px; color: var(--text-2); }
+    .modal kbd {
+      font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 4px;
+      background: var(--surface-3); border: 1px solid var(--border-2);
+    }
+    .modal__foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .pop__item {
+      display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 8px 10px;
+      border-radius: var(--r-xs); text-align: left; font-size: 13px; color: var(--text-2);
+    }
+    .pop__item small { display: block; color: var(--text-3); font-size: 11.5px; }
+    button.pop__item:hover { background: var(--surface-2); color: var(--text-1); }
+    .viewer:fullscreen { overflow-y: auto; border-radius: 0; }
+    .is-spinning i { animation: spin .7s linear; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .view-select { display: none; }
+
     /* Responsive */
+    @media (max-width: 1520px) {
+      .tab { padding: 0 11px; } /* all eight pages fit beside the sidebar */
+      .tab .count { display: none; }
+    }
+    @media (max-width: 1400px) and (min-width: 1025px) {
+      /* The whole slicer row fits beside the sidebar: a slicer in use swaps its name for its value */
+      .slicers { padding: 12px; }
+      .slicers, .slicers__group { gap: 6px; }
+      .slicers .slicer { padding: 0 9px; gap: 6px; }
+      .slicers .seg button { padding: 0 9px; }
+      .slicer-clear { padding: 6px; }
+      .slicer.is-active .slicer__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #syncIndicator { display: none; }
+      .slicer__value { max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
     @media (max-width: 1180px) {
-      .kpi-strip { grid-template-columns: repeat(3, minmax(0,1fr)); }
-      .kpi:nth-child(n+4) { grid-column: span 1; }
+      .kpi-strip { grid-template-columns: repeat(6, minmax(0,1fr)); }
+      .kpi { grid-column: span 2; }
+      .kpi:nth-child(n+4) { grid-column: span 3; }
+    }
+    @media (max-width: 1180px) {
+      .viewer__head { flex-wrap: wrap; }
+      .tabs { scrollbar-width: thin; scrollbar-color: var(--border-3) transparent; } /* they scroll here, so show it */
+      .tabs::-webkit-scrollbar { display: block; height: 6px; }
+      .tabs::-webkit-scrollbar-thumb { background: var(--border-3); border-radius: 999px; }
+      .crumbs__item:not(.is-current), .crumbs > i { display: none; }
+      .crumbs__item { white-space: nowrap; }
     }
     @media (max-width: 1024px) {
       :root { --sidebar-w: 220px; }
@@ -1376,14 +1452,37 @@
       .sidebar { display: none; }
       .hero { grid-template-columns: 1fr; }
       .hero__actions { justify-content: flex-start; }
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .kpi:nth-child(n) { grid-column: span 3; }
+      .kpi:nth-child(5) { grid-column: 1 / -1; }
+      .section-head { flex-wrap: wrap; }
       .viz--4 { grid-column: span 12; }
+      .viewer__head { flex-wrap: wrap; }
+      .viewer__ctrls { width: 100%; }
+      .view-select { display: inline-flex; } /* the sidebar is hidden here, and Favorites with it */
     }
     @media (max-width: 520px) {
       .canvas { padding: 16px; }
       .hero { padding: 18px; }
-      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi:nth-child(n) { grid-column: 1 / -1; }
       .topbar__search kbd { display: none; }
+      .section-head__actions { flex-wrap: wrap; }
+      .slicers__group .seg { width: 100%; }
+      .viewer__title { flex-wrap: wrap; }
+      .pane { padding: 14px 12px 18px; }
+      .table-toolbar { flex-wrap: wrap; }
+      .table-toolbar input { width: 100%; }
+      .table-toolbar .spacer { display: none; }
+      .rr-grid { grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 3px; padding: 0; }
+      .rr-grid > * { padding-left: 0; padding-right: 0; font-size: 10px; letter-spacing: 0; }
+      .endorsement__row { grid-template-columns: auto auto; justify-content: start; }
+      .endorsement__name { grid-column: 1 / -1; }
+      .perf-row { grid-template-columns: repeat(4, auto); }
+      .perf-row .pname { grid-column: 1 / -1; }
+      .tlist-row { grid-template-columns: 20px repeat(3, auto); justify-content: start; }
+      .tlist-row > :nth-child(2) { grid-column: 2 / -1; }
+      .tlist-row > :nth-child(3) { grid-column-start: 2; }
+      #modelSeg { width: 100%; overflow-x: auto; }
+      #modelSeg button { flex: none; }
     }
   </style>
 <style>
@@ -1424,13 +1523,13 @@
   <div class="topbar__actions">
     <label class="topbar__search" aria-label="Search reports">
       <i class="fas fa-search" aria-hidden="true"></i>
-      <input id="globalSearch" type="search" aria-label="Search reports, datasets and measures" placeholder="Search reports, datasets, measures…" autocomplete="off">
+      <input id="globalSearch" type="search" aria-label="Search reports" placeholder="Search reports…" autocomplete="off">
       <kbd>/</kbd>
     </label>
-    <button class="icon-btn" aria-label="Refresh"><i class="fas fa-sync-alt"></i></button>
-    <button class="icon-btn" aria-label="Notifications"><i class="far fa-bell"></i><span class="dot"></span></button>
-    <button class="icon-btn" aria-label="Help"><i class="far fa-circle-question"></i></button>
-    <div class="avatar" aria-label="Byheir Wise">BW</div>
+    <button class="icon-btn" id="refreshBtn" type="button" aria-label="Refresh"><i class="fas fa-sync-alt"></i></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications, 2 new" aria-expanded="false"><i class="far fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn" id="helpBtn" type="button" aria-label="Help"><i class="far fa-circle-question"></i></button>
+    <div class="avatar" role="img" aria-label="Byheir Wise">BW</div>
   </div>
 </header>
 
@@ -1441,7 +1540,7 @@
     <div class="sidebar__group">
       <div class="sidebar__label">Browse</div>
       <ul class="nav" role="list">
-        <li><a class="nav__item" href="#reports" data-view="all"><i class="fas fa-home"></i> All reports</a></li>
+        <li><a class="nav__item is-active" href="#reports" data-view="all" aria-current="true"><i class="fas fa-home"></i> All reports</a></li>
         <li><a class="nav__item" href="#reports" data-view="recent"><i class="far fa-clock"></i> Recently updated</a></li>
         <li><a class="nav__item" href="#reports" data-view="fav"><i class="far fa-star"></i> Favorites <span class="count" id="favCount">0</span></a></li>
       </ul>
@@ -1450,7 +1549,7 @@
     <div class="sidebar__group">
       <div class="sidebar__label">Workspace</div>
       <ul class="nav" role="list">
-        <li><a class="nav__item is-active" href="#reports" data-view="all" aria-current="true"><i class="fas fa-chart-pie"></i> Operations Pulse</a></li>
+        <li><a class="nav__item" href="#workspace" data-open="overview"><i class="fas fa-chart-pie"></i> Operations Pulse</a></li>
         <li>
           <ul class="nav__sub" role="list">
             <li><a class="nav__item" href="#reports" data-view="cat:collections">Collections</a></li>
@@ -1460,8 +1559,8 @@
             <li><a class="nav__item" href="#reports" data-view="cat:compliance">Compliance</a></li>
           </ul>
         </li>
-        <li><a class="nav__item" href="#workspace" data-open="model"><i class="fas fa-database"></i> Datasets <span class="count">18</span></a></li>
-        <li><a class="nav__item" href="#workspace" data-open="governance"><i class="fas fa-diagram-project"></i> Dataflows <span class="count">7</span></a></li>
+        <li><a class="nav__item" href="#workspace" data-open="data"><i class="fas fa-database"></i> Datasets <span class="count">4</span></a></li>
+        <li><a class="nav__item" href="#workspace" data-open="governance"><i class="fas fa-diagram-project"></i> Dataflows <span class="count">2</span></a></li>
         <li><a class="nav__item" href="#workspace" data-open="governance"><i class="fas fa-shield-halved"></i> Row-level security</a></li>
       </ul>
     </div>
@@ -1473,7 +1572,7 @@
       <div class="pinned-card__row"><span>CPU (P1)</span><strong>34%</strong></div>
       <div class="pinned-card__row"><span>Memory</span><strong>61%</strong></div>
       <div class="pinned-card__row"><span>Refreshes today</span><strong>148</strong></div>
-      <div class="pinned-card__row"><span>Failures (24h)</span><strong style="color:#6ee7b7">0</strong></div>
+      <div class="pinned-card__row"><span>Failures (24h)</span><strong style="color:#fcd34d">1</strong></div>
     </div>
 
   </aside>
@@ -1489,48 +1588,48 @@
           Power BI Workspace
           <small>Executive reporting, KPI standardization, reconciliation — backed by Snowflake, automated with Python.</small>
         </h1>
-        <div class="hero__chips">
-          <span class="chip chip--success"><i class="fas fa-circle-check"></i> Healthy</span>
-          <span class="chip chip--accent"><i class="fas fa-bolt"></i> Refresh every 15 min</span>
-          <span class="chip chip--info"><i class="fas fa-database"></i> Snowflake · DirectQuery + Import</span>
-          <span class="chip"><i class="fas fa-user-shield"></i> RLS: 4 roles</span>
-          <span class="chip"><i class="fas fa-clock"></i> Last refresh 09:42 (3 min ago)</span>
-        </div>
       </div>
       <div class="hero__actions">
-        <button class="btn btn--ghost" aria-label="Subscribe"><i class="far fa-bell"></i> Subscribe</button>
-        <a class="btn btn--soft" href="../mock-exports/power-bi-export.svg" download><i class="fas fa-download"></i> Export</a>
-        <button class="btn btn--primary"><i class="fas fa-plus"></i> New report</button>
+        <button class="btn btn--ghost" id="subscribeBtn" type="button"><i class="far fa-bell"></i> Subscribe</button>
+        <a class="btn btn--soft" href="../mock-exports/power-bi-export.svg" download title="Download a sample export (SVG)"><i class="fas fa-download"></i> Export SVG</a>
+        <button class="btn btn--primary" id="newReportBtn" type="button"><i class="fas fa-plus"></i> New report</button>
+      </div>
+      <div class="hero__chips">
+        <span class="chip chip--success"><i class="fas fa-circle-check"></i> Healthy</span>
+        <span class="chip chip--accent"><i class="fas fa-bolt"></i> Refresh every 15 min</span>
+        <span class="chip chip--info"><i class="fas fa-database"></i> Snowflake · DirectQuery + Import</span>
+        <span class="chip"><i class="fas fa-user-shield"></i> RLS: 5 roles</span>
+        <span class="chip"><i class="fas fa-clock"></i> <span id="lastRefresh">Last refresh 09:42 (3 min ago)</span></span>
       </div>
     </section>
 
     <!-- Slicer bar -->
     <section class="slicers" aria-label="Filters">
       <div class="slicers__group" role="group" aria-label="Date range">
-        <div class="seg" id="rangeSeg" role="tablist" aria-label="Date range">
-          <button type="button" data-range="1">Today</button>
-          <button class="is-active" type="button" data-range="7">7d</button>
-          <button type="button" data-range="30">30d</button>
-          <button type="button" data-range="90">QTD</button>
-          <button type="button" data-range="365">YTD</button>
+        <div class="seg" id="rangeSeg">
+          <button type="button" data-range="1" aria-pressed="false">Today</button>
+          <button type="button" data-range="7" aria-pressed="false">7d</button>
+          <button class="is-active" type="button" data-range="30" aria-pressed="true">30d</button>
+          <button type="button" data-range="90" aria-pressed="false">QTD</button>
+          <button type="button" data-range="365" aria-pressed="false">YTD</button>
         </div>
       </div>
 
       <div class="slicers__group">
-        <button class="slicer" type="button" aria-haspopup="listbox" data-dim="bu" data-label="Business unit" data-icon="fas fa-building">
-          <i class="fas fa-building"></i> Business unit · <span class="slicer__value">All</span>
+        <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="bu" data-label="Business unit" data-icon="fas fa-building">
+          <i class="fas fa-building"></i> <span class="slicer__label">Business unit ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
-        <button class="slicer" type="button" aria-haspopup="listbox" data-dim="region" data-label="Region" data-icon="fas fa-location-dot">
-          <i class="fas fa-location-dot"></i> Region · <span class="slicer__value">All</span>
+        <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="region" data-label="Region" data-icon="fas fa-location-dot">
+          <i class="fas fa-location-dot"></i> <span class="slicer__label">Region ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
-        <button class="slicer" type="button" aria-haspopup="listbox" data-dim="segment" data-label="Segment" data-icon="fas fa-layer-group">
-          <i class="fas fa-layer-group"></i> Segment · <span class="slicer__value">All</span>
+        <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="segment" data-label="Segment" data-icon="fas fa-layer-group">
+          <i class="fas fa-layer-group"></i> <span class="slicer__label">Segment ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
-        <button class="slicer" type="button" aria-haspopup="listbox" data-dim="status" data-label="Status" data-icon="fas fa-flag">
-          <i class="fas fa-flag"></i> Status · <span class="slicer__value">All</span>
+        <button class="slicer" type="button" aria-haspopup="dialog" aria-expanded="false" data-dim="status" data-label="Status" data-icon="fas fa-flag">
+          <i class="fas fa-flag"></i> <span class="slicer__label">Status ·</span> <span class="slicer__value">All</span>
           <i class="fas fa-chevron-down"></i>
         </button>
       </div>
@@ -1543,49 +1642,52 @@
 
     <!-- KPI Strip -->
     <div class="section-head">
-      <h2>Key indicators <span class="badge">MTD</span></h2>
-      <p>Auto-aggregated across selected slicers.</p>
+      <h2>Key indicators <span class="badge" id="kpiRange">Last 30 days</span></h2>
+      <p>Slicers re-cut every card. The date range moves revenue; the rest show the latest month.</p>
     </div>
 
     <section class="kpi-strip" aria-label="Key indicators">
       <article class="kpi" style="--kpi-accent: var(--accent); --kpi-soft: var(--accent-soft)">
         <div class="kpi__head"><span>Revenue</span><span class="kpi__icon"><i class="fas fa-dollar-sign"></i></span></div>
-        <div class="kpi__value">$12.4M</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +8.2% vs LM</div>
-        <div class="kpi__spark"><canvas data-spark="40,42,38,46,45,48,52,50,55,58,57,62"></canvas></div>
-        <div class="kpi__foot"><span>Target $14M</span><span>89%</span></div>
+        <div class="kpi__value" id="kpi-rev">$12.4M</div>
+        <div class="kpi__delta up" id="kpi-rev-delta"><i class="fas fa-arrow-trend-up"></i> <span>+1.6%</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="rev"></canvas></div>
+        <div class="kpi__foot"><span id="kpi-rev-target">Target $13.0M</span><span id="kpi-rev-pct">95%</span></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--info); --kpi-soft: var(--info-soft)">
         <div class="kpi__head"><span>Active customers</span><span class="kpi__icon"><i class="fas fa-users"></i></span></div>
-        <div class="kpi__value">18,423</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +3.4%</div>
-        <div class="kpi__spark"><canvas data-spark="160,162,164,166,168,170,172,175,177,179,181,184"></canvas></div>
-        <div class="kpi__foot"><span>Churn 1.8%</span><span>NPS 62</span></div>
+        <div class="kpi__value" id="kpi-cust">18,423</div>
+        <div class="kpi__delta up" id="kpi-cust-delta"><i class="fas fa-arrow-trend-up"></i> <span>+3.4%</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="cust"></canvas></div>
+        <div class="kpi__foot"><span>Churn <b id="kpi-churn">1.8%</b></span><span>NPS <b id="kpi-nps">62</b></span></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--success); --kpi-soft: var(--success-soft)">
         <div class="kpi__head"><span>Approval rate</span><span class="kpi__icon"><i class="fas fa-circle-check"></i></span></div>
-        <div class="kpi__value">68%</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +1.6 pp</div>
-        <div class="kpi__spark"><canvas data-spark="62,63,64,65,64,66,67,67,67,68,68,68"></canvas></div>
-        <div class="kpi__foot"><span>Auto 82%</span><span>SLA 99.1%</span></div>
+        <div class="kpi__value" id="kpi-appr">68%</div>
+        <div class="kpi__delta up" id="kpi-appr-delta"><i class="fas fa-arrow-trend-up"></i> <span>+1.6 pp</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="appr"></canvas></div>
+        <div class="kpi__foot"><span>Auto <b id="kpi-auto">82%</b></span><span>SLA <b id="kpi-sla">99.1%</b></span></div>
+        <div class="kpi__note" data-splits="region segment" hidden></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--warn); --kpi-soft: var(--warn-soft)">
         <div class="kpi__head"><span>Default rate</span><span class="kpi__icon"><i class="fas fa-triangle-exclamation"></i></span></div>
-        <div class="kpi__value">3.2%</div>
-        <div class="kpi__delta down"><i class="fas fa-arrow-trend-up"></i> +0.3 pp</div>
-        <div class="kpi__spark"><canvas data-spark="2.6,2.7,2.7,2.8,2.9,2.9,3.0,3.0,3.1,3.1,3.2,3.2"></canvas></div>
-        <div class="kpi__foot"><span>Threshold 3.5%</span><span>Watch</span></div>
+        <div class="kpi__value" id="kpi-def">3.2%</div>
+        <div class="kpi__delta down" id="kpi-def-delta"><i class="fas fa-arrow-trend-up"></i> <span>+0.3 pp</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="def"></canvas></div>
+        <div class="kpi__foot"><span>Threshold 3.5%</span><span id="kpi-def-flag">Watch</span></div>
+        <div class="kpi__note" data-splits="region segment" hidden></div>
       </article>
 
       <article class="kpi" style="--kpi-accent: var(--violet); --kpi-soft: var(--violet-soft)">
         <div class="kpi__head"><span>QA score</span><span class="kpi__icon"><i class="fas fa-star"></i></span></div>
-        <div class="kpi__value">87.4</div>
-        <div class="kpi__delta up"><i class="fas fa-arrow-trend-up"></i> +2.1</div>
-        <div class="kpi__spark"><canvas data-spark="82,82,83,84,84,85,85,86,86,87,87,87"></canvas></div>
-        <div class="kpi__foot"><span>Audits 342</span><span>Open 3</span></div>
+        <div class="kpi__value" id="kpi-qa">87.4</div>
+        <div class="kpi__delta up" id="kpi-qa-delta"><i class="fas fa-arrow-trend-up"></i> <span>+2.1</span> <abbr title="against the month before">MoM</abbr></div>
+        <div class="kpi__spark"><canvas data-spark="qa"></canvas></div>
+        <div class="kpi__foot"><span>Audits <b id="kpi-audits">342</b></span><span>Open <b id="kpi-open">3</b></span></div>
+        <div class="kpi__note" data-splits="bu" hidden></div>
       </article>
     </section>
 
@@ -1593,6 +1695,16 @@
     <div class="section-head" id="reports">
       <h2>Reports <span class="badge" id="reportsCount">6 of 6</span></h2>
       <div class="section-head__actions">
+        <select class="slicer view-select" id="viewSelect" aria-label="Show">
+          <option value="all">All reports</option>
+          <option value="recent">Recently updated</option>
+          <option value="fav">Favorites</option>
+          <option value="cat:collections">Collections</option>
+          <option value="cat:credit">Credit &amp; Underwriting</option>
+          <option value="cat:fraud">Fraud &amp; Risk</option>
+          <option value="cat:servicing">Servicing</option>
+          <option value="cat:compliance">Compliance</option>
+        </select>
         <div class="seg" id="layoutSeg" role="group" aria-label="Layout">
           <button class="is-active" type="button" data-layout="grid" aria-pressed="true"><i class="fas fa-grip"></i> Grid</button>
           <button type="button" data-layout="list" aria-pressed="false"><i class="fas fa-list"></i> List</button>
@@ -1607,7 +1719,7 @@
     <div class="empty" id="reportsEmpty" hidden>
       <i class="fas fa-circle-info"></i>
       <strong>No reports match your filters</strong>
-      <span>Try clearing one or more slicers, or broadening the date range.</span>
+      <span id="emptyHint">Try clearing one or more slicers.</span>
       <button class="btn btn--ghost btn--sm" id="resetFiltersEmpty"><i class="fas fa-rotate-left"></i> Reset filters</button>
     </div>
 
@@ -1621,60 +1733,62 @@
           </span>
         </div>
         <div class="viewer__ctrls">
-          <span class="lineage" id="syncIndicator" title="Slicers sync to URL"><i class="fas fa-link"></i> Sync slicers</span>
+          <span class="lineage" id="syncIndicator" title="Slicers, date range and tab are kept in the page address"><i class="fas fa-link"></i> Slicers synced to URL</span>
           <button class="btn btn--ghost btn--sm" id="copyLinkBtn" title="Copy view link"><i class="fas fa-link"></i> Copy link</button>
           <div class="bookmarks-wrap" style="position:relative">
             <button class="btn btn--ghost btn--sm" id="bookmarkBtn" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-bookmark"></i> Bookmarks <i class="fas fa-chevron-down" style="font-size:9px;margin-left:2px"></i></button>
           </div>
-          <button class="btn btn--ghost btn--sm"><i class="fas fa-expand"></i> Fullscreen</button>
+          <button class="btn btn--ghost btn--sm" id="fullscreenBtn" type="button"><i class="fas fa-expand"></i> <span>Fullscreen</span></button>
           <a class="btn btn--soft btn--sm" href="../mock-exports/power-bi-executive-summary.svg" download>
-            <i class="fas fa-download"></i> Export PDF
+            <i class="fas fa-download"></i> Export SVG
           </a>
         </div>
       </header>
 
       <nav class="tabs" role="tablist" aria-label="Report pages">
-        <button class="tab is-active" role="tab" aria-selected="true" data-pane="overview">
-          <i class="fas fa-chart-line"></i> Overview <span class="count">5</span>
+        <button class="tab is-active" role="tab" aria-selected="true" id="tab-overview" aria-controls="pane-overview" data-pane="overview">
+          <i class="fas fa-chart-line"></i> Overview <span class="count">3</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="vintage">
-          <i class="fas fa-layer-group"></i> Vintage &amp; Roll-rates <span class="count">9</span>
+        <button class="tab" role="tab" aria-selected="false" id="tab-vintage" aria-controls="pane-vintage" data-pane="vintage">
+          <i class="fas fa-layer-group"></i> Vintage &amp; Roll-rates <span class="count">5</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="operations">
-          <i class="fas fa-gears"></i> Operations <span class="count">8</span>
+        <button class="tab" role="tab" aria-selected="false" id="tab-operations" aria-controls="pane-operations" data-pane="operations">
+          <i class="fas fa-gears"></i> Operations <span class="count">3</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="financial">
-          <i class="fas fa-dollar-sign"></i> Financial <span class="count">6</span>
+        <button class="tab" role="tab" aria-selected="false" id="tab-financial" aria-controls="pane-financial" data-pane="financial">
+          <i class="fas fa-dollar-sign"></i> Financial <span class="count">2</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="quality">
+        <button class="tab" role="tab" aria-selected="false" id="tab-quality" aria-controls="pane-quality" data-pane="quality">
           <i class="fas fa-shield-halved"></i> Quality
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="model">
+        <button class="tab" role="tab" aria-selected="false" id="tab-model" aria-controls="pane-model" data-pane="model">
           <i class="fas fa-diagram-project"></i> Semantic model <span class="count">DAX</span>
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="governance">
+        <button class="tab" role="tab" aria-selected="false" id="tab-governance" aria-controls="pane-governance" data-pane="governance">
           <i class="fas fa-shield"></i> Governance
         </button>
-        <button class="tab" role="tab" aria-selected="false" data-pane="data">
+        <button class="tab" role="tab" aria-selected="false" id="tab-data" aria-controls="pane-data" data-pane="data">
           <i class="fas fa-table"></i> Data
         </button>
       </nav>
 
+      <p class="pane-note" id="paneNote" hidden>This page shows the whole book. Slicers re-cut the indicators, the reports and the Overview page.</p>
+
       <!-- Overview pane -->
-      <div class="pane is-active" id="pane-overview" role="tabpanel">
+      <div class="pane is-active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="viz-grid">
           <article class="viz viz--8">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-wave-square"></i> <span id="primaryMeasureTitle">Revenue vs Target — last 12 months</span></div>
               <div style="display:flex;align-items:center;gap:8px">
                 <label class="viz__sub" for="fieldParam" style="font-weight:600">Measure</label>
-                <select id="fieldParam" aria-label="Measure" class="slicer" style="height:28px;padding:0 10px;font-size:12px">
+                <select id="fieldParam" aria-label="Measure" class="slicer" style="height:28px;padding:0 10px;font-size:12px;max-width:190px">
                   <option value="revenue" selected>Revenue ($M)</option>
                   <option value="collections">Gross Collections ($M)</option>
                   <option value="recovery">Recovery $ ($M)</option>
-                  <option value="approvals">Credit Approvals (k)</option>
+                  <option value="approvals">Credit Applications (k)</option>
                 </select>
-                <button class="viz__menu" aria-label="More"><i class="fas fa-ellipsis"></i></button>
+                <button class="viz__menu" type="button" aria-label="Chart options" aria-expanded="false"><i class="fas fa-ellipsis"></i></button>
               </div>
             </div>
             <div class="viz__chart viz__chart--lg"><canvas data-chart="rev-vs-target"></canvas></div>
@@ -1684,9 +1798,10 @@
           <article class="viz viz--4">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-circle-half-stroke"></i> Mix by business unit</div>
-              <button class="viz__menu" aria-label="More"><i class="fas fa-ellipsis"></i></button>
+              <button class="viz__menu" type="button" aria-label="Chart options" aria-expanded="false"><i class="fas fa-ellipsis"></i></button>
             </div>
             <div class="viz__chart"><canvas data-chart="mix-doughnut"></canvas></div>
+            <div class="viz__sub">Click a slice to filter to that unit. Click it again to clear.</div>
           </article>
 
           <article class="viz viz--12">
@@ -1698,18 +1813,18 @@
               <div class="table-toolbar">
                 <input type="search" placeholder="Filter rows…" id="tableFilter" aria-label="Filter rows">
                 <span class="spacer"></span>
-                <button class="btn btn--ghost btn--sm"><i class="fas fa-sliders"></i> Columns</button>
-                <button class="btn btn--ghost btn--sm"><i class="fas fa-file-export"></i> Export CSV</button>
+                <button class="btn btn--ghost btn--sm" id="columnsBtn" type="button" aria-expanded="false"><i class="fas fa-sliders"></i> Columns</button>
+                <button class="btn btn--ghost btn--sm" id="unitsCsv" type="button"><i class="fas fa-file-export"></i> Export CSV</button>
               </div>
               <table class="data" id="unitsTable">
                 <thead>
                   <tr>
-                    <th data-key="name">Business unit <i class="fas fa-sort sort-i"></i></th>
-                    <th data-key="performance">Performance <i class="fas fa-sort sort-i"></i></th>
-                    <th data-key="target">Target <i class="fas fa-sort sort-i"></i></th>
-                    <th data-key="achievement">Achievement <i class="fas fa-sort sort-i"></i></th>
-                    <th data-key="trend">Trend <i class="fas fa-sort sort-i"></i></th>
-                    <th data-key="status">Status <i class="fas fa-sort sort-i"></i></th>
+                    <th data-key="name" tabindex="0">Business unit <i class="fas fa-sort sort-i"></i></th>
+                    <th>Performance</th>
+                    <th>Target</th>
+                    <th data-key="achievement" tabindex="0">Achievement <i class="fas fa-sort sort-i"></i></th>
+                    <th data-key="trend" tabindex="0">Trend <i class="fas fa-sort sort-i"></i></th>
+                    <th data-key="status" tabindex="0">Status <i class="fas fa-sort sort-i"></i></th>
                   </tr>
                 </thead>
                 <tbody id="unitsBody"><!-- rendered by JS --></tbody>
@@ -1723,7 +1838,7 @@
       </div>
 
       <!-- Operations pane -->
-      <div class="pane" id="pane-operations" role="tabpanel">
+      <div class="pane" id="pane-operations" role="tabpanel" aria-labelledby="tab-operations">
         <div class="viz-grid">
           <article class="viz viz--6">
             <div class="viz__head"><div class="viz__title"><i class="fas fa-stopwatch"></i> Average processing time</div></div>
@@ -1741,7 +1856,7 @@
       </div>
 
       <!-- Financial pane -->
-      <div class="pane" id="pane-financial" role="tabpanel">
+      <div class="pane" id="pane-financial" role="tabpanel" aria-labelledby="tab-financial">
         <div class="viz-grid">
           <article class="viz viz--8">
             <div class="viz__head"><div class="viz__title"><i class="fas fa-chart-area"></i> Revenue waterfall</div></div>
@@ -1755,7 +1870,7 @@
       </div>
 
       <!-- Quality pane -->
-      <div class="pane" id="pane-quality" role="tabpanel">
+      <div class="pane" id="pane-quality" role="tabpanel" aria-labelledby="tab-quality">
         <div class="viz-grid">
           <article class="viz viz--6">
             <div class="viz__head"><div class="viz__title"><i class="fas fa-shield-halved"></i> Compliance coverage</div></div>
@@ -1769,7 +1884,7 @@
       </div>
 
       <!-- Vintage & Roll-rates pane (Collections deep dive) -->
-      <div class="pane" id="pane-vintage" role="tabpanel">
+      <div class="pane" id="pane-vintage" role="tabpanel" aria-labelledby="tab-vintage">
         <div class="viz-grid">
           <article class="viz viz--12">
             <div class="viz__head">
@@ -1784,7 +1899,7 @@
               <div class="viz__title"><i class="fas fa-table-cells"></i> Roll-rate matrix</div>
               <div class="viz__sub">P(state<sub>t+1</sub> | state<sub>t</sub>) · last 90 days</div>
             </div>
-            <div id="rollRateGrid" class="rr-grid" aria-label="Roll-rate transition matrix"></div>
+            <div id="rollRateGrid" class="rr-grid" role="group" aria-label="Roll-rate transition matrix"></div>
             <div class="viz__sub" style="margin-top:10px">Net flow into 90+: <strong style="color:#fcd34d">+$418k</strong>, vs prior <strong style="color:#6ee7b7">−$72k</strong>.</div>
           </article>
 
@@ -1799,7 +1914,7 @@
           <article class="viz viz--12">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-sitemap"></i> Decomposition tree — Default rate (3.2%)</div>
-              <div class="viz__sub">Click a node to drill</div>
+              <div class="viz__sub">Click a node to drill. Rates to its right scale with the node you pick.</div>
             </div>
             <div id="decompTree" class="decomp"></div>
           </article>
@@ -1815,31 +1930,31 @@
       </div>
 
       <!-- Semantic Model pane -->
-      <div class="pane" id="pane-model" role="tabpanel">
+      <div class="pane" id="pane-model" role="tabpanel" aria-labelledby="tab-model">
         <div class="model-tools">
-          <div class="seg" id="modelSeg" role="tablist" aria-label="Model view">
-            <button class="is-active" type="button" data-view="diagram"><i class="fas fa-diagram-project"></i> Diagram</button>
-            <button type="button" data-view="measures"><i class="fas fa-calculator"></i> Measures</button>
-            <button type="button" data-view="tables"><i class="fas fa-table"></i> Tables</button>
-            <button type="button" data-view="relationships"><i class="fas fa-link"></i> Relationships</button>
+          <div class="seg" id="modelSeg" role="group" aria-label="Model view">
+            <button class="is-active" type="button" data-view="diagram" aria-pressed="true"><i class="fas fa-diagram-project"></i> Diagram</button>
+            <button type="button" data-view="measures" aria-pressed="false"><i class="fas fa-calculator"></i> Measures</button>
+            <button type="button" data-view="tables" aria-pressed="false"><i class="fas fa-table"></i> Tables</button>
+            <button type="button" data-view="relationships" aria-pressed="false"><i class="fas fa-link"></i> Relationships</button>
           </div>
           <div class="model-tools__spacer"></div>
           <div class="model-stats">
-            <span class="lineage"><i class="fas fa-cube"></i> 3 fact / 6 dim</span>
-            <span class="lineage"><i class="fas fa-calculator"></i> 47 measures</span>
+            <span class="lineage"><i class="fas fa-cube"></i> 3 fact / 6 dim shown</span>
+            <span class="lineage"><i class="fas fa-calculator"></i> 11 measures</span>
             <span class="lineage"><i class="fas fa-link"></i> 12 relationships</span>
           </div>
         </div>
 
         <div class="viz-grid" id="modelDiagramView">
           <article class="viz viz--8" style="padding:0">
-            <div id="schemaCanvas" class="schema-canvas" aria-label="Star schema diagram"></div>
+            <div id="schemaCanvas" class="schema-canvas" role="group" aria-label="Star schema diagram"></div>
           </article>
           <article class="viz viz--4" id="schemaInspector">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-circle-info"></i> <span id="inspectorTitle">Click a table</span></div>
             </div>
-            <div id="inspectorBody" class="inspector"></div>
+            <div id="inspectorBody" class="inspector" tabindex="0" role="group" aria-labelledby="inspectorTitle"></div>
           </article>
         </div>
 
@@ -1874,14 +1989,14 @@
       </div>
 
       <!-- Governance pane -->
-      <div class="pane" id="pane-governance" role="tabpanel">
+      <div class="pane" id="pane-governance" role="tabpanel" aria-labelledby="tab-governance">
         <div class="viz-grid">
           <article class="viz viz--12">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-diagram-project"></i> End-to-end lineage</div>
               <div class="viz__sub">Snowflake → Dataflow → Dataset → Report → Distribution</div>
             </div>
-            <div id="lineageCanvas" class="lineage-canvas" aria-label="Lineage flow diagram"></div>
+            <div id="lineageCanvas" class="lineage-canvas" tabindex="0" role="group" aria-label="Lineage flow diagram"></div>
           </article>
 
           <article class="viz viz--6">
@@ -1903,7 +2018,7 @@
           <article class="viz viz--12">
             <div class="viz__head">
               <div class="viz__title"><i class="fas fa-clock-rotate-left"></i> Refresh history — last 30 runs</div>
-              <div class="viz__sub">Hover a cell for duration · red = failure</div>
+              <div class="viz__sub">Hover a cell for duration · amber = slow · red = failure</div>
             </div>
             <div id="refreshHistory" class="refresh-history"></div>
             <div style="display:flex;gap:18px;margin-top:12px;font-size:12.5px;color:var(--text-3);flex-wrap:wrap">
@@ -1926,7 +2041,7 @@
       </div>
 
       <!-- Data pane -->
-      <div class="pane" id="pane-data" role="tabpanel">
+      <div class="pane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
         <div class="viz-grid">
           <article class="viz viz--12">
             <div class="viz__head"><div class="viz__title"><i class="fas fa-database"></i> Source datasets</div></div>
@@ -1957,7 +2072,7 @@
       </div>
       <div class="lineage-card">
         <div class="l">Last successful</div>
-        <div class="v"><i class="fas fa-circle-check" style="color:var(--success)"></i> 09:42</div>
+        <div class="v"><i class="fas fa-circle-check" style="color:var(--success)"></i> <span id="lastSuccess">09:42</span></div>
         <div class="m">Duration 1m 12s · 0 retries</div>
       </div>
       <div class="lineage-card">
@@ -1977,7 +2092,7 @@
 
 <!-- Drill-through drawer -->
 <div class="drawer-mask" id="drawerMask" aria-hidden="true"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-label="Report details" aria-hidden="true">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" inert>
   <header class="drawer__head">
     <h4 id="drawerTitle">Report details</h4>
     <button class="icon-btn" id="drawerClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
@@ -1985,7 +2100,9 @@
   <div class="drawer__body" id="drawerBody">
     <!-- populated dynamically -->
   </div>
-</aside>
+</div>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-circle-check"></i><span id="toastMsg">Filter applied</span></div>
 
@@ -1997,7 +2114,7 @@
     accent: '#f2c811', accent2: '#ffd633',
     info: '#3b82f6', success: '#10b981', warn: '#f59e0b', danger: '#ef4444',
     violet: '#8b5cf6', teal: '#14b8a6', text2: '#c5cfdf', text3: '#8a97ad',
-    text4: '#5b6781', grid: 'rgba(148,163,184,0.10)', surface: '#0f1729'
+    text4: '#8090ab', grid: 'rgba(148,163,184,0.10)', surface: '#0f1729'
   };
   const CAT_COLOR = {
     collections: COLORS.accent, credit: COLORS.info, fraud: COLORS.danger,
@@ -2067,12 +2184,12 @@
   ];
 
   const TABLE_ROWS = [
-    { name: 'Collections',         performance: 1240000, perfLabel: '$1.24M',     target: 1500000, targetLabel: '$1.50M',  achievement: 0.827, trend: 8.7, status: 'On track' },
-    { name: 'Credit Underwriting', performance: 1243,    perfLabel: '1,243 apps', target: 1200,    targetLabel: '1,200 apps', achievement: 1.036, trend: 12.3, status: 'Exceeding' },
-    { name: 'Fraud Prevention',    performance: 0.8,     perfLabel: '0.8% rate',  target: 1.0,     targetLabel: '< 1.0%',  achievement: 1.20,  trend: 5.2, status: 'Exceeding' },
-    { name: 'Customer Service',    performance: 4.6,     perfLabel: '4.6 / 5',    target: 4.5,     targetLabel: '4.5 / 5', achievement: 1.022, trend: 1.8, status: 'Exceeding' },
-    { name: 'Compliance',          performance: 96.8,    perfLabel: '96.8',       target: 95.0,    targetLabel: '95.0',    achievement: 1.019, trend: 0.9, status: 'Excellent' },
-    { name: 'Recovery Ops',        performance: 418000,  perfLabel: '$418K',      target: 500000,  targetLabel: '$500K',   achievement: 0.836, trend: -2.1, status: 'Watch' }
+    { name: 'Collections',         bu: 'Collections', performance: 1240000, perfLabel: '$1.24M',     target: 1500000, targetLabel: '$1.50M',  achievement: 0.827, trend: 8.7, status: 'On track' },
+    { name: 'Credit Underwriting', bu: 'Credit & Underwriting', performance: 1243,    perfLabel: '1,243 apps', target: 1200,    targetLabel: '1,200 apps', achievement: 1.036, trend: 12.3, status: 'Exceeding' },
+    { name: 'Fraud Prevention',    bu: 'Fraud & Risk', performance: 0.8,     perfLabel: '0.8% rate',  target: 1.0,     targetLabel: '< 1.0%',  achievement: 1.20,  trend: 5.2, status: 'Exceeding' },
+    { name: 'Customer Service',    bu: 'Servicing', performance: 4.6,     perfLabel: '4.6 / 5',    target: 4.5,     targetLabel: '4.5 / 5', achievement: 1.022, trend: 1.8, status: 'Exceeding' },
+    { name: 'Compliance',          bu: 'Compliance', performance: 96.8,    perfLabel: '96.8',       target: 95.0,    targetLabel: '95.0',    achievement: 1.019, trend: 0.9, status: 'Excellent' },
+    { name: 'Recovery Ops',        bu: 'Collections', performance: 418000,  perfLabel: '$418K',      target: 500000,  targetLabel: '$500K',   achievement: 0.836, trend: -2.1, status: 'Watch' }
   ];
   const PILL_FOR_STATUS = { 'On track':'pill--info', 'Exceeding':'pill--ok', 'Excellent':'pill--ok', 'Watch':'pill--warn', 'Off track':'pill--bad' };
 
@@ -2080,14 +2197,21 @@
      Filter state
      ============================================================ */
   const filters = {
-    range: 7,
+    range: 30,
     bu: new Set(),
     region: new Set(),
     segment: new Set(),
     status: new Set(),
     search: '',
-    fav: new Set(JSON.parse(localStorage.getItem('pbi.favs') || '[]'))
+    fav: new Set(readList('pbi.favs').filter(id => REPORTS.some(r => r.id === id)))
   };
+  // Saved lists can be missing, corrupt or blocked; none of that may stop the page
+  function readList(key) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; }
+  }
+  function writeList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* storage blocked or full */ }
+  }
   const dimOptions = (key) => {
     const set = new Set();
     REPORTS.forEach(r => {
@@ -2102,6 +2226,156 @@
     segment: { label: 'Segment',       icon: 'fas fa-layer-group',  opts: dimOptions('segment') },
     status:  { label: 'Status',        icon: 'fas fa-flag',         opts: dimOptions('status') }
   };
+
+  /* ============================================================
+     Indicator model: every KPI and Overview chart reads from here,
+     so they agree with each other whatever is filtered
+     ============================================================ */
+  // Each slice holds its share of revenue and customers, its customer growth on
+  // the month, and [reading, change on the month] for every rate. The weighted
+  // figures come back to HEADLINE when nothing is selected. A rate missing from
+  // a dimension is not split that way, and its card says so.
+  const MIX = {
+    bu: {
+      'Collections':           { share: 0.32, grow: 1.9, qa: [84.8, 2.6], churn: [2.6, 0], nps: [53, 0], audits: 118, open: 1 },
+      'Credit & Underwriting': { share: 0.26, grow: 5.2, qa: [88.9, 1.9], churn: [1.4, 0], nps: [66, 0], audits: 84, open: 1 },
+      'Fraud & Risk':          { share: 0.12, grow: 3.1, qa: [89.5, 1.2], churn: [1.5, 0], nps: [65, 0], audits: 46, open: 0 },
+      'Servicing':             { share: 0.18, grow: 4.3, qa: [86.2, 2.4], churn: [1.2, 0], nps: [70, 0], audits: 66, open: 1 },
+      'Compliance':            { share: 0.12, grow: 2.6, qa: [90.8, 1.5], churn: [1.6, 0], nps: [61, 0], audits: 28, open: 0 }
+    },
+    region: {
+      'Northeast': { share: 0.28, grow: 2.9, appr: [69, 1.4], def: [2.6, 0.1],  churn: [1.6, 0], nps: [64, 0], auto: [83, 0], sla: [99.3, 0] },
+      'Southeast': { share: 0.20, grow: 4.4, appr: [66, 1.9], def: [3.3, 0.4],  churn: [2.0, 0], nps: [61, 0], auto: [80, 0], sla: [98.9, 0] },
+      'Midwest':   { share: 0.17, grow: 2.2, appr: [70, 1.2], def: [2.2, -0.1], churn: [1.5, 0], nps: [65, 0], auto: [84, 0], sla: [99.4, 0] },
+      'West':      { share: 0.35, grow: 3.8, appr: [67, 1.8], def: [4.1, 0.6],  churn: [2.0, 0], nps: [60, 0], auto: [81, 0], sla: [98.9, 0] }
+    },
+    segment: {
+      'Prime':      { share: 0.52, grow: 4.1, appr: [82, 1.2], def: [1.4, 0.1], churn: [1.3, 0], nps: [66, 0], auto: [91, 0], sla: [99.2, 0] },
+      'Near-prime': { share: 0.31, grow: 3.0, appr: [62, 2.3], def: [3.9, 0.4], churn: [2.1, 0], nps: [60, 0], auto: [77, 0], sla: [99.0, 0] },
+      'Subprime':   { share: 0.17, grow: 2.0, appr: [36, 1.5], def: [7.4, 0.7], churn: [2.8, 0], nps: [54, 0], auto: [64, 0], sla: [99.0, 0] }
+    }
+  };
+  const HEADLINE = { appr: [68, 1.6], def: [3.2, 0.3], qa: [87.4, 2.1], churn: [1.8, 0], nps: [62, 0], auto: [82, 0], sla: [99.1, 0] };
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // The last two points of each series are the reading and the month before it
+  const MONTHLY = {
+    revenue: [9.2,9.6,10.1,10.4,10.8,11.0,11.2,11.5,11.8,12.0,12.2,12.4],
+    target:  [9.5,9.8,10.0,10.4,10.8,11.2,11.5,11.8,12.0,12.3,12.6,13.0],
+    cust:    [15980,16190,16410,16620,16790,16980,17120,17290,17460,17630,17817,18423],
+    appr:    [62,63,64,65,64,65,66,66,66.2,66.3,66.4,68],
+    def:     [2.6,2.6,2.7,2.7,2.7,2.8,2.8,2.8,2.9,2.9,2.9,3.2],
+    qa:      [82,82,83,83,84,84,84.5,85,85,85.2,85.3,87.4]
+  };
+  const RANGES = {
+    1:   { label: 'Today',        months: 1 / 30, vs: 'DoD', long: 'against the day before' },
+    7:   { label: 'Last 7 days',  months: 7 / 30, vs: 'WoW', long: 'against the 7 days before' },
+    30:  { label: 'Last 30 days', months: 1,      vs: 'MoM', long: 'against the month before' },
+    90:  { label: 'QTD',          months: 3,      vs: 'QoQ', long: 'against the quarter before' },
+    365: { label: 'YTD',          months: 12,     vs: 'vs target', long: 'against the target for the year' }
+  };
+  const DIMS = ['bu','region','segment'];
+  const picked = dim => Object.entries(MIX[dim]).filter(([k]) => !filters[dim].size || filters[dim].has(k)).map(([, v]) => v);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  function shareOf(dims) { return dims.reduce((f, d) => f * sum(picked(d).map(v => v.share)), 1); }
+  // Returns the reading for the current slicers and the one a month earlier
+  function rateOf(key) {
+    const read = back => DIMS.reduce((v, d) => {
+      const all = Object.values(MIX[d]);
+      if (!all[0][key]) return v;
+      const avg = list => sum(list.map(x => x.share * (x[key][0] - back * x[key][1]))) / sum(list.map(x => x.share));
+      return v * avg(picked(d)) / avg(all);
+    }, HEADLINE[key][0] - back * HEADLINE[key][1]);
+    return { now: read(0), was: read(1) };
+  }
+  function customers() {
+    const before = list => sum(list.map(x => x.share / (1 + x.grow / 100)));
+    return {
+      now: MONTHLY.cust[11] * shareOf(DIMS),
+      was: DIMS.reduce((n, d) => n * before(picked(d)) / before(Object.values(MIX[d])), MONTHLY.cust[10])
+    };
+  }
+  // The headline history, scaled so its last two points are the ones on the card
+  function sliceSeries(series, r) {
+    return series.map((v, i) => v * (i === 11 ? r.now / series[11] : r.was / series[10]));
+  }
+  const fmtMoney = m => m >= 1 ? '$' + m.toFixed(1) + 'M' : '$' + Math.round(m * 1000) + 'K';
+  const KPI_FMT = {
+    rev:  fmtMoney,
+    cust: v => Math.round(v).toLocaleString('en-US'),
+    appr: v => Math.round(v) + '%',
+    def:  v => v.toFixed(1) + '%',
+    qa:   v => v.toFixed(1)
+  };
+  const kpiSeries = {};
+  const kpiCharts = {};
+  function renderKpis() {
+    const { label, months, vs, long } = RANGES[filters.range];
+    const share = shareOf(DIMS);
+    const total = (series, from) => months < 1 ? series[11] * months : sum(series.slice(from - months, from));
+    const rev = total(MONTHLY.revenue, 12) * share, target = total(MONTHLY.target, 12) * share;
+    const base = months === 12 ? target
+      : months < 1 ? rev / (1 + (MONTHLY.revenue[11] / MONTHLY.revenue[10] - 1) * months)
+      : total(MONTHLY.revenue, 12 - months) * share;
+    const set = (id, v) => { document.getElementById(id).textContent = v; };
+    // A rise is good news except where riseIsBad: colour follows the news, the arrow follows the number
+    const delta = (id, change, unit, riseIsBad, [short, full] = ['MoM', RANGES[30].long]) => {
+      const v = Math.round(change * 10) / 10, box = document.getElementById('kpi-' + id + '-delta');
+      box.className = 'kpi__delta ' + (!v ? '' : (v > 0) !== !!riseIsBad ? 'up' : 'down');
+      box.querySelector('i').className = 'fas fa-' + (!v ? 'minus' : v > 0 ? 'arrow-trend-up' : 'arrow-trend-down');
+      box.querySelector('span').textContent = (!v ? '' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + unit;
+      Object.assign(box.querySelector('abbr'), { textContent: short, title: full });
+    };
+    set('kpiRange', label);
+    set('kpi-rev', fmtMoney(rev));
+    delta('rev', (rev / base - 1) * 100, '%', false, [vs, long]);
+    set('kpi-rev-target', 'Target ' + fmtMoney(target));
+    set('kpi-rev-pct', Math.round(rev / target * 100) + '%');
+
+    const cust = customers(), appr = rateOf('appr'), def = rateOf('def'), qa = rateOf('qa');
+    Object.entries({ cust, appr, def, qa }).forEach(([id, r]) => set('kpi-' + id, KPI_FMT[id](r.now)));
+    delta('cust', (cust.now / cust.was - 1) * 100, '%');
+    delta('appr', appr.now - appr.was, ' pp');
+    delta('def', def.now - def.was, ' pp', true);
+    delta('qa', qa.now - qa.was, '');
+    set('kpi-churn', rateOf('churn').now.toFixed(1) + '%');
+    set('kpi-nps', Math.round(rateOf('nps').now));
+    set('kpi-auto', Math.round(rateOf('auto').now) + '%');
+    set('kpi-sla', rateOf('sla').now.toFixed(1) + '%');
+    set('kpi-def-flag', def.now > 3.5 ? 'Breach' : def.now > 3 ? 'Watch' : 'OK');
+    set('kpi-audits', sum(picked('bu').map(u => u.audits)));
+    set('kpi-open', sum(picked('bu').map(u => u.open)));
+
+    document.querySelectorAll('.kpi__note').forEach(note => {
+      const missed = DIMS.filter(d => filters[d].size && !note.dataset.splits.split(' ').includes(d));
+      note.hidden = !missed.length;
+      note.textContent = 'Not split by ' + missed.map(d => DIM_META[d].label.toLowerCase()).join(' or ');
+    });
+
+    Object.assign(kpiSeries, {
+      rev: MONTHLY.revenue.map(v => v * share), cust: sliceSeries(MONTHLY.cust, cust),
+      appr: sliceSeries(MONTHLY.appr, appr), def: sliceSeries(MONTHLY.def, def), qa: sliceSeries(MONTHLY.qa, qa)
+    });
+    Object.entries(kpiCharts).forEach(([id, c]) => { c.data.datasets[0].data = kpiSeries[id]; c.update('none'); });
+  }
+  // Mix doughnut: the selected units, re-based to 100%
+  function mixData() {
+    const units = Object.entries(MIX.bu).map(([name, v], i) => ({ name, share: v.share, color: MIX_COLORS[i] }))
+      .filter(u => !filters.bu.size || filters.bu.has(u.name));
+    const total = sum(units.map(u => u.share));
+    return {
+      labels: units.map(u => u.name),
+      datasets: [{ data: units.map(u => +(u.share / total * 100).toFixed(1)),
+        backgroundColor: units.map(u => hexA(u.color, 0.9)), borderColor: COLORS.surface, borderWidth: 2 }]
+    };
+  }
+  const MIX_COLORS = [COLORS.accent, COLORS.info, COLORS.danger, COLORS.teal, COLORS.violet];
+  function refreshOverviewCharts() {
+    const at = key => chartRegistry.get(document.querySelector(`canvas[data-chart="${key}"]`));
+    const mix = at('mix-doughnut');
+    if (mix) { mix.data = mixData(); mix.update(); }
+    const primary = at('rev-vs-target');
+    if (primary) { Object.assign(primary, { data: primaryData() }); primary.update(); }
+  }
 
   /* ============================================================
      Chart.js theming + helpers
@@ -2151,7 +2425,11 @@
         const init = cv.__init;
         if (init && !cv.__initialized) {
           cv.__initialized = true;
-          requestAnimationFrame(() => init(cv));
+          requestAnimationFrame(() => {
+            if (!cv.isConnected) return;
+            if (window.Chart) init(cv);
+            else cv.replaceWith(el('span', { class: 'viz__sub' }, 'Chart not loaded. Reload the page to try again.'));
+          });
         }
         observer.unobserve(cv);
       }
@@ -2169,14 +2447,14 @@
   function renderSparklines() {
     document.querySelectorAll('.kpi__spark > canvas').forEach(cv => {
       lazy(cv, (canvas) => {
-        const data = (canvas.dataset.spark || '').split(',').map(Number);
+        const id = canvas.dataset.spark, data = kpiSeries[id];
         const ctx = canvas.getContext('2d');
         const accent = getComputedStyle(canvas.closest('.kpi'))
           .getPropertyValue('--kpi-accent').trim() || COLORS.accent;
         const c = new Chart(ctx, {
           type: 'line',
           data: {
-            labels: data.map((_, i) => i),
+            labels: MONTHS,
             datasets: [{
               data, borderColor: accent, borderWidth: 1.6,
               backgroundColor: gradient(ctx, accent, 0.32, 0),
@@ -2190,13 +2468,13 @@
             interaction: { intersect: false, mode: 'nearest' },
             plugins: {
               legend: { display: false },
-              tooltip: { displayColors: false, callbacks: { title: () => '', label: ctx => `${ctx.parsed.y}` } }
+              tooltip: { displayColors: false, callbacks: { title: () => '', label: c => `${c.label} ${KPI_FMT[id](c.parsed.y)}` } }
             },
             scales: { x: { display: false }, y: { display: false } },
             elements: { line: { capBezierPoints: true } }
           }
         });
-        chartRegistry.set(canvas, c);
+        kpiCharts[id] = c;
       });
     });
   }
@@ -2205,6 +2483,7 @@
      Report card thumbnails
      ============================================================ */
   function buildThumbChart(canvas, report) {
+    if (!canvas.getContext) return;
     const ctx = canvas.getContext('2d');
     const cat = report.cat;
     const accent = CAT_COLOR[cat] || COLORS.accent;
@@ -2326,6 +2605,11 @@
   function renderReports() {
     const grid = document.getElementById('reportGrid');
     const empty = document.getElementById('reportsEmpty');
+    grid.querySelectorAll('canvas').forEach(cv => {
+      observer.unobserve(cv);
+      chartRegistry.get(cv)?.destroy();
+      chartRegistry.delete(cv);
+    });
     grid.innerHTML = '';
     let count = 0;
     const order = SORTS[view.sort][1];
@@ -2337,18 +2621,20 @@
       const card = document.createElement('article');
       card.className = 'report';
       card.tabIndex = 0;
+      card.setAttribute('aria-label', r.title);
       card.dataset.id = r.id;
       card.dataset.cat = r.cat;
       const isFav = filters.fav.has(r.id);
+      // everything here is a constant except the title, which a draft lets people type
       card.innerHTML = `
         <div class="report__thumb">
           <span class="report__cat"><span class="swatch" style="--cat-color:${CAT_COLOR[r.cat]}"></span> ${CAT_LABEL[r.cat]}</span>
           ${statusPill(r.status)}
-          <canvas></canvas>
+          <div class="report__plot">${r.thumb ? '<canvas></canvas>' : '<i class="fas fa-pen-ruler" aria-hidden="true"></i>'}</div>
         </div>
         <div class="report__body">
           <div class="report__title">
-            <span>${r.title}</span>
+            <span class="report__name"></span>
             <button class="fav-btn ${isFav ? 'is-on' : ''}" aria-label="Toggle favorite" aria-pressed="${isFav}">
               <i class="${isFav ? 'fas' : 'far'} fa-star"></i>
             </button>
@@ -2362,14 +2648,17 @@
           <span class="report__owners">${r.owners.map(o => `<span class="av">${o}</span>`).join('')}</span>
           <span class="report__time"><i class="far fa-clock"></i> ${timeAgo(r.updatedMin)}</span>
         </footer>`;
+      card.querySelector('.report__name').textContent = r.title;
       grid.appendChild(card);
 
       const cv = card.querySelector('canvas');
-      lazy(cv, () => buildThumbChart(cv, r));
+      if (cv) lazy(cv, () => buildThumbChart(cv, r));
     });
 
     document.getElementById('reportsCount').textContent = `${count} of ${REPORTS.length}`;
     empty.hidden = count > 0;
+    document.getElementById('emptyHint').textContent = view.kind === 'fav' && !filters.fav.size
+      ? 'Star a report to keep it here.' : 'Try clearing the slicers, the search or the sidebar view.';
     grid.setAttribute('aria-busy', 'false');
   }
 
@@ -2388,7 +2677,8 @@
     const meta = DIM_META[dim];
     const pop = document.createElement('div');
     pop.className = 'pop';
-    pop.setAttribute('role', 'listbox');
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', meta.label);
     pop.innerHTML = `
       <div class="pop__head">
         <span class="pop__title">${meta.label}</span>
@@ -2418,17 +2708,42 @@
     }));
     return pop;
   }
-  function openSlicer(btn) {
+  function openPopover(btn, pop) {
     if (openPop && openPop.btn === btn) { closePop(); return; }
     closePop();
-    const pop = btn.__pop || (btn.__pop = buildPop(btn));
     const r = btn.getBoundingClientRect();
-    pop.style.left = (window.scrollX + r.left) + 'px';
-    pop.style.top  = (window.scrollY + r.bottom + 6) + 'px';
     pop.style.minWidth = Math.max(220, r.width) + 'px';
+    pop.style.left = (window.scrollX + Math.max(8, Math.min(r.left, document.documentElement.clientWidth - pop.offsetWidth - 8))) + 'px';
+    pop.style.top  = (window.scrollY + r.bottom + 6) + 'px';
     pop.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
     openPop = { el: pop, btn };
+    pop.querySelector('input, button')?.focus({ preventScroll: true });
+  }
+  function openSlicer(btn) {
+    openPopover(btn, btn.__pop || (btn.__pop = buildPop(btn)));
+  }
+  // Builds one element. Strings are added as text, so nothing in them is read as HTML.
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => { if (v != null) n.setAttribute(k, v); });
+    n.append(...kids);
+    return n;
+  }
+  const icon = (cls, style) => el('i', { class: cls, style, 'aria-hidden': 'true' });
+  const popHead = title => el('div', { class: 'pop__head' }, el('span', { class: 'pop__title' }, title));
+  // Small one-off menus (notifications, chart options, columns), given as elements
+  function openMenu(btn, label, ...items) {
+    if (openPop && openPop.btn === btn) { closePop(); return null; }
+    if (btn.__pop) btn.__pop.remove();
+    const pop = btn.__pop = document.createElement('div');
+    pop.className = 'pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', label);
+    pop.append(...items);
+    document.body.appendChild(pop);
+    openPopover(btn, pop);
+    return pop;
   }
 
   function refreshSlicerLabels() {
@@ -2439,42 +2754,34 @@
       if (set.size === 0) { val.textContent = 'All'; btn.classList.remove('is-active'); }
       else if (set.size === 1) { val.textContent = Array.from(set)[0]; btn.classList.add('is-active'); }
       else { val.textContent = set.size + ' selected'; btn.classList.add('is-active'); }
+      // chips, bookmarks and Reset change the same filters, so keep the ticks in step
+      btn.__pop?.querySelectorAll('input').forEach(i => { i.checked = set.has(i.value); });
     });
   }
 
   /* ============================================================
      Active filter chips
      ============================================================ */
-  // Filters and saved views can come from the URL, so they are never trusted as HTML
+  // For the few places that build HTML around text that is not a constant
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+  // Filter values can come from the page address, so chips are built from text, not HTML
   function renderChips() {
-    const host = document.getElementById('activeFilters');
-    host.innerHTML = '';
-    const dims = ['bu','region','segment','status'];
-    dims.forEach(d => {
-      Array.from(filters[d]).forEach(v => {
-        const chip = document.createElement('span');
-        chip.className = 'filter-chip';
-        chip.innerHTML = `<span class="label">${DIM_META[d].label}:</span> ${esc(v)}
-          <button type="button" aria-label="Remove ${esc(v)}"><i class="fas fa-xmark"></i></button>`;
-        chip.querySelector('button').addEventListener('click', () => {
-          filters[d].delete(v); onFiltersChanged();
-        });
-        host.appendChild(chip);
+    const chip = (label, text, removeLabel, onRemove) => {
+      const x = el('button', { type: 'button', 'aria-label': removeLabel }, icon('fas fa-xmark'));
+      x.addEventListener('click', () => {
+        onRemove(); onFiltersChanged();
+        (document.querySelector('#activeFilters button') || document.getElementById('resetFilters')).focus();
       });
-    });
-    if (filters.search) {
-      const chip = document.createElement('span');
-      chip.className = 'filter-chip';
-      chip.innerHTML = `<span class="label">Search:</span> "${esc(filters.search)}"
-        <button type="button" aria-label="Clear search"><i class="fas fa-xmark"></i></button>`;
-      chip.querySelector('button').addEventListener('click', () => {
-        filters.search = ''; document.getElementById('globalSearch').value = ''; onFiltersChanged();
-      });
-      host.appendChild(chip);
-    }
+      return el('span', { class: 'filter-chip' }, el('span', { class: 'label' }, label + ':'), ` ${text} `, x);
+    };
+    const chips = ['bu','region','segment','status'].flatMap(d => [...filters[d]].map(v =>
+      chip(DIM_META[d].label, v, 'Remove ' + v, () => filters[d].delete(v))));
+    if (filters.search) chips.push(chip('Search', '"' + filters.search + '"', 'Clear search', () => {
+      filters.search = ''; document.getElementById('globalSearch').value = '';
+    }));
+    document.getElementById('activeFilters').replaceChildren(...chips);
   }
 
   function onFiltersChanged() {
@@ -2482,6 +2789,9 @@
     renderChips();
     renderReports();
     renderTable();
+    renderKpis();
+    refreshOverviewCharts();
+    refreshPaneNote();
     flashToast(activeFilterCount() ? 'Filters applied' : 'Filters reset');
   }
   function activeFilterCount() {
@@ -2496,7 +2806,7 @@
     const tbody = document.getElementById('unitsBody');
     const foot  = document.getElementById('unitsFooter');
     const q = (document.getElementById('tableFilter')?.value || '').toLowerCase();
-    let rows = TABLE_ROWS.slice();
+    let rows = TABLE_ROWS.filter(r => !filters.bu.size || filters.bu.has(r.bu));
     if (q) rows = rows.filter(r => (r.name + ' ' + r.status).toLowerCase().includes(q));
     rows.sort((a,b) => {
       const av = a[sort.key], bv = b[sort.key];
@@ -2524,13 +2834,36 @@
         <td><span class="pill ${PILL_FOR_STATUS[r.status]}">${r.status}</span></td>
       </tr>`;
     }).join('') || `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--text-3)">No rows match your filter.</td></tr>`;
-    foot.textContent = `Showing ${rows.length} of ${TABLE_ROWS.length} · Sorted by ${sort.key} ${sort.dir === 1 ? 'asc' : 'desc'}`;
+    applyColumns();
+    foot.textContent = `Showing ${rows.length} of ${TABLE_ROWS.length} · Sorted by ${sort.key} ${sort.dir === 1 ? 'asc' : 'desc'}`
+      + (filters.region.size || filters.segment.size ? ' · Targets are set per unit, so region and segment do not apply here' : '');
     document.querySelectorAll('#unitsTable thead th').forEach(th => {
       const k = th.dataset.key;
       const i = th.querySelector('.sort-i');
+      if (!k) return;
       th.classList.toggle('is-sorted', k === sort.key);
+      if (k === sort.key) th.setAttribute('aria-sort', sort.dir === 1 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
       if (i) i.className = 'sort-i fas ' + (k === sort.key ? (sort.dir === 1 ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort');
     });
+  }
+
+  // Column picker
+  const hiddenCols = new Set();
+  function applyColumns() {
+    document.querySelectorAll('#unitsTable tr').forEach(tr => {
+      if (tr.children.length > 1) [...tr.children].forEach((cell, i) => { cell.hidden = hiddenCols.has(i); });
+    });
+  }
+  function saveFile(name, href) {
+    const a = document.createElement('a');
+    a.href = href; a.download = name;
+    a.click();
+    if (href.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(href), 1000);
+    flashToast('Saved ' + name);
+  }
+  function saveCSV(name, rows) {
+    const cell = v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+    saveFile(name, URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })));
   }
 
   /* ============================================================
@@ -2540,34 +2873,29 @@
     const map = {
       'rev-vs-target': cv => new Chart(cv, {
         type: 'bar',
-        data: {
-          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-          datasets: [
-            { type: 'bar', label: 'Revenue', data: [9.2,9.6,10.1,10.4,10.8,11.0,11.2,11.5,11.8,12.0,12.2,12.4],
-              backgroundColor: hexA(COLORS.accent, 0.85), borderRadius: 6, borderSkipped: false },
-            { type: 'line', label: 'Target', data: [9.5,9.8,10.0,10.4,10.8,11.2,11.5,11.8,12.0,12.3,12.6,13.0],
-              borderColor: COLORS.info, backgroundColor: COLORS.info, borderDash: [5,4],
-              borderWidth: 2, tension: 0.3, pointRadius: 3, pointBackgroundColor: COLORS.info }
-          ]
-        },
+        data: primaryData(),
         options: { responsive: true, maintainAspectRatio: false,
           interaction: { intersect: false, mode: 'index' },
-          plugins: { legend: { position: 'bottom' } },
+          plugins: { legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${FIELD_PARAMS[fieldKey].fmt(c.parsed.y)}` } } },
           scales: {
-            y: { ticks: { callback: v => '$' + v + 'M' }, grid: gridOpts() },
+            y: { ticks: { callback: v => FIELD_PARAMS[fieldKey].fmt(+v.toFixed(2)) }, grid: gridOpts() },
             x: { grid: { display: false } } }
         }
       }),
       'mix-doughnut': cv => new Chart(cv, {
         type: 'doughnut',
-        data: { labels: ['Collections','Credit','Fraud','Servicing','Compliance'],
-          datasets: [{
-            data: [32, 26, 12, 18, 12],
-            backgroundColor: [COLORS.accent, COLORS.info, COLORS.danger, COLORS.teal, COLORS.violet].map(c => hexA(c, 0.9)),
-            borderColor: COLORS.surface, borderWidth: 2
-          }]
-        },
+        data: mixData(),
         options: { responsive: true, maintainAspectRatio: false, cutout: '62%',
+          // cross-filter, the way a Power BI visual does
+          onClick: (e, hit, chart) => {
+            if (!hit.length) return;
+            const unit = chart.data.labels[hit[0].index], only = filters.bu.size === 1 && filters.bu.has(unit);
+            filters.bu.clear();
+            if (!only) filters.bu.add(unit);
+            onFiltersChanged();
+          },
+          onHover: (e, hit) => { cv.style.cursor = hit.length ? 'pointer' : ''; },
           plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, padding: 10 } },
                      tooltip: { callbacks: { label: c => `${c.label}: ${c.parsed}%` } } } }
       }),
@@ -2616,13 +2944,17 @@
         data: {
           labels: ['Open','New', 'Recovery','Charge-off','Refunds','Close'],
           datasets: [{
-            data: [10.4, 2.6, 0.8, -0.9, -0.5, 12.4],
+            // [from, to]: each step starts where the last one ended
+            data: [[0, 10.4], [10.4, 13.0], [13.0, 13.8], [13.8, 12.9], [12.9, 12.4], [0, 12.4]],
             backgroundColor: [COLORS.text3, COLORS.success, COLORS.success, COLORS.danger, COLORS.warn, COLORS.accent].map(c => hexA(c,0.85)),
             borderRadius: 6, borderSkipped: false
           }]
         },
         options: { responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `$${c.parsed.y.toFixed(2)}M` } } },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => {
+            const [from, to] = c.raw, open = from === 0, v = open ? to : to - from;
+            return `${open ? '' : v < 0 ? '−' : '+'}$${Math.abs(v).toFixed(2)}M`;
+          } } } },
           scales: { y: { ticks: { callback: v => '$' + v + 'M' }, grid: gridOpts() }, x: { grid: { display: false } } } }
       }),
       'fin-margin': cv => new Chart(cv, {
@@ -2657,8 +2989,8 @@
         const ctx = cv.getContext('2d');
         return new Chart(cv, {
           type: 'line',
-          data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'],
-            datasets: [{ label: 'QA score', data: [82,84,85,86,87,87],
+          data: { labels: ['Jul','Aug','Sep','Oct','Nov','Dec'],
+            datasets: [{ label: 'QA score', data: [84.5,85,85,85.2,85.3,87.4],
               borderColor: COLORS.violet, backgroundColor: gradient(ctx, COLORS.violet, 0.28, 0),
               tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: COLORS.violet }]
           },
@@ -2716,6 +3048,7 @@
           {n:'ProductKey',         t:'int',    k:'fk', to:'D_PRODUCT'},
           {n:'Score',              t:'decimal(5,4)'},
           {n:'IsBlocked',          t:'bool'},
+          {n:'IsConfirmedFraud',   t:'bool'},
           {n:'LossPrevented',      t:'money'},
           {n:'ChannelCode',        t:'varchar(4)'}
         ] }
@@ -2734,6 +3067,7 @@
         cols:[
           {n:'BorrowerKey', t:'int', k:'pk'},
           {n:'BorrowerId', t:'varchar(16)'},
+          {n:'RegionKey', t:'int', k:'fk', to:'D_REGION'},
           {n:'Region', t:'varchar(16)'},
           {n:'State', t:'char(2)'},
           {n:'CreditBand', t:'varchar(12)'},
@@ -2921,15 +3255,17 @@ CALCULATE (
       deps:['DIM_BORROWER[BorrowerId]','FACT_LOAN_STATUS[IsOpen]'] }
   ];
 
-  // simple DAX highlighter
+  // DAX highlighter: one pass, so markup it adds is never highlighted again
+  const DAX_TOKENS = /(\/\/[^\n]*)|("[^"]*")|\b((?:FACT|DIM)_[A-Z_]+)\b|\b(CALCULATE|CALCULATETABLE|VAR|RETURN|DIVIDE|SUM|SUMX|COUNTROWS|DISTINCTCOUNT|FILTER|VALUES|ALL|IN|LOOKUPVALUE|USERPRINCIPALNAME|DATESMTD|SAMEPERIODLASTYEAR|DATEADD|TRUE|FALSE|BLANK|ISBLANK|MAX|MIN|NOT)\b|\b(\d+(?:\.\d+)?)\b/g;
   function highlightDAX(s) {
-    const kws = ['CALCULATE','VAR','RETURN','DIVIDE','SUM','SUMX','COUNTROWS','DISTINCTCOUNT','FILTER','VALUES','ALL','DATESMTD','SAMEPERIODLASTYEAR','DATEADD','TRUE','FALSE','BLANK','ISBLANK','MAX','MIN','NOT'];
-    return s
-      .replace(/\/\/[^\n]*/g, m => `<span class="dax-com">${m}</span>`)
-      .replace(/"[^"]*"/g, m => `<span class="dax-str">${m}</span>`)
-      .replace(/\b(FACT_[A-Z_]+|DIM_[A-Z_]+)\b/g, m => `<span class="dax-tbl">${m}</span>`)
-      .replace(new RegExp(`\\b(${kws.join('|')})\\b`, 'g'), m => `<span class="dax-kw">${m}</span>`)
-      .replace(/\b(\d+(?:\.\d+)?)\b/g, m => `<span class="dax-num">${m}</span>`);
+    const cls = ['com', 'str', 'tbl', 'kw', 'num'];
+    let html = '', last = 0;
+    for (const m of s.matchAll(DAX_TOKENS)) {
+      const kind = cls[m.slice(1).findIndex(g => g !== undefined)];
+      html += esc(s.slice(last, m.index)) + `<span class="dax-${kind}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return html + esc(s.slice(last));
   }
 
   function renderSchema() {
@@ -2937,17 +3273,19 @@ CALCULATE (
     if (!host) return;
     host.innerHTML = '';
     // Layout: facts in center column (stacked), dims around them.
-    const W = host.clientWidth || 720, H = 480;
+    const W = Math.max(host.clientWidth, 660), H = 560;
+    const colW = Math.min(210, W * 0.29);
+    const left = 14, mid = (W - colW) / 2, right = W - colW - 14;
     const positions = {
-      F_COLL:    { x: W*0.42, y: 60 },
-      F_DEC:     { x: W*0.42, y: 200 },
-      F_FRAUD:   { x: W*0.42, y: 340 },
-      D_DATE:    { x: W*0.10, y: 30 },
-      D_BORROWER:{ x: W*0.74, y: 30 },
-      D_AGENT:   { x: W*0.10, y: 180 },
-      D_QUEUE:   { x: W*0.74, y: 180 },
-      D_PRODUCT: { x: W*0.10, y: 330 },
-      D_REGION:  { x: W*0.74, y: 330 }
+      F_COLL:    { x: mid,   y: 14 },
+      F_DEC:     { x: mid,   y: 200 },
+      F_FRAUD:   { x: mid,   y: 386 },
+      D_DATE:    { x: left,  y: 14 },
+      D_BORROWER:{ x: right, y: 14 },
+      D_AGENT:   { x: left,  y: 200 },
+      D_QUEUE:   { x: right, y: 386 },
+      D_PRODUCT: { x: left,  y: 386 },
+      D_REGION:  { x: right, y: 215 }
     };
     const all = [...MODEL.facts.map(t => ({...t, kind:'fact'})), ...MODEL.dims.map(t => ({...t, kind:'dim'}))];
     const nodeById = {};
@@ -2957,11 +3295,14 @@ CALCULATE (
       node.dataset.id = t.id;
       node.style.left = positions[t.id].x + 'px';
       node.style.top  = positions[t.id].y + 'px';
+      node.style.width = colW + 'px';
+      node.tabIndex = 0;
+      node.setAttribute('role', 'button');
       const cols = t.cols.slice(0, 5).map(c => {
         const cls = c.k === 'pk' ? 'key' : c.k === 'fk' ? 'fk' : '';
         const ic = c.k === 'pk' ? 'fa-key' : c.k === 'fk' ? 'fa-arrow-right-arrow-left' : 'fa-circle';
         return `<div class="schema-col ${cls}"><i class="fas ${ic}"></i> ${c.n}</div>`;
-      }).join('') + (t.cols.length > 5 ? `<div class="schema-col" style="opacity:.5">+ ${t.cols.length - 5} more</div>` : '');
+      }).join('') + (t.cols.length > 5 ? `<div class="schema-col">+ ${t.cols.length - 5} more</div>` : '');
       node.innerHTML = `
         <div class="schema-table__head">
           <i class="fas ${t.kind === 'fact' ? 'fa-cube' : 'fa-table'}"></i>
@@ -2976,10 +3317,11 @@ CALCULATE (
     // SVG relationships
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
     const defs = document.createElementNS(ns, 'defs');
     defs.innerHTML = `
-      <marker id="rel-many" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <marker id="rel-many" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 M0,5 L10,5" stroke="rgba(242,200,17,0.85)" stroke-width="1" fill="none"/>
       </marker>
       <marker id="rel-one" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" orient="auto">
@@ -2997,13 +3339,16 @@ CALCULATE (
         const fr = fromNode.getBoundingClientRect();
         const tr = toNode.getBoundingClientRect();
         const hr = host.getBoundingClientRect();
-        const fx = fr.left - hr.left + fr.width / 2;
-        const fy = fr.top  - hr.top  + fr.height / 2;
-        const tx = tr.left - hr.left + tr.width / 2;
-        const ty = tr.top  - hr.top  + tr.height / 2;
+        const ox = hr.left - host.scrollLeft;
+        const stacked = Math.abs(fr.left - tr.left) < 2;   // same column: join bottom to top
+        const toLeft = tr.left < fr.left;
+        const fx = (stacked ? fr.left + fr.width / 2 : toLeft ? fr.left : fr.right) - ox;
+        const fy = (stacked ? fr.bottom : fr.top + fr.height / 2) - hr.top;
+        const tx = (stacked ? tr.left + tr.width / 2 : toLeft ? tr.right : tr.left) - ox;
+        const ty = (stacked ? tr.top : tr.top + tr.height / 2) - hr.top;
         const path = document.createElementNS(ns, 'path');
         const cx = (fx + tx) / 2;
-        path.setAttribute('d', `M${fx},${fy} C${cx},${fy} ${cx},${ty} ${tx},${ty}`);
+        path.setAttribute('d', stacked ? `M${fx},${fy} L${tx},${ty}` : `M${fx},${fy} C${cx},${fy} ${cx},${ty} ${tx},${ty}`);
         path.setAttribute('stroke', rel.active ? 'rgba(242,200,17,0.7)' : 'rgba(148,163,184,0.4)');
         path.setAttribute('stroke-width', '1.4');
         path.setAttribute('fill', 'none');
@@ -3058,7 +3403,7 @@ CALCULATE (
     const list = MEASURES.filter(m => !q || (m.name + ' ' + m.desc).toLowerCase().includes(q));
     host.innerHTML = list.map((m, i) => `
       <div class="measure" data-i="${i}">
-        <div class="measure__head">
+        <div class="measure__head" role="button" tabindex="0" aria-expanded="false">
           <i class="far fa-square-caret-down measure__chev"></i>
           <span class="measure__name">${m.name}</span>
           <span class="measure__desc">${m.desc}</span>
@@ -3069,7 +3414,7 @@ CALCULATE (
           <div class="measure__deps">${m.deps.map(d => `<span class="dep-chip"><i class="fas fa-link"></i> ${d}</span>`).join('')}</div>
         </div>
       </div>`).join('') || `<div class="empty"><i class="fas fa-circle-info"></i><strong>No measures match</strong></div>`;
-    host.querySelectorAll('.measure__head').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('is-open')));
+    host.querySelectorAll('.measure__head').forEach(h => h.addEventListener('click', () => h.setAttribute('aria-expanded', h.parentElement.classList.toggle('is-open'))));
   }
 
   function renderTablesList() {
@@ -3111,7 +3456,7 @@ CALCULATE (
     { id:'fl1',  kind:'flow',   icon:'fa-diagram-project',   name:'DF_OPS_PULSE',          meta:'Power Query · 14 entities',             x: 240 },
     { id:'fl2',  kind:'flow',   icon:'fa-diagram-project',   name:'DF_FRAUD_RT',           meta:'Spark structured streaming',            x: 240 },
     { id:'ds1',  kind:'ds',     icon:'fa-cube',              name:'Operations Pulse v3',   meta:'Composite · 3 fact / 6 dim',            x: 460 },
-    { id:'rep1', kind:'report', icon:'fa-chart-pie',         name:'Executive Summary',     meta:'5 pages · 18 visuals',                  x: 660 },
+    { id:'rep1', kind:'report', icon:'fa-chart-pie',         name:'Executive Summary',     meta:'8 pages · 21 visuals',                  x: 660 },
     { id:'rep2', kind:'report', icon:'fa-chart-line',        name:'Collections Performance', meta:'8 pages · 32 visuals',                x: 660 },
     { id:'rep3', kind:'report', icon:'fa-shield-halved',     name:'Compliance Scorecard',  meta:'4 pages · 12 visuals',                  x: 660 },
     { id:'sub1', kind:'sub',    icon:'fa-envelope',          name:'CFO subscription',      meta:'Mon 7:00 AM ET · 4 recipients',         x: 880 },
@@ -3147,8 +3492,10 @@ CALCULATE (
 
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', Math.max(host.clientWidth, 1060));
+    svg.setAttribute('height', 320);
     requestAnimationFrame(() => {
-      const hr = host.getBoundingClientRect();
+      const box = host.getBoundingClientRect(), hr = { left: box.left - host.scrollLeft, top: box.top };
       LINEAGE_EDGES.forEach(([a,b]) => {
         const A = nodeById[a].getBoundingClientRect(), B = nodeById[b].getBoundingClientRect();
         const fx = A.right - hr.left, fy = A.top - hr.top + A.height/2;
@@ -3182,23 +3529,24 @@ CALCULATE (
     ],
     daxByCell: {
       '0_0': '// Collections Mgr · FACT_COLLECTIONS — read all\n// (no row filter applied)',
-      '0_1': '[FACT_DECISIONS] = FILTER ( FACT_DECISIONS,\n    DIM_BORROWER[Region] = USERPRINCIPALNAME() )\n// limit to manager\'s region',
-      '0_3': 'DIM_BORROWER[Region] IN VALUES ( UserRegion[Region] )',
+      '0_1': 'DIM_BORROWER[Region] =\n    LOOKUPVALUE (\n        UserRegion[Region],\n        UserRegion[Email], USERPRINCIPALNAME ()\n    )\n// limits rows to the manager\'s own region',
+      '0_3': 'DIM_BORROWER[Region] IN\n    CALCULATETABLE (\n        VALUES ( UserRegion[Region] ),\n        UserRegion[Email] = USERPRINCIPALNAME ()\n    )',
       '1_2': '// Fraud Analyst · full read on FACT_FRAUD_EVENTS',
       '1_3': '// PII columns masked at the column level (OLS)\n// Email, SSN_Last4, DOB returned as ****',
       '2_0': '// Auditor — read across all\n// Static role, no filter',
-      '4_3': '// PII masked + region filter\nDIM_BORROWER[Region] = USERPRINCIPALNAME()'
+      '4_3': '// PII columns masked (OLS) + region filter\nDIM_BORROWER[Region] =\n    LOOKUPVALUE (\n        UserRegion[Region],\n        UserRegion[Email], USERPRINCIPALNAME ()\n    )'
     }
   };
+  const RLS_LABEL = { read:'Read', filter:'Filter', mask:'Mask', deny:'Deny' };
   function renderRLS() {
     const host = document.getElementById('rlsMatrix');
     if (!host) return;
-    let html = `<div class="rls-h"></div>` + RLS.tables.map(t => `<div class="rls-h">${t}</div>`).join('');
+    let html = `<div class="rls-h"></div>` + RLS.tables.map(t => `<div class="rls-h">${t.replace(/_/g, '_<wbr>')}</div>`).join('');
     RLS.roles.forEach((role, ri) => {
       html += `<div class="rls-rh">${role}</div>`;
       RLS.tables.forEach((_, ci) => {
         const v = RLS.matrix[ri][ci];
-        const lbl = { read:'Read', filter:'Filter', mask:'Mask', deny:'Deny' }[v];
+        const lbl = RLS_LABEL[v];
         html += `<div class="rls-c ${v}" data-r="${ri}" data-c="${ci}" tabindex="0" role="button" aria-label="${role} on ${RLS.tables[ci]}: ${lbl}">${lbl}</div>`;
       });
     });
@@ -3208,7 +3556,7 @@ CALCULATE (
         host.querySelectorAll('.rls-c').forEach(x => x.classList.remove('is-selected'));
         c.classList.add('is-selected');
         const key = `${c.dataset.r}_${c.dataset.c}`;
-        const dax = RLS.daxByCell[key] || `// ${RLS.roles[c.dataset.r]} · ${RLS.tables[c.dataset.c]}\n// ${c.textContent} access — default policy applies`;
+        const dax = RLS.daxByCell[key] || `// ${RLS.roles[c.dataset.r]} · ${RLS.tables[c.dataset.c]}\n// ${RLS_LABEL[RLS.matrix[c.dataset.r][c.dataset.c]]} access — default policy applies`;
         const block = document.getElementById('rlsDax');
         block.innerHTML = highlightDAX(dax);
         block.hidden = false;
@@ -3239,7 +3587,7 @@ CALCULATE (
     const host = document.getElementById('refreshHistory');
     if (!host) return;
     // 30 cells, mostly success, 1 fail, 2 warn, with realistic durations
-    const seed = [72,68,71,74,69,73,75,70,76,72,68,73,77,71,69,80,210,72,70,68,73,71,74,72,73,69,72,70,71,72];
+    const seed = [72,68,71,74,69,73,75,70,76,72,154,73,77,71,69,80,210,72,70,68,73,71,74,148,73,69,72,70,71,72];
     const fail = [16];           // index that failed
     const warn = [10, 23];       // slow but ok
     host.innerHTML = seed.map((sec, i) => {
@@ -3281,7 +3629,7 @@ CALCULATE (
      ============================================================ */
   function buildVintageCharts() {
     const cohorts = ['2023 Q3','2023 Q4','2024 Q1','2024 Q2','2024 Q3','2024 Q4','2025 Q1'];
-    const palette = [COLORS.text4, COLORS.text3, COLORS.info, COLORS.violet, COLORS.teal, COLORS.warn, COLORS.accent];
+    const palette = ['#f472b6', COLORS.text3, COLORS.info, COLORS.violet, COLORS.teal, COLORS.warn, COLORS.accent];
     // Cumulative loss % by months on book per cohort
     const series = cohorts.map((c, i) => {
       const peak = 5.5 + (i % 3) * 0.6 - i * 0.08;
@@ -3326,8 +3674,8 @@ CALCULATE (
     if (rec) lazy(rec, () => {
       const days = Array.from({length: 13}, (_,i) => i*30);
       const actual = [0, 8, 18, 26, 32, 36, 39, 41, 42.5, 43.4, 43.9, 44.2, 44.4];
-      const upper  = actual.map(v => +(v + 3 + Math.random()*1.2).toFixed(1));
-      const lower  = actual.map(v => +Math.max(0, v - 3 - Math.random()*1.2).toFixed(1));
+      const upper  = actual.map((v, i) => +(v + 3 + i * 0.1).toFixed(1));
+      const lower  = actual.map((v, i) => +Math.max(0, v - 3 - i * 0.1).toFixed(1));
       const ctx = rec.getContext('2d');
       return new Chart(rec, {
         type: 'line',
@@ -3342,7 +3690,7 @@ CALCULATE (
         ]},
         options: { responsive: true, maintainAspectRatio: false,
           plugins: { legend: { position: 'bottom', labels: { filter: it => it.text !== 'Model lower' } },
-                     tooltip: { callbacks: { label: c => c.dataset.label === 'Model lower' ? null : `${c.dataset.label}: ${c.parsed.y}%` } } },
+                     tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y}%` } } },
           scales: { x: { title: { display: true, text: 'Days post charge-off', color: COLORS.text3 }, grid: { display: false } },
                     y: { ticks: { callback: v => v + '%' }, grid: gridOpts() } } }
       });
@@ -3371,11 +3719,12 @@ CALCULATE (
     const states = ['Current','30 DPD','60 DPD','90 DPD','COF'];
     // Probability of moving from row state to col state (next month)
     const m = [
-      [0.962, 0.030, 0.005, 0.002, 0.001],
-      [0.580, 0.260, 0.120, 0.030, 0.010],
-      [0.190, 0.180, 0.310, 0.260, 0.060],
+      // one month can add at most one missed payment, so no state skips a bucket
+      [0.967, 0.033, 0.000, 0.000, 0.000],
+      [0.580, 0.260, 0.160, 0.000, 0.000],
+      [0.190, 0.180, 0.310, 0.320, 0.000],
       [0.060, 0.060, 0.110, 0.430, 0.340],
-      [0.020, 0.000, 0.000, 0.000, 0.980]
+      [0.000, 0.000, 0.000, 0.000, 1.000]
     ];
     let html = `<div class="rr-h"></div>` + states.map(s => `<div class="rr-h">${s}</div>`).join('');
     states.forEach((row, ri) => {
@@ -3396,16 +3745,16 @@ CALCULATE (
     root: { label:'Default rate', value:'3.2%', delta:'+0.3 pp', share:1.0 },
     levels: [
       { name:'By region',  options:[
-        { label:'West',      value:'4.1%', delta:'+0.6 pp', share:0.42 },
-        { label:'Northeast', value:'2.6%', delta:'+0.1 pp', share:0.28 },
-        { label:'Southeast', value:'3.3%', delta:'+0.4 pp', share:0.18 },
+        { label:'West',      value:'4.1%', delta:'+0.6 pp', share:0.45 },
+        { label:'Northeast', value:'2.6%', delta:'+0.1 pp', share:0.23 },
+        { label:'Southeast', value:'3.3%', delta:'+0.4 pp', share:0.20 },
         { label:'Midwest',   value:'2.2%', delta:'−0.1 pp', share:0.12 }
       ]},
       { name:'By vintage', options:[
         { label:'2023 H2',  value:'5.4%', delta:'+0.9 pp', share:0.55 },
         { label:'2024 H1',  value:'3.7%', delta:'+0.4 pp', share:0.28 },
         { label:'2024 H2',  value:'2.1%', delta:'+0.1 pp', share:0.12 },
-        { label:'2025 H1',  value:'1.4%', delta:'−',       share:0.05 }
+        { label:'2025 H1',  value:'1.4%', delta:'0.0 pp',  share:0.05 }
       ]},
       { name:'By FICO band · AI insight', options:[
         { label:'580–619', value:'8.2%', delta:'+1.4 pp', share:0.46, ai:true },
@@ -3428,22 +3777,27 @@ CALCULATE (
           <div class="decomp__meta"><span>${DECOMP.root.value}</span><span style="color:#fcd34d">${DECOMP.root.delta}</span></div>
         </div>
       </div>`;
+      let scale = 1, parent = '';   // the picked parent's rate against the overall one
       DECOMP.levels.forEach((lvl, i) => {
-        html += `<div class="decomp__col"><div class="decomp__col-h">${lvl.name}</div>`;
+        html += `<div class="decomp__col"><div class="decomp__col-h">${lvl.name}${parent && ' · ' + parent}</div>`;
         lvl.options.forEach((o, j) => {
-          html += `<div class="decomp__node ${path[i] === j ? 'is-active' : ''}" data-lvl="${i}" data-j="${j}">
+          html += `<div class="decomp__node ${path[i] === j ? 'is-active' : ''}" role="button" tabindex="0" aria-pressed="${path[i] === j}" data-lvl="${i}" data-j="${j}">
             <div class="decomp__label">${o.label} ${o.ai ? '<span class="ai" title="AI-suggested split"><i class="fas fa-wand-magic-sparkles"></i> AI</span>' : ''}</div>
             <div class="decomp__bar"><span style="width:${(o.share*100).toFixed(0)}%"></span></div>
-            <div class="decomp__meta"><span>${o.value}</span><span style="color:${o.delta.includes('+')?'#fca5a5':'#6ee7b7'}">${o.delta}</span></div>
+            <div class="decomp__meta"><span>${(parseFloat(o.value) * scale).toFixed(1)}%</span><span style="color:${o.delta.includes('+')?'#fca5a5':'#6ee7b7'}">${o.delta.replace(/[\d.]+/, d => (d * scale).toFixed(1))}</span></div>
           </div>`;
         });
         html += `</div>`;
+        const on = lvl.options[path[i]];
+        scale *= parseFloat(on.value) / parseFloat(DECOMP.root.value);
+        parent = on.label;
       });
       host.innerHTML = html;
       host.querySelectorAll('.decomp__node[data-lvl]').forEach(n => {
         n.addEventListener('click', () => {
           path[+n.dataset.lvl] = +n.dataset.j;
           build();
+          host.querySelector(`[data-lvl="${n.dataset.lvl}"][data-j="${n.dataset.j}"]`).focus();
         });
       });
     }
@@ -3455,8 +3809,8 @@ CALCULATE (
      ============================================================ */
   const FIELD_PARAMS = {
     revenue:    { title: 'Revenue vs Target — last 12 months', sub: 'Revenue (bars) · Target (line). $M.',
-      bars: [9.2,9.6,10.1,10.4,10.8,11.0,11.2,11.5,11.8,12.0,12.2,12.4],
-      line: [9.5,9.8,10.0,10.4,10.8,11.2,11.5,11.8,12.0,12.3,12.6,13.0],
+      bars: MONTHLY.revenue,
+      line: MONTHLY.target,
       fmt: v => '$' + v + 'M' },
     collections:{ title: 'Gross Collections vs Target — last 12 months', sub: 'Collections (bars) · Target (line). $M.',
       bars: [0.86,0.92,1.04,1.08,1.12,1.16,1.18,1.20,1.21,1.22,1.23,1.24],
@@ -3466,21 +3820,34 @@ CALCULATE (
       bars: [0.31,0.34,0.36,0.38,0.40,0.39,0.41,0.42,0.41,0.42,0.42,0.42],
       line: [0.35,0.38,0.40,0.42,0.45,0.47,0.48,0.49,0.50,0.50,0.50,0.50],
       fmt: v => '$' + v + 'M' },
-    approvals:  { title: 'Credit Approvals vs Target — last 12 months', sub: 'Approvals (bars) · Target (line). thousands.',
+    approvals:  { title: 'Credit Applications vs Target — last 12 months', sub: 'Applications (bars) · Target (line). Thousands.',
       bars: [0.92,0.97,1.04,1.08,1.10,1.12,1.16,1.20,1.22,1.23,1.24,1.24],
-      line: [1.00,1.05,1.08,1.10,1.15,1.18,1.20,1.22,1.24,1.26,1.28,1.30],
+      line: [1.00,1.02,1.04,1.06,1.08,1.10,1.12,1.14,1.16,1.18,1.19,1.20],
       fmt: v => v + 'k' }
   };
+  let fieldKey = 'revenue';
+  function primaryData() {
+    const fp = FIELD_PARAMS[fieldKey];
+    // Only revenue spans every business unit; the other measures belong to one
+    const share = shareOf(fieldKey === 'revenue' ? ['bu','region','segment'] : ['region','segment']);
+    const cut = a => a.map(v => +(v * share).toFixed(share < 1 ? 3 : 2));
+    return {
+      labels: MONTHS,
+      datasets: [
+        { type: 'bar', label: fp.title.split(' vs ')[0], data: cut(fp.bars),
+          backgroundColor: hexA(COLORS.accent, 0.85), borderRadius: 6, borderSkipped: false },
+        { type: 'line', label: 'Target', data: cut(fp.line),
+          borderColor: COLORS.info, backgroundColor: COLORS.info, borderDash: [5,4],
+          borderWidth: 2, tension: 0.3, pointRadius: 3, pointBackgroundColor: COLORS.info }
+      ]
+    };
+  }
   function applyFieldParam(key) {
     const fp = FIELD_PARAMS[key]; if (!fp) return;
+    fieldKey = key;
     document.getElementById('primaryMeasureTitle').textContent = fp.title;
     document.getElementById('primaryMeasureSub').textContent = fp.sub;
-    const cv = document.querySelector('canvas[data-chart="rev-vs-target"]');
-    const c = chartRegistry.get(cv); if (!c) return;
-    c.data.datasets[0].data = fp.bars;
-    c.data.datasets[1].data = fp.line;
-    c.options.scales.y.ticks.callback = fp.fmt;
-    c.update();
+    refreshOverviewCharts();
     flashToast('Measure: ' + fp.title.split(' vs ')[0]);
   }
 
@@ -3489,7 +3856,7 @@ CALCULATE (
      ============================================================ */
   function stateToParams() {
     const p = new URLSearchParams();
-    if (filters.range !== 7) p.set('r', filters.range);
+    if (filters.range !== 30) p.set('r', filters.range);
     ['bu','region','segment','status'].forEach(d => {
       if (filters[d].size) p.set(d, Array.from(filters[d]).join('|'));
     });
@@ -3500,37 +3867,66 @@ CALCULATE (
   }
   function pushURL() {
     const p = stateToParams();
-    const url = location.pathname + (p.toString() ? '?' + p : '');
+    const url = location.pathname + (p.toString() ? '?' + p : '') + location.hash;
     history.replaceState(null, '', url);
   }
-  function applyParams() {
-    const p = new URLSearchParams(location.search);
-    if (p.has('r')) {
-      const r = +p.get('r');
-      const btn = document.querySelector(`#rangeSeg button[data-range="${r}"]`);
-      if (btn) {
-        filters.range = r;
-        document.querySelectorAll('#rangeSeg button').forEach(x => x.classList.remove('is-active'));
-        btn.classList.add('is-active');
-      }
-    }
-    ['bu','region','segment','status'].forEach(d => {
-      if (p.has(d)) filters[d] = new Set(p.get(d).split('|').filter(v => DIM_META[d].opts.includes(v)));
+  function setRange(r) {
+    filters.range = RANGES[r] ? r : 30;
+    document.querySelectorAll('#rangeSeg button').forEach(b => {
+      const on = +b.dataset.range === filters.range;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
-    if (p.has('q')) {
-      filters.search = p.get('q');
-      const s = document.getElementById('globalSearch'); if (s) s.value = filters.search;
+  }
+  // Only the Overview page follows the slicers, so the others say so while one is set
+  function refreshPaneNote() {
+    const page = document.querySelector('.tab.is-active').dataset.pane;
+    document.getElementById('paneNote').hidden = page === 'overview' || !DIMS.some(d => filters[d].size);
+  }
+  function showTab(name) {
+    const tab = [...document.querySelectorAll('.tab')].find(t => t.dataset.pane === name);
+    if (!tab) return;
+    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.toggle('is-active', t === tab);
+      t.setAttribute('aria-selected', String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+    });
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-active', p.id === 'pane-' + name));
+    const bar = tab.parentElement;
+    if (tab.offsetLeft - bar.offsetLeft < bar.scrollLeft || tab.offsetLeft - bar.offsetLeft + tab.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
     }
-    if (p.has('t')) {
-      const tab = document.querySelector(`.tab[data-pane="${CSS.escape(p.get('t'))}"]`);
-      if (tab) tab.click();
-    }
+    refreshPaneNote();
+    // These two draw lines between measured boxes, which have no size while the pane is hidden
+    if (name === 'model') renderSchema();
+    if (name === 'governance') renderLineage();
+  }
+  // One way in for the page address and for saved views. Unknown values are dropped.
+  function applyState(p) {
+    setRange(+p.get('r') || 30);
+    ['bu','region','segment','status'].forEach(d => {
+      filters[d].clear();
+      (p.get(d) || '').split('|').filter(v => DIM_META[d].opts.includes(v)).forEach(v => filters[d].add(v));
+    });
+    filters.search = p.get('q') || '';
+    document.getElementById('globalSearch').value = filters.search;
+    showTab(p.get('t') || 'overview');
   }
 
   const BOOKMARK_KEY = 'pbi.bookmarks';
-  function loadBookmarks() { try { return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]'); } catch { return []; } }
-  function saveBookmarks(arr) { localStorage.setItem(BOOKMARK_KEY, JSON.stringify(arr)); }
+  function loadBookmarks() { return readList(BOOKMARK_KEY).filter(b => b && typeof b.name === 'string' && typeof b.params === 'string'); }
+  function saveBookmarks(arr) { writeList(BOOKMARK_KEY, arr); }
 
+  // "r=90&region=West" reads as "QTD · West"
+  function describeView(params) {
+    const p = new URLSearchParams(params);
+    const parts = [(RANGES[+p.get('r')] || RANGES[30]).label];
+    ['bu','region','segment','status'].forEach(d => { if (p.get(d)) parts.push(p.get(d).split('|').join(', ')); });
+    if (p.get('q')) parts.push('"' + p.get('q') + '"');
+    const tab = p.get('t') && document.getElementById('tab-' + p.get('t'));
+    if (tab) parts.push(tab.childNodes[2].textContent.trim() + ' page');
+    return parts.join(' · ');
+  }
   function renderBookmarksMenu() {
     let menu = document.getElementById('bookmarksMenu');
     if (!menu) {
@@ -3540,59 +3936,45 @@ CALCULATE (
       document.querySelector('.bookmarks-wrap').appendChild(menu);
     }
     const list = loadBookmarks();
-    menu.innerHTML = `
-      <div class="bm-h"><span class="bm-h__title">Saved views (${list.length})</span></div>
-      <div class="bm-list">
-        ${list.length ? list.map((b,i) => `
-          <div class="bm-row" data-i="${i}">
-            <i class="fas fa-bookmark" style="color:var(--accent);font-size:11px"></i>
-            <span>${esc(b.name)}</span>
-            <span class="meta">${esc(b.params)}</span>
-            <button class="del" data-del="${i}" aria-label="Delete"><i class="fas fa-trash"></i></button>
-          </div>`).join('') : '<div class="bm-row empty">No saved views yet</div>'}
-      </div>
-      <div class="bm-add">
-        <input id="bmName" placeholder="Name this view…" maxlength="60">
-        <button class="btn btn--primary btn--sm" id="bmSave"><i class="fas fa-plus"></i> Save</button>
-      </div>`;
-
-    menu.querySelectorAll('.bm-row[data-i]').forEach(r => {
-      r.addEventListener('click', e => {
-        if (e.target.closest('.del')) return;
-        const i = +r.dataset.i;
-        const b = loadBookmarks()[i]; if (!b) return;
-        const params = new URLSearchParams(b.params);
-        // Reset and apply
-        ['bu','region','segment','status'].forEach(d => filters[d].clear());
-        filters.search = '';
-        document.getElementById('globalSearch').value = '';
-        for (const [k,v] of params) {
-          if (k === 'r') filters.range = +v;
-          else if (k === 'q') { filters.search = v; document.getElementById('globalSearch').value = v; }
-          else if (filters[k]) filters[k] = new Set(v.split('|'));
-          else if (k === 't') { const tab = document.querySelector(`.tab[data-pane="${CSS.escape(v)}"]`); if (tab) tab.click(); }
-        }
-        onFiltersChanged();
-        flashToast('Loaded: ' + b.name);
-        toggleBookmarksMenu(false);
-      });
-    });
-    menu.querySelectorAll('.del').forEach(d => d.addEventListener('click', e => {
+    // Names are typed and views come from storage, so rows are built from text, not HTML
+    menu.replaceChildren(
+      el('div', { class: 'bm-h' }, el('span', { class: 'bm-h__title' }, `Saved views (${list.length})`)),
+      el('div', { class: 'bm-list' }, ...(list.length ? list.map((b, i) => {
+        const open = el('button', { class: 'bm-open', type: 'button' }, icon('fas fa-bookmark'), el('span', {}, b.name), el('span', { class: 'meta' }, describeView(b.params)));
+        open.addEventListener('click', () => {
+          applyState(new URLSearchParams(b.params));
+          onFiltersChanged();
+          flashToast('Loaded: ' + b.name);
+          toggleBookmarksMenu(false);
+          document.getElementById('bookmarkBtn').focus();
+        });
+        const del = el('button', { class: 'del', type: 'button', 'aria-label': 'Delete ' + b.name }, icon('fas fa-trash'));
+        del.addEventListener('click', e => {
+          e.stopPropagation(); // the row is about to be replaced, which would read as a click outside the menu
+          const now = loadBookmarks();
+          now.splice(i, 1);
+          saveBookmarks(now);
+          renderBookmarksMenu();
+          menu.querySelector('.del, #bmName').focus();
+        });
+        return el('div', { class: 'bm-row' }, open, del);
+      }) : [el('div', { class: 'bm-row empty' }, 'No saved views yet')])),
+      el('div', { class: 'bm-add' },
+        el('input', { id: 'bmName', 'aria-label': 'Name this view', placeholder: 'Name this view…', maxlength: 60 }),
+        el('button', { class: 'btn btn--primary btn--sm', id: 'bmSave', type: 'button' }, icon('fas fa-plus'), ' Save'))
+    );
+    menu.querySelector('#bmSave').addEventListener('click', e => {
       e.stopPropagation();
-      const list = loadBookmarks();
-      list.splice(+d.dataset.del, 1);
-      saveBookmarks(list);
-      renderBookmarksMenu();
-    }));
-    menu.querySelector('#bmSave').addEventListener('click', () => {
       const name = (menu.querySelector('#bmName').value || '').trim() || 'View ' + (list.length + 1);
       const params = stateToParams().toString();
       const list2 = loadBookmarks();
       list2.unshift({ name, params, ts: Date.now() });
       saveBookmarks(list2);
       renderBookmarksMenu();
-      flashToast('View saved');
+      menu.querySelector('.bm-open')?.focus();
+      flashToast(loadBookmarks().length > list.length ? 'View saved' : 'This browser blocked saving');
     });
+    menu.querySelector('#bmName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); menu.querySelector('#bmSave').click(); } });
   }
   function toggleBookmarksMenu(force) {
     const menu = document.getElementById('bookmarksMenu');
@@ -3601,6 +3983,9 @@ CALCULATE (
     const next = force === undefined ? !menu.classList.contains('is-open') : force;
     menu.classList.toggle('is-open', next);
     btn.setAttribute('aria-expanded', String(next));
+    menu.style.right = '0';
+    const { left } = menu.getBoundingClientRect();
+    if (left < 8) menu.style.right = (left - 8) + 'px'; // keep it on screen on phones
   }
 
   // Hook URL push into the existing onFiltersChanged
@@ -3620,8 +4005,10 @@ CALCULATE (
   function debounce(fn, ms) { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const opened = new URLSearchParams(location.search).get('open'); // ?open=r-coll shows that report
     setChartDefaults();
-    applyParams();
+    applyState(new URLSearchParams(location.search));
+    renderKpis();
     renderSparklines();
     renderReports();
     renderTable();
@@ -3629,11 +4016,9 @@ CALCULATE (
     buildVintageCharts();
     renderRollRate();
     renderDecomp();
-    renderSchema();
     renderMeasures();
     renderTablesList();
     renderRelationships();
-    renderLineage();
     renderRLS();
     renderEndorsement();
     renderRefreshHistory();
@@ -3644,24 +4029,19 @@ CALCULATE (
     pushURL();
 
     // Tabs
-    const tabs = document.querySelectorAll('.tab');
-    const panes = document.querySelectorAll('.pane');
-    tabs.forEach(t => t.addEventListener('click', () => {
-      tabs.forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-selected', 'false'); });
-      panes.forEach(p => p.classList.remove('is-active'));
-      t.classList.add('is-active');
-      t.setAttribute('aria-selected', 'true');
-      const pane = document.getElementById('pane-' + t.dataset.pane);
-      if (pane) {
-        pane.classList.add('is-active');
-        // Some charts only get observed once visible — give them a resize nudge
-        requestAnimationFrame(() => {
-          pane.querySelectorAll('canvas[data-chart]').forEach(cv => {
-            const c = chartRegistry.get(cv); if (c) c.resize();
-          });
-        });
-      }
-    }));
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { showTab(t.dataset.pane); pushURL(); }));
+    document.querySelector('.tabs').addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const tabs = [...document.querySelectorAll('.tab')];
+      const next = tabs[(tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length];
+      next.focus(); next.click();
+    });
+
+    // Anything marked as a button also answers to Enter and Space
+    document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }
+    });
 
     // Drawer
     const drawer = document.getElementById('drawer');
@@ -3669,13 +4049,14 @@ CALCULATE (
     const closeBtn = document.getElementById('drawerClose');
     const titleEl  = document.getElementById('drawerTitle');
     const bodyEl   = document.getElementById('drawerBody');
-    function openDrawer(card) {
-      const id = card.dataset.id;
+    const behind = document.querySelectorAll('.demo-back, .skip-link, .topbar, .shell'); // out of reach while the drawer is open
+    let drawerId = null, drawerOpener = null;
+    function openDrawer(id) {
       const r = REPORTS.find(x => x.id === id);
       if (!r) return;
       titleEl.textContent = r.title;
       bodyEl.innerHTML = `
-        <p style="color:var(--text-3);line-height:1.65">${r.desc}</p>
+        <p style="color:var(--text-3);line-height:1.65">${esc(r.desc)}</p>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px">
           ${r.stats.map(([v,l]) => `
             <div style="padding:10px 12px;border:1px solid var(--border-2);border-radius:10px;background:var(--surface-2)">
@@ -3685,50 +4066,77 @@ CALCULATE (
         </div>
         <div style="margin-top:14px;padding:14px;border:1px solid var(--border-2);border-radius:12px;background:var(--surface-2)">
           <div style="font-size:11px;color:var(--text-4);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px">Lineage</div>
-          <div style="display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:13px"><i class="fas fa-snowflake" style="color:#67e8f9"></i> Snowflake · ${r.bu.toUpperCase().replace(/\\s+/g,'_')}_V3</div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:13px"><i class="fas fa-snowflake" style="color:#67e8f9"></i> Snowflake · ${r.bu.toUpperCase().replace(/[^A-Z]+/g,'_')}_V3</div>
           <div style="margin-top:6px;color:var(--text-3);font-size:12.5px">Refresh ${r.status === 'Live' ? 'continuous' : r.status.toLowerCase()} · Owners ${r.owners.join(', ')} · Updated ${timeAgo(r.updatedMin)}</div>
         </div>
         <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn--soft btn--sm"><i class="fas fa-arrow-up-right-from-square"></i> Open report</button>
-          <button class="btn btn--ghost btn--sm"><i class="fas fa-bookmark"></i> Bookmark</button>
-          <button class="btn btn--ghost btn--sm"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="btn btn--soft btn--sm" type="button" data-act="open"><i class="fas fa-arrow-up-right-from-square"></i> Open report</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-act="fav"><i class="${filters.fav.has(id) ? 'fas' : 'far'} fa-star"></i> ${filters.fav.has(id) ? 'Remove favorite' : 'Add to favorites'}</button>
+          ${r.status === 'Draft' ? '' /* a draft lives in this tab only, so a link to it would open nothing */
+            : '<button class="btn btn--ghost btn--sm" type="button" data-act="share"><i class="fas fa-share-alt"></i> Copy link</button>'}
         </div>`;
       drawer.classList.add('is-open'); mask.classList.add('is-open');
-      drawer.setAttribute('aria-hidden', 'false');
+      if (!drawerId) drawerOpener = document.activeElement;
+      drawer.inert = false;
+      behind.forEach(x => { x.inert = true; });
+      drawerId = id;
+      closeBtn.focus({ preventScroll: true });
     }
     function closeDrawer() {
+      if (!drawerId) return;
       drawer.classList.remove('is-open'); mask.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
+      drawer.inert = true;
+      behind.forEach(x => { x.inert = false; });
+      const card = document.querySelector(`.report[data-id="${drawerId}"]`);
+      (drawerOpener?.isConnected ? drawerOpener : card)?.focus({ preventScroll: true });
+      drawerId = drawerOpener = null;
     }
+    // Each report lives on one page of the viewer
+    const REPORT_PAGE = { collections: 'vintage', portfolio: 'vintage', credit: 'operations', servicing: 'operations', fraud: 'operations', compliance: 'quality' };
+    bodyEl.addEventListener('click', e => {
+      const act = e.target.closest('[data-act]')?.dataset.act;
+      if (!act) return;
+      const id = drawerId;
+      if (act === 'fav') { toggleFav(id); openDrawer(id); bodyEl.querySelector('[data-act="fav"]').focus(); }
+      if (act === 'share') copyText(location.origin + location.pathname + '?open=' + id);
+      if (act === 'open') {
+        closeDrawer();
+        showTab(REPORT_PAGE[REPORTS.find(x => x.id === id).cat]);
+        pushURL();
+        document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
     document.getElementById('reportGrid').addEventListener('click', e => {
       const card = e.target.closest('.report'); if (!card) return;
       if (e.target.closest('.fav-btn')) return;
-      openDrawer(card);
+      openDrawer(card.dataset.id);
     });
     document.getElementById('reportGrid').addEventListener('keydown', e => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('report')) {
-        e.preventDefault(); openDrawer(e.target);
+        e.preventDefault(); openDrawer(e.target.dataset.id);
       }
     });
     closeBtn.addEventListener('click', closeDrawer);
     mask.addEventListener('click', closeDrawer);
 
     // Sidebar, sort and layout
-    function setView(link) {
-      const [kind, cat] = link.dataset.view.split(':');
+    function setView(name) {
+      const [kind, cat] = name.split(':');
       view.kind = kind;
       view.cat = cat || '';
       if (kind === 'recent') view.sort = 1;
       document.querySelectorAll('.sidebar [data-view]').forEach(a => {
-        const on = a.dataset.view === link.dataset.view;
+        const on = a.dataset.view === name;
         a.classList.toggle('is-active', on);
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
+      document.getElementById('viewSelect').value = name;
       renderReports();
     }
-    document.querySelectorAll('.sidebar [data-view]').forEach(a => a.addEventListener('click', () => setView(a)));
+    document.getElementById('viewSelect').addEventListener('change', e => setView(e.target.value));
+    document.querySelectorAll('.sidebar [data-view]').forEach(a => a.addEventListener('click', () => setView(a.dataset.view)));
     document.querySelectorAll('.sidebar [data-open]').forEach(a => a.addEventListener('click', () => {
-      document.querySelector(`.tab[data-pane="${a.dataset.open}"]`).click();
+      showTab(a.dataset.open); pushURL();
     }));
     document.getElementById('sortReports').addEventListener('click', () => {
       view.sort = (view.sort + 1) % SORTS.length;
@@ -3746,19 +4154,24 @@ CALCULATE (
     document.getElementById('reportGrid').addEventListener('click', e => {
       const btn = e.target.closest('.fav-btn'); if (!btn) return;
       e.stopPropagation();
-      const card = btn.closest('.report');
-      const id = card.dataset.id;
+      const id = btn.closest('.report').dataset.id;
+      toggleFav(id);
+      document.querySelector(`.report[data-id="${id}"] .fav-btn`)?.focus();
+    });
+    function toggleFav(id) {
       const on = !filters.fav.has(id);
       if (on) filters.fav.add(id); else filters.fav.delete(id);
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('aria-pressed', String(on));
-      const i = btn.querySelector('i');
-      i.className = on ? 'fas fa-star' : 'far fa-star';
-      localStorage.setItem('pbi.favs', JSON.stringify(Array.from(filters.fav)));
+      writeList('pbi.favs', Array.from(filters.fav));
       document.getElementById('favCount').textContent = REPORTS.filter(r => filters.fav.has(r.id)).length;
+      const btn = document.querySelector(`.report[data-id="${id}"] .fav-btn`);
       if (view.kind === 'fav') renderReports();
+      else if (btn) {
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.querySelector('i').className = on ? 'fas fa-star' : 'far fa-star';
+      }
       flashToast(on ? 'Added to favorites' : 'Removed from favorites');
-    });
+    }
 
     // Slicer popovers
     document.querySelectorAll('.slicer[data-dim]').forEach(btn => {
@@ -3772,25 +4185,19 @@ CALCULATE (
     function resetAll() {
       ['bu','region','segment','status'].forEach(d => filters[d].clear());
       filters.search = ''; document.getElementById('globalSearch').value = '';
-      // Also rebuild any open popovers' checkboxes
-      document.querySelectorAll('.pop input').forEach(i => i.checked = false);
+      setRange(30);
+      setView('all');
       onFiltersChanged();
     }
     document.getElementById('resetFilters').addEventListener('click', resetAll);
     document.getElementById('resetFiltersEmpty').addEventListener('click', resetAll);
 
-    // Date-range segmented (visual + future hook)
+    // Date range
     document.querySelectorAll('#rangeSeg button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#rangeSeg button').forEach(x => x.classList.remove('is-active'));
-      b.classList.add('is-active');
-      filters.range = +b.dataset.range || 7;
-      flashToast('Range: ' + b.textContent.trim());
-    }));
-
-    // Layout segmented (visual)
-    document.querySelectorAll('.section-head .seg button').forEach(b => b.addEventListener('click', () => {
-      b.parentElement.querySelectorAll('button').forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-pressed','false'); });
-      b.classList.add('is-active'); b.setAttribute('aria-pressed','true');
+      setRange(+b.dataset.range);
+      renderKpis();
+      pushURL();
+      flashToast('Range: ' + RANGES[filters.range].label);
     }));
 
     // Global search
@@ -3799,11 +4206,19 @@ CALCULATE (
       filters.search = search.value.trim();
       onFiltersChanged();
     }, 160));
+    // Capture phase on window: the site-wide "/" shortcut listens on document,
+    // and on this page the key belongs to the workspace search box.
+    window.addEventListener('keydown', e => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest('input,textarea,select,dialog') || document.querySelector('dialog[open]')) return;
+      e.preventDefault(); e.stopPropagation();
+      search.focus();
+    }, true);
     document.addEventListener('keydown', e => {
-      if (e.key === '/' && document.activeElement !== search && !e.target.closest('input,textarea,select')) {
-        e.preventDefault(); search.focus();
-      }
-      if (e.key === 'Escape') { closeDrawer(); closePop(); }
+      if (e.key !== 'Escape') return;
+      if (openPop) { const btn = openPop.btn; closePop(); btn.focus(); }
+      else if (document.querySelector('.bookmarks-menu.is-open')) { toggleBookmarksMenu(false); document.getElementById('bookmarkBtn').focus(); }
+      else closeDrawer();
     });
 
     // Table sort
@@ -3814,21 +4229,139 @@ CALCULATE (
         else { sort.key = k; sort.dir = (k === 'name' || k === 'status') ? 1 : -1; }
         renderTable();
       });
+      th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } });
     });
 
     // Table filter
     const tf = document.getElementById('tableFilter');
     if (tf) tf.addEventListener('input', debounce(renderTable, 120));
 
-    // Hero refresh button (visual)
-    document.querySelector('.icon-btn[aria-label="Refresh"]')?.addEventListener('click', () => {
-      flashToast('Dataset refreshed');
+    // Refresh
+    document.getElementById('refreshBtn').addEventListener('click', e => {
+      const btn = e.currentTarget, time = new Date().toTimeString().slice(0, 5);
+      btn.classList.add('is-spinning');
+      setTimeout(() => btn.classList.remove('is-spinning'), 700);
+      document.getElementById('lastRefresh').textContent = `Last refresh ${time} (just now)`;
+      document.getElementById('lastSuccess').textContent = time;
+      flashToast('Refreshed. Demo data is fixed, so the numbers stay the same.');
     });
+
+    // Notifications, chart options, columns
+    document.getElementById('notifBtn').addEventListener('click', e => {
+      const btn = e.currentTarget;
+      const note = (go, ic, color, title, more) => el('button', { class: 'pop__item', type: 'button', 'data-go': go },
+        icon(ic, 'color:' + color), el('span', {}, title, el('small', {}, more)));
+      const pop = openMenu(btn, 'Notifications', popHead('Notifications'),
+        note('governance', 'fas fa-circle-xmark', 'var(--danger)', 'Refresh failed, then recovered', 'Run 17 of the last 30. See refresh history.'),
+        note('vintage', 'fas fa-triangle-exclamation', 'var(--warn)', 'Default rate is close to its threshold', '3.2% against 3.5%. See the decomposition tree.'));
+      if (!pop) return;
+      btn.querySelector('.dot')?.remove();
+      btn.setAttribute('aria-label', 'Notifications');
+      pop.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+        closePop(); showTab(b.dataset.go); pushURL();
+        document.getElementById(b.dataset.go === 'vintage' ? 'decompTree' : 'refreshHistory').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }));
+    });
+    document.querySelectorAll('.viz__menu').forEach(btn => btn.addEventListener('click', () => {
+      const viz = btn.closest('.viz'), chart = chartRegistry.get(viz.querySelector('canvas'));
+      if (!chart) return;
+      const name = viz.querySelector('.viz__title').textContent.trim().split(' — ')[0].toLowerCase().replace(/[^a-z]+/g, '-');
+      const save = (kind, ic, text) => el('button', { class: 'pop__item', type: 'button', 'data-save': kind }, icon(ic), ' ' + text);
+      const pop = openMenu(btn, 'Chart options', save('png', 'fas fa-image', 'Save as PNG'), save('csv', 'fas fa-file-csv', 'Save data as CSV'));
+      if (!pop) return;
+      pop.addEventListener('click', e => {
+        const kind = e.target.closest('[data-save]')?.dataset.save;
+        if (!kind) return;
+        closePop();
+        if (kind === 'png') saveFile(name + '.png', chart.toBase64Image());
+        else saveCSV(name + '.csv', [['', ...chart.data.datasets.map(d => d.label || 'Share %')], ...chart.data.labels.map((l, i) => [l, ...chart.data.datasets.map(d => d.data[i])])]);
+      });
+    }));
+    const heads = [...document.querySelectorAll('#unitsTable thead th')].map(th => th.textContent.trim());
+    document.getElementById('columnsBtn').addEventListener('click', e => {
+      // the first column names the row, so it always stays
+      const pop = openMenu(e.currentTarget, 'Columns', popHead('Columns'), ...heads.slice(1).map((h, i) =>
+        el('label', { class: 'pop__opt' }, el('input', { type: 'checkbox', value: i + 1, checked: hiddenCols.has(i + 1) ? null : '' }), el('span', {}, h))));
+      if (pop) pop.addEventListener('change', ev => {
+        if (ev.target.checked) hiddenCols.delete(+ev.target.value); else hiddenCols.add(+ev.target.value);
+        applyColumns();
+      });
+    });
+    document.getElementById('unitsCsv').addEventListener('click', () => {
+      const cells = tr => [...tr.children].filter(c => !c.hidden).map(c => c.textContent.trim().replace(/\s+/g, ' '));
+      saveCSV('top-performing-units.csv', [...document.querySelectorAll('#unitsTable thead tr, #unitsBody tr')].map(cells));
+    });
+
+    // Fullscreen
+    const fsBtn = document.getElementById('fullscreenBtn'), viewer = document.getElementById('workspace');
+    if (!viewer.requestFullscreen) fsBtn.hidden = true;   // iPhone Safari
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else viewer.requestFullscreen().catch(() => flashToast('This browser blocked fullscreen'));
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fsBtn.querySelector('span').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+    });
+
+    // Dialogs
+    const modal = document.getElementById('modal');
+    function openModal(body, foot, onSubmit) {
+      const form = el('form', { method: 'dialog' }, ...body, el('div', { class: 'modal__foot' }, ...foot));
+      modal.replaceChildren(form);
+      form.addEventListener('submit', e => { if (e.submitter?.value === 'ok') onSubmit?.(new FormData(e.target)); });
+      modal.showModal();
+    }
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+    const modalTitle = text => el('h4', { id: 'modalTitle' }, text);
+    const okBtn = (text, value = 'ok') => el('button', { class: 'btn btn--primary', value }, text);
+    // Not a submit button: pressing Enter in a field picks the first one, which must be the action
+    const cancelBtn = () => {
+      const b = el('button', { class: 'btn btn--ghost', type: 'button' }, 'Cancel');
+      b.addEventListener('click', () => modal.close());
+      return b;
+    };
+    const select = (name, options) => el('select', { name }, ...options.map(([value, text]) => el('option', { value }, text)));
+    document.getElementById('helpBtn').addEventListener('click', () => openModal([
+      modalTitle('Getting around'),
+      el('p', {}, 'A demo workspace on synthetic data. Slicers re-cut the indicators, the reports and the Overview page.'),
+      el('dl', {}, ...[
+        ['/', 'Search reports'],
+        ['Ctrl K', 'Search the whole site'],
+        ['← →', 'Move between report pages, with a page tab focused'],
+        ['Enter', 'Open a report card, sort a column, drill a node'],
+        ['Esc', 'Close whatever is open']
+      ].flatMap(([key, what]) => [el('dt', {}, el('kbd', {}, key)), el('dd', {}, what)]))
+    ], [okBtn('Got it', 'cancel')]));
+    document.getElementById('subscribeBtn').addEventListener('click', () => openModal([
+      modalTitle('Subscribe to Operations Pulse'),
+      el('p', {}, 'This is a demo: it shows the flow, and no email is sent.'),
+      el('label', {}, 'Send ', select('when', ['Every weekday at 7:00 AM', 'Every Monday at 7:00 AM', 'When a refresh fails'].map(t => [t, t]))),
+      el('label', {}, 'Include ', select('what', [['view', `Current slicers (${describeView(stateToParams())})`], ['all', 'All data']]))
+    ], [cancelBtn(), okBtn('Subscribe')], d => flashToast('Demo subscription: ' + d.get('when'))));
+    document.getElementById('newReportBtn').addEventListener('click', () => openModal([
+      modalTitle('New report'),
+      el('p', {}, 'Adds a draft card to the workspace until you reload the page.'),
+      el('label', {}, 'Name ', el('input', { name: 'title', maxlength: 60, required: '', placeholder: 'Weekly roll-rate review' })),
+      el('label', {}, 'Area ', select('cat', Object.entries(CAT_LABEL)))
+    ], [cancelBtn(), okBtn('Create draft')], d => {
+      const cat = d.get('cat');
+      REPORTS.unshift({
+        id: 'r-draft-' + Date.now(), title: d.get('title').trim() || 'Untitled report', cat,
+        desc: 'Empty draft. Pick visuals from the semantic model to start building.',
+        bu: REPORTS.find(r => r.cat === cat).bu, region: Object.keys(MIX.region), segment: Object.keys(MIX.segment),
+        status: 'Draft', updatedMin: 0, owners: ['You'], stats: [['0','Visuals'],['11','Measures']]
+      });
+      resetAll();
+      flashToast('Draft added');
+      document.getElementById('reports').scrollIntoView({ behavior: 'smooth' });
+    }));
 
     // Model pane sub-views
     document.querySelectorAll('#modelSeg button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#modelSeg button').forEach(x => x.classList.remove('is-active'));
-      b.classList.add('is-active');
+      document.querySelectorAll('#modelSeg button').forEach(x => {
+        x.classList.toggle('is-active', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      });
       const v = b.dataset.view;
       ['Diagram','Measures','Tables','Relationships'].forEach(name => {
         const el = document.getElementById('model' + name + 'View');
@@ -3857,20 +4390,20 @@ CALCULATE (
     });
 
     // Copy link
-    document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
-      pushURL();
-      try { await navigator.clipboard.writeText(location.href); flashToast('Link copied'); }
-      catch { flashToast('Copy failed'); }
-    });
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); flashToast('Link copied'); }
+      catch { flashToast('This browser blocked copying'); }
+    }
+    document.getElementById('copyLinkBtn')?.addEventListener('click', () => { pushURL(); copyText(location.href); });
 
-    // Tab change — push URL
-    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => pushURL()));
+    if (REPORTS.some(x => x.id === opened)) openDrawer(opened);
 
     // Re-render schema on resize so the SVG lines stay in sync
     let resizeT;
     window.addEventListener('resize', () => {
       clearTimeout(resizeT);
       resizeT = setTimeout(() => {
+        if (document.getElementById('pane-governance').classList.contains('is-active')) renderLineage();
         if (!document.getElementById('pane-model')?.classList.contains('is-active')) return;
         if (document.getElementById('modelDiagramView')?.hidden) return;
         renderSchema();

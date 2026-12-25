@@ -1,168 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-suite="fraud">
+<html lang="en" data-suite="fraud" class="intake-page">
 <head>
   <meta charset="UTF-8">
   <title>Create Mock Review - Fraud & Risk | Byheir Wise</title>
-    <meta name="description" content="Capture a lightweight investigation review for training, QA walkthroughs, and stakeholder demos. This mock review can be used to validate workflows before publishing real case outcomes.">
+    <meta name="description" content="Practice writing up a fraud investigation: the mock review is marked out of 100 from your own answers, with the reason for every point.">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link rel="canonical" href="https://www.byheir.com/pages/fraud-risk-mock-review.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Byheir Wise">
     <meta property="og:title" content="Create Mock Review - Fraud & Risk | Byheir Wise">
-    <meta property="og:description" content="Capture a lightweight investigation review for training, QA walkthroughs, and stakeholder demos. This mock review can be used to validate workflows before publishing real case outcomes.">
+    <meta property="og:description" content="Practice writing up a fraud investigation: the mock review is marked out of 100 from your own answers, with the reason for every point.">
     <meta property="og:url" content="https://www.byheir.com/pages/fraud-risk-mock-review.html">
     <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="../assets/site.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #e74c3c; --primary-dark: #c0392b; --primary-light: #ec7063;
-      --success: #27ae60; --warning: #e67e22; --danger: #e74c3c; --info: #3498db;
-      --dark: #2c3e50; --text: #34495e; --text-light: #7f8c8d;
-      --border: #e1e8ed; --shadow: 0 4px 12px rgba(0,0,0,0.08);
-      --bg-light: #f6f8fb;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg-light);
-      color: var(--text); line-height: 1.6; min-height: 100vh;
-    }
-    .header {
-      background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
-      padding: 20px 40px; display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
-      animation: slideDown 0.5s ease;
-    }
-    @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    .header__back {
-      display: flex; align-items: center; gap: 10px; color: var(--primary);
-      text-decoration: none; font-weight: 600; padding: 10px 20px;
-      border-radius: 8px; transition: all 0.3s;
-    }
-    .header__back:hover { background: #f0f0f0; transform: translateX(-5px); }
-    .header__title {
-      font-size: 24px; font-weight: 900; font-family: 'JetBrains Mono', monospace;
-      background: linear-gradient(135deg, var(--primary), #ec7063);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
-      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
-      transition: all 0.3s; text-decoration: none;
-    }
-    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(231,76,60,0.3); }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
-    .btn-secondary:hover { background: var(--primary); color: white; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; }
-    .page-header {
-      background: white; backdrop-filter: blur(20px);
-      border-radius: 20px; padding: 40px; margin-bottom: 35px;
-      box-shadow: 0 10px 30px rgba(15,23,42,0.08); animation: fadeInUp 0.6s ease;
-      position: relative; overflow: hidden;
-    }
-    .page-header::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, var(--primary), var(--primary-light));
-    }
-    .page-header__title {
-      font-size: 42px; font-weight: 300; margin-bottom: 15px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .page-header__title strong {
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--primary), #ec7063);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .page-header__subtitle { font-size: 17px; color: var(--text-light); line-height: 1.8; }
-    .section { margin-bottom: 30px; animation: fadeInUp 0.6s ease 0.2s both; }
-    .section-title {
-      font-size: 30px; font-weight: 300; color: var(--dark);
-      margin-bottom: 18px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .section-title strong { font-weight: 900; }
-    .card {
-      background: white; backdrop-filter: blur(20px);
-      border-radius: 16px; padding: 28px; box-shadow: 0 8px 20px rgba(15,23,42,0.08);
-      border: 1px solid #f0f0f0;
-    }
-    .card-title {
-      font-size: 20px; font-weight: 300; margin-bottom: 18px;
-      padding-bottom: 12px; border-bottom: 2px solid #f0f0f0;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .card-title strong { font-weight: 900; color: var(--primary); }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    label { font-weight: 600; font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; }
-    input, select, textarea {
-      border: 1px solid #e3e8ee; padding: 12px 14px; border-radius: 10px;
-      font-size: 14px; font-family: 'Inter', sans-serif; background: #fff;
-      transition: border 0.3s, box-shadow 0.3s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(231,76,60,0.15);
-    }
-    textarea { resize: vertical; min-height: 110px; }
-    .footer-actions {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      margin-top: 22px;
-    }
-    .info-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-light); }
-    .info-item i { color: var(--primary); }
-    .toast {
-      position: fixed; right: 30px; bottom: 30px; background: #ffffff;
-      border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      display: flex; align-items: center; gap: 12px; opacity: 0; transform: translateY(20px);
-      pointer-events: none; transition: all 0.4s; border: 1px solid #fde2df;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .toast i { color: var(--success); font-size: 22px; }
-    .toast__title { font-weight: 700; text-transform: capitalize; }
-    .toast__message { color: var(--text-light); font-size: 14px; }
-    .summary-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px; margin: 22px 0 30px;
-    }
-    .summary-card {
-      background: white; border-radius: 14px; padding: 16px 18px;
-      border: 1px solid #eef1f4; box-shadow: 0 6px 16px rgba(15,23,42,0.08);
-      display: flex; gap: 12px; align-items: flex-start;
-    }
-    .summary-card__icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(231,76,60,0.12); color: var(--primary);
-    }
-    .summary-card__title { font-weight: 700; margin-bottom: 4px; color: var(--dark); }
-    .summary-card__meta { font-size: 13px; color: var(--text-light); }
-    .info-banner {
-      display: flex; gap: 12px; align-items: flex-start;
-      padding: 16px 18px; border-radius: 12px;
-      background: linear-gradient(135deg, rgba(231,76,60,0.08), rgba(52,152,219,0.08));
-      border-left: 4px solid var(--primary); margin-bottom: 24px;
-      font-size: 14px;
-    }
-    .info-banner i { color: var(--primary); margin-top: 2px; }
-    @media (max-width: 768px) {
-      .header { padding: 15px 20px; flex-wrap: wrap; }
-      .header__title { font-size: 18px; }
-      .container { padding: 20px 15px 60px; }
-      .page-header { padding: 25px; }
-      .page-header__title { font-size: 30px; }
-    }
-  </style>
-
 <style id="demo-back-styles">
 .demo-back{position:sticky;top:0;z-index:999999;display:flex;align-items:center;gap:.6rem;padding:.55rem max(env(safe-area-inset-left),1rem);padding-top:max(env(safe-area-inset-top),.55rem);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,13,16,.08);font:600 .85rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#15151a}
 .demo-back a{display:inline-flex;align-items:center;gap:.4rem;color:#15151a;text-decoration:none;padding:.3rem .7rem;border-radius:999px;transition:background .15s ease}
@@ -178,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/suite.css">
+<link rel="stylesheet" href="../assets/intake.css">
 </head>
 <body>
 <div class="demo-back" role="navigation" aria-label="Site navigation">
@@ -194,188 +48,181 @@
       <i class="fas fa-arrow-left"></i> Back to Fraud & Risk
     </a>
     <div class="header__title">Fraud & Risk</div>
-    <div>
-      <button class="btn btn-primary" form="mock-review-form">
-        <i class="fas fa-clipboard-check"></i> Submit Review
-      </button>
-    </div>
   </header>
 
   <div class="container" id="main" role="main">
-    <section class="page-header">
+    <section class="page-header intake-head">
       <h1 class="page-header__title">Create <strong>Mock Review</strong></h1>
-      <p class="page-header__subtitle">
-        Capture a lightweight investigation review for training, QA walkthroughs, and stakeholder demos.
-        This mock review can be used to validate workflows before publishing real case outcomes.
-      </p>
+      <p class="page-header__subtitle">Practice writing up a fraud investigation. The review is marked out of 100 from your own answers, and each point says what it was given for.</p>
     </section>
 
-    <section class="summary-grid">
-      <div class="summary-card">
-        <div class="summary-card__icon"><i class="fas fa-clipboard-list"></i></div>
-        <div>
-          <div class="summary-card__title">Review Template</div>
-          <div class="summary-card__meta">Aligned to FRA-2025 audit checklist</div>
-        </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-card__icon"><i class="fas fa-shield-halved"></i></div>
-        <div>
-          <div class="summary-card__title">Risk Coverage</div>
-          <div class="summary-card__meta">ATO + synthetic identity workflows enabled</div>
-        </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-card__icon"><i class="fas fa-users"></i></div>
-        <div>
-          <div class="summary-card__title">Stakeholder View</div>
-          <div class="summary-card__meta">Exec summary and evidence exports included</div>
-        </div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-card__icon"><i class="fas fa-circle-check"></i></div>
-        <div>
-          <div class="summary-card__title">Approval Path</div>
-          <div class="summary-card__meta">Risk lead + compliance sign-off</div>
-        </div>
-      </div>
-    </section>
+    <noscript><p class="info-banner">This form needs JavaScript to check answers, save a draft and submit. You can still read every section.</p></noscript>
 
-    <div class="info-banner">
-      <i class="fas fa-circle-info"></i>
-      <div>
-        <strong>Tip:</strong> Use this mock review to validate downstream reporting, including audit exports
-        and stakeholder-ready summaries.
-      </div>
+    <div class="intake">
+      <aside class="intake-rail" aria-label="Progress and draft">
+        <div class="intake-draft">
+          <p class="intake-draft__text" data-intake-draft>Filled in with a made-up review. Fields marked * are needed.</p>
+          <p class="intake-draft__tools">
+            <button type="button" class="toolbar-clear" data-intake-blank>Start blank</button>
+            <button type="button" class="toolbar-clear" data-intake-sample hidden>Clear draft</button>
+            <button type="button" class="toolbar-clear" data-intake-undo hidden>Undo</button>
+          </p>
+        </div>
+        <nav class="intake-nav" aria-label="Form sections">
+          <p class="intake-nav__count" data-intake-count>4 sections</p>
+          <ol>
+            <li><a href="#section-overview"><span class="intake-nav__n" aria-hidden="true">1</span><span class="intake-nav__name">Review</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-findings"><span class="intake-nav__n" aria-hidden="true">2</span><span class="intake-nav__name">Findings</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-outcome"><span class="intake-nav__n" aria-hidden="true">3</span><span class="intake-nav__name">Outcome</span><span class="intake-nav__state" data-state-text></span></a></li>
+            <li><a href="#section-score"><span class="intake-nav__n" aria-hidden="true">4</span><span class="intake-nav__name">Score</span><span class="intake-nav__state" data-state-text></span></a></li>
+          </ol>
+        </nav>
+        <dl class="intake-glance">
+          <div><dt>Review score</dt><dd data-live="score">&ndash;</dd></div>
+          <div><dt>Outcome fits?</dt><dd data-live="fit">&ndash;</dd></div>
+        </dl>
+        <button class="btn btn-primary intake-rail__submit" type="submit" form="mock-review-form">Submit review</button>
+      </aside>
+
+      <form id="mock-review-form" data-intake="mock" autocomplete="off">
+        <div class="intake-problems" data-intake-problems role="alert" hidden></div>
+        <div class="intake-notice" data-intake-notice hidden></div>
+
+        <details class="card intake-section" id="section-overview" data-name="Review" open>
+          <summary><h2 class="section-title">Review <strong>details</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide-s">
+                <label for="review-id">Mock review ID</label>
+                <input id="review-id" type="text" value="MR-2025-0198" readonly aria-describedby="review-id-hint">
+                <p class="intake-hint" id="review-id-hint">Assigned for you.</p>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="case-id">Case under review <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="case-id" type="text" value="FRD-2025-00412" required data-pattern="FRD-20\d\d-\d{5}" data-pattern-msg="Case IDs look like FRD-2026-00412.">
+              </div>
+              <div class="form-group">
+                <label for="reviewer">Reviewer <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="reviewer" type="text" value="Priya Nair" required>
+              </div>
+              <div class="form-group">
+                <label for="review-date">Review date <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="review-date" type="date" value="" required data-not-after="today" data-days="0">
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="review-type">Review type</label>
+                <select id="review-type">
+                  <option>Quick quality check</option>
+                  <option>Stakeholder walkthrough</option>
+                  <option>Compliance readiness</option>
+                  <option>Training exercise</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Findings</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-findings" data-name="Findings" open>
+          <summary><h2 class="section-title">Findings and <strong>evidence</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group">
+                <label for="risk-score">Risk score you gave <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="risk-score" type="text" inputmode="numeric" value="88" required data-kind="int" data-min="0" data-max="100" aria-describedby="risk-score-hint">
+                <p class="intake-hint" id="risk-score-hint">0 to 100.</p>
+              </div>
+              <div class="form-group">
+                <label for="confidence">Confidence</label>
+                <select id="confidence">
+                  <option>High</option>
+                  <option selected>Moderate</option>
+                  <option>Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="impact">Possible loss <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="impact" type="text" inputmode="decimal" value="$12,800" required data-kind="money" data-min="0" data-max="100000000">
+              </div>
+            </div>
+            <fieldset class="intake-checks">
+              <legend>Signals matched</legend>
+              <label class="intake-check" for="sig-velocity"><input id="sig-velocity" type="checkbox" checked> <span>Transaction velocity</span></label>
+              <label class="intake-check" for="sig-geo"><input id="sig-geo" type="checkbox" checked> <span>Location mismatch</span></label>
+              <label class="intake-check" for="sig-device"><input id="sig-device" type="checkbox" checked> <span>Device change</span></label>
+              <label class="intake-check" for="sig-reset"><input id="sig-reset" type="checkbox"> <span>Password reset</span></label>
+              <label class="intake-check" for="sig-payee"><input id="sig-payee" type="checkbox"> <span>New payee</span></label>
+            </fieldset>
+            <fieldset class="intake-checks">
+              <legend>Evidence attached</legend>
+              <label class="intake-check" for="ev-timeline"><input id="ev-timeline" type="checkbox" checked> <span>Alert timeline</span></label>
+              <label class="intake-check" for="ev-notes"><input id="ev-notes" type="checkbox" checked> <span>Case notes</span></label>
+              <label class="intake-check" for="ev-log"><input id="ev-log" type="checkbox"> <span>Audit log export</span></label>
+              <label class="intake-check" for="ev-device"><input id="ev-device" type="checkbox"> <span>Device snapshot</span></label>
+              <label class="intake-check" for="ev-statement"><input id="ev-statement" type="checkbox"> <span>Customer statement</span></label>
+            </fieldset>
+            <div class="form-group">
+              <label for="evidence-notes">Evidence summary <span class="intake-star" aria-hidden="true">*</span></label>
+              <textarea id="evidence-notes" rows="3" required>A coordinated account takeover attempt: the IP address kept changing and the device no longer matched the customer. The alert timeline and case notes show the order of events.</textarea>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Outcome</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-outcome" data-name="Outcome" open>
+          <summary><h2 class="section-title">Outcome and <strong>next steps</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-grid">
+              <div class="form-group intake-wide">
+                <label for="decision">Outcome</label>
+                <select id="decision">
+                  <option>Confirm as fraud</option>
+                  <option selected>Escalate for formal review</option>
+                  <option>Dismiss as a false alarm</option>
+                </select>
+              </div>
+              <div class="form-group intake-wide">
+                <label for="next-step">Next step <span class="intake-star" aria-hidden="true">*</span></label>
+                <input id="next-step" type="text" value="Run a tabletop exercise and tell compliance" required>
+              </div>
+              <div class="form-group intake-wide-s">
+                <label for="owner">Who does it</label>
+                <input id="owner" type="text" value="Threat Response Team A">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="action-items">Action items</label>
+              <textarea id="action-items" rows="3">Draft a mock SAR summary, attach the alert screenshots and brief risk leadership.</textarea>
+            </div>
+            <button type="button" class="btn btn-secondary intake-next" data-intake-next>Next: Score</button>
+          </div>
+        </details>
+
+        <details class="card intake-section" id="section-score" data-name="Score" open>
+          <summary><h2 class="section-title">Score and <strong>submit</strong></h2><span class="intake-state" data-state-text></span></summary>
+          <div class="intake-section__body">
+            <div class="intake-score">
+              <p class="intake-score__total"><strong data-live="score">&ndash;</strong> <span data-why="score"></span></p>
+              <h3>Where the points come from</h3>
+              <ul data-intake-checks></ul>
+            </div>
+            <div class="intake-recap" data-intake-recap hidden></div>
+            <div class="footer-actions">
+              <p class="intake-hint">A demo: the review goes to a panel on the Fraud &amp; Risk page in this browser tab and nowhere else.</p>
+              <div class="intake-buttons">
+                <a class="btn btn-secondary" href="fraud-risk.html">Leave</a>
+                <button class="btn btn-primary" type="submit">Submit review</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </form>
     </div>
 
-    <form id="mock-review-form">
-      <section class="section">
-        <h2 class="section-title">Review <strong>Overview</strong></h2>
-        <div class="card">
-          <div class="card-title">Review <strong>Identifiers</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="review-id">Mock Review ID</label>
-              <input id="review-id" type="text" value="MR-2025-0198" required>
-            </div>
-            <div class="form-group">
-              <label for="case-id">Case ID</label>
-              <input id="case-id" type="text" value="FRD-2025-00412" required>
-            </div>
-            <div class="form-group">
-              <label for="reviewer">Reviewer</label>
-              <input id="reviewer" type="text" value="Priya Nair">
-            </div>
-            <div class="form-group">
-              <label for="review-type">Review Type</label>
-              <select id="review-type">
-                <option>Rapid QA Review</option>
-                <option>Stakeholder Walkthrough</option>
-                <option>Compliance Readiness</option>
-                <option>Training Simulation</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="review-priority">Priority</label>
-              <select id="review-priority">
-                <option>High</option>
-                <option selected>Medium</option>
-                <option>Low</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="review-date">Review Date</label>
-              <input id="review-date" type="text" value="Dec 19, 2025">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Findings & <strong>Evidence</strong></h2>
-        <div class="card">
-          <div class="card-title">Key <strong>Findings</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="risk-score">Mock Risk Score</label>
-              <input id="risk-score" type="text" value="88 / 100">
-            </div>
-            <div class="form-group">
-              <label for="signals">Signals Matched</label>
-              <input id="signals" type="text" value="Velocity, Geo mismatch, Device swap">
-            </div>
-            <div class="form-group">
-              <label for="impact">Estimated Impact</label>
-              <input id="impact" type="text" value="$12,800 potential loss">
-            </div>
-            <div class="form-group">
-              <label for="confidence">Confidence Level</label>
-              <select id="confidence">
-                <option>High Confidence</option>
-                <option selected>Moderate Confidence</option>
-                <option>Low Confidence</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 16px;">
-            <label for="evidence-notes">Evidence Summary</label>
-            <textarea id="evidence-notes">Mock review indicates a coordinated account takeover attempt with repeated IP switching and device fingerprint drift. Supporting evidence includes alert timeline, case notes, and exported audit logs.</textarea>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Decision & <strong>Next Steps</strong></h2>
-        <div class="card">
-          <div class="card-title">Mock <strong>Decision</strong></div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="decision">Review Outcome</label>
-              <select id="decision">
-                <option>Confirm Suspicious Activity</option>
-                <option selected>Escalate for Formal Review</option>
-                <option>Dismiss as False Positive</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="approval">Approval Status</label>
-              <select id="approval">
-                <option>Pending Approval</option>
-                <option>Approved</option>
-                <option>Needs Revisions</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="next-step">Next Step</label>
-              <input id="next-step" type="text" value="Schedule tabletop exercise and notify compliance">
-            </div>
-            <div class="form-group">
-              <label for="owner">Follow-Up Owner</label>
-              <input id="owner" type="text" value="Threat Response Team A">
-            </div>
-          </div>
-          <div class="form-group" style="margin-top: 16px;">
-            <label for="action-items">Action Items</label>
-            <textarea id="action-items">Draft mock SAR summary, attach alert screenshots, and upload evidence pack to the demo case vault. Coordinate comms with risk leadership.</textarea>
-          </div>
-          <div class="footer-actions">
-            <div class="info-item"><i class="fas fa-lock"></i>Mock reviews are stored separately from production investigations.</div>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a class="btn btn-secondary" href="fraud-risk.html">
-                <i class="fas fa-times"></i> Cancel
-              </a>
-              <button class="btn btn-primary" type="submit">
-                <i class="fas fa-clipboard-check"></i> Submit Review
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-        <section class="card" style="margin-top: 24px;">
-      <div class="card-title">Mock Review Audit Trail</div>
-      <p class="card-subtitle">Expanded mock data for enterprise readiness, governance, and operational coverage.</p>
-      <table class="table">
+    <details class="card intake-section intake-trail">
+      <summary><h2 class="section-title">Audit <strong>trail</strong></h2><span class="intake-state">240 sample records</span></summary>
+      <div class="intake-section__body">
+        <table class="table">
         <thead>
           <tr>
             <th>Record</th>
@@ -2549,634 +2396,13 @@
             <td>On track</td>
           </tr>
         </tbody>
-      </table>
-    </section>
-    <section class="grid" style="margin-top: 24px;">
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 01</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">11 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
-        </ul>
+        </table>
       </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 02</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">12 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 03</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">13 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 04</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">14 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 05</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">15 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">06 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 06</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">16 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">07 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 07</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">17 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">08 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 08</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">18 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">09 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 09</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">19 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">10 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 10</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">20 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">11 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 11</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">21 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">12 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 12</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">22 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">13 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 13</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">23 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">14 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 14</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">24 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">15 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 15</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">25 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">16 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 16</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">26 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">17 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 17</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">27 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">18 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 18</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">28 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">19 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 19</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">29 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">20 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 20</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">30 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">21 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 21</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">31 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">22 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 22</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">32 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">23 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 23</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">33 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">24 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 24</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">34 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">25 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 25</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">35 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">26 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 26</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">36 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">27 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 27</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">37 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">28 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 28</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">38 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">01 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 29</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">39 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 30</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">40 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 31</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">41 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 32</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">42 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 33</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">43 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">06 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 34</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">44 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">07 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 35</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">45 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">08 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 36</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">46 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">09 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 37</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">47 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">10 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 38</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">48 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">11 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 39</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">49 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">12 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 40</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">50 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">13 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 41</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">81%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">51 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">14 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 42</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">82%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">52 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">15 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 43</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">83%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">53 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">16 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 44</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">84%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">54 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">17 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 45</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">85%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">55 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">18 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 46</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">86%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">56 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">19 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 47</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">87%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">57 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">20 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 48</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">88%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">58 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">21 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 49</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">89%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 2</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">59 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">22 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 50</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">90%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 3</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">60 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">23 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 51</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">91%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 4</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">61 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">24 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 52</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">92%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 5</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">62 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">25 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 53</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">93%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 6</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">63 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">26 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 54</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">94%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 7</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">64 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">27 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 55</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">95%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 8</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">65 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">28 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 56</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">96%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 9</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">66 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">01 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 57</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">97%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 10</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">67 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">02 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 58</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">98%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 11</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">68 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">03 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 59</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">99%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 12</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">69 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">04 Sep</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-title">Mock Review Audit Trail Detail 60</div>
-        <p class="card-subtitle">Operational detail set</p>
-        <ul class="list">
-          <li class="list-item"><span>Control coverage</span><span class="badge success">80%</span></li>
-          <li class="list-item"><span>Policy owner</span><span class="pill">Owner 1</span></li>
-          <li class="list-item"><span>Evidence packets</span><span class="badge info">70 files</span></li>
-          <li class="list-item"><span>Last drill</span><span class="badge warning">05 Sep</span></li>
-        </ul>
-      </div>
-    </section>
-  </form>
+    </details>
   </div>
-
-  <div class="toast" id="success-toast" role="status" aria-live="polite">
-    <i class="fas fa-circle-check"></i>
-    <div>
-      <div class="toast__title">review submitted!</div>
-      <div class="toast__message">Returning you to Fraud & Risk...</div>
-    </div>
-  </div>
-
-  <script>
-    const form = document.getElementById('mock-review-form');
-    const toast = document.getElementById('success-toast');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      toast.classList.add('show');
-      setTimeout(() => {
-        window.location.href = 'fraud-risk.html';
-      }, 1600);
-    });
-  </script>
+<script src="../assets/demo-dates.js" data-as-of="2025-12-19" defer></script>
 <script src="../assets/suite.js" defer></script>
+<script src="../assets/intake.js" defer></script>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>
