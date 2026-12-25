@@ -130,14 +130,16 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 ├── assets/
 │   ├── home.css            # Homepage design system (tokens, both themes, components)
 │   ├── home.js             # Homepage interactions (theme, filters, reveals) — progressive enhancement
+│   ├── guard.js            # The playable guardrails demo on the homepage
 │   ├── style.css           # Shared styles for the sub-pages
 │   ├── suite.css           # One skin for the five domain suites and the operations pages (accent per suite via data-suite)
 │   ├── suite.js            # Suite behaviour (search, filters, sorting, paging, CSV export)
-│   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /)
+│   ├── demo-dates.js       # Moves the demos' sample dates to the present, in whole weeks
+│   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /), and the links that end each sub-page
 │   ├── login.css           # Sign-in demo
 │   ├── vendor/             # Self-hosted Chart.js 4.4.1 and Font Awesome 6.4.0
 │   ├── education.js        # Education pages: sample records, summary, filters, paged ledger
-│   ├── dashboard.css       # Skin for the Operations and Education dashboards (light + dark)
+│   ├── dashboard.css, .js  # Operations and Education dashboards: skin (light + dark), saved views, notifications
 │   ├── script.js           # Shared behaviour (mobile nav, guided tour, demos)
 │   ├── tour.css            # Guided-tour UI, shared by the homepage and sub-pages
 │   ├── work/               # Screenshots of the live pages, used by the gallery
@@ -145,7 +147,7 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 │   ├── data/               # JSON fixtures for demos (dashboard, learning library)
 │   └── byheir-wise-resume.pdf
 ├── mock-exports/           # Sample report exports (PNG/SVG) for BI showcases
-├── scripts/check-site.js   # Static checks (npm run check)
+├── scripts/                # Static checks and the sample-date test (npm run check)
 ├── 404.html                # Not-found page, with search
 ├── CNAME                   # GitHub Pages → www.byheir.com
 └── manifest.webmanifest    # PWA manifest
