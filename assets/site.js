@@ -14,6 +14,7 @@
   'use strict';
 
   var PAGES = [
+    'pages/watch.html|Watch the film (1:39)|Portfolio|video tour demo reel overview trailer',
     'index.html#work|Selected work|Portfolio|projects gallery screenshots',
     'index.html#guardrails|Guardrails: try to break the rules|Portfolio|play interactive ai agent fdcpa scra game',
     'index.html#experience|Experience|Portfolio|sallie mae lendkey history career',

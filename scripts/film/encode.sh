@@ -12,7 +12,7 @@ colour=(-color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range t
 to709() { echo "scale=${1}flags=lanczos:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"; }
 
 if want wide; then
-  ff -framerate 60 -i fL/%06d.jpg -i music.wav -vf "$(to709 "")" "${h264[@]}" "${colour[@]}" -crf 28 -maxrate 6M -bufsize 12M "${sound[@]}" -b:a 160k -t 99 "$out/film-1080.mp4"
+  ff -framerate 60 -i fL/%06d.jpg -i music.wav -vf "$(to709 "")" "${h264[@]}" "${colour[@]}" -crf 30 -maxrate 4500k -bufsize 9M "${sound[@]}" -b:a 160k -t 99 "$out/film-1080.mp4"
 fi
 if want 720; then
   ff -framerate 60 -i fL/%06d.jpg -i music.wav -vf "fps=30,$(to709 1280:720:)" "${h264[@]}" "${colour[@]}" -crf 30 -maxrate 1800k -bufsize 3600k "${sound[@]}" -b:a 128k -t 99 "$out/film-720.mp4"

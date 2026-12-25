@@ -6,7 +6,7 @@
 
 Hands-on AI engineer who builds the workflows himself, from requirements to production.
 
-[**www.byheir.com**](https://www.byheir.com) &nbsp;·&nbsp; [For hiring managers](https://www.byheir.com/pages/for-hiring-managers.html) &nbsp;·&nbsp; [Resume (PDF)](assets/byheir-wise-resume.pdf) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/byheir-wise-976253265)
+[**www.byheir.com**](https://www.byheir.com) &nbsp;·&nbsp; [Watch the film (1:39)](https://www.byheir.com/pages/watch.html) &nbsp;·&nbsp; [For hiring managers](https://www.byheir.com/pages/for-hiring-managers.html) &nbsp;·&nbsp; [Resume (PDF)](assets/byheir-wise-resume.pdf) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/byheir-wise-976253265)
 
 <br>
 
@@ -21,7 +21,7 @@ Hands-on AI engineer who builds the workflows himself, from requirements to prod
 
 <br>
 
-This is the source for my portfolio. Every interface in it — 75 pages across case studies, live demos, and five domain suites — was designed and coded by me. Static HTML, CSS, and vanilla JavaScript on GitHub Pages. No framework, no build step.
+This is the source for my portfolio. Every interface in it — 76 pages across case studies, live demos, and five domain suites — was designed and coded by me. Static HTML, CSS, and vanilla JavaScript on GitHub Pages. No framework, no build step.
 
 > **Reviewing for a role?** Start with [`pages/for-hiring-managers.html`](https://www.byheir.com/pages/for-hiring-managers.html). Every resume bullet is mapped to the page or live site that proves it, plus impact numbers with methodology.
 
@@ -126,7 +126,7 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 ```
 .
 ├── index.html              # Homepage — hero, work gallery, projects, approach, experience, skills, contact
-├── pages/                  # 74 sub-pages: case studies, live demos, domain suites
+├── pages/                  # 75 sub-pages: case studies, live demos, domain suites
 ├── assets/
 │   ├── home.css            # Homepage design system (tokens, both themes, components)
 │   ├── home.js             # Homepage interactions (theme, filters, reveals) — progressive enhancement
@@ -145,12 +145,15 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 │   ├── dashboard.css, .js  # Operations and Education dashboards: skin (light + dark), saved views, notifications
 │   ├── script.js           # Shared behaviour (mobile nav, guided tour, demos)
 │   ├── tour.css            # Guided-tour UI, shared by the homepage and sub-pages
+│   ├── film.js, film.css   # The 99-second film: player, overlay, chapters
+│   ├── film/               # The film itself (three sizes) and its stills
 │   ├── work/               # Screenshots of the live pages, used by the gallery
 │   ├── readme/             # Images for this README
 │   ├── data/               # JSON fixtures for demos (dashboard, learning library)
 │   └── byheir-wise-resume.pdf
 ├── mock-exports/           # Sample report exports (PNG/SVG) for BI showcases
 ├── scripts/                # Static checks and the sample-date test (npm run check)
+│   └── film/               # Everything that makes the film: build.sh records the site and renders it
 ├── 404.html                # Not-found page, with search
 ├── CNAME                   # GitHub Pages → www.byheir.com
 └── manifest.webmanifest    # PWA manifest

@@ -773,7 +773,7 @@ function build() {
     pl: ['Seven years', 'engineering inside', 'a *regulated bank.*'],
   });
   cap(4.55, 6.75, { at: 'c', s: 230, ps: 170, c: 1, l: ['Here’s *what I build.*'], pl: ['Here’s *what*', '*I build.*'] });
-  cap(h + 0.25, h + (PORT ? 3.15 : 2.1), {
+  cap(h + 0.25, h + 2.1, {
     at: 'l',
     s: c1,
     k: 'LoanOps control plane',

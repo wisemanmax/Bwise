@@ -1470,6 +1470,11 @@ class SiteTour {
     }
     this.updateChipText();
 
+    // Someone watching the film has chosen their tour: don't offer another
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-film]')) this.markSeen();
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !this.active && this.promptOpen) this.dismissPrompt();
     });
@@ -1675,10 +1680,14 @@ class SiteTour {
     this.elements.prompt.innerHTML = `
       <button type="button" class="tour-prompt__close" aria-label="Dismiss tour offer">×</button>
       <p class="tour-prompt__eyebrow">First time here?</p>
-      <h2 id="tour-prompt-title" class="tour-prompt__title">Take a guided tour</h2>
-      <p id="tour-prompt-body" class="tour-prompt__body">Built solo. Same engine, two formats — pick the one that fits your time.</p>
+      <h2 id="tour-prompt-title" class="tour-prompt__title">Take the tour</h2>
+      <p id="tour-prompt-body" class="tour-prompt__body">Sit back and watch, or click through it yourself.</p>
       <div class="tour-prompt__actions tour-prompt__actions--stacked">
-        <button type="button" class="tour-prompt__btn tour-prompt__btn--primary" data-tour-action="start-recruiter">
+        <a class="tour-prompt__btn tour-prompt__btn--primary tour-prompt__btn--film" href="/pages/watch.html" data-film>
+          <strong><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Watch the film</strong>
+          <span class="tour-prompt__btn-hint">1:39 · the demos in motion, nothing to click</span>
+        </a>
+        <button type="button" class="tour-prompt__btn tour-prompt__btn--ghost" data-tour-action="start-recruiter">
           <strong>Recruiter snapshot</strong>
           <span class="tour-prompt__btn-hint">About a minute · ${this.tourSets.recruiter.length} stops, headlines and metrics</span>
         </button>
@@ -1720,6 +1729,9 @@ class SiteTour {
     this.elements.prompt.querySelectorAll('[data-tour-action]').forEach(btn => {
       btn.addEventListener('click', () => this.handlePromptAction(btn.dataset.tourAction));
     });
+    // The film (assets/film.js) opens over the page, so the card steps aside
+    const film = this.elements.prompt.querySelector('[data-film]');
+    if (film) film.addEventListener('click', () => this.dismissPrompt());
     const close = this.elements.prompt.querySelector('.tour-prompt__close');
     if (close) close.addEventListener('click', () => this.dismissPrompt());
   }
@@ -1772,7 +1784,7 @@ class SiteTour {
       // there; when it offers itself, focus stays where it was.
       if (focus) this.elements.prompt.querySelector('.tour-prompt__btn').focus();
     });
-    if (!focus) announceToScreenReader('A guided tour is available. The tour button in the navigation opens it.');
+    if (!focus) announceToScreenReader('A short film and a guided tour are available. The tour button in the navigation opens them.');
     this.logEvent('tour_prompt_show');
   }
 
