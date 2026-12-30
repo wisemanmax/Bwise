@@ -150,6 +150,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 14px 36px -14px rgba(16,24,40,.35);
   transform:translateY(calc(100% + 30px));transition:transform .38s var(--ease)}
 .frame.show-tabs .tabbar{transform:none}
+/* The bar floats, so without this a strip of cut-off text showed underneath it */
+.frame::after{content:"";position:absolute;inset:auto 0 0;z-index:29;height:calc(112px + env(safe-area-inset-bottom));pointer-events:none;
+  background:linear-gradient(to top,var(--canvas) 62%,transparent);opacity:0;transition:opacity .22s ease}
+.frame.show-tabs::after{opacity:1}
 .tab{flex:1;height:54px;border:0;background:none;border-radius:18px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.01em;transition:color .15s ease, background .2s ease}

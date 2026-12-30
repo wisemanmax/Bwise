@@ -485,7 +485,7 @@ let state = loadState();
 const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtMoney = n => (n<0?'-$':'$') + fmt(Math.abs(n));
 const fmtSigned = n => (n>=0?'+':'−') + '$' + fmt(Math.abs(n));
-const APP_VERSION = '5.2.0';
+const APP_VERSION = '5.2.1';
 /* what the user typed → digits with at most two decimals ("1,234.567" → "1234.56") */
 function cleanAmt(raw){
   const v = String(raw).replace(/[^0-9.]/g, ''), i = v.indexOf('.');

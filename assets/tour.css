@@ -653,3 +653,75 @@
         padding: 0.3rem;
     }
 }
+
+/* Phones, when the card offers itself: one row with the film, the short tour and
+   close. The full tour stays in the menu, where "Take the tour" opens the card. */
+@media (max-width: 640px) {
+    .tour-prompt.is-slim {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px;
+    }
+
+    .tour-prompt.is-slim[hidden] {
+        display: none;
+    }
+
+    /* Still names the card for screen readers */
+    .tour-prompt.is-slim .tour-prompt__title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__eyebrow,
+    .tour-prompt.is-slim .tour-prompt__btn-hint,
+    .tour-prompt.is-slim .tour-prompt__btn--text,
+    .tour-prompt.is-slim [data-tour-action="start-full"] {
+        display: none;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__actions--stacked {
+        flex: 1;
+        flex-flow: row nowrap;
+        margin: 0;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__btn {
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.4rem 0.5rem;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__close {
+        position: static;
+        order: 1;
+        flex: none;
+        width: 40px;
+        height: 44px;
+        padding: 0;
+    }
+}
+
+/* Small phones: drop the icon and tighten, so the close button stays on the bar */
+@media (max-width: 380px) {
+    .tour-prompt.is-slim .tour-prompt__btn {
+        padding-inline: 0.25rem;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__btn strong {
+        font-size: 0.8125rem;
+    }
+
+    .tour-prompt.is-slim .tour-prompt__btn svg {
+        display: none;
+    }
+}
