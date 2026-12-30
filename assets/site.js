@@ -342,7 +342,8 @@
     trigger.setAttribute('data-site-search', '');
     trigger.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
       '<span>Search</span><kbd aria-hidden="true">' + (isMac ? '⌘K' : 'Ctrl K') + '</kbd>';
-    bar.appendChild(trigger);
+    // Before the menu button where there is one, so it stays last on phones
+    bar.insertBefore(trigger, bar.querySelector('.nav-toggle'));
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-site-search]'), function (btn) {
     btn.hidden = false;

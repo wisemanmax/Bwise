@@ -392,8 +392,8 @@
 
 .hero__watch {
     position: absolute;
-    left: 38%;
-    top: 38%;
+    left: 14.5%; /* the empty corner beside the two windows, so it covers neither */
+    top: 9%;
     z-index: 6;
     display: grid;
     place-items: center;
@@ -416,6 +416,11 @@
     border: 1px solid #ff6a3d;
     border-radius: 50%;
     animation: film-ring 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+/* That corner is smaller than the button on a phone: sit low, over the charts */
+@media (max-width: 48rem) {
+    .hero__watch { left: 42%; top: 74%; }
 }
 
 .hero__watch svg { width: 42%; height: 42%; margin-left: 6%; }

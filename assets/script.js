@@ -1776,6 +1776,8 @@ class SiteTour {
     } else {
       this.renderPickerPrompt();
     }
+    // Offered unasked on a phone, it is one slim row; asked for, it is the full card
+    this.elements.prompt.classList.toggle('is-slim', !focus && !this.elements.prompt.classList.contains('is-resume'));
     this.elements.prompt.hidden = false;
     requestAnimationFrame(() => {
       if (!this.promptOpen) return;

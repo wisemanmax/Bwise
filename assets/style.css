@@ -338,139 +338,97 @@ header {
     padding-inline: var(--space-md);
 }
 
-.top-nav {
-    max-width: var(--max-width);
-    margin-inline: auto;
-    padding-block: var(--space-sm);
-    padding-inline: var(--space-lg);
+/* One bar per page: the way back, this section's pages, and search. The links
+   live in .demo-back; under 60rem they fold behind the menu button. */
+.demo-back .nav-menu {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    background: var(--glass-bg-strong);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--shadow-soft), var(--glass-highlight);
-    backdrop-filter: blur(18px) saturate(1.5);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    gap: 0.125rem;
+    margin-inline-start: 0.4rem;
+    padding-inline-start: 0.7rem;
+    border-inline-start: 1px solid rgba(160, 158, 150, 0.3);
+    list-style: none;
 }
 
-.logo {
-    font-family: var(--font-display);
-    font-size: 1.625rem;
-    font-weight: 400;
-    color: var(--text-main);
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+.demo-back .nav-menu a {
+    position: relative;
+    color: var(--text-muted);
+    font: 500 0.8125rem/1.3 var(--font-body);
     white-space: nowrap;
 }
 
-.nav-menu {
-    display: flex;
-    list-style: none;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-.nav-menu a {
+.demo-back .nav-menu a:hover,
+.demo-back .nav-menu a:focus-visible,
+.demo-back .nav-menu a[aria-current] {
     color: var(--text-main);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: var(--text-sm);
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-full);
-    background: transparent;
-    border: 1px solid transparent;
-    transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
-    position: relative;
 }
 
-.nav-menu a::after {
+.demo-back .nav-menu a[aria-current]::after {
     content: "";
     position: absolute;
-    inset-inline: var(--space-md);
-    bottom: 2px;
+    inset-inline: 0.7rem;
+    bottom: 0;
     height: 2px;
-    border-radius: var(--radius-full);
-    background: var(--gradient-brand);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform var(--transition-fast);
-}
-
-.nav-menu a:hover::after,
-.nav-menu a:focus-visible::after,
-.nav-menu a[aria-current]::after {
-    transform: scaleX(1);
-}
-
-.nav-menu a:hover,
-.nav-menu a:focus-visible {
-    color: var(--text-main);
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-border);
+    border-radius: 2px;
+    background: var(--primary);
 }
 
 .nav-toggle {
     display: none;
     border: none;
     background: transparent;
-    font-size: 22px;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
     cursor: pointer;
-    padding: var(--space-sm);
-    min-width: 44px;
-    min-height: 44px;
 }
 
-/* Mobile Navigation */
-@media (max-width: 768px) {
-    .top-nav {
-        padding-inline: var(--space-md);
-        border-radius: var(--radius-lg);
+@media (max-width: 60rem) {
+    .js-enabled .demo-back .nav-toggle {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-block: -0.5rem; /* full touch target without a taller bar */
+        margin-inline-end: -0.5rem;
     }
 
-    .nav-menu {
-        position: static;
-        flex-direction: column;
-        gap: var(--space-sm);
-        transform: none;
-        opacity: 1;
-        pointer-events: auto;
-        box-shadow: none;
-        background: transparent;
-    }
-
-    .js-enabled .nav-menu {
+    .js-enabled .demo-back .nav-menu {
         position: absolute;
-        inset-block-start: 100%;
-        inset-inline: 0;
-        max-width: var(--max-width);
-        margin-inline: auto;
-        padding: var(--space-lg) var(--pad-x-mobile);
-        background: rgba(16, 17, 21, 0.92);
-        border: 1px solid var(--glass-border);
-        backdrop-filter: blur(18px) saturate(1.5);
-        -webkit-backdrop-filter: blur(18px) saturate(1.5);
-        transform-origin: top;
-        transform: scaleY(0);
+        inset: 100% 0 auto;
+        display: grid;
+        gap: 0;
+        max-height: calc(100dvh - 3rem);
+        margin: 0;
+        padding: 0.5rem 1rem 1rem;
+        overflow-y: auto;
+        border: 0;
+        border-bottom: 1px solid var(--glass-border-strong);
+        background: var(--bg);
+        visibility: hidden;
         opacity: 0;
-        pointer-events: none;
-        transition: transform var(--transition-fast), opacity var(--transition-fast);
-        box-shadow: var(--shadow-strong);
-        border-radius: var(--radius-md);
+        transform: translateY(-0.5rem);
+        transition: opacity var(--transition-fast), transform var(--transition-fast), visibility 0s linear 0.15s;
     }
 
-    .js-enabled .nav-menu.open {
-        transform: scaleY(1);
+    .js-enabled .demo-back .nav-menu.open {
+        visibility: visible;
         opacity: 1;
-        pointer-events: auto;
+        transform: none;
+        transition-delay: 0s;
     }
 
-    .nav-toggle {
+    .demo-back .nav-menu a {
         display: flex;
-        align-items: center;
-        justify-content: center;
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    .demo-back .nav-menu a[aria-current]::after {
+        inset: 0.8rem auto 0.8rem 0;
+        width: 2px;
+        height: auto;
     }
 }
 
@@ -517,16 +475,6 @@ header {
 .login-body header {
     background: transparent;
     box-shadow: none;
-}
-
-.login-body .top-nav {
-    background: rgba(20, 21, 26, 0.8);
-    border-color: rgba(160, 158, 150, 0.2);
-    box-shadow: 0 20px 45px rgba(4, 4, 6, 0.45);
-}
-
-.login-body .nav-menu a {
-    color: #eceae3;
 }
 
 .login-main {
@@ -3777,8 +3725,7 @@ table {
     button,
     .btn,
     [role="button"],
-    a.btn,
-    .nav-menu a {
+    a.btn {
         min-height: 44px;
     }
 }
@@ -4074,24 +4021,8 @@ table {
 }
 
 /* ----------------------------------------------------------------------------
-   HTML / CSS / JavaScript pages: long nav on one line, one shared hero
+   HTML / CSS / JavaScript pages: one shared hero
    ---------------------------------------------------------------------------- */
-
-@media (min-width: 1025px) {
-    .top-nav .nav-menu {
-        flex-wrap: nowrap;
-        gap: 2px;
-    }
-
-    .top-nav .nav-menu a {
-        padding-inline: 0.7rem;
-        white-space: nowrap;
-    }
-
-    .top-nav .nav-menu a::after {
-        inset-inline: 0.7rem;
-    }
-}
 
 .code-hero {
     padding: var(--space-3xl) var(--pad-x) var(--space-2xl);
