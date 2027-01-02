@@ -138,7 +138,7 @@ When you add a page, also add it to `PAGES` in `assets/site.js` and to `sitemap.
 │   ├── site.js, site.css   # Site search on every page (⌘K, Ctrl K or /), and the links that end each sub-page
 │   ├── login.css           # Sign-in demo
 │   ├── demo.css            # Shared look of the two full-page demos below
-│   ├── collector*.js, .css # Talk to the AI collector: rules and conversation, recording timings, page
+│   ├── collector*.js, .css # Talk to the AI collector: rules and conversation, recording timings, live line, page
 │   ├── collector/          # Its recorded lines, made by scripts/collector-voice.js
 │   ├── recession*.js, .css # Draw a recession: the loan model, and the page
 │   ├── vendor/             # Self-hosted Chart.js 4.4.1 and Font Awesome 6.4.0
@@ -190,7 +190,7 @@ Where to look when you want proof of a specific claim.
 ### Live demos (functional, not mockups)
 | Demo | What runs | File |
 |---|---|---|
-| Talk to the AI collector | A voice call with an AI debt collector — drafts are checked by 14 rules before they are spoken, then the call is graded and replayed with the rules off. Recorded voice, pattern-matched replies, nothing to run on a server | `pages/ai-collector.html` (+ `collector-*.js`) |
+| Talk to the AI collector | A voice call with an AI debt collector — drafts are checked by 14 rules before they are spoken, then the call is graded and replayed with the rules off. Recorded voice and pattern-matched replies, plus an optional live call with an ElevenLabs agent whose lines pass the same rules before they are heard. Her prompt and daily caps are in `scripts/collector-agent.js` | `pages/ai-collector.html` (+ `collector-*.js`) |
 | Draw a recession | A million synthetic loans simulated in background workers, one pixel each, from an unemployment line the visitor draws | `pages/recession.html` (+ `recession*.js`) |
 | LoanOps Agent Control Plane | Regulated-servicing AI copilot — explainable analyst w/ policy citations, guardrails engine, MCP-style tool connectors, tamper-evident (hash-chained) audit timeline, human approval flow, Snowflake-style validation layer | `pages/loanops-control-plane.html` |
 | Operations Dashboard | SLA risk, alerts, workload — links the suites above | `pages/dashboard.html` |

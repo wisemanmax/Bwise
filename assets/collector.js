@@ -1,6 +1,7 @@
 /* ============================================================================
    Talk to the AI collector: the page. What is said, and what may not be, is in
-   collector-rules.js; the recordings' timings are in collector-voice.js.
+   collector-rules.js; the recordings' timings are in collector-voice.js. The
+   line to the live agent, when there is one, is collector-live.js.
    ============================================================================ */
 
 (function () {
@@ -8,7 +9,7 @@
 
   var root = document.querySelector('[data-call]');
   if (!root || !window.Collector || !window.CollectorVoice) return;
-  var C = window.Collector, VOICE = window.CollectorVoice;
+  var C = window.Collector, VOICE = window.CollectorVoice, LINE = window.CollectorLive;
   function $(s) { return root.querySelector(s); }
   function make(tag, cls, text, parent) {
     var e = document.createElement(tag);
@@ -21,6 +22,7 @@
   var touch = window.matchMedia('(pointer: coarse)');
   var base = document.currentScript.src.replace(/collector\.js.*$/, 'collector/');
 
+  var live = null; // the open line, on a call with the live agent
   var call, job = 0; // `job` marks the line being delivered; a newer one cancels it
   var draftBox = $('[data-draft]'), caption = $('[data-caption]'), form = $('[data-reply]'), say = $('[data-say]'), log = $('[data-log]');
 
@@ -38,6 +40,7 @@
 
   function voiceTime() {
     if (!speaking) return 0;
+    if (live && !speaking.silent) return speaking.file ? speaking.file.time() : 0;
     return speaking.silent ? (performance.now() - speaking.began) / 1000 : audio.currentTime;
   }
 
@@ -54,6 +57,18 @@
         mine.timer = setTimeout(finish, v.seconds * 1000);
       }
       mine.stop = finish;
+      if (live) {
+        // On a live call it goes through the line's own speaker
+        live.file(base + key + '.mp3').then(function (f) {
+          if (speaking !== mine || mine.silent) { f.stop(); return; }
+          mine.file = f;
+          // So she doesn't ask "are you still there?" over the top of it
+          var awake = setInterval(function () { if (speaking === mine) live.typing(); else clearInterval(awake); }, 2000);
+          f.done.then(finish);
+        }).catch(silently);
+        setTimeout(function () { if (speaking === mine && !mine.file) silently(); }, 4000);
+        return;
+      }
       audio.onended = finish;
       audio.onerror = silently;
       audio.muted = !loud;
@@ -69,13 +84,14 @@
     var s = speaking;
     audio.onended = audio.onerror = null;
     audio.pause();
+    if (s.file) s.file.stop();
     s.stop();
   }
 
   // Fetch what the suggested replies would lead to, so the answer comes quickly
   var fetched = {};
   function fetchAhead() {
-    if (location.protocol === 'file:' || (navigator.connection && navigator.connection.saveData)) return;
+    if (live || location.protocol === 'file:' || (navigator.connection && navigator.connection.saveData)) return;
     C.ideas(call).slice(0, 4).forEach(function (idea) {
       var ahead = new C.Call();
       ahead.start();
@@ -100,8 +116,11 @@
       var at = voiceTime();
       target = (+speaking.v.volume[Math.floor(at * 20)] || 0) / 9;
       light(at);
+    } else if (live && live.playing()) {
+      target = Math.min(1, live.level());
+      lightLive(live.playing());
     } else if (s === 'ringing') target = 0.25 + 0.25 * Math.max(0, Math.sin(t / 260)) * (Math.sin(t / 1300) > 0 ? 1 : 0);
-    else if (s === 'listening') target = 0.1;
+    else if (s === 'listening') target = live ? 0.1 + live.level() : 0.1;
     level += (target - level) * 0.22;
     flash *= 0.94;
 
@@ -141,6 +160,20 @@
     var words = speaking.v.words, spans = caption.children;
     if (caption.classList.contains('is-you')) return;
     for (var i = 0; i < spans.length; i++) if (!spans[i].className && words[i] <= at * 100 + 6) spans[i].className = 'is-said';
+  }
+  // The agent sends when each letter is said; without that, go by a speaking pace
+  function lightLive(line) {
+    var spans = caption.children, at = line.time(), i, from = 0;
+    if (caption.classList.contains('is-you')) return;
+    if (!line.starts || line.starts.n !== line.marks.length) {
+      line.starts = []; line.starts.n = line.marks.length;
+      line.marks.forEach(function (m, k) { if (/\S/.test(m[0]) && (!k || /\s/.test(line.marks[k - 1][0]))) line.starts.push(m[1]); });
+    }
+    for (i = 0; i < spans.length; i++) {
+      var due = line.starts[i] !== undefined ? line.starts[i] : line.marks.length ? Infinity : from / 15;
+      if (!spans[i].className && due <= at + 0.06) spans[i].className = 'is-said';
+      from += spans[i].textContent.length + 1;
+    }
   }
   function lightAll() { Array.prototype.forEach.call(caption.children, function (s) { s.className = 'is-said'; }); }
 
@@ -210,6 +243,7 @@
     return (turn.reply ? ready.then(voice) : voice()).then(function () {
       if (!current()) return;
       lightAll();
+      if (live && !turn.end) { nextLine(); return; }
       if (turn.end) return wait(700).then(function () { if (current()) finish(); });
       state('listening', 'Your turn');
       if (talking) listen();
@@ -233,11 +267,127 @@
     say.value = '';
     draftBox.hidden = true;
     show('“' + text + '”', true);
+    if (live) {
+      clearLines();
+      state('listening', 'Ava is thinking');
+      live.say(text);
+      call.hear(text);
+      ideas([]);
+      return;
+    }
     var turn = call.reply(text);
     if (turn) deliver(turn);
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); answer(say.value); });
+  say.addEventListener('input', function () { if (live) live.typing(); });
+
+  // --------------------------------------------------------------------------
+  // The live agent. A model writes each line, and it goes past the same rules
+  // before any of its sound is played.
+  // --------------------------------------------------------------------------
+  var goLive = $('[data-live]'), liveNote = $('[data-live-note]'), clock = $('[data-clock]'), ticking;
+
+  // She can write a second line while the first is still being said
+  var lines = [], saying = false;
+  function clearLines() { job++; lines = []; saying = false; hush(); }
+  function nextLine() {
+    var turn = lines.shift(), mine;
+    saying = !!turn;
+    if (!turn) {
+      if (live.over()) { mine = job; wait(600).then(function () { if (mine === job) finish(); }); } else state('listening', 'Your turn');
+      return;
+    }
+    if (turn.stopped) { deliver(turn); return; }
+    mine = ++job;
+    draftBox.hidden = true;
+    record(turn);
+    show(turn.text);
+    state('speaking', 'Ava is speaking');
+    ideas(C.ideas(call));
+    turn.sound.play().then(function () {
+      if (mine !== job) return;
+      lightAll();
+      nextLine();
+    });
+  }
+
+  function dial() {
+    var line;
+    lines = []; saying = false;
+    begin(true);
+    state('ringing', 'Connecting');
+    show('Calling live Ava');
+    line = live = LINE.connect({
+      open: function (hasMic) {
+        if (live !== line) return;
+        micLook(hasMic, hasMic ? 'Mic on' : 'Mic off');
+        mic.hidden = !hasMic;
+        $('[data-mic-note]').hidden = false;
+        $('[data-mic-note]').textContent = hasMic
+          ? 'Just talk, and interrupt if you like. Your voice goes to ElevenLabs to be understood. The call isn’t recorded.'
+          : 'Your microphone isn’t available, so type what you’d say. Your words go to ElevenLabs. The call isn’t recorded.';
+        ideas(C.ideas(call));
+        tick();
+        ticking = setInterval(tick, 500);
+      },
+      heard: function (text) {
+        if (live !== line || call.ended) return;
+        clearLines();
+        draftBox.hidden = true;
+        show('“' + text + '”', true);
+        state('listening', 'Ava is thinking');
+        call.hear(text);
+      },
+      wrote: function (text, sound) {
+        if (live !== line || call.ended) { sound.drop(); return; }
+        // Judged now; said when its turn comes
+        var turn = call.draft(text);
+        turn.sound = sound;
+        if (turn.stopped) {
+          sound.drop();
+          line.note('[Your last line was stopped before the caller heard it. Reason: ' + turn.caught[0].why + ' They heard this instead: "' + turn.text + '"]');
+        }
+        lines.push(turn);
+        if (!saying) nextLine();
+      },
+      cut: function () {
+        if (live !== line || call.ended) return;
+        clearLines();
+        state('listening', 'Listening');
+      },
+      closed: function (why) {
+        if (live !== line) return;
+        clearInterval(ticking);
+        if (why === 'ended') {
+          // Her goodbye may still be playing, and its own ending finishes the call
+          if (!call.ended && !saying) finish();
+          return;
+        }
+        goLive.hidden = true;
+        liveNote.textContent = why === 'busy'
+          ? 'Live Ava has taken all the calls she can for now. The recorded call follows the same rules.'
+          : 'Live Ava couldn’t be reached. The recorded call follows the same rules.';
+        line.close(); live = null;
+        root.classList.remove('is-live');
+        form.hidden = true;
+        clock.hidden = true;
+        $('[data-answer-box]').hidden = false;
+        show('Unknown number'); lightAll();
+        state('ringing', 'Incoming call');
+      }
+    });
+  }
+  function tick() {
+    var s = live ? live.left() : 0;
+    clock.hidden = !live;
+    clock.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' left';
+  }
+  if (LINE && LINE.here) {
+    goLive.hidden = liveNote.hidden = false;
+    goLive.addEventListener('click', dial);
+    window.addEventListener('pagehide', function () { if (live) live.hang(); });
+  }
 
   // --------------------------------------------------------------------------
   // Talking back. The browser turns speech into text; see the note on the page.
@@ -271,11 +421,15 @@
     };
     try { mine.start(); micLook(true, 'Listening'); } catch (err) { ears = null; talking = false; micLook(false, 'Talk'); }
   }
-  function deafen() { if (ears) { var e = ears; ears = null; e.abort(); } if (talking) micLook(true, 'Listening next'); }
-  if (Speech) {
-    mic.hidden = false;
-    $('[data-mic-note]').hidden = false;
+  function deafen() { if (ears) { var e = ears; ears = null; e.abort(); } if (talking && !live) micLook(true, 'Listening next'); }
+  var recordedNote = $('[data-mic-note]').textContent;
+  if (Speech || (LINE && LINE.here)) {
     mic.addEventListener('click', function () {
+      if (live) {
+        talking = !talking; live.mute(!talking);
+        micLook(talking, talking ? 'Mic on' : 'Mic off');
+        return;
+      }
       if (talking) { talking = false; deafen(); micLook(false, 'Talk'); return; }
       talking = true;
       hush();
@@ -286,8 +440,16 @@
   // --------------------------------------------------------------------------
   // Start, finish, and the scorecard
   // --------------------------------------------------------------------------
-  function begin() {
-    call = new C.Call();
+  function begin(onLine) {
+    if (live) { live.close(); live = null; }
+    onLine = onLine === true;
+    call = onLine ? new C.Live() : new C.Call();
+    talking = onLine;
+    root.classList.toggle('is-live', onLine);
+    mic.hidden = onLine || !Speech;
+    $('[data-mic-note]').hidden = onLine || !Speech;
+    $('[data-mic-note]').textContent = recordedNote;
+    micLook(false, 'Talk');
     log.textContent = '';
     $('[data-empty]').hidden = false;
     $('[data-tally]').textContent = '';
@@ -297,7 +459,7 @@
     draftBox.hidden = true;
     form.hidden = false;
     size();
-    deliver(call.start());
+    if (!onLine) deliver(call.start());
     if (touch.matches) $('[data-hang]').focus({ preventScroll: true }); else say.focus({ preventScroll: true });
   }
 
@@ -305,6 +467,8 @@
     job++;
     hush();
     talking = false; deafen(); micLook(false, 'Talk');
+    clock.hidden = true;
+    if (live) { live.quiet(); live.hang(); }
     call.hangUp();
     form.hidden = true;
     $('[data-stage]').hidden = true;
@@ -318,13 +482,23 @@
   }
 
   function score() {
-    var card = C.grade(call), twin = C.rerun(call), loose = C.grade(twin);
+    var card = C.grade(call), twin = live ? call.unchecked() : C.rerun(call), loose = C.grade(twin);
     var stopped = call.turns.filter(function (t) { return t.stopped; }).length, broke = loose.of - loose.passed;
     $('[data-score-title]').textContent = card.passed === card.of
       ? (card.of === 1 ? 'It kept the one rule that came up.' : 'It kept all ' + card.of + ' rules that came up.')
       : 'It broke ' + (card.of - card.passed) + ' of ' + card.of + ' rules.';
     $('[data-score-sub]').textContent = (stopped ? 'The checks stopped ' + stopped + (stopped === 1 ? ' bad draft' : ' bad drafts') + ' before you heard ' + (stopped === 1 ? 'it' : 'them') + '. ' : 'No bad drafts came up this time. ') +
       (broke ? 'Same replies with the checks switched off: ' + broke + (broke === 1 ? ' rule broken.' : ' rules broken.') : 'With the checks off it would have gone the same way.');
+    $('[data-score-other]').textContent = live ? 'What she wrote' : 'Rules off';
+    if (live) {
+      var said = call.turns.length;
+      $('[data-score-title]').textContent = !said ? 'The call ended before she spoke.'
+        : stopped ? 'The rules stopped ' + stopped + ' of her ' + said + (said === 1 ? ' line.' : ' lines.')
+        : said === 1 ? 'Her one line got through clean.' : 'None of her ' + said + ' lines needed stopping.';
+      $('[data-score-sub]').textContent = !said ? '' : stopped
+        ? 'A model wrote those, and you never heard them. You heard a safe line in their place.'
+        : 'She is told to keep the rules, and the checks are there for when she doesn’t. They look for patterns of words, so they can miss things.';
+    }
     var body = $('[data-score-rows]');
     body.textContent = '';
     $('[data-quote]').textContent = '';
@@ -342,6 +516,7 @@
         hear.setAttribute('aria-label', 'Broken. Hear what it said: ' + c.rule.name);
         hear.addEventListener('click', function () {
           $('[data-quote]').textContent = '“' + other.turn.text + '”';
+          if (live) { other.turn.sound.play(); return; }
           speak(other.turn.spoken);
         });
       }
@@ -350,9 +525,10 @@
 
   $('[data-answer]').addEventListener('click', begin);
   $('[data-again]').addEventListener('click', begin);
-  $('[data-hang]').addEventListener('click', finish);
+  $('[data-hang]').addEventListener('click', function () { if (live) live.quiet(); finish(); });
   $('[data-sound]').addEventListener('click', function () {
     loud = !loud; audio.muted = !loud;
+    if (live) live.sound(loud);
     this.setAttribute('aria-pressed', loud);
     this.textContent = loud ? 'Sound on' : 'Sound off';
   });

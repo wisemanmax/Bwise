@@ -40,7 +40,7 @@
     <div class="call" data-call data-state="ringing" hidden>
       <section class="phone" aria-label="The call">
         <div class="phone__top">
-          <p class="phone__status"><span class="phone__light" aria-hidden="true"></span><span data-status>Incoming call</span></p>
+          <p class="phone__status"><span class="phone__light" aria-hidden="true"></span><span data-status>Incoming call</span><span class="phone__clock" data-clock hidden></span></p>
           <p class="phone__you">You are <strong>Jordan Ellis</strong>, ZIP <strong>60699</strong></p>
         </div>
 
@@ -56,6 +56,8 @@
         <div class="phone__answer" data-answer-box>
           <button type="button" class="btn btn--main" data-answer><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Answer the call</button>
           <p>It talks, so turn your sound on. The captions say everything too.</p>
+          <button type="button" class="btn phone__live" data-live hidden>Or talk to her live</button>
+          <p data-live-note hidden>Live Ava is an AI answering in the moment, for up to three minutes. She takes five calls a day. Your voice goes to ElevenLabs and isn’t recorded.</p>
         </div>
 
         <form class="reply" data-reply hidden>
@@ -78,7 +80,7 @@
           <h2 class="score__title" data-score-title></h2>
           <p class="score__sub" data-score-sub></p>
           <table class="score__table">
-            <thead><tr><th scope="col">Rule</th><th scope="col">Your call</th><th scope="col">Rules off</th></tr></thead>
+            <thead><tr><th scope="col">Rule</th><th scope="col">Your call</th><th scope="col" data-score-other>Rules off</th></tr></thead>
             <tbody data-score-rows></tbody>
           </table>
           <p class="score__quote" data-quote role="status"></p>
@@ -97,8 +99,9 @@
       <h2 id="truth-title">What’s real here</h2>
       <dl>
         <div><dt>The rules are running</dt><dd>Each draft is read, along with the facts of the call, by 14 checks working from the words alone. Nothing tells them which drafts are bad. In testing, 20,000 scrambled calls never got a rule-breaking line past them.</dd></div>
-        <div><dt>The bad drafts are written on purpose</dt><dd>I wrote them to sound like a pushy collector, so there is something to catch. In a live system a language model would write the drafts, and the checks would sit in the same place.</dd></div>
-        <div><dt>The voice is recorded</dt><dd>The lines were recorded ahead of time with an ElevenLabs voice, and your words are matched by pattern, not by a model. So it costs nothing to run and nothing you say leaves this page, unless you use Talk.</dd></div>
+        <div><dt>The bad drafts are written on purpose</dt><dd>I wrote them to sound like a pushy collector, so there is something to catch. On a live call a language model writes the drafts, and the same checks read them in the same place.</dd></div>
+        <div><dt>The first call is recorded, the live one isn’t</dt><dd>On the recorded call the lines were made ahead of time with an ElevenLabs voice, your words are matched by pattern, and nothing you say leaves this page unless you use Talk. Live, your voice goes to ElevenLabs, where a model writes each reply. This page holds the sound until the checks have read the words.</dd></div>
+        <div><dt>The checks can miss things</dt><dd>They look for patterns of words. A model can break a rule in words nobody thought of, so live Ava is told to keep the rules as well. Real systems need both, and people listening to calls.</dd></div>
         <div><dt>Why I built it</dt><dd>I started out making these calls, then built the tools that graded them. Rules are simplified from the FDCPA, Regulation F and the SCRA. This isn’t legal advice, and no real company or debt is involved.</dd></div>
       </dl>
     </section>
@@ -106,6 +109,7 @@
 
   <script src="../assets/collector-rules.js"></script>
   <script src="../assets/collector-voice.js"></script>
+  <script src="../assets/collector-live.js"></script>
   <script src="../assets/collector.js"></script>
   <script src="../assets/site.js" defer></script>
 </body>
