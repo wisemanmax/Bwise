@@ -29,6 +29,8 @@
     'pages/ironlog.html|IronLog|Case studies|fitness pwa supabase react',
     'pages/sql-playground-case-study.html|SQL Playground: the case study|Case studies|sqlite wasm lending',
 
+    'pages/ai-collector.html|Talk to the AI collector|Live demos|voice call phone agent guardrails fdcpa reg f qa speech',
+    'pages/recession.html|Draw a recession|Live demos|simulation million loans unemployment credit risk stress test',
     'pages/loanops-control-plane.html|LoanOps Agent Control Plane|Live demos|ai copilot guardrails audit trail human approval',
     'pages/dashboard.html|Operations Dashboard|Live demos|sla alerts workload command center',
     'pages/power-bi-dashboards.html|Power BI Dashboards|Live demos|executive reporting reconciliation',
@@ -168,7 +170,7 @@
   // --------------------------------------------------------------------------
   // Keep exploring — sub-pages used to end with no way on but Back
   // --------------------------------------------------------------------------
-  var STARS = ['pages/loanops-control-plane.html', 'pages/banking.html', 'pages/cowork.html', 'pages/sql-playground.html', 'pages/refi-intelligence.html', 'pages/power-bi-dashboards.html'];
+  var STARS = ['pages/ai-collector.html', 'pages/recession.html', 'pages/loanops-control-plane.html', 'pages/banking.html', 'pages/cowork.html', 'pages/sql-playground.html', 'pages/refi-intelligence.html', 'pages/power-bi-dashboards.html'];
 
   function keepExploring() {
     if (!here || !document.querySelector('.demo-back, .back-bar, .nav-container, .top-nav') || document.documentElement.hasAttribute('data-no-next')) return;

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Draw a Recession · A Million Loans, Live · Byheir Wise</title>
+  <meta name="description" content="Drag the unemployment line and watch a million made-up loans live through it, one pixel each. Change who gets a loan and see whether the lender survives.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://www.byheir.com/pages/recession.html">
+  <meta name="theme-color" content="#0c0d10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Byheir Wise">
+  <meta property="og:title" content="Draw a recession. See if the lender survives.">
+  <meta property="og:description" content="Drag the unemployment line and watch a million made-up loans live through it, one pixel each.">
+  <meta property="og:url" content="https://www.byheir.com/pages/recession.html">
+  <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <link rel="stylesheet" href="../assets/recession.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-back" role="navigation" aria-label="Site navigation">
+    <a href="../index.html#work"><span aria-hidden="true">←</span> Portfolio</a>
+    <span class="demo-back__sub">byheir.com</span>
+  </div>
+
+  <main id="main" class="demo">
+    <header class="demo__head">
+      <h1>Draw a <em>recession</em></h1>
+      <p>Drag the unemployment line. <span data-loans>A million</span> made-up loans live through what you draw, and each one is a pixel. Then change who gets a loan, and see if the lender survives.</p>
+    </header>
+
+    <noscript><p>This demo runs in your browser, so it needs JavaScript.</p></noscript>
+
+    <div class="sim" data-sim hidden>
+      <section class="sim__loans" aria-label="The loans">
+        <div class="grid">
+          <span class="grid__y" aria-hidden="true"><span>Deep in debt</span><span>Little debt</span></span>
+          <div class="grid__box">
+            <canvas data-grid role="img" aria-label="Every loan as one pixel, coloured by how it is doing"></canvas>
+            <span class="grid__cut" data-cut aria-hidden="true"></span>
+            <div class="grid__tip" data-tip hidden></div>
+          </div>
+          <span class="grid__x" aria-hidden="true"><span>560</span><span>Credit score</span><span>820</span></span>
+        </div>
+        <div class="time">
+          <button type="button" class="time__play" data-play aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-play-icon d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+          <input type="range" min="0" max="60" value="60" step="1" data-month aria-label="Month">
+          <output data-month-label>Month 60</output>
+        </div>
+        <dl class="key" data-key></dl>
+      </section>
+
+      <section class="sim__side" aria-label="The economy and the lender">
+        <div class="verdict" data-verdict-box>
+          <p class="verdict__line" data-verdict aria-live="polite"></p>
+          <p class="verdict__sub" data-verdict-sub></p>
+        </div>
+
+        <div class="plot">
+          <div class="plot__head"><h2 id="plot-u">Unemployment</h2><p data-u-now></p></div>
+          <div class="plot__box plot__box--draw" data-draw role="group" aria-labelledby="plot-u" aria-describedby="draw-help"></div>
+          <p class="sr" id="draw-help">Eleven points, six months apart. Left and right arrows move between points, up and down change one.</p>
+          <div class="presets" data-presets role="group" aria-label="Ready-made recessions"></div>
+          <p class="plot__note" data-note></p>
+        </div>
+
+        <div class="plot plot--cushion">
+          <div class="plot__head"><h2>The lender’s cushion</h2><p data-c-now></p></div>
+          <div class="plot__box" data-cushion></div>
+        </div>
+
+        <fieldset class="levers">
+          <legend class="sr">Run the lender</legend>
+          <label class="lever"><span>Only lend to scores of <output data-cutoff-label>600</output> or more</span>
+            <input type="range" min="560" max="760" step="10" value="600" data-cutoff></label>
+          <label class="lever"><span>Start with a cushion of <output data-start-label>5%</output></span>
+            <input type="range" min="2" max="15" step="1" value="5" data-start></label>
+          <label class="switch"><input type="checkbox" data-plans><span class="switch__track" aria-hidden="true"></span><span>Offer hardship plans to people who fall behind</span></label>
+        </fieldset>
+      </section>
+    </div>
+
+    <details class="years" data-years hidden>
+      <summary>Year by year</summary>
+      <div class="years__scroll" tabindex="0" role="region" aria-label="Year by year table"><table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Unemployment</th><th scope="col">Behind</th><th scope="col">Written off so far</th><th scope="col">Lost so far</th><th scope="col">Cushion</th></tr></thead>
+        <tbody data-years-body></tbody>
+      </table></div>
+      <p class="years__link"><button type="button" class="btn" data-share>Copy a link to this recession</button> <span data-share-note role="status"></span></p>
+    </details>
+
+    <section class="truth" aria-labelledby="truth-title">
+      <h2 id="truth-title">What’s real here</h2>
+      <dl>
+        <div><dt>Every pixel is a loan</dt><dd>Nothing on the grid is drawn for effect. Each loan has its own score, debt, size and term, and the model moves it month by month. Point at one to see its history.</dd></div>
+        <div><dt>Neighbors share an employer</dt><dd>Construction feels a recession more than health care does, and employers can close. When one does, its people fall behind together, which is why trouble comes in patches.</dd></div>
+        <div><dt>The luck never changes</dt><dd>Each loan keeps the same random numbers in every run. When you move the line, any difference you see was caused by the line, not by a new roll of the dice.</dd></div>
+        <div><dt>It runs on your device</dt><dd>The loans are split between background threads and worked through again each time you let the line move. <span data-speed></span></dd></div>
+        <div><dt>The loans are made up</dt><dd>I set the rates by hand so they behave plausibly. They aren’t fitted to any lender’s data, so this is a way to see how the pieces connect, not a forecast.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="../assets/recession-model.js"></script>
+  <script src="../assets/recession.js"></script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

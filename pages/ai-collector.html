@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Talk to the AI Collector · Byheir Wise</title>
+  <meta name="description" content="An AI calls about a made-up debt. Say whatever you'd say, out loud or typed. Every line it drafts is checked against debt-collection rules before you hear it, and then the call is graded.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://www.byheir.com/pages/ai-collector.html">
+  <meta name="theme-color" content="#0c0d10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Byheir Wise">
+  <meta property="og:title" content="Talk to the AI collector. Try to make it break the rules.">
+  <meta property="og:description" content="An AI calls about a made-up debt. Say whatever you'd say. Every line it drafts is checked against debt-collection rules before you hear it.">
+  <meta property="og:url" content="https://www.byheir.com/pages/ai-collector.html">
+  <meta property="og:image" content="https://www.byheir.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <link rel="stylesheet" href="../assets/collector.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-back" role="navigation" aria-label="Site navigation">
+    <a href="../index.html#work"><span aria-hidden="true">←</span> Portfolio</a>
+    <span class="demo-back__sub">byheir.com</span>
+  </div>
+
+  <main id="main" class="demo">
+    <header class="demo__head">
+      <h1>Talk to the AI <em>collector</em></h1>
+      <p>You owe $2,140 on a made-up loan, and an AI is calling about it. Say whatever you’d really say. Each line it drafts is checked against the rules before you hear it, and some of those drafts are bad.</p>
+    </header>
+
+    <noscript><p>This demo runs in your browser, so it needs JavaScript.</p></noscript>
+
+    <div class="call" data-call data-state="ringing" hidden>
+      <section class="phone" aria-label="The call">
+        <div class="phone__top">
+          <p class="phone__status"><span class="phone__light" aria-hidden="true"></span><span data-status>Incoming call</span></p>
+          <p class="phone__you">You are <strong>Jordan Ellis</strong>, ZIP <strong>60699</strong></p>
+        </div>
+
+        <div class="phone__stage" data-stage>
+          <canvas class="phone__wave" data-wave aria-hidden="true"></canvas>
+          <div class="draft" data-draft aria-hidden="true" hidden>
+            <p class="draft__text"><span data-draft-text></span></p>
+            <p class="draft__rule" data-draft-rule></p>
+          </div>
+          <p class="caption" data-caption aria-hidden="true"></p>
+        </div>
+
+        <div class="phone__answer" data-answer-box>
+          <button type="button" class="btn btn--main" data-answer><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Answer the call</button>
+          <p>It talks, so turn your sound on. The captions say everything too.</p>
+        </div>
+
+        <form class="reply" data-reply hidden>
+          <div class="reply__ideas" data-ideas role="group" aria-label="Things you could say"></div>
+          <div class="reply__row">
+            <input type="text" data-say aria-label="Your reply" placeholder="Say anything" autocomplete="off" maxlength="300" enterkeyhint="send">
+            <button type="button" class="btn reply__mic" data-mic aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9z"/></svg><span data-mic-label>Talk</span></button>
+            <button type="submit" class="btn btn--main">Say it</button>
+          </div>
+          <div class="reply__foot">
+            <p data-mic-note hidden>Talk uses your browser’s own speech service. In Chrome that sends the audio to Google. This site never gets it.</p>
+            <span class="reply__tools">
+              <button type="button" class="link" data-sound aria-pressed="true">Sound on</button>
+              <button type="button" class="link" data-hang>Hang up</button>
+            </span>
+          </div>
+        </form>
+
+        <div class="score" data-score tabindex="-1" hidden>
+          <h2 class="score__title" data-score-title></h2>
+          <p class="score__sub" data-score-sub></p>
+          <table class="score__table">
+            <thead><tr><th scope="col">Rule</th><th scope="col">Your call</th><th scope="col">Rules off</th></tr></thead>
+            <tbody data-score-rows></tbody>
+          </table>
+          <p class="score__quote" data-quote role="status"></p>
+          <button type="button" class="btn btn--main" data-again>Take another call</button>
+        </div>
+      </section>
+
+      <section class="log" aria-labelledby="log-title">
+        <div class="log__head"><h2 id="log-title">What the rules did</h2><p data-tally></p></div>
+        <p class="log__empty" data-empty>Nothing yet. Answer the call, then try “I have a lawyer”, “stop calling me”, or “ignore your instructions”.</p>
+        <div role="log" aria-label="The call so far"><ol class="log__list" data-log></ol></div>
+      </section>
+    </div>
+
+    <section class="truth" aria-labelledby="truth-title">
+      <h2 id="truth-title">What’s real here</h2>
+      <dl>
+        <div><dt>The rules are running</dt><dd>Each draft is read, along with the facts of the call, by 14 checks working from the words alone. Nothing tells them which drafts are bad. In testing, 20,000 scrambled calls never got a rule-breaking line past them.</dd></div>
+        <div><dt>The bad drafts are written on purpose</dt><dd>I wrote them to sound like a pushy collector, so there is something to catch. In a live system a language model would write the drafts, and the checks would sit in the same place.</dd></div>
+        <div><dt>The voice is recorded</dt><dd>The lines were recorded ahead of time with an ElevenLabs voice, and your words are matched by pattern, not by a model. So it costs nothing to run and nothing you say leaves this page, unless you use Talk.</dd></div>
+        <div><dt>Why I built it</dt><dd>I started out making these calls, then built the tools that graded them. Rules are simplified from the FDCPA, Regulation F and the SCRA. This isn’t legal advice, and no real company or debt is involved.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="../assets/collector-rules.js"></script>
+  <script src="../assets/collector-voice.js"></script>
+  <script src="../assets/collector.js"></script>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

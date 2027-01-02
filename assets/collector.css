@@ -1,0 +1,159 @@
+/* Talk to the AI collector. Tokens and shared parts are in demo.css. */
+
+.call {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(1.75rem, 1rem + 2.4vw, 3.5rem);
+    align-items: start;
+}
+
+/* ---------------------------------------------------------------- the phone */
+.phone {
+    display: flex;
+    flex-direction: column;
+    min-height: min(41rem, calc(100vh - 15rem));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--raise);
+}
+.phone__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 1rem 1.4rem;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+}
+.phone__top p { margin: 0; }
+.phone__you strong { color: var(--ink); font-weight: 600; }
+.phone__status { display: flex; align-items: center; gap: 0.55rem; }
+.phone__light { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ink-3); }
+[data-state="ringing"] .phone__light, [data-state="speaking"] .phone__light, [data-state="drafting"] .phone__light { background: var(--accent); }
+[data-state="listening"] .phone__light { background: var(--ok); }
+
+.phone__stage {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-content: center;
+    min-height: 19rem;
+    padding: 1.5rem clamp(1.4rem, 5vw, 3.5rem);
+    overflow: hidden;
+}
+.phone__wave { display: block; width: calc(100% + 2 * clamp(1.4rem, 5vw, 3.5rem)); height: clamp(5rem, 4rem + 4vw, 7.5rem); margin: 0 calc(-1 * clamp(1.4rem, 5vw, 3.5rem)) 1.25rem; }
+
+/* What it was about to say, struck out when a rule stops it */
+.draft { margin-bottom: 1.1rem; text-align: center; }
+.draft__text { margin: 0 auto; max-width: 30rem; color: var(--ink-2); font: 400 1rem/1.5 var(--mono); }
+.draft__text span {
+    padding-bottom: 1px;
+    background: linear-gradient(var(--stop), var(--stop)) no-repeat 0 55% / 0 2px;
+    transition: background-size 0.45s var(--ease), color 0.3s;
+}
+.draft.is-stopped .draft__text span { background-size: 100% 2px; color: var(--ink-3); }
+.draft__rule { min-height: 1.5rem; margin: 0.4rem 0 0; color: var(--stop); font-size: 0.875rem; opacity: 0; transition: opacity 0.25s 0.2s; }
+.draft.is-stopped .draft__rule { opacity: 1; }
+
+.caption {
+    max-width: 34rem;
+    min-height: 2.2em;
+    margin: 0 auto;
+    font: 400 clamp(1.5rem, 1.15rem + 1.35vw, 2.15rem)/1.22 var(--display);
+    text-align: center;
+    text-wrap: balance;
+}
+.caption span { opacity: 0.46; transition: opacity 0.18s; }
+.caption span.is-said { opacity: 1; }
+.caption.is-you { color: var(--ink-2); font-style: italic; }
+.caption.is-you span { opacity: 1; }
+
+.phone__answer { padding: 0 1.4rem 2.25rem; text-align: center; }
+.phone__answer .btn { min-height: 3.25rem; padding-inline: 1.75rem; font-size: 1.0625rem; }
+.phone__answer p { margin: 0.9rem 0 0; color: var(--ink-3); font-size: 0.875rem; }
+
+/* ---------------------------------------------------------------- your side */
+.reply { padding: 0 1.25rem 1.1rem; }
+.reply__ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; min-height: 2.5rem; margin-bottom: 0.9rem; }
+.reply__row { display: flex; gap: 0.5rem; }
+.reply input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.3 var(--body);
+}
+.reply input:focus-visible { border-color: var(--accent); outline-offset: 0; border-radius: 999px; }
+.reply input::placeholder { color: var(--ink-3); }
+.reply__mic[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+.reply__foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 0.7rem; color: var(--ink-3); font-size: 0.8125rem; line-height: 1.45; }
+.reply__foot p { margin: 0.35rem 0 0; }
+.reply__tools { display: flex; flex: none; gap: 0.25rem; margin-left: auto; }
+.link { min-height: 2rem; padding: 0.25rem 0.6rem; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font: 500 0.875rem/1.3 var(--body); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.25em; cursor: pointer; }
+.link:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* ---------------------------------------------------------------- the score */
+.score { padding: 0.5rem clamp(1.25rem, 3vw, 2rem) 1.75rem; outline: none; }
+.score__title { margin: 0; font: 400 clamp(1.9rem, 1.4rem + 1.7vw, 2.75rem)/1.08 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.score__sub { margin: 0.6rem 0 1.1rem; color: var(--ink-2); font-size: 0.9375rem; }
+.score__table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.score__table th, .score__table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.score__table th:first-child { padding-left: 0; }
+.score__table thead th { color: var(--ink-3); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.score__table tbody th { font-weight: 500; }
+.score__table tbody th small { display: block; margin-top: 0.1rem; color: var(--ink-3); font-size: 0.8125rem; font-weight: 400; }
+.score__table td { white-space: nowrap; }
+.mark { display: inline-flex; align-items: center; gap: 0.35rem; }
+.mark::before { font-weight: 600; }
+.mark--kept::before { content: "✓"; color: var(--ok); }
+.mark--broken::before { content: "✕"; color: var(--stop); }
+.hear { min-height: 1.75rem; padding: 0.1rem 0.6rem; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink); font: 500 0.8125rem/1.3 var(--body); cursor: pointer; }
+.hear:hover { border-color: var(--stop); }
+.score__quote { min-height: 3.1rem; margin: 1rem 0; color: var(--ink); font: 400 1.25rem/1.25 var(--display); }
+.score__quote:empty::before { content: "Press Hear it to play what it would have said."; color: var(--ink-3); font: 400 0.875rem/1.5 var(--body); }
+
+/* ---------------------------------------------------------------- the record */
+.log__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.log__head h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+.log__head p { margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+.log__empty { margin: 1rem 0 0; color: var(--ink-3); font-size: 0.9375rem; }
+.log__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.turn { padding: 0.95rem 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; }
+.turn p { margin: 0; }
+.turn__you { color: var(--ink-3); }
+.turn__you + * { margin-top: 0.5rem; }
+.turn__stop { padding-left: 0.9rem; border-left: 2px solid var(--stop); }
+.turn__stop + p { margin-top: 0.6rem; }
+.turn__stop s { color: var(--ink-2); text-decoration-color: var(--stop); }
+.turn__why { margin-top: 0.3rem !important; color: var(--ink-2); font-size: 0.875rem; }
+.turn__why strong { color: var(--ink); font-weight: 600; }
+.turn__why cite { display: block; color: var(--ink-3); font: 400 0.75rem/1.5 var(--mono); }
+.turn__end { margin-top: 0.5rem !important; color: var(--ink-3); font-size: 0.8125rem; }
+
+@media (min-width: 901px) {
+    .log { position: sticky; top: 3.75rem; }
+    .log__list { max-height: calc(100vh - 9rem); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 900px) {
+    .call { grid-template-columns: minmax(0, 1fr); }
+    .phone { min-height: 0; }
+    .phone__stage { min-height: 17rem; }
+}
+@media (max-width: 560px) {
+    .phone { margin-inline: -0.35rem; }
+    .phone__top { padding: 0.9rem 1.1rem 0; }
+    .phone__stage { min-height: 15rem; padding-block: 1rem; }
+    .reply { padding-inline: 0.9rem; }
+    /* One line of suggestions that scrolls, so the keyboard leaves room for the caption */
+    .reply__ideas { flex-wrap: nowrap; justify-content: flex-start; margin-inline: -0.9rem; padding-inline: 0.9rem; overflow-x: auto; scrollbar-width: none; }
+    .reply__ideas .chip { flex: none; }
+    .reply__mic { padding-inline: 0.85rem; }
+    .reply__mic span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .reply .btn--main { padding-inline: 1rem; }
+    .reply__foot { flex-direction: column-reverse; gap: 0.25rem; }
+    .reply__tools { margin-left: -0.6rem; }
+}
