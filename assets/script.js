@@ -1197,6 +1197,24 @@ class SiteTour {
             "Work directly with executives and operators",
             "Ship without a business analyst in the middle"
           ] },
+        { page: '/', id: 'work-collector',
+          title: "Talk to the AI collector — a call you can argue with",
+          body: "An AI calls about a made-up debt and you answer however you like. Each line it drafts is checked against debt-collection rules before you hear it, and the call is graded at the end.",
+          details: [
+            "14 rules read every draft before it is spoken",
+            "Scorecard for your call, and the same call with the rules off",
+            "Type, tap or talk"
+          ],
+          detailHref: '/pages/ai-collector.html', detailLabel: "Answer the call" },
+        { page: '/', id: 'work-recession',
+          title: "Draw a recession — a million loans, live",
+          body: "Drag the unemployment line and watch a million made-up loans live through it, one pixel each. Then change who gets a loan and see whether the lender survives.",
+          details: [
+            "Every pixel is one simulated loan",
+            "Reruns on your device as you draw",
+            "Lending rules, cash cushion and hardship plans to try"
+          ],
+          detailHref: '/pages/recession.html', detailLabel: "Draw one" },
         { page: '/', id: 'work-loanops',
           title: "LoanOps Agent Control Plane — regulated-servicing AI copilot",
           body: "Explainable case analyst with policy citations, a guardrails engine that blocks forbidden actions, MCP-style tool connectors, a tamper-evident audit timeline, and human-in-the-loop approval. Runs in-browser on synthetic data.",
